@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>멀티클라우드와 리전 간 추론 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 멀티클라우드와 리전 간 추론">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details open><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a aria-current="page" href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>07  /  인프라와 운영</span><a href="https://handbook.modular.com/infrastructure-and-operations/multi-cloud-and-cross-region-inference/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">멀티클라우드와 리전 간 추론</span><span class="book-en" lang="en">Multi-cloud and cross-region inference</span></h1>
+<p><span class="book-ko">LLM 추론을 스케일링할 때, 팀은 거의 모든 것을 한 곳에 보관하지 않는다. 대신 동일한 클라우드 내에서 여러 클라우드 또는 서로 다른 지역에 워크로드를 확산시킵니다. 이러한 방식으로, 시스템은 가장 적합한 위치로부터 요청을 서빙할 수 있습니다.</span><span class="book-en" lang="en">When teams scale LLM inference, they rarely keep everything in one place.
+Instead, they spread workloads across multiple clouds or different regions
+within the same cloud. This way, the system can serve requests from the most
+suitable location.</span></p>
+<p><span class="book-ko">예를 들어 추론을 AWS와 GCP에서 동시에 실행하거나, 아저의 3개 지역에 배포해 북미, 유럽, 아시아를 아우를 수 있습니다. 설정은 유연성을 제공합니다: 워크로드는 GPU를 사용할 수 있고 비용 효율적인 곳, 성능이 가장 높은 곳 또는 준수 규칙이 데이터를 유지해야 하는 곳으로 이동할 수 있습니다.</span><span class="book-en" lang="en">For example, you can run inference in AWS and GCP at the same time, or
+distribute it to three regions of Azure to cover North America, Europe, and
+Asia. The setup gives you flexibility: workloads can shift to wherever GPUs are
+available and cost-effective, where performance is highest, or where compliance
+rules require data to stay.</span></p>
+<p><span class="book-ko">그 결과 회복력이 향상되고 글로벌 사용자에 대한 응답이 빨라지며 단일 공급업체에 대한 의존도가 낮아집니다.</span><span class="book-en" lang="en">The result is better resilience, faster responses for global users, and less
+dependence on a single vendor.</span></p>
+<h2 id="multi-cloud-inference"><span class="book-ko">멀티클라우드 추론</span><span class="book-en" lang="en">Multi-cloud inference</span><a aria-label="이 절 링크" class="anchor" href="#multi-cloud-inference">#</a></h2>
+<p><span class="book-ko">멀티 클라우드 추론은 동시에 둘 이상의 클라우드 제공업체에 LLM 워크로드를 실행하는 것을 의미합니다. 이 패턴은 모든 것을 한 공급자에서 다른 공급자로 옮기는 것이 아니라 두 가지(또는 그 이상의) 환경에서 동시에 작동하는 것입니다. 예컨대, 동일한 모델은 사용자들의 한 세트에 대해 AWS에서, 다른 세트에 대해 GCP에서, 그리고 폴백으로서 애저에서 실행될 수 있습니다.</span><span class="book-en" lang="en">Multi-cloud inference means running LLM workloads across more than one cloud
+provider at the same time. This pattern isn’t about moving everything from one
+provider to another; it’s about operating in both (or more) environments
+simultaneously. For example, the same model may run in AWS for one set of users,
+in GCP for another, and in Azure as a fallback.</span></p>
+<h2 id="cross-region-inference"><span class="book-ko">리전 간 추론</span><span class="book-en" lang="en">Cross-region inference</span><a aria-label="이 절 링크" class="anchor" href="#cross-region-inference">#</a></h2>
+<p><span class="book-ko">크로스-영역 추론은 동일한 클라우드 제공자 내에서 여러 지리적 영역에 걸쳐 LLM 워크로드를 실행하는 것을 의미합니다. 이는 각 지역에서 다른 모델을 실행하는 것을 의미하지 않는다는 점에 유의합니다. 대신에, 동일한 애플리케이션이 다수의 사이트에 걸쳐 복제되어 요청이 가장 가까운 또는 가장 이용 가능한 위치로부터 서비스될 수 있습니다. 예를 들어, 배포는 북미의 경우 AWS <code>us-east-1</code>, 유럽의 경우 <code>eu-west-1</code> 및 아시아의 경우 <code>ap-southeast-1</code>에서 실행될 수 있습니다.</span><span class="book-en" lang="en">Cross-region inference refers to running LLM workloads across multiple
+geographic regions within the same cloud provider. Note that this doesn’t mean
+running a different model in each region. Instead, the same application is
+replicated across multiple sites so requests can be served from the nearest or
+most available location. For instance, a deployment might run in AWS <code>us-east-1</code>
+for North America, <code>eu-west-1</code> for Europe, and <code>ap-southeast-1</code> for Asia.</span></p>
+<figure>
+<img alt="Figure 1. Cross-region inference with failover. The global router normally sends traffic to the nearest region, but during an ap-southeast outage, Asia traffic is redirected to eu-west." loading="lazy" src="images/multi-region-routing-failover.svg"/>
+<figcaption><span class="book-ko">그림 1. 장애 조치를 적용한 리전 간 추론입니다. 글로벌 라우터는 평소 가장 가까운 리전으로 요청을 보내지만 <code>ap-southeast</code>에 장애가 발생하면 아시아 트래픽을 <code>eu-west</code>로 돌립니다.</span><span class="book-en" lang="en"><b>Figure 1.</b> Cross-region inference with failover. The global
+  router normally sends traffic to the nearest region, but during an
+  <code>ap-southeast</code> outage, Asia traffic is redirected to
+  <code>eu-west</code>.</span></figcaption>
+</figure>
+<aside class="note">
+<p><span class="book-ko">또 다른 패턴은 온프레미스 인프라와 공공 및 민간 클라우드 배포를 결합한 하이브리드 클라우드 추론입니다. 기업은 어느 하나를 선택하는 대신 LLM 워크로드의 일부를 사설 데이터 센터에서 실행하고 필요할 때 클라우드로 확장합니다. 자세한 내용은 <a href="on-prem-llms.html">온프레미스 LLM 배포</a>를 참조하세요.</span><span class="book-en" lang="en">Another pattern is hybrid cloud inference, which combines on-premises
+infrastructure with public and private cloud deployments. Instead of choosing
+one or the other, enterprises run part of their LLM workloads in private data
+centers and extend to the cloud when needed. Refer to
+<a href="on-prem-llms.html">on-prem LLM deployments</a> for details.</span></p>
+</aside>
+<h2 id="why-multi-cloud-and-cross-region-inference-matters"><span class="book-ko">여러 클라우드와 리전을 활용하는 이유</span><span class="book-en" lang="en">Why multi-cloud and cross-region inference matters</span><a aria-label="이 절 링크" class="anchor" href="#why-multi-cloud-and-cross-region-inference-matters">#</a></h2>
+<p><span class="book-ko">LLM 추론은 단일 클라우드나 지역이 충족할 수 없는 고유한 요구사항을 가지고 있습니다. 멀티 클라우드 및 크로스-영역 전략은 배포를 보다 유연하고 탄력적으로 만들어 이러한 격차를 해결합니다.</span><span class="book-en" lang="en">LLM inference has unique requirements that a single cloud or region often can’t
+meet. Multi-cloud and cross-region strategies address these gaps by making
+deployments more flexible and resilient.</span></p>
+<h3 id="unpredictable-demand"><span class="book-ko">예측하기 어려운 수요</span><span class="book-en" lang="en">Unpredictable demand</span><a aria-label="이 절 링크" class="anchor" href="#unpredictable-demand">#</a></h3>
+<p><span class="book-ko">학습과 달리 LLM 추론은 실시간 사용에 의해 구동되며, 종종 터지고 예측하기 어렵다. 제품 출시, 바이러스 기능 또는 계절 트래픽은 모두 요청이 갑자기 급증할 수 있습니다. 수요는 몇 분 안에 유휴 상태에서 포화 상태로 변동할 수 있으며 최악의 순간에 컴퓨팅 용량이 소진될 수 있습니다. 이는 운영 부담, 잠재적 고장 및 서비스 중단을 증가시킵니다.</span><span class="book-en" lang="en">Unlike training, LLM inference is driven by real-time usage, often bursty and
+hard to predict. A product launch, a viral feature, or seasonal traffic can all
+cause sudden spikes in requests. Demand can swing from idle to saturation within
+minutes and your compute capacity can run out at the worst possible moment. This
+increases operational strain, potential failures, and service interruptions.</span></p>
+<p><span class="book-ko">멀티 클라우드 및 크로스-영역 배포는 이러한 버스트를 흡수할 수 있는 헤드룸을 제공합니다. 한 지역이 컴퓨팅 용량이 부족하면 트래픽이 다른 지역으로 이동할 수 있습니다. 클라우드 제공자가 부족을 경험하면 워크로드가 다른 것으로 넘칠 수 있습니다.</span><span class="book-en" lang="en">Multi-cloud and cross-region deployments provide headroom to absorb these
+bursts. If one region runs out of compute capacity, traffic can shift to
+elsewhere. If a cloud provider experiences shortages, workloads can overflow to
+another.</span></p>
+<p><span class="book-ko">LLM의 경우 추론이 CPU에만 구속되거나 저장에만 구속되지 않기 때문에 이러한 유연성이 특히 중요합니다. <a href="choosing-the-right-gpu.html">GPU</a> 가용성에 크게 좌우됩니다. DeepSeek-V4, GLM-5.3과 같은 대형 오픈 모델은 NVIDIA B200s, AMD MI355X와 같은 하드웨어가 필요하며, 이는 고가이며 제한적입니다.</span><span class="book-en" lang="en">For LLMs, this flexibility is especially important because inference isn’t just
+CPU-bound or storage-bound. It depends heavily on
+<a href="choosing-the-right-gpu.html">GPU</a> availability. Large open models
+like DeepSeek-V4 and GLM-5.3 require hardware such as NVIDIA B200s and
+AMD MI355Xs, which are both expensive and limited.</span></p>
+<p><span class="book-ko">멀티 클라우드 또는 크로스-영역 설정으로 GPU가 필요할 때 GPU를 찾을 수 있는 기회를 높입니다. 이처럼 팀들은 트래픽 급증을 원활하게 해소하고, 요청이 떨어지는 것을 방지하며, 규모를 확장할 때 일관된 경험을 유지할 수 있습니다.</span><span class="book-en" lang="en">With a multi-cloud or cross-region setup, you increase the chance of finding
+GPUs when you need them. As such, teams can smooth out traffic spikes, avoid
+dropped requests, and maintain a consistent experience as they scale.</span></p>
+<h3 id="compliance-and-data-residency"><span class="book-ko">규제 준수와 데이터 저장 위치</span><span class="book-en" lang="en">Compliance and data residency</span><a aria-label="이 절 링크" class="anchor" href="#compliance-and-data-residency">#</a></h3>
+<p><span class="book-ko">LLM은 종종 AI 에이전트나 RAG 시스템과 같은 애플리케이션에 전력을 공급하는데, 이는 고객 기록과 같은 민감한 정보에 자주 접근해야 합니다. 결과적으로 기업은 법적 및 규제 요구 사항을 준수해야 합니다. 많은 지역은 기업이 특정 지리적 경계 내에서 사용자 데이터를 처리하고 저장하도록 의무화하는 데이터 거주 규칙을 시행합니다. 예를 들어, EU의 GDPR은 국경을 넘어 개인 또는 민감한 데이터의 자유로운 이동을 제한합니다.</span><span class="book-en" lang="en">LLMs often power applications like AI agents and RAG systems, which need to
+frequently access sensitive information like customer records. As a result,
+enterprises must comply with legal and regulatory requirements. Many regions
+enforce data residency rules, which mandate that enterprises process and store
+user data within specific geographic boundaries. For example, the EU’s GDPR
+restricts the free movement of personal or sensitive data across borders.</span></p>
+<p><span class="book-ko">멀티 클라우드 및 크로스-영역 배포는 가용성을 손상시키지 않으면서 이러한 규칙을 충족시키는 것을 가능하게 합니다. 팀은 데이터가 출처하는 동일한 지역에 모델을 배치할 수 있습니다. 글로벌 애플리케이션의 경우, 이는 일반적으로 동일한 모델의 여러 사본을 다른 지역에서 실행하는 것을 의미하며, 각각은 로컬 사용자만 서빙합니다.</span><span class="book-en" lang="en">Multi-cloud and cross-region deployments make it possible to meet these rules
+without compromising availability. Teams can deploy models in the same region
+where the data originates. For global applications, this usually means running
+multiple copies of the same model in different regions, each serving only local
+users.</span></p>
+<h3 id="gpu-pricing"><span class="book-ko">GPU 요금</span><span class="book-en" lang="en">GPU pricing</span><a aria-label="이 절 링크" class="anchor" href="#gpu-pricing">#</a></h3>
+<p><span class="book-ko">LLM 추론의 비용은 GPU 가용성 및 가격 결정과 밀접하게 연관되어 있습니다. GPU 가격은 동일한 클라우드 내에서 공급자, 지역 및 가용성 구역에 따라 크게 다를 수 있습니다. 동일한 GPU 인스턴스 타입은 다른 지역보다 한 지역에서 눈에 띄게 더 많은 비용이 들 수 있으며, 이러한 가격은 시간에 따라 변합니다. 단일 지역 또는 단일 클라우드 배포를 통해 다른 지역 및 클라우드에서 보다 비용 효율적인 GPU 옵션을 놓치게 됩니다.</span><span class="book-en" lang="en">The cost of LLM inference is tied closely to GPU availability and pricing. GPU
+prices can vary widely across providers, regions, and even availability zones
+within the same cloud. The same GPU instance type can cost noticeably more in
+one region than in another, and these prices change over time. With a
+single-region or single-cloud deployment, you miss out on more cost-efficient
+GPU options in other regions and clouds.</span></p>
+<p><span class="book-ko">멀티 클라우드 및 지역 간 배포는 팀들이 이러한 차이점을 중심으로 최적화할 수 있는 공간을 제공합니다. 워크로드를 GPU가 더 저렴하거나 이용 가능한 지역으로 라우팅함으로써 팀은 성능을 손상시키지 않으면서 비용을 절감할 수 있습니다. 지속적인 추론은 계산 비용을 수백만으로 밀어낼 수 있기 때문에 프론티어 모델을 실행할 때 유연성이 매우 중요합니다.</span><span class="book-en" lang="en">Multi-cloud and cross-region deployments give teams room to optimize around
+these differences. By routing workloads to regions where GPUs are more
+affordable or available, teams can reduce costs without compromising
+performance. The flexibility is extremely important when running frontier
+models, since sustained inference can push compute costs into the millions.</span></p>
+<h3 id="regional-outages"><span class="book-ko">리전 장애</span><span class="book-en" lang="en">Regional outages</span><a aria-label="이 절 링크" class="anchor" href="#regional-outages">#</a></h3>
+<p><span class="book-ko">단일 영역은 단일 실패 지점입니다. 예를 들어, 2025년 10월 19일과 20일에 AWS <code>us-east-1</code>(N. 버지니아) 지역은 약 14.5시간 동안 서비스 중단이 있었습니다. LLM 추론에 있어 이와 같은 정지는 느린 반응 이상의 의미를 갖는다. 새로운 GPU 인스턴스는 런칭이 안 되고 오토스케일링 스톨이 되고 해당 지역의 모든 요청이 실패합니다. 이미 제2 영역 또는 클라우드에서 실행되는 배포는 트래픽을 이동시키고 서빙 사용자를 유지할 수 있습니다.<a aria-label="service disruption that lasted about 14.5 hours" class="ref" href="https://aws.amazon.com/message/101925/" rel="noopener" title="service disruption that lasted about 14.5 hours">[1]</a></span><span class="book-en" lang="en">A single region is a single point of failure. For example, on October 19 and 20,
+2025, the AWS <code>us-east-1</code> (N. Virginia) Region had a
+<a href="https://aws.amazon.com/message/101925/" rel="noopener">service disruption that lasted about 14.5 hours</a>.
+For LLM inference, an outage like this means more than slow responses. New GPU
+instances can't launch, autoscaling stalls, and every request in the region
+fails. Deployments that already run in a second region or cloud can shift
+traffic and keep serving users.</span></p>
+<h3 id="vendor-lock-in"><span class="book-ko">공급업체 종속</span><span class="book-en" lang="en">Vendor lock-in</span><a aria-label="이 절 링크" class="anchor" href="#vendor-lock-in">#</a></h3>
+<p><span class="book-ko">기업이 한 플랫폼의 API와 GPU SKU를 중심으로 LLM 추론 스택을 구축하면 멀어지는 것은 비용이 많이 들고 복잡해진다. 이러한 의존성은 유연성을 제한하고 급격한 가격 변화, 지역 단전 또는 공급 부족에 노출됩니다. 또한 미래의 협상 레버리지를 약화시킵니다.</span><span class="book-en" lang="en">Once an enterprise builds its LLM inference stack around the APIs and GPU SKUs
+of one platform, moving away becomes costly and complex. This dependence limits
+flexibility and exposes you to sudden pricing changes, regional outages, or
+supply shortages. It also weakens your future negotiating leverage.</span></p>
+<p><span class="book-ko">멀티 클라우드 추론은 이러한 위험을 완화하는 데 도움이 됩니다. 서로 다른 공급자 간에 워크로드를 실행함으로써 인프라가 단일 생태계에 묶이는 것을 방지합니다. 공급자가 가격을 인상하거나 GPU 타입을 철회하거나, 또는 중단이 발생하면 추론 트래픽을 전환할 수 있습니다.</span><span class="book-en" lang="en">Multi-cloud inference helps mitigate this risk. By running workloads across
+different providers, you avoid tying your infrastructure to a single ecosystem.
+You can shift inference traffic if a provider raises prices, retires a GPU type,
+or experiences a disruption.</span></p>
+<h2 id="should-you-adopt-a-multi-cloud-or-cross-region-inference-strategy"><span class="book-ko">멀티클라우드나 리전 간 추론을 도입해야 할까?</span><span class="book-en" lang="en">Should you adopt a multi-cloud or cross-region inference strategy?</span><a aria-label="이 절 링크" class="anchor" href="#should-you-adopt-a-multi-cloud-or-cross-region-inference-strategy">#</a></h2>
+<p><span class="book-ko">모든 팀이 여러 클라우드나 지역에 걸쳐 LLM을 실행할 필요는 없습니다. 이 전략은 상충관계가 비즈니스 목표 및 작업로드 요구 사항과 일치할 때 의미가 있습니다.</span><span class="book-en" lang="en">Not every team needs to run LLMs across multiple clouds or regions. This
+strategy makes sense when the trade-offs align with your business goals and
+workload requirements.</span></p>
+<p><span class="book-ko">다중 클라우드 또는 크로스-영역 추론을 고려해야 합니다.</span><span class="book-en" lang="en">You should consider multi-cloud or cross-region inference if:</span></p>
+<ul>
+<li><p><span class="book-ko">LLM 응용 프로그램은 공급이 부족한 GPU에 의존하며 소스를 다양화해야 합니다.</span><span class="book-en" lang="en">Your LLM application depends on GPUs that are in short supply and you need to
+diversify sources.</span></p></li>
+<li><p><span class="book-ko">컴플라이언스 또는 데이터 레지던스 요건을 충족해야 합니다.</span><span class="book-en" lang="en">You must meet compliance or data residency requirements.</span></p></li>
+<li><p><span class="book-ko">공급업체 잠금 및 가격 변경에 대한 레버리지를 원하세요.</span><span class="book-en" lang="en">You want leverage against vendor lock-in and pricing changes.</span></p></li>
+<li><p><span class="book-ko">단일 클라우드(또는 공급자 간) 내 가용성과 장애가 중요합니다.</span><span class="book-en" lang="en">Availability and failover within a single cloud (or across providers) are
+important to you.</span></p></li>
+<li><p><span class="book-ko">지역 또는 공급자 간 비용 최적화가 우선입니다.</span><span class="book-en" lang="en">Cost optimization across regions or providers is a priority.</span></p></li>
+</ul>
+<h2 id="build-vs-buy"><span class="book-ko">자체 구축과 외부 도입</span><span class="book-en" lang="en">Build vs. Buy</span><a aria-label="이 절 링크" class="anchor" href="#build-vs-buy">#</a></h2>
+<p><span class="book-ko">멀티 클라우드 또는 크로스-영역 솔루션을 결정하면 다음 단계를 고려해야 합니다. 직접 지어야 하나요? 아니면 복잡성을 처리하는 플랫폼을 사용하는 것이 더 나을까요?</span><span class="book-en" lang="en">Once you decide on a multi-cloud or cross-region solution, you need to consider
+your next step. Should you build it yourself? Or would it be better to use a
+platform that handles the complexity for you?</span></p>
+<h3 id="diy-multi-cloud-and-cross-region-inference"><span class="book-ko">멀티클라우드와 리전 간 추론 직접 구축하기</span><span class="book-en" lang="en">DIY multi-cloud and cross-region inference</span><a aria-label="이 절 링크" class="anchor" href="#diy-multi-cloud-and-cross-region-inference">#</a></h3>
+<p><span class="book-ko">엔지니어링 팀은 vLLM, 쿠버네티스, 테라폼 및 글로벌 로드 밸런서와 같은 도구를 사용하여 자체 솔루션을 함께 스티칭할 수 있습니다. 이것은 최대한의 유연성과 통제력을 제공하지만, 또한 다음과 같은 도전 과제를 도입합니다.</span><span class="book-en" lang="en">Engineering teams can stitch together their own solution using tools like vLLM,
+Kubernetes, Terraform, and global load balancers. This gives maximum flexibility
+and control, but also introduces challenges:</span></p>
+<ul>
+<li><p><span class="book-ko">모델 분포: LLM을 지역 또는 공급자 간에 일관되게 복제해야 합니다.</span><span class="book-en" lang="en"><strong>Model distribution</strong>: You need to consistently replicate LLMs across regions
+or providers.</span></p></li>
+<li><p><span class="book-ko">라우팅 로직: 요청은 가장 이용 가능하고 비용 효율적인 GPU를 사용하여 지역 또는 클라우드로 라우팅해야 합니다. 이는 지역이 포화 상태일 때 실시간 용량 체크 및 라우팅 변경이 필요할 수 있습니다.</span><span class="book-en" lang="en"><strong>Routing logic</strong>: Requests need to be routed to the region or cloud with the
+most available and cost-effective GPUs. This may require real-time capacity
+checks and rerouting when a region is saturated.</span></p></li>
+<li><p><span class="book-ko">모니터링 및 관측 가능성: 팀은 모든 지역과 공급자에 걸쳐 일원화된 방식으로 성과, 지연 시간 및 비용을 추적할 수 있어야 합니다. 자세한 내용은 <a href="comprehensive-observability.html">LLM 관측 가능성</a> 참조.</span><span class="book-en" lang="en"><strong>Monitoring and observability</strong>: Teams must be able to track performance,
+latency, and costs across all regions and providers in a unified manner. For
+more information, see
+<a href="comprehensive-observability.html">LLM observability</a>.</span></p></li>
+<li><p><span class="book-ko">운영 오버헤드: 실패, 스케일링, 컴플라이언스 및 네트워킹 관리는 지속적인 부담입니다.</span><span class="book-en" lang="en"><strong>Operational overhead</strong>: Managing failover, scaling, compliance, and
+networking is an ongoing burden.</span></p></li>
+</ul>
+<p><span class="book-ko">이 경로는 인프라 전문성이 강하고 엄격한 맞춤화 요구 사항을 가진 팀에 의미가 있습니다.</span><span class="book-en" lang="en">This path makes sense for teams with strong infrastructure expertise and strict
+customization needs.</span></p>
+<h3 id="third-party-inference-platforms"><span class="book-ko">외부 추론 플랫폼</span><span class="book-en" lang="en">Third-party inference platforms</span><a aria-label="이 절 링크" class="anchor" href="#third-party-inference-platforms">#</a></h3>
+<p><span class="book-ko">추론 플랫폼과 관리 서비스는 이러한 복잡성을 많이 추상화할 수 있습니다. 그들은 다음과 같이 제공합니다.</span><span class="book-en" lang="en">Inference platforms and managed services can abstract away much of this
+complexity. They offer:</span></p>
+<ul>
+<li><p><span class="book-ko">글로벌 부하 분산이 상자 밖으로 나왔습니다.</span><span class="book-en" lang="en"><strong>Global load balancing</strong> out of the box.</span></p></li>
+<li><p><span class="book-ko">지역 간 자동화된 모델 복제입니다.</span><span class="book-en" lang="en"><strong>Automated model replication</strong> across regions.</span></p></li>
+<li><p><span class="book-ko">지역별 지표으로 관측 가능성을 통합했습니다.</span><span class="book-en" lang="en"><strong>Unified observability</strong> with per-region metrics.</span></p></li>
+<li><p><span class="book-ko">내장형 페일오버로 간소화된 스케일링을 제공합니다.</span><span class="book-en" lang="en"><strong>Simplified scaling</strong> with built-in failover.</span></p></li>
+</ul>
+<p><span class="book-ko">이 경로는 시판 시간과 운영 오버헤드를 줄이지만 다음과 같이 주의 깊게 평가해야 합니다.</span><span class="book-en" lang="en">This path reduces time-to-market and operational overhead, but you should
+carefully evaluate:</span></p>
+<ul>
+<li><p><span class="book-ko">라우팅 및 전송 비용: 토큰 가격이 지역 간에 일관성이 있는지 여부와 데이터 전송 수수료가 적용되는지 여부.</span><span class="book-en" lang="en"><strong>Routing and transfer costs</strong>: Whether token pricing is consistent across
+regions and what data transfer fees apply.</span></p></li>
+<li><p><span class="book-ko">지연 시간 외: 지역 간 경로 변경 시 지연 시간이 얼마나 도입되는지.</span><span class="book-en" lang="en"><strong>Extra latency</strong>: How much latency is introduced during cross-region
+rerouting.</span></p></li>
+<li><p><span class="book-ko">지역 및 공급자 유연성: 요구 사항에 가장 적합한 지역 또는 공급자를 선택할 수 있습니다.</span><span class="book-en" lang="en"><strong>Region and provider flexibility</strong>: The ability to select the regions or
+providers that best match your requirements.</span></p></li>
+<li><p><span class="book-ko">실패 비용: 관리, 데이터 전송 및 네트워크 사용과 같은 지역 간 실패와 관련된 추가 비용입니다.</span><span class="book-en" lang="en"><strong>Failover cost</strong>: The additional costs tied to cross-region failover, such as
+management, data transfer, and network usage.</span></p></li>
+</ul>
+<p><span class="book-ko">일부 플랫폼은 지역과 공급사에서 자체 클라우드 계정 내에서 관리 플랫폼을 실행하는 'BYOC(Bring Your Own Cloud)'도 지원합니다.<a aria-label="Bring Your Own Cloud (BYOC)" class="ref" href="bring-your-own-cloud.html" title="Bring Your Own Cloud (BYOC)">[1]</a></span><span class="book-en" lang="en">Some platforms also support
+<a href="bring-your-own-cloud.html">Bring Your Own Cloud (BYOC)</a>, which
+runs the managed platform inside your own cloud accounts across regions and
+providers.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="how-do-you-route-llm-requests-across-regions-and-clouds"><span class="book-ko">리전과 클라우드 간 요청을 어떻게 분배할까?</span><span class="book-en" lang="en">How do you route LLM requests across regions and clouds?</span><a aria-label="이 절 링크" class="anchor" href="#how-do-you-route-llm-requests-across-regions-and-clouds">#</a></h3>
+<p><span class="book-ko">글로벌 로드 밸런서, DNS 기반 라우팅 또는 커스텀 게이트웨이와 같은 글로벌 라우팅 계층은 각 요청에 대한 위치를 선택합니다. 일반적인 전략에는 다음과 같은 것들이 포함됩니다.</span><span class="book-en" lang="en">A global routing layer, such as a global load balancer, DNS-based routing, or a
+custom gateway, picks a location for each request. Common strategies include:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">전략</span><span class="book-en" lang="en">Strategy</span></th>
+<th><span class="book-ko">각 요청의 경로</span><span class="book-en" lang="en">Routes each request to</span></th>
+<th><span class="book-ko">최상급</span><span class="book-en" lang="en">Best for</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">지오 기반</span><span class="book-en" lang="en">Geo-based</span></td>
+<td><span class="book-ko">사용자 위치에 할당된 영역</span><span class="book-en" lang="en">The region assigned to the user location</span></td>
+<td><span class="book-ko">데이터 레지던시 및 예측가능한 배치</span><span class="book-en" lang="en">Data residency and predictable placement</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">지연 시간 기반</span><span class="book-en" lang="en">Latency-based</span></td>
+<td><span class="book-ko">측정된 네트워크 지연 시간 영역이 가장 낮다</span><span class="book-en" lang="en">The region with the lowest measured network latency</span></td>
+<td><span class="book-ko">글로벌, 대화형 애플리케이션</span><span class="book-en" lang="en">Global, interactive applications</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">용량 인식</span><span class="book-en" lang="en">Capacity-aware</span></td>
+<td><span class="book-ko">자유 GPU 용량 또는 최단 큐를 갖는 영역</span><span class="book-en" lang="en">The region with free GPU capacity or the shortest queue</span></td>
+<td><span class="book-ko">폭발적인 트래픽 및 부족한 GPU</span><span class="book-en" lang="en">Bursty traffic and scarce GPUs</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">비용 인식</span><span class="book-en" lang="en">Cost-aware</span></td>
+<td><span class="book-ko">여전히 SLO를 충족하는 가장 저렴한 지역</span><span class="book-en" lang="en">The cheapest region that still meets the SLO</span></td>
+<td><span class="book-ko">배치 작업 및 지연 시간 내성 워크로드</span><span class="book-en" lang="en">Batch jobs and latency-tolerant workloads</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">KV 캐시 인식</span><span class="book-en" lang="en">KV cache-aware</span></td>
+<td><span class="book-ko">부하의 균형을 유지하면서 이미 매칭하는 KV 캐시 프리픽스를 보유하는 영역 및 복제본</span><span class="book-en" lang="en">The region and replica that already hold a matching KV cache prefix, while still balancing load</span></td>
+<td><span class="book-ko">긴 공유 프리픽스를 갖는 멀티-턴 채팅, 에이전트 및 프롬프트</span><span class="book-en" lang="en">Multi-turn chats, agents, and prompts with long shared prefixes</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">실제로 이러한 전략은 종종 결합됩니다. 특히 KV 캐시 인식 라우팅은 한 클러스터 내에서만 성과가 나지 않고 지역 전반에 걸쳐 효과를 볼 수 있습니다. 예를 들어 캐시 인식 크로스 지역 부하 균형기인 <a href="https://arxiv.org/abs/2505.24095" rel="noopener">SkyWalker</a>는 기존 부하 균형기보다 처리량이 1.12-2.06배, 지연 시간이 1.74-6.30배 낮고 서빙 비용이 25% 낮다고 보고하고 있습니다.</span><span class="book-en" lang="en">In practice, these strategies are often combined. KV cache-aware routing, in
+particular, can pay off across regions, not just within one cluster. For
+example, <a href="https://arxiv.org/abs/2505.24095" rel="noopener">SkyWalker</a>, a cache-aware
+cross-region load balancer, reports 1.12-2.06x higher throughput, 1.74-6.30x
+lower latency, and 25% lower serving cost than existing load balancers.</span></p>
+<h3 id="how-do-data-residency-rules-affect-llm-routing"><span class="book-ko">데이터 저장 위치 규제가 라우팅에 미치는 영향은?</span><span class="book-en" lang="en">How do data residency rules affect LLM routing?</span><a aria-label="이 절 링크" class="anchor" href="#how-do-data-residency-rules-affect-llm-routing">#</a></h3>
+<p><span class="book-ko">EU의 일반 데이터 보호 규정(GDPR)과 같은 데이터 레지던시 규칙은 개인 데이터가 처리되는 곳을 제한할 수 있습니다. 이를 준수하기 위해, 라우팅 계층은 지연 시간 또는 비용에 대해 최적화하기 전에 위치 규칙을 적용해야 합니다. 예를 들어, 미국 지역이 유휴 GPU를 가지고 있더라도 EU 사용자 요청은 EU 지역으로만 갈 수 있습니다.</span><span class="book-en" lang="en">Data residency rules such as the EU General Data Protection Regulation (GDPR)
+can restrict where personal data is processed. To comply, the routing layer
+must apply location rules before it optimizes for latency or cost. For example,
+EU user requests may only go to EU regions, even if a US region has idle GPUs.</span></p>
+<h3 id="what-data-transfer-costs-come-with-multi-cloud-inference"><span class="book-ko">멀티클라우드의 데이터 전송 비용은?</span><span class="book-en" lang="en">What data transfer costs come with multi-cloud inference?</span><a aria-label="이 절 링크" class="anchor" href="#what-data-transfer-costs-come-with-multi-cloud-inference">#</a></h3>
+<p><span class="book-ko">클라우드 제공자는 지역 또는 클라우드를 떠나는 데이터에 대해 요금을 부과한다(이그레스). 텍스트 프롬프트와 응답은 작지만 모델 가중치 복제, 로그, 트레이스 및 RAG 문서가 합산될 수 있습니다. 검색 데이터와 벡터 데이터베이스를 사용하는 모델과 동일한 영역에 유지합니다.</span><span class="book-en" lang="en">Cloud providers charge for data that leaves a region or a cloud (egress). Text
+prompts and responses are small, but model weight replication, logs, traces,
+and RAG documents can add up. Keep retrieval data and vector databases in the
+same region as the model that uses them.</span></p>
+<h3 id="is-multi-cloud-llm-inference-more-expensive"><span class="book-ko">멀티클라우드 추론이 더 비쌀까?</span><span class="book-en" lang="en">Is multi-cloud LLM inference more expensive?</span><a aria-label="이 절 링크" class="anchor" href="#is-multi-cloud-llm-inference-more-expensive">#</a></h3>
+<p><span class="book-ko">그럴 수 있어. 여러 위치에서 실행하면 유휴 용량, 데이터 전송 수수료 및 엔지니어링 오버헤드가 추가됩니다. 그러나 더 저렴한 지역에 대한 접근, 더 많은 GPU 공급 및 더 나은 가격은 특히 대규모의 지속적인 작업로드에 대해 이러한 비용을 상쇄할 수 있습니다.</span><span class="book-en" lang="en">It can be. Running in several locations adds idle capacity, data transfer fees,
+and engineering overhead. However, access to cheaper regions, more GPU supply,
+and better pricing can offset those costs, especially for large, sustained
+workloads.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2505.24095" rel="noopener">LLM 추론을 위한 지역 인식 크로스-영역 부하 밸런서</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2505.24095" rel="noopener">SkyWalker: A Locality-Aware Cross-Region Load Balancer for LLM Inference</a></span></p></li>
+<li><p><span class="book-ko">클라우드-엣지 컴퓨팅에서 LLM 인스턴스들에 걸쳐 추론 요청의 효율적인 라우팅<a aria-label="Efficient Routing of Inference Requests across LLM Instances in Cloud-Edge Computing" class="ref" href="https://arxiv.org/abs/2507.15553" rel="noopener" title="Efficient Routing of Inference Requests across LLM Instances in Cloud-Edge Computing">[1]</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2507.15553" rel="noopener">Efficient Routing of Inference Requests across LLM Instances in Cloud-Edge Computing</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2411.01438" rel="noopener">스카이서브: 스팟 인스턴스를 사용하여 지역 및 클라우드에 걸쳐 서빙 AI 모델</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2411.01438" rel="noopener">SkyServe: Serving AI Models across Regions and Clouds with Spot Instances</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="multi-model-inference-pipelines.html"><small>← 이전</small>다중 모델 추론 파이프라인</a><a href="inferenceops-and-management.html"><small>다음 →</small>추론 운영과 관리(InferenceOps)</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#multi-cloud-inference">멀티클라우드 추론</a><a href="#cross-region-inference">리전 간 추론</a><a href="#why-multi-cloud-and-cross-region-inference-matters">여러 클라우드와 리전을 활용하는 이유</a><a href="#should-you-adopt-a-multi-cloud-or-cross-region-inference-strategy">멀티클라우드나 리전 간 추론을 도입해야 할까?</a><a href="#build-vs-buy">자체 구축과 외부 도입</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

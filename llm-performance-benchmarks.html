@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 성능 벤치마크 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM 성능 벤치마크">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details open><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a aria-current="page" href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>05  /  추론 최적화</span><a href="https://handbook.modular.com/inference-optimization/llm-performance-benchmarks/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM 성능 벤치마크</span><span class="book-en" lang="en">LLM performance benchmarks</span></h1>
+<p><span class="book-ko">LLM 리더보드를 보셨을 것입니다. 깔끔하게 포맷된 순위표는 다양한 벤치마크를 기반으로 한 최상위 LLM을 보여줍니다. 모델의 역량을 이해하는 데 유용한 참고 자료가 될 수 있습니다. 또한 최고의 LLM을 선택하는 유일한 원천으로 취급하면 오해의 소지가 있을 수 있습니다.</span><span class="book-en" lang="en">You’ve probably seen LLM leaderboards. Those neatly formatted ranking tables
+show the top LLMs based on various benchmarks. They can be a useful reference
+for understanding a model’s capabilities. They can also be misleading if you
+treat them as the only source to choosing the best LLM.</span></p>
+<p><span class="book-ko">벤치마킹 LLM은 복잡한 작업입니다. 공적 벤치마크에서 높은 점수가 모델이 워크로드에 대해 잘 수행될 것을 보장하지 않는다. 귀하의 운영 환경 설정은 다른 사람의 LLM 순위에 사용되는 환경과 거의 일치하지 않습니다. 이는 특히 종단 간 지연 시간을 300ms 이하로 유지하면서 120 토큰/초의 출력 처리량을 갖는 것과 같이 특정 시나리오에 최적화하고자 하는 경우에 더욱 그러하다.</span><span class="book-en" lang="en">Benchmarking LLMs is a complex task. A high score on a public benchmark doesn’t
+guarantee the model will perform well for your workload. Your production setup
+will rarely match the environment used in someone else’s LLM ranking. This is
+especially true when you want to optimize for a certain scenario, like having an
+output throughput of 120 tokens/second while keeping end-to-end latency under
+300 ms.</span></p>
+<p><span class="book-ko">사용 사례에 맞는 최적의 구성을 얻으려면 LLM 추론에 대한 맞춤형 성능 벤치마크를 실행해야 합니다. 그것은 신중하게 설계된 테스트와 처리량, 지연 시간 및 비용 간의 종종 절충을 의미합니다.</span><span class="book-en" lang="en">To obtain the optimal configuration for your use case, you need to run custom
+performance benchmarks for LLM inference. That means carefully designed tests
+and often trade-offs between throughput, latency, and cost.</span></p>
+<h2 id="what-are-llm-benchmarks"><span class="book-ko">LLM 벤치마크란?</span><span class="book-en" lang="en">What are LLM benchmarks</span><a aria-label="이 절 링크" class="anchor" href="#what-are-llm-benchmarks">#</a></h2>
+<p><span class="book-ko">사람들이 LLM 벤치마크에 대해 이야기할 때, 그들은 일반적으로 두 가지 다른 것을 의미합니다.</span><span class="book-en" lang="en">When people talk about LLM benchmarks, they usually mean two different things:</span></p>
+<ul>
+<li><p><span class="book-ko">품질 벤치마크. 모델이 질문, 이유 또는 지침을 얼마나 잘 따르는지 측정합니다. MMLU, GSM8K, 휴먼에발, 트루풀QA 등이 대표적입니다. 품질 벤치마크는 온라인에서 볼 수 있는 LLM 리더보드를 최고의 LLM 순위에 올려주는 경우가 많습니다.</span><span class="book-en" lang="en"><strong>Quality benchmarks</strong>. Measure how well a model answers questions, reasons,
+or follows instructions. Examples include MMLU, GSM8K, HumanEval, and
+TruthfulQA. Quality benchmarks often drive the LLM leaderboards you see online
+ranking the best LLMs.</span></p></li>
+<li><p><span class="book-ko">성능 벤치마크. 모델이 실제 환경에서 얼마나 빠르고 효율적으로 실행되는지 측정합니다. 이들은 처리량(초당 토큰), 지연 시간(Time to First Token, 중위수, P99), 비용 효율성, GPU 활용도 등 LLM 성능 지표에 초점을 맞추고 있습니다.</span><span class="book-en" lang="en"><strong>Performance benchmarks</strong>. Measure how fast and efficiently a model runs in
+real-world environments. They focus on LLM performance metrics such as
+throughput (tokens per second), latency (Time to First Token, median, P99),
+cost efficiency, and GPU utilization.</span></p></li>
+</ul>
+<p><span class="book-ko">두 유형의 벤치마크는 중요하지만 매우 다른 목적을 수행합니다. 품질 리더보드에서 높은 순위를 차지하는 모델은 지연 시간이 너무 높거나 비용이 지속 불가능한 경우 운영 환경에서 여전히 좋지 않은 결과를 제공할 수 있습니다. 반면에 추론 성능은 우수하지만 벤치마크 정확도가 약한 모델은 속도가 더 중요한 응용 분야에 여전히 올바른 선택일 수 있습니다.</span><span class="book-en" lang="en">Both types of benchmarks matter, but they serve very different purposes. A model
+that ranks highly on a quality leaderboard may still deliver poor results in
+production if latency is too high or costs are unsustainable. On the other hand,
+a model with excellent inference performance but weaker benchmark accuracy might
+still be the right choice for applications where speed is more important.</span></p>
+<p><span class="book-ko">이 핸드북에서는 LLM 추론에 대한 성과 벤치마크에 더 중점을 둔다.</span><span class="book-en" lang="en">In this handbook, we focus more on performance benchmarks for LLM inference.</span></p>
+<h2 id="when-you-should-run-performance-benchmarks"><span class="book-ko">성능 벤치마크가 필요한 시점</span><span class="book-en" lang="en">When you should run performance benchmarks</span><a aria-label="이 절 링크" class="anchor" href="#when-you-should-run-performance-benchmarks">#</a></h2>
+<p><span class="book-ko">다음은 맞춤형 벤치마킹이 의미가 있는 상황입니다.</span><span class="book-en" lang="en">Here are situations where custom benchmarking makes sense:</span></p>
+<ul>
+<li><p><span class="book-ko">다른 모델을 비교합니다. 최고의 LLM 중 두 가지를 선택하면 워크로드하에서 처리량, 지연 시간, 비용 등에서 어떻게 차이가 나는지 벤치마크를 통해 알 수 있습니다.</span><span class="book-en" lang="en"><strong>Comparing different models</strong>. When you make a decision between two of the
+best LLMs, benchmarks reveal how they differ in throughput, latency, and cost
+under your workload.</span></p></li>
+<li><p><span class="book-ko">추론 프레임워크를 평가합니다. vLLM, SGLang, MAX, TensorRT LLM 및 Hugging Face TGI와 같은 프레임워크는 다양한 추론 최적화를 제공합니다. 벤치마크는 설정에 가장 적합한 균형을 제공하는 것을 확인할 수 있도록 도와줍니다.</span><span class="book-en" lang="en"><strong>Evaluating inference frameworks</strong>. Frameworks like vLLM, SGLang, MAX,
+TensorRT LLM, and Hugging Face TGI provide different inference optimizations.
+Benchmarks help you see which delivers the best trade-off for your setup.</span></p></li>
+<li><p><span class="book-ko">인프라 변경 테스트. A10G에서 H100 GPU로 전환하거나 온프레미스에서 클라우드로 전환하면 성능에 영향을 미친다. 벤치마크는 영향을 확인합니다.</span><span class="book-en" lang="en"><strong>Testing infrastructure changes</strong>. Moving from A10G to H100 GPUs, or
+switching from on-prem to cloud, will affect performance. Benchmarks confirm
+the impact.</span></p></li>
+<li><p><span class="book-ko">최적화 이득을 측정합니다. <a href="speculative-decoding.html">추측 디코딩</a>, <a href="prefix-caching.html">프리픽스 캐싱</a>, 분할 서빙 또는 <a href="kv-cache-offloading.html">KV 캐시 오프로딩</a>과 같은 추론 기술은 항상 반복 가능한 성능 테스트로 검증되어야 합니다.<a aria-label="disaggregated serving" class="ref" href="prefill-decode-disaggregation.html" title="disaggregated serving">[1]</a></span><span class="book-en" lang="en"><strong>Measuring optimization gains</strong>. Inference techniques such as
+<a href="speculative-decoding.html">speculative decoding</a>,
+<a href="prefix-caching.html">prefix caching</a>,
+<a href="prefill-decode-disaggregation.html">disaggregated serving</a>,
+or <a href="kv-cache-offloading.html">KV cache offloading</a> should
+always be validated with repeatable performance testing.</span></p></li>
+<li><p><span class="book-ko">운영 환경 트래픽을 위한 스케일링. 라이브로 가기 전에 현실적인 요청 비율과 동시성 수준에서 벤치마크를 통해 시스템이 어떻게 유지되는지 보여줍니다.</span><span class="book-en" lang="en"><strong>Scaling for production traffic</strong>. Before going live, benchmarks under
+realistic request rates and concurrency levels show how your system holds up.</span></p></li>
+</ul>
+<p><span class="book-ko">요컨대 어떤 추론 설정이 요구 사항을 충족할지에 대한 근거 기반 답변이 필요할 때마다 LLM 성능 벤치마크를 실행해야 합니다.</span><span class="book-en" lang="en">In short, you should run LLM performance benchmarks whenever you need
+evidence-based answers about which inference setup will meet your requirements.</span></p>
+<h2 id="when-benchmarks-dont-help"><span class="book-ko">벤치마크가 도움이 되지 않는 경우</span><span class="book-en" lang="en">When benchmarks don’t help</span><a aria-label="이 절 링크" class="anchor" href="#when-benchmarks-dont-help">#</a></h2>
+<p><span class="book-ko">벤치마크가 유용한 통찰력을 제공하지 못하는 상황은 다음과 같습니다.</span><span class="book-en" lang="en">Here are situations where benchmarks won’t give you useful insights:</span></p>
+<ul>
+<li><p><span class="book-ko">워크로드와 불일치합니다. 일부 결과는 좁은 테스트 세트에서 나옵니다. 애플리케이션이 더 긴 프롬프트, 더 높은 동시성 또는 엄격한 지연 시간 예산을 가지고 있는 경우 해당 숫자가 번역되지 않을 수 있습니다.</span><span class="book-en" lang="en"><strong>Mismatch with your workload</strong>. Some results come from narrow test sets. If
+your application has longer prompts, higher concurrency, or strict latency
+budgets, those numbers may not translate.</span></p></li>
+<li><p><span class="book-ko">평가 데이터가 실제 용도와 맞는지 확인하세요. 벤치마크마다 코딩, 수학, 추론 등 측정하는 역량이 다릅니다. 고객 서비스 챗봇을 만든다면 GSM8K나 HumanEval 고득점은 의미가 없을 수도 있습니다.</span><span class="book-en" lang="en"><strong>Irrelevant datasets</strong>. Some benchmarks test coding, others test math, and
+others test reasoning. If you’re building a chatbot for customer service, high
+scores on GSM8K or HumanEval may not matter at all.</span></p></li>
+<li><p><span class="book-ko">다양한 인프라 설정. 운영 환경 하드웨어, 프레임워크 또는 캐싱 전략은 출판된 LLM 순위에서 사용되는 정확한 환경과 결코 일치하지 않을 것입니다.</span><span class="book-en" lang="en"><strong>Different infrastructure setups</strong>. Your production hardware, framework, or
+caching strategy will never match the exact environment used in published LLM
+rankings.</span></p></li>
+<li><p><span class="book-ko">단일 지표에 초점을 맞추고 있습니다. 토큰/초 또는 지연 시간만 보면 트레이드 오프가 무시됩니다.</span><span class="book-en" lang="en"><strong>Focusing on a single metric</strong>. Looking only at tokens/second or latency
+ignores trade-offs.</span></p></li>
+<li><p><span class="book-ko">비용 및 스케일링 제약을 간과합니다. 종이로 보면 모델이 빠르다고 보더라도 대규모로 실행하는 것은 너무 비싸거나 운영상 복잡할 수 있습니다.</span><span class="book-en" lang="en"><strong>Overlooking cost and scaling constraints</strong>. Even if a model looks fast on
+paper, running it at scale could be too expensive or operationally complex.</span></p></li>
+</ul>
+<p><span class="book-ko">벤치마크를 최종 의사 결정자가 아니라 기준으로 사용한다는 것을 기억하십시오.</span><span class="book-en" lang="en">Remember, use benchmarks as a reference, not as the final decision-maker.</span></p>
+<h2 id="choosing-the-right-benchmark-tools"><span class="book-ko">벤치마크 도구 선택</span><span class="book-en" lang="en">Choosing the right benchmark tools</span><a aria-label="이 절 링크" class="anchor" href="#choosing-the-right-benchmark-tools">#</a></h2>
+<p><span class="book-ko">LLM 성능을 테스트하고 측정하는 방법은 여러 가지가 있지만 모든 도구가 동일한 목적을 달성하는 것은 아닙니다.</span><span class="book-en" lang="en">There are many ways to test and measure LLM performance, but not all tools serve
+the same purpose.</span></p>
+<h3 id="general-load-testing-tools"><span class="book-ko">범용 부하 테스트 도구</span><span class="book-en" lang="en">General load testing tools</span><a aria-label="이 절 링크" class="anchor" href="#general-load-testing-tools">#</a></h3>
+<p><span class="book-ko">메뚜기와 <a href="https://k6.io/" rel="noopener">K6</a>은 오래전부터 실세계 트래픽을 시뮬레이션하는 데 널리 쓰이는 도구입니다. 그들은 부하 테스트에 중점을 두고, LLM 배포가 어떻게 수행되고 규모를 확장하는지 보기 위해 많은 수의 동시 요청을 생성합니다. 서버 용량, 오토스케일링 정책, 네트워크 지연 시간 및 자원 활용의 병목 현상을 식별하는 데 도움이 됩니다.<a aria-label="Locust" class="ref" href="https://locust.io/" rel="noopener" title="Locust">[1]</a></span><span class="book-en" lang="en"><a href="https://locust.io/" rel="noopener">Locust</a> and <a href="https://k6.io/" rel="noopener">K6</a> are long-standing tools
+widely used for simulating real-world traffic. They focus on load testing:
+generating large numbers of concurrent requests to see how your LLM deployment
+performs and scales. They help identify bottlenecks in server capacity,
+autoscaling policies, network latency, and resource utilization.</span></p>
+<h3 id="specialized-llm-benchmarking-tools"><span class="book-ko">LLM 전용 벤치마크 도구</span><span class="book-en" lang="en">Specialized LLM benchmarking tools</span><a aria-label="이 절 링크" class="anchor" href="#specialized-llm-benchmarking-tools">#</a></h3>
+<p><span class="book-ko"><a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html" rel="noopener">NVIDIA GenAI-Perf</a> 및 <a href="https://github.com/ray-project/llmperf" rel="noopener">LLMPerf</a>와 같은 도구는 LLM 성능 벤치마킹을 위해 특별히 제작되었습니다. 이러한 도구는 처리량, 지연 시간 등의 추론 수준의 지표에 초점을 맞추고 있습니다. 모델 성능에 대한 상세한 통찰력을 제공하지만, 상이한 도구들은 상이한 방식으로 지표들을 정의하거나 계산할 수 있습니다.</span><span class="book-en" lang="en">Tools like
+<a href="https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html" rel="noopener">NVIDIA GenAI-Perf</a>
+and <a href="https://github.com/ray-project/llmperf" rel="noopener">LLMPerf</a> are purpose-built for LLM
+performance benchmarking. These tools focus on inference-level metrics such as
+throughput and latency. They provide detailed insights into model performance,
+but different tools may define or calculate metrics in different ways.</span></p>
+<h3 id="built-in-framework-benchmarking-tools"><span class="book-ko">프레임워크 내장 벤치마크 도구</span><span class="book-en" lang="en">Built-in framework benchmarking tools</span><a aria-label="이 절 링크" class="anchor" href="#built-in-framework-benchmarking-tools">#</a></h3>
+<p><span class="book-ko">많은 추론 프레임워크는 <a href="https://docs.vllm.ai/en/latest/benchmarking/" rel="noopener">vLLM</a>, <a href="https://docs.sglang.ai/developer_guide/benchmark_and_profiling.html#" rel="noopener">SGLang</a>, <a href="https://max.modular.com/serve/benchmark/" rel="noopener">MAX</a>와 같은 자체 벤치마킹 스크립트, 명령 및 사용 지침을 배송합니다. 예를 들어, 이렇게 벤치마크를 시작하기 위해 각각으로 명령을 실행할 수 있습니다.</span><span class="book-en" lang="en">Many inference frameworks ship their own benchmarking scripts, commands, and
+usage guidelines, such as <a href="https://docs.vllm.ai/en/latest/benchmarking/" rel="noopener">vLLM</a>,
+<a href="https://docs.sglang.ai/developer_guide/benchmark_and_profiling.html#" rel="noopener">SGLang</a>,
+and <a href="https://max.modular.com/serve/benchmark/" rel="noopener">MAX</a>. For example, you can run a
+command with each of them to start a benchmark like this:</span></p>
+<div class="tab">MAX</div>
+<div class="codewrap"><pre><code class="language-bash">max benchmark \
+  --backend modular \
+  --model meta-llama/Llama-3.1-8B-Instruct \
+  --endpoint /v1/chat/completions \
+  --dataset-name sonnet \
+  --num-prompts 500
+</code></pre></div>
+<div class="tab">vLLM</div>
+<div class="codewrap"><pre><code class="language-bash">vllm bench serve \
+  --backend vllm \
+  --model meta-llama/Llama-3.1-8B-Instruct \
+  --endpoint /v1/completions \
+  --dataset-name sharegpt \
+  --dataset-path &lt;data_path&gt;/ShareGPT_Data.json \
+  --num-prompts 500
+</code></pre></div>
+<div class="tab">SGLang</div>
+<div class="codewrap"><pre><code class="language-bash">python3 -m sglang.bench_serving \
+  --backend sglang \
+  --model-path meta-llama/Llama-3.1-8B-Instruct \
+  --dataset-name random \
+  --random-input-len 256 \
+  --random-output-len 32 \
+  --max-concurrency 16 \
+  --num-prompts 500
+</code></pre></div>
+<aside class="note">
+<p><span class="book-ko">위의 명령을 실행하기 전에 먼저 서버를 실행하세요.</span><span class="book-en" lang="en">Launch a server first before you run the above commands.</span></p>
+</aside>
+<p><span class="book-ko">그들은 빠른 실험과 특정 프레임워크의 최적화로 성능을 이해하는 데 유용합니다. 그러나 기본 매개변수 및 구성에 항상 주의를 기울이십시오. 결과는 강해 보일 수 있지만 운영 환경 설정을 반영하지 않을 수 있습니다.</span><span class="book-en" lang="en">They are helpful for quick experiments and for understanding performance with
+the optimizations of that specific framework. However, always pay close
+attention to their default parameters and configurations. Results may look
+strong but might not reflect your production setup.</span></p>
+<h2 id="what-metrics-should-you-benchmark"><span class="book-ko">측정할 지표 선택</span><span class="book-en" lang="en">What metrics should you benchmark</span><a aria-label="이 절 링크" class="anchor" href="#what-metrics-should-you-benchmark">#</a></h2>
+<p><span class="book-ko">LLM 추론에 대한 성과 벤치마크를 실행할 때, 단일 수치를 보고하는 것만으로는 부족하다. 실제 성능은 각각 상이한 절충점을 갖는 여러 LLM 성능 지표에 의존합니다. 가장 중요한 것은 다음과 같습니다.</span><span class="book-en" lang="en">When running performance benchmarks for LLM inference, it’s not enough to report
+a single number. Real-world performance depends on multiple LLM performance
+metrics, each with different trade-offs. The most important include:</span></p>
+<ul>
+<li>
+<p><span class="book-ko"><strong>처리량</strong>: 모델이 처리하거나 생성할 수 있는 초당 토큰 또는 요청의 수. 이것은 확장성과 원시 효율성을 측정합니다.</span><span class="book-en" lang="en"><strong>Throughput</strong>: How many tokens or requests per second the model can process
+or produce. This measures scalability and raw efficiency.</span></p>
+</li>
+<li>
+<p><span class="book-ko"><strong>지연 시간</strong>: 모델이 요청에 얼마나 빨리 응답하는지. 주요 지연 시간 측정 지표로는 TTFT, ITL, 지연 시간 중앙값, 꼬리 지연 시간(P95, P99) 등이 있습니다. 이는 LLM이 사용자에게 얼마나 반응하는지 결정합니다.</span><span class="book-en" lang="en"><strong>Latency</strong>: How quickly the model responds to a request. Key latency metrics
+include TTFT, ITL, median latency, and tail latencies (P95, P99). These
+determine how responsive your LLM feels to users.</span></p>
+<p><span class="book-ko">자세한 내용은 LLM 추론 지표을 참조하세요.<a aria-label="LLM inference metrics" class="ref" href="llm-inference-metrics.html" title="LLM inference metrics">[1]</a></span><span class="book-en" lang="en">See <a href="llm-inference-metrics.html">LLM inference metrics</a> for
+more information.</span></p>
+</li>
+<li>
+<p><span class="book-ko"><strong>비용</strong>: 보통 1,000개의 토큰당 비용, 요청당 비용 또는 단위 시간당 비용으로 측정됩니다. 자체 호스팅 추론의 경우 GPU가 종종 가장 큰 비용의 동인이 됩니다. 많은 상위 LLM은 효율적으로 실행하기 위해 크고 고가의 GPU를 필요로 합니다.</span><span class="book-en" lang="en"><strong>Cost</strong>: Usually measured as cost per thousand tokens, cost per request, or
+cost per unit time. For self-hosted inference, GPUs are often the biggest
+driver of cost. Many top LLMs require large, expensive GPUs to run
+efficiently.</span></p>
+</li>
+<li>
+<p><span class="book-ko">자원 활용도: GPU/CPU 활용도, 메모리 할당, 캐시 적중률. 높은 활용도는 종종 더 나은 하드웨어 효율성을 의미합니다. 이는 달러당 성과가 얼마인지 직접적으로 결정하기 때문에 운영 환경에서 특히 중요합니다.</span><span class="book-en" lang="en"><strong>Resource utilization</strong>: GPU/CPU utilization, memory allocation, and cache
+hit rates. High utilization often means better hardware efficiency. This is
+especially important in production since it directly determines how much
+performance you get per dollar.</span></p>
+</li>
+</ul>
+<p><span class="book-ko">얻는 결과는 벤치마크가 어떻게 실행되는지에 크게 좌우됩니다. 제어하기 위한 주요 파라미터에는 다음이 포함됩니다.</span><span class="book-en" lang="en">The results you get depend heavily on how the benchmark is run. Key parameters
+to control include:</span></p>
+<ul>
+<li><p><span class="book-ko">서버 파라미터: 병렬성(예를 들어, 데이터, 텐서 및 전문가), 캐싱 전략, 메모리 할당</span><span class="book-en" lang="en"><strong>Server parameters</strong>: parallelism (e.g., data, tensor and expert), caching
+strategies, memory allocation</span></p></li>
+<li><p><span class="book-ko">클라이언트 파라미터: 요청률, 동시성 한계, 배치 크기, 타임아웃</span><span class="book-en" lang="en"><strong>Client parameters</strong>: request rate, concurrency limits, batch sizes, timeouts</span></p></li>
+<li><p><span class="book-ko">프레임워크 차이점: vLLM, SGLang, MAX, TensorRT LLM, TGI 등에서의 최적화.</span><span class="book-en" lang="en"><strong>Framework differences</strong>: optimizations in vLLM, SGLang, MAX, TensorRT LLM,
+TGI, etc.</span></p></li>
+<li><p><span class="book-ko">워크로드 변형: 모델 선택, 입력 시퀀스 길이, 출력 길이, 요청 분포</span><span class="book-en" lang="en"><strong>Workload variations</strong>: model choice, input sequence length, output length,
+request distribution</span></p></li>
+</ul>
+<p><span class="book-ko">이러한 변수들의 작은 차이도 결과를 획기적으로 변화시킬 수 있는 경우도 있습니다.</span><span class="book-en" lang="en">In some cases, even small differences in these variables can dramatically change
+results.</span></p>
+<h2 id="how-to-create-good-llm-performance-benchmarks"><span class="book-ko">유용한 LLM 성능 벤치마크 설계하기</span><span class="book-en" lang="en">How to create good LLM performance benchmarks</span><a aria-label="이 절 링크" class="anchor" href="#how-to-create-good-llm-performance-benchmarks">#</a></h2>
+<p><span class="book-ko">LLM 성능 벤치마크를 실행하는 것은 보기보다 어렵다. "초당 200 토큰"과 같은 숫자는 간단하게 들리지만 맥락이 없으면 거의 의미가 없습니다. 실제 LLM 벤치마킹은 테스트 환경, 작업로드 및 제약을 포착하여 결과를 재현하고 관련성을 갖출 필요가 있습니다.</span><span class="book-en" lang="en">Running LLM performance benchmarks is harder than it looks. Numbers like “200
+tokens/second” sound simple, but without context they’re almost meaningless.
+Real LLM benchmarking needs to capture the test environment, workload, and
+constraints so results are reproducible and relevant.</span></p>
+<p><span class="book-ko">다음은 더미 데이터가 포함된 샘플 벤치마크 템플릿입니다.</span><span class="book-en" lang="en">Here’s a sample benchmark template with dummy data:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">카테고리</span><span class="book-en" lang="en">Category</span></th>
+<th><span class="book-ko">파라미터</span><span class="book-en" lang="en">Parameter</span></th>
+<th><span class="book-ko">가치</span><span class="book-en" lang="en">Value</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko"><strong>모델</strong></span><span class="book-en" lang="en"><strong>Model</strong></span></td>
+<td><span class="book-ko">이름</span><span class="book-en" lang="en">Name</span></td>
+<td><code>meta-llama/Llama-3.1-8B-Instruct</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">프레임워크</span><span class="book-en" lang="en">Framework</span></td>
+<td><code>vLLM 0.4.2</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">양자화</span><span class="book-en" lang="en">Quantization</span></td>
+<td><code>FP16</code></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>하드웨어</strong></span><span class="book-en" lang="en"><strong>Hardware</strong></span></td>
+<td>GPU</td>
+<td><code>4 x NVIDIA A10G</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">GPU 메모리</span><span class="book-en" lang="en">GPU Memory</span></td>
+<td><code>24 GB</code></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>서버 구성</strong></span><span class="book-en" lang="en"><strong>Server Config</strong></span></td>
+<td><span class="book-ko">텐서 병렬화</span><span class="book-en" lang="en">Tensor Parallelism</span></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">데이터 병렬화</span><span class="book-en" lang="en">Data Parallelism</span></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">최대 배치 크기</span><span class="book-en" lang="en">Max Batch Size</span></td>
+<td><code>16</code></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>클라이언트 구성</strong></span><span class="book-en" lang="en"><strong>Client Config</strong></span></td>
+<td><span class="book-ko">요청율</span><span class="book-en" lang="en">Request Rate</span></td>
+<td><code>50 req/s</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">동시화</span><span class="book-en" lang="en">Concurrency</span></td>
+<td><code>16</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">입력 길이</span><span class="book-en" lang="en">Input Length</span></td>
+<td><code>256 tokens</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">출력 길이</span><span class="book-en" lang="en">Output Length</span></td>
+<td><code>512 tokens</code></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>결과</strong></span><span class="book-en" lang="en"><strong>Results</strong></span></td>
+<td><span class="book-ko">처리량(Throughput)</span><span class="book-en" lang="en">Throughput</span></td>
+<td><code>98 tokens/sec</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">중앙값 TTFT</span><span class="book-en" lang="en">Median TTFT</span></td>
+<td><code>210 ms</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">P99 지연 시간</span><span class="book-en" lang="en">P99 Latency</span></td>
+<td><code>1.4 s</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">GPU 활용</span><span class="book-en" lang="en">GPU Utilization</span></td>
+<td><code>89%</code></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="book-ko">1M 토큰당 비용</span><span class="book-en" lang="en">Cost per 1M tokens</span></td>
+<td><code>$0.52</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">이 템플릿을 사용하는 팁:</span><span class="book-en" lang="en">Tips for using this template:</span></p>
+<ul>
+<li><p><span class="book-ko">프레임워크 버전과 하드웨어 유형에 항상 유의하십시오. 여기서 작은 차이는 결과를 극적으로 바꿀 수 있습니다.</span><span class="book-en" lang="en">Always note framework version and hardware type. Small differences here can
+change results dramatically.</span></p></li>
+<li><p><span class="book-ko">입출력 길이를 포함합니다. 처리량과 지연 시간에 큰 영향을 미친다.</span><span class="book-en" lang="en">Include input/output lengths. They heavily influence throughput and latency.</span></p></li>
+<li><p><span class="book-ko">지각된 토큰/초는 원시 모델 출력률보다 스트리밍 성능(사용자가 보는 것)을 측정하는 데 더 나은 지표이 될 수 있습니다.</span><span class="book-en" lang="en">Perceived tokens/sec can be a better metric for measuring streaming
+performance (what the user sees) rather than raw model output rate.</span></p></li>
+<li><p><span class="book-ko">비용 지표를 요청당 또는 백만/천 토큰당과 같이 일관되게 유지합니다.</span><span class="book-en" lang="en">Keep cost metrics consistent, like per request or per million/thousand tokens.</span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="inference-optimization.html"><small>← 이전</small>추론 최적화</a><a href="static-dynamic-continuous-batching.html"><small>다음 →</small>정적·동적·연속 배칭</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#what-are-llm-benchmarks">LLM 벤치마크란?</a><a href="#when-you-should-run-performance-benchmarks">성능 벤치마크가 필요한 시점</a><a href="#when-benchmarks-dont-help">벤치마크가 도움이 되지 않는 경우</a><a href="#choosing-the-right-benchmark-tools">벤치마크 도구 선택</a><a href="#what-metrics-should-you-benchmark">측정할 지표 선택</a><a href="#how-to-create-good-llm-performance-benchmarks">유용한 LLM 성능 벤치마크 설계하기</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

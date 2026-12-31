@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온프레미스 LLM 배포 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 온프레미스 LLM 배포">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details open><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a aria-current="page" href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>02  /  배포 계획</span><a href="https://handbook.modular.com/getting-started/on-prem-llms/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">온프레미스 LLM 배포</span><span class="book-en" lang="en">On-prem LLM deployments</span></h1>
+<p><span class="book-ko">온프레미스로 LLM을 배포하면 데이터, 인프라, 비용을 직접 제어할 수 있습니다. GPU와 네트워크부터 확장과 모니터링까지 전체 인프라를 관리합니다. 기업은 보통 자체 데이터센터나 망 분리 환경에서 오픈소스 모델로 이 방식을 도입합니다.<a aria-label="full LLM infrastructure stack" class="ref" href="what-is-llm-inference-infrastructure.html" title="full LLM infrastructure stack">[1]</a></span><span class="book-en" lang="en">On-prem LLM deployment gives teams control over data, infrastructure, and cost.
+You manage the
+<a href="what-is-llm-inference-infrastructure.html">full LLM infrastructure stack</a>,
+from GPUs and networking to scaling and monitoring. Enterprises typically adopt
+this pattern in private data centers or air-gapped environments, often with
+open-source models.</span></p>
+<p><span class="book-ko">이러한 종류의 자유는 장점도 있지만 심각한 공학적 도전도 가져옵니다.</span><span class="book-en" lang="en">This kind of freedom brings advantages, but also serious engineering challenges.</span></p>
+<h2 id="why-teams-choose-on-prem-llm-deployments"><span class="book-ko">온프레미스를 선택하는 이유</span><span class="book-en" lang="en">Why teams choose on-prem LLM deployments</span><a aria-label="이 절 링크" class="anchor" href="#why-teams-choose-on-prem-llm-deployments">#</a></h2>
+<p><span class="book-ko">AI 팀은 일반적으로 다음과 같은 이유로 온프레미스 배포를 선택합니다.</span><span class="book-en" lang="en">AI teams usually turn to on-prem deployments for the following reasons:</span></p>
+<ul>
+<li><p><span class="book-ko">데이터 보안 및 준수: 모든 추론은 인프라 내에서 실행됩니다. 이는 민감한 정보가 환경을 떠나는 위험을 줄입니다. 또한 의료, 금융 및 정부와 같은 산업에서 엄격한 규제 요구 사항을 충족하는 데 도움이 됩니다.</span><span class="book-en" lang="en"><strong>Data security and compliance</strong>: All inference runs inside your
+infrastructure. This reduces the risk of sensitive information leaving your
+environment. It also helps you meet strict regulatory requirements in
+industries such as healthcare, finance, and government.</span></p></li>
+<li><p><span class="book-ko">예측가능한 비용: 초기 하드웨어 투자 후, 진행 추론 비용은 사용 기반 서버리스 API보다 낮을 수 있습니다. 그러나 예산 내에서 유지하기 위해 <a href="kv-cache-offloading.html">KV 캐시 오프로딩</a> 및 <a href="prefix-caching.html">프리픽스 캐싱</a>과 같은 특정 추론 최적화 기술을 적용해야 할 수 있습니다.</span><span class="book-en" lang="en"><strong>Predictable costs</strong>: After the initial hardware investment, ongoing
+inference costs may be lower than usage-based serverless APIs. However, you
+may need to apply certain inference optimization techniques like
+<a href="kv-cache-offloading.html">KV cache offloading</a> and
+<a href="prefix-caching.html">prefix caching</a> to stay within
+budget.</span></p></li>
+<li><p><span class="book-ko"><strong>성능 제어</strong>: 공급자의 SLA에 제한받지 않고 지연 시간, 처리량 및 스케일링 목표에 대한 추론 성능을 직접 조정할 수 있습니다. 이는 대용량 또는 지연 시간 민감 응용 분야에 매우 유용합니다.</span><span class="book-en" lang="en"><strong>Performance control</strong>: You can directly tune inference performance for your
+latency, throughput, and scaling goals without being limited by a provider’s
+SLA. This is extremely useful for high-volume or latency-sensitive
+applications.</span></p></li>
+<li><p><span class="book-ko">외부 의존도가 낮아지는 것: 모든 것이 자신의 네트워크 내에서 이루어지기 때문에 외부 제공업체에 의존할 필요가 없습니다. 이를 통해 인증, 접근 제어 및 감사와 같은 맞춤형 보안 조치를 시행할 수 있습니다. 이를 통해 외부 위협에 대한 노출을 최소화합니다.</span><span class="book-en" lang="en"><strong>Fewer external dependencies</strong>: Since everything happens within your own
+network, you don’t have to rely on external providers. This allows you to
+enforce custom security measures such as authentication, access control, and
+auditing. This minimizes exposure to external threats.</span></p></li>
+</ul>
+<p><span class="book-ko">실제로 온프레미스 LLM 배포는 다음과 같은 경우에 가장 의미가 있습니다.</span><span class="book-en" lang="en">In practice, on-prem LLM deployments make the most sense when:</span></p>
+<ul>
+<li><p><span class="book-ko">귀하의 워크로드는 지연 시간 민감성이며 엄격한 SLA에 묶여 있습니다.</span><span class="book-en" lang="en">Your workloads are latency-sensitive and tied to strict SLAs.</span></p></li>
+<li><p><span class="book-ko">공급업체 클라우드 옵션을 방지하는 엄격한 준수 요구 사항이 있습니다.</span><span class="book-en" lang="en">You have strict compliance needs that prevent vendor cloud options.</span></p></li>
+<li><p><span class="book-ko">조직은 인프라 및 유지 보수 투자를 지원할 수 있습니다.</span><span class="book-en" lang="en">Your organization can support the infrastructure and maintenance investment.</span></p></li>
+</ul>
+<p><span class="book-ko">그렇지 않으면 하이브리드 또는 클라우드 기반 배포가 오버헤드가 적을수록 더 나은 선택일 수 있습니다.</span><span class="book-en" lang="en">Otherwise, hybrid or cloud-based deployments may be a better choice with less
+overhead.</span></p>
+<h2 id="challenges-of-on-prem-llm-deployments"><span class="book-ko">온프레미스 배포의 어려움</span><span class="book-en" lang="en">Challenges of on-prem LLM deployments</span><a aria-label="이 절 링크" class="anchor" href="#challenges-of-on-prem-llm-deployments">#</a></h2>
+<p><span class="book-ko">온프레미스 솔루션은 유연하지만 무거운 책임을 의미하기도 합니다. 혜택이 간접 비용보다 분명히 더 클 때만 가치가 있습니다.</span><span class="book-en" lang="en">On-prem solutions are flexible, but they also mean heavy responsibilities.
+They’re worth it only when the benefits clearly outweigh the overhead.</span></p>
+<p><span class="book-ko">다음은 주요 과제 중 일부입니다.</span><span class="book-en" lang="en">Here are some of the major challenges:</span></p>
+<ul>
+<li><p><span class="book-ko">높은 초기 비용: GPU, 네트워킹 장비 및 스토리지는 큰 자본 투자가 필요하고 하드웨어 리프레시 주기가 비쌉니다.</span><span class="book-en" lang="en"><strong>High upfront cost</strong>: GPUs, networking gear, and storage require large
+capital investments, and hardware refresh cycles are expensive.</span></p></li>
+<li><p><span class="book-ko">운영 복잡성: 오토스케일링, 업그레이드, 모니터링 및 GPU 조달은 직접 담당합니다.</span><span class="book-en" lang="en"><strong>Operational complexity</strong>: You’re responsible for autoscaling, upgrades,
+monitoring, and GPU procurement yourself.</span></p></li>
+<li><p><span class="book-ko">느린 반복: 프론티어 모델, 추론 프레임워크 및 최적화 기술이 지속적으로 등장했습니다. 구식 하드웨어가 있거나 구매 프로세스가 느린 경우 따라가기가 어려울 수 있습니다. 또한 호환성이 항상 보장되는 것은 아닙니다. 엔지니어들이 인프라에 더 많은 시간을 할애할수록 혁신과 시장 진입 시간이 느려진다.</span><span class="book-en" lang="en"><strong>Slower iteration</strong>: Frontier models, inference frameworks, and optimization
+techniques have constantly sprung up. It can be hard to keep up when you have
+outdated hardware or slow buying processes. Additionally, compatibility is not
+always guaranteed. The more time engineers spend on infrastructure, the slower
+innovation and time-to-market become.</span></p></li>
+<li><p><span class="book-ko">GPU 가용성: 소유된 인프라가 있더라도, GPU는 특히 사용 피크 동안 항상 이용 가능하지 않을 수 있습니다. 스케일링을 지원하려면 추가 GPU를 조달하고 배포해야 하며, 이는 몇 주 또는 몇 달이 소요될 수 있습니다.</span><span class="book-en" lang="en"><strong>GPU availability</strong>: Even with owned infrastructure, GPUs may not always be
+available, especially during usage peaks. To support scaling, you need to
+procure extra GPUs and deploy them, which can take weeks or months.</span></p></li>
+<li><p><span class="book-ko">인재 요구 사항 운영 환경 등급 추론 스택을 효율적으로 운영하기 위해서는 DevOps, InferenceOps, MLOps에 걸쳐 전문화된 기술이 엔지니어에게 필요합니다. 이러한 전문성은 고용하기 어렵고 일반적인 공학 인재보다 비용이 많이 드는 경우가 많습니다.</span><span class="book-en" lang="en"><strong>Talent requirements</strong>: To efficiently operate a production-grade inference
+stack, engineers need specialized skills across DevOps, InferenceOps and
+MLOps. Such expertise is hard to hire and often more expensive than general
+engineering talent.</span></p></li>
+</ul>
+<h2 id="on-prem-vs-cloud-llms"><span class="book-ko">온프레미스와 클라우드 비교</span><span class="book-en" lang="en">On-prem vs. Cloud LLMs</span><a aria-label="이 절 링크" class="anchor" href="#on-prem-vs-cloud-llms">#</a></h2>
+<p><span class="book-ko">온프레미스가 클라우드보다 '더 나은' 것인가에 대한 보편적인 해답은 존재하지 않는다. 각 옵션은 서로 다른 우선 순위에 적합합니다.</span><span class="book-en" lang="en">No universal answer exists to whether on-prem is “better” than cloud. Each
+option fits different priorities.</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>온프레미스 LLM</strong>은 하드웨어가 한 번 갖추어지면 최대 제어, 더 강력한 데이터 프라이버시 및 예측 가능한 비용을 제공합니다. 민감한 작업로드나 꾸준하고 많은 트래픽에 이상적입니다.</span><span class="book-en" lang="en"><strong>On-prem LLMs</strong> offer maximum control, stronger data privacy, and predictable
+costs once hardware is in place. They’re ideal for sensitive workloads or
+steady, high-volume traffic.</span></p></li>
+<li><p><span class="book-ko"><strong>클라우드 LLM</strong>은 유연성, 빠른 설정, 자본 투자 없이 최신 하드웨어에 대한 접근성을 제공합니다. 빠르게 실험하거나, 번거로운 워크로드를 처리하거나, 인프라 관리를 피해야 하는 팀에 더 적합합니다.</span><span class="book-en" lang="en"><strong>Cloud LLMs</strong> provide flexibility, faster setup, and access to the latest
+hardware without capital investment. They’re a better fit for teams that need
+to experiment quickly, handle bursty workloads, or avoid managing
+infrastructure.</span></p></li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">아이템</span><span class="book-en" lang="en">Item</span></th>
+<th><span class="book-ko">온프레미스 LLM</span><span class="book-en" lang="en">On-prem LLMs</span></th>
+<th><span class="book-ko">클라우드 LLM</span><span class="book-en" lang="en">Cloud LLMs</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko"><strong>데이터 보안 및 컴플라이언스</strong></span><span class="book-en" lang="en"><strong>Data security and compliance</strong></span></td>
+<td><span class="book-ko">데이터는 인프라 내부에 유지되며 엄격한 준수를 충족하기가 더 쉽습니다</span><span class="book-en" lang="en">Data stays inside your infrastructure; easier to meet strict compliance</span></td>
+<td><span class="book-ko">제3자 제공자에 의해 처리되는 데이터; 추가적인 컴플라이언스 작업이 필요할 수 있다</span><span class="book-en" lang="en">Data processed by third-party providers; may require extra compliance work</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>비용 모델</strong></span><span class="book-en" lang="en"><strong>Cost model</strong></span></td>
+<td><span class="book-ko">높은 초기 하드웨어 투자; 안정적인 트래픽을 위한 더 낮은 한계 비용</span><span class="book-en" lang="en">High upfront hardware investment; lower marginal costs for steady traffic</span></td>
+<td><span class="book-ko">사용당 지불, 폭발하거나 예측할 수 없는 작업에 대한 유연성</span><span class="book-en" lang="en">Pay-per-use; flexible for bursty or unpredictable workloads</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>성능 제어</strong></span><span class="book-en" lang="en"><strong>Performance control</strong></span></td>
+<td><span class="book-ko">지연 시간, 처리량 및 스케일링 거동에 대한 완전한 제어</span><span class="book-en" lang="en">Full control over latency, throughput, and scaling behavior</span></td>
+<td><span class="book-ko">제공자 SLA 및 공유 인프라에 의해 제한된</span><span class="book-en" lang="en">Limited by provider SLAs and shared infrastructure</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>스케일러빌리티</strong></span><span class="book-en" lang="en"><strong>Scalability</strong></span></td>
+<td><span class="book-ko">구매된 하드웨어에 의해 제한되며, LLM을 위한 빠른 오토스케일링은 추가 설정 및 구성이 필요하다</span><span class="book-en" lang="en">Limited by purchased hardware; fast autoscaling for LLMs requires extra setups and configurations</span></td>
+<td><span class="book-ko">주문형 GPU 액세스를 통해 사실상 무제한입니다. 그러나 LLM을 위한 콜드 스타트를 가속화하려면 추가 튜닝이 필요할 수도 있습니다</span><span class="book-en" lang="en">Virtually unlimited, with on-demand GPU access; however, you may also need extra tuning to speed up cold starts for LLMs</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>유지 및 운영</strong></span><span class="book-en" lang="en"><strong>Maintenance and operations</strong></span></td>
+<td><span class="book-ko">인프라, LLM 특정 관측 가능성 및 업데이트를 위한 전담 팀이 필요합니다</span><span class="book-en" lang="en">Requires dedicated teams for infra, LLM-specific observability, and updates</span></td>
+<td><span class="book-ko">더 빠른 설정이지만 여전히 일부 인프라 관리가 필요하며, <a href="bring-your-own-cloud.html">BYOC</a>는 서비스 제공자에게 부담의 일부를 오프로드합니다</span><span class="book-en" lang="en">Faster setup, but still require some infra management; <a href="bring-your-own-cloud.html">BYOC</a> offloads part of the burdens to service providers</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>유연성</strong></span><span class="book-en" lang="en"><strong>Flexibility</strong></span></td>
+<td><span class="book-ko">장기적이고 안정적인 작업에 가장 적합합니다</span><span class="book-en" lang="en">Best for long-term, stable workloads</span></td>
+<td><span class="book-ko">신속한 실험 및 동적 작업로드에 가장 적합합니다</span><span class="book-en" lang="en">Best for rapid experimentation and dynamic workloads</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">결정은 일반적으로 준수 요건, 교통 패턴 및 팀이 관리할 의향이 있는 운영 복잡도에 따라 달라집니다.</span><span class="book-en" lang="en">The decision usually depends on compliance requirements, traffic patterns, and
+how much operational complexity your team is willing to manage.</span></p>
+</article>
+<div class="pager"><a href="bring-your-own-cloud.html"><small>← 이전</small>자체 클라우드 활용 방식(BYOC)</a><a href="model-preparation.html"><small>다음 →</small>모델 준비</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#why-teams-choose-on-prem-llm-deployments">온프레미스를 선택하는 이유</a><a href="#challenges-of-on-prem-llm-deployments">온프레미스 배포의 어려움</a><a href="#on-prem-vs-cloud-llms">온프레미스와 클라우드 비교</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

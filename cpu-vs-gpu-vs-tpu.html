@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 추론은 어디서 실행할까? · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM 추론은 어디서 실행할까?">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details open><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a aria-current="page" href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>01  /  추론의 기초</span><a href="https://handbook.modular.com/llm-inference-basics/cpu-vs-gpu-vs-tpu/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM 추론은 어디서 실행할까?</span><span class="book-en" lang="en">Where is LLM inference run?</span></h1>
+<p><span class="book-ko">운영 환경에 LLM을 배치할 때 올바른 하드웨어를 선택하는 것이 중요합니다. 다양한 하드웨어 유형은 다양한 수준의 성능과 비용 효율성을 제공합니다. 세 가지 기본 옵션은 CPU, GPU 및 TPU입니다. 이들의 장단점을 이해하면 추론 워크로드를 효과적으로 최적화할 수 있습니다.</span><span class="book-en" lang="en">When deploying LLMs into production, choosing the right hardware is crucial.
+Different hardware types offer varied levels of performance and cost-efficiency.
+The three primary options are CPUs, GPUs, and TPUs. Understanding their
+strengths and weaknesses helps you optimize your inference workloads
+effectively.</span></p>
+<h2 id="cpus"><span class="book-ko">CPU</span><span class="book-en" lang="en">CPUs</span><a aria-label="이 절 링크" class="anchor" href="#cpus">#</a></h2>
+<p><span class="book-ko">중앙처리장치(CPU)는 모든 컴퓨터와 서버에서 사용되는 범용 프로세서입니다. CPU는 널리 이용 가능하며 소형 모델을 실행하거나 드문 요청을 서빙하는 데 적합합니다. 그러나 LLM을 효율적으로 실행할 수 있는 병렬 처리 능력이 부족하다. 운영 환경 등급 LLM 추론의 경우 특히 더 큰 모델이나 높은 요청 수량을 사용하는 경우 CPU가 지연 시간 및 처리량 모두에서 부족할 때가 많습니다.</span><span class="book-en" lang="en">Central Processing Units (CPUs) are general-purpose processors used in all
+computers and servers. CPUs are widely available and suitable for running small
+models or serving infrequent requests. However, they lack the parallel
+processing power to run LLMs efficiently. For production-grade LLM inference,
+especially with larger models or high request volumes, CPUs often fall short in
+both latency and throughput.</span></p>
+<h2 id="gpus"><span class="book-ko">GPU</span><span class="book-en" lang="en">GPUs</span><a aria-label="이 절 링크" class="anchor" href="#gpus">#</a></h2>
+<p><span class="book-ko">그래픽 처리 장치(GPU)는 원래 그래픽 렌더링 및 디지털 시각화 작업을 위해 설계되었습니다. 이들은 높은 병렬 동작을 수행할 수 있어 ML, AI 워크로드에도 매우 적합한 것으로 나타났다. 오늘날 GPU는 LLM과 같은 GenAI의 학습과 추론 모두에 대한 기본 선택입니다.</span><span class="book-en" lang="en">Graphics Processing Units (GPUs) were originally designed for graphics rendering
+and digital visualization tasks. As they could perform highly parallel
+operations, they also turned out to be a great fit for ML and AI workloads.
+Today, GPUs are the default choice for both training and inference of GenAI like
+LLMs.</span></p>
+<p><span class="book-ko">GPU의 아키텍처는 트랜스포머 기반 모델의 핵심 구성 요소인 행렬 곱셈 및 텐서 연산에 최적화되어 있습니다. 현대 추론 프레임워크 및 런타임(예: vLLM, SGLang, MAX, LMDeploy, TensorRT LLM 및 Hugging Face TGI)은 GPU 가속도를 최대한 활용하도록 설계되었습니다.<a aria-label="The architecture of GPUs" class="ref" href="gpu-architecture-fundamentals.html" title="The architecture of GPUs">[1]</a></span><span class="book-en" lang="en"><a href="gpu-architecture-fundamentals.html">The architecture of GPUs</a>
+is optimized for matrix multiplication and tensor operations, which are core
+components of transformer-based models. Modern inference frameworks and runtimes
+(e.g., vLLM, SGLang, MAX, LMDeploy, TensorRT LLM, and Hugging Face TGI) are
+designed to take full advantage of GPU acceleration.</span></p>
+<h2 id="tpus"><span class="book-ko">TPU</span><span class="book-en" lang="en">TPUs</span><a aria-label="이 절 링크" class="anchor" href="#tpus">#</a></h2>
+<p><span class="book-ko">텐서처리장치(TPU)는 학습, 추론과 같이 AI 워크로드 가속화를 위해 구글이 맞춤 제작한 것입니다. GPU와 비교하여 TPU는 텐서 연산(신경망의 기본 수학)을 위해 처음부터 설계됩니다. 이러한 전문화는 LLM 추론과 같은 많은 AI 기반 컴퓨팅 작업에 대해 TPU를 GPU보다 빠르고 효율적으로 만듭니다.</span><span class="book-en" lang="en">Tensor Processing Units (TPUs) are custom-built by Google to accelerate AI
+workloads like training and inference. Compared with GPUs, TPUs are designed
+from the ground up for tensor operations — the fundamental math behind neural
+networks. This specialization makes TPUs faster and more efficient than GPUs for
+many AI-based compute tasks, like LLM inference.</span></p>
+<p><span class="book-ko">TPU는 에이전트, 추천 시스템 및 개인화, 이미지, 비디오 및 오디오 합성 등 오늘날 가장 발전된 AI 응용 프로그램의 배후에 있습니다. 구글은 TPU를 검색, 사진, 지도에서 사용하고, 제미니와 딥마인드 모델에 전원을 공급합니다.</span><span class="book-en" lang="en">TPUs are behind some of the most advanced AI applications today: agents,
+recommendation systems and personalization, image, video &amp; audio synthesis, and
+more. Google uses TPUs in Search, Photos, Maps, and to power Gemini and DeepMind
+models.</span></p>
+<hr/>
+<p><span class="book-ko">다음은 나란히 비교한 것입니다.</span><span class="book-en" lang="en">Here is a side-by-side comparison:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">아이템</span><span class="book-en" lang="en">Item</span></th>
+<th>CPU</th>
+<th>GPU</th>
+<th>TPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko"><strong>설계 목적</strong></span><span class="book-en" lang="en"><strong>Design purpose</strong></span></td>
+<td><span class="book-ko">범용 컴퓨팅</span><span class="book-en" lang="en">General-purpose computing</span></td>
+<td><span class="book-ko">그래픽 및 딥러닝을 위한 병렬 컴퓨팅</span><span class="book-en" lang="en">Parallel computing for graphics and deep learning</span></td>
+<td><span class="book-ko">조밀한 텐서 연산들에 대해 최적화된</span><span class="book-en" lang="en">Optimized for dense tensor operations</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>코어 강도</strong></span><span class="book-en" lang="en"><strong>Core strength</strong></span></td>
+<td><span class="book-ko">유연성, 많은 유형의 작업을 처리합니다</span><span class="book-en" lang="en">Flexibility, handles many types of tasks</span></td>
+<td><span class="book-ko">대규모 병렬, 학습 및 추론에 좋습니다</span><span class="book-en" lang="en">Large-scale parallelism, great for training and inference</span></td>
+<td><span class="book-ko">텐서 연산을 위한 극도의 효율성</span><span class="book-en" lang="en">Extreme efficiency for tensor operations</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>병렬</strong></span><span class="book-en" lang="en"><strong>Parallelism</strong></span></td>
+<td><span class="book-ko">낮게</span><span class="book-en" lang="en">Low</span></td>
+<td><span class="book-ko">높게</span><span class="book-en" lang="en">High</span></td>
+<td><span class="book-ko">아주 높게</span><span class="book-en" lang="en">Very high</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>최상급</strong></span><span class="book-en" lang="en"><strong>Best for</strong></span></td>
+<td><span class="book-ko">분기 로직, 소형 워크로드, 클래식 앱</span><span class="book-en" lang="en">Branching logic, small workloads, classical apps</span></td>
+<td><span class="book-ko">학습 및 서빙 LLM, 이미지 모델, 비디오 작업</span><span class="book-en" lang="en">Training and serving LLMs, image models, video tasks</span></td>
+<td><span class="book-ko">대규모 학습 및 고처리량 추론</span><span class="book-en" lang="en">Large-scale training and high-throughput inference</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>메모리 타입</strong></span><span class="book-en" lang="en"><strong>Memory type</strong></span></td>
+<td>DRAM</td>
+<td>GDDR / HBM</td>
+<td>HBM</td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>메모리 대역폭</strong></span><span class="book-en" lang="en"><strong>Memory bandwidth</strong></span></td>
+<td><span class="book-ko">낮게</span><span class="book-en" lang="en">Low</span></td>
+<td><span class="book-ko">높게</span><span class="book-en" lang="en">High</span></td>
+<td><span class="book-ko">아주 높게</span><span class="book-en" lang="en">Very high</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>지연 시간(Latency)</strong></span><span class="book-en" lang="en"><strong>Latency</strong></span></td>
+<td><span class="book-ko">코어당 낮은 지연 시간</span><span class="book-en" lang="en">Low latency per core</span></td>
+<td><span class="book-ko">더 높은 지연 시간이지만 병렬에 의해 상각된다</span><span class="book-en" lang="en">Higher latency but amortized by parallelism</span></td>
+<td><span class="book-ko">매트릭스 옵스에 대한 낮은 지연 시간</span><span class="book-en" lang="en">Low latency on matrix ops</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>전력 효율</strong></span><span class="book-en" lang="en"><strong>Power efficiency</strong></span></td>
+<td><span class="book-ko">적당량</span><span class="book-en" lang="en">Moderate</span></td>
+<td><span class="book-ko">중간에서 높은</span><span class="book-en" lang="en">Moderate to high</span></td>
+<td><span class="book-ko">ML 워크로드에 대한 매우 높은</span><span class="book-en" lang="en">Very high for ML workloads</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>소프트웨어 생태계</strong></span><span class="book-en" lang="en"><strong>Software ecosystem</strong></span></td>
+<td><span class="book-ko">성숙, 범용</span><span class="book-en" lang="en">Mature, universal</span></td>
+<td><span class="book-ko">CUDA, ROCM, PyTorch, 텐서플로우</span><span class="book-en" lang="en">CUDA, ROCm, PyTorch, TensorFlow</span></td>
+<td><span class="book-ko">XLA, JAX, 텐서플로우</span><span class="book-en" lang="en">XLA, JAX, TensorFlow</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>비용</strong></span><span class="book-en" lang="en"><strong>Cost</strong></span></td>
+<td><span class="book-ko">낮게</span><span class="book-en" lang="en">Low</span></td>
+<td><span class="book-ko">중간에서 높은</span><span class="book-en" lang="en">Medium to high</span></td>
+<td><span class="book-ko">클라우드를 통해 주로 사용할 수 있는 하이</span><span class="book-en" lang="en">High, available mainly through cloud</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>스케일러빌리티</strong></span><span class="book-en" lang="en"><strong>Scalability</strong></span></td>
+<td><span class="book-ko">딥러닝에 한정</span><span class="book-en" lang="en">Limited for deep learning</span></td>
+<td><span class="book-ko">다중 GPU 설정에 걸쳐 잘 스케일링; LLM은 콜드 스타트 문제를 직면한다</span><span class="book-en" lang="en">Scales well across multi-GPU setups; LLMs face cold start problems</span></td>
+<td><span class="book-ko">TPU 포드에서의 강력한 스케일링</span><span class="book-en" lang="en">Strong scaling in TPU pods</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>예시적인 사용 사례</strong></span><span class="book-en" lang="en"><strong>Example use cases</strong></span></td>
+<td><span class="book-ko">데이터 전처리, 백엔드 서비스, 소형 로컬 모델 실행</span><span class="book-en" lang="en">Data preprocessing, backend services, running small local models</span></td>
+<td><span class="book-ko">LLM 학습 및 추론</span><span class="book-en" lang="en">LLM training and inference</span></td>
+<td><span class="book-ko">구글에서 대규모 배치 학습, 운영 환경 추론</span><span class="book-en" lang="en">Large-batch training, production inference at Google</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="choosing-the-right-hardware-for-your-llm-inference"><span class="book-ko">LLM 추론용 하드웨어 선택</span><span class="book-en" lang="en">Choosing the right hardware for your LLM inference</span><a aria-label="이 절 링크" class="anchor" href="#choosing-the-right-hardware-for-your-llm-inference">#</a></h2>
+<p><span class="book-ko">적절한 하드웨어를 선택하려면 모델 크기, 추론량, 지연 시간 요구 사항, 비용 제약 및 사용 가능한 인프라를 이해해야 합니다. GPU는 다용도와 광범위한 지원으로 인해 가장 인기 있는 선택으로 남아있는 반면, TPU는 특정 전문 시나리오에 대해 강력한 이점을 제공하며 CPU는 여전히 가볍고 예산에 민감한 작업로드의 자리를 가지고 있습니다.</span><span class="book-en" lang="en">Selecting the appropriate hardware requires you to understand your model size,
+inference volume, latency requirements, cost constraints, and available
+infrastructure. GPUs remain the most popular choice due to their versatility and
+broad support, while TPUs offer compelling advantages for certain specialized
+scenarios, and CPUs still have a place for lightweight, budget-conscious
+workloads.</span></p>
+<p><span class="book-ko">다양한 오픈소스 LLM에 대한 GPU 선택에 대해 자세히 알아보십시오.<a aria-label="GPU choices" class="ref" href="choosing-the-right-gpu.html" title="GPU choices">[1]</a></span><span class="book-en" lang="en">Learn more about <a href="choosing-the-right-gpu.html">GPU choices</a> for
+different open-source LLMs.</span></p>
+<h2 id="choosing-the-right-deployment-pattern"><span class="book-ko">배포 방식 선택</span><span class="book-en" lang="en">Choosing the right deployment pattern</span><a aria-label="이 절 링크" class="anchor" href="#choosing-the-right-deployment-pattern">#</a></h2>
+<p><span class="book-ko">배포 패턴은 지연 시간 및 확장성에서 개인 정보 보호 및 비용에 이르기까지 모든 것을 형성합니다. 각 패턴은 기업에 대한 다양한 운영 요구 사항에 적합합니다.</span><span class="book-en" lang="en">The deployment pattern shapes everything from latency and scalability to privacy
+and cost. Each pattern suits different operational needs for enterprises.</span></p>
+<ul>
+<li><p><span class="book-ko">클라우드: 오늘날 LLM 추론에 가장 인기 있는 환경은 클라우드입니다. 관리 서비스, 오토스케일링, 모니터링 도구의 풍부한 생태계와 함께 고성능 GPU 및 TPU에 대한 주문형 액세스를 제공합니다.</span><span class="book-en" lang="en"><strong>Cloud</strong>: The cloud is the most popular environment for LLM inference today.
+It offers on-demand access to high-performance GPUs and TPUs, along with a
+rich ecosystem of managed services, autoscaling, and monitoring tools.</span></p></li>
+<li><p><span class="book-ko">멀티 클라우드 및 크로스-영역: 이 유연한 배포 전략은 LLM 워크로드를 다수의 클라우드 제공자 또는 지리적 영역에 걸쳐 분산시킵니다. 글로벌 사용자의 지연시간 단축, GPU 가용성 향상, 컴퓨팅 비용 최적화, 벤더 락인 완화, 데이터 레지던시 요건 준수 지원 등을 돕는다.<a aria-label="This flexible deployment strategy" class="ref" href="multi-cloud-and-cross-region-inference.html" title="This flexible deployment strategy">[1]</a></span><span class="book-en" lang="en"><strong>Multi-cloud and cross-region</strong>:
+<a href="multi-cloud-and-cross-region-inference.html">This flexible deployment strategy</a>
+distributes LLM workloads across multiple cloud providers or geographic
+regions. It helps reduce latency for global users, improves GPU availability,
+optimizes compute costs, mitigates vendor lock-in, and supports compliance
+with data residency requirements.</span></p></li>
+<li><p><span class="book-ko">BYOC(Bring Your Own Cloud) 구축을 통해 LLM 추론 플랫폼과 같은 벤더 소프트웨어를 자신의 클라우드 계정 내에서 바로 실행할 수 있습니다. 이 모델은 관리된 오케스트레이션과 전체 데이터, 네트워크 및 비용 제어를 결합합니다. 완전한 자체 호스팅 없이 컴플라이언스, 비용 효율성 및 확장성이 필요한 기업에 이상적입니다.<a aria-label="BYOC deployments" class="ref" href="bring-your-own-cloud.html" title="BYOC deployments">[1]</a></span><span class="book-en" lang="en"><strong>Bring Your Own Cloud (BYOC)</strong>:
+<a href="bring-your-own-cloud.html">BYOC deployments</a> let you run vendor
+software, such as an LLM inference platform, directly inside your own cloud
+account. This model combines managed orchestration with full data, network,
+and cost control. It's ideal for enterprises that need compliance,
+cost-efficiency, and scalability without full self-hosting.</span></p></li>
+<li><p><span class="book-ko"><strong>온프레미스</strong>: 온프레미스 배포는 일반적으로 개인 데이터 센터 내에서 자체 인프라에서 LLM 추론을 실행하는 것을 의미합니다. 이 패턴은 데이터, 성능 및 컴플라이언스에 대한 완전한 제어를 제공하지만 더 많은 운영 오버헤드가 필요합니다.<a aria-label="On-premises deployments" class="ref" href="on-prem-llms.html" title="On-premises deployments">[1]</a></span><span class="book-en" lang="en"><strong>On-prem</strong>: <a href="on-prem-llms.html">On-premises deployments</a> mean
+running LLM inference on your own infrastructure, typically within a private
+data center. This pattern offers full control over data, performance, and
+compliance, but requires more operational overhead.</span></p></li>
+<li><p><span class="book-ko">에지: 에지 배포에서, 모델은 데이터가 생성되는 곳에 더 가깝게 사용자 디바이스 또는 로컬 에지 노드 상에서 직접 실행됩니다. 이는 특히 시간 민감성 또는 오프라인 사용 사례의 경우 네트워크 지연 시간을 줄이고 데이터 프라이버시를 높입니다. 에지 추론은 일반적으로 제한된 컴퓨트 자원으로 인해 더 작고 최적화된 모델을 사용합니다.</span><span class="book-en" lang="en"><strong>Edge</strong>: In edge deployments, the model runs directly on user devices or
+local edge nodes, closer to where data is generated. This reduces network
+latency and increases data privacy, especially for time-sensitive or offline
+use cases. Edge inference usually uses smaller, optimized models due to
+limited compute resources.</span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="how-does-llm-inference-work.html"><small>← 이전</small>LLM은 어떻게 작동할까?</a><a href="llm-inference-metrics.html"><small>다음 →</small>LLM 추론의 핵심 지표</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#cpus">CPU</a><a href="#gpus">GPU</a><a href="#tpus">TPU</a><a href="#choosing-the-right-hardware-for-your-llm-inference">LLM 추론용 하드웨어 선택</a><a href="#choosing-the-right-deployment-pattern">배포 방식 선택</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

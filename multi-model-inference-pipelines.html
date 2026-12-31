@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다중 모델 추론 파이프라인 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 다중 모델 추론 파이프라인">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details open><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a aria-current="page" href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>07  /  인프라와 운영</span><a href="https://handbook.modular.com/infrastructure-and-operations/multi-model-inference-pipelines/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">다중 모델 추론 파이프라인</span><span class="book-en" lang="en">Multi-model inference pipelines</span></h1>
+<p><span class="book-ko">다중 모형 추론 파이프라인은 여러 모형이 함께 작용하여 하나의 결과를 도출하는 시스템입니다. 모든 것을 한 모델에게 요구하는 대신 작업을 단계별로 나누는 것입니다. 각 단계는 검색, OCR, 분류, 생성 또는 후처리와 같은 특정 작업에 중점을 둔다.</span><span class="book-en" lang="en">A multi-model inference pipeline is a system where several models work together
+to produce one result. Instead of asking a single model to do everything, you
+split the work into stages. Each stage focuses on a specific task, like
+retrieval, OCR, classification, generation, or post-processing.</span></p>
+<p><span class="book-ko">이는 단일 종점 뒤에 하나의 모델을 실행하는 것과는 다릅니다. 하나의 모델을 여러 장치에 걸쳐 분할하는 <a href="data-tensor-pipeline-expert-hybrid-parallelism.html">파이프라인 병렬화</a>와도 다릅니다. 여기서 주요 문제는 하나의 모델을 어떻게 분배할 것인가가 아닙니다. 하나의 요청 경로에서 여러 모델이 협력하는 시스템을 설계, 배치, 운영하는 방법입니다.</span><span class="book-en" lang="en">This is different from running one model behind a single endpoint. It’s also
+different from
+<a href="data-tensor-pipeline-expert-hybrid-parallelism.html">pipeline parallelism</a>,
+which splits one model across multiple devices. Here, the main question is not
+how to distribute one model. It is how to design, deploy, and operate a system
+where several models cooperate in one request path.</span></p>
+<h2 id="what-a-multi-model-pipeline-looks-like"><span class="book-ko">다중 모델 파이프라인의 구조</span><span class="book-en" lang="en">What a multi-model pipeline looks like</span><a aria-label="이 절 링크" class="anchor" href="#what-a-multi-model-pipeline-looks-like">#</a></h2>
+<p><span class="book-ko">이것을 상상하는 가장 간단한 방법은 파이프라인입니다. 그러나 많은 실체 계들은 직선보다는 추론 그래프처럼 보입니다. 일부 단계는 병렬로 실행됩니다. 일부 요청은 다른 다운스트림 경로로 분기됩니다. 일부 단계는 선택 사항입니다.</span><span class="book-en" lang="en">The simplest way to picture this is a pipeline. Many real systems, however, look
+more like an inference graph than a straight line. Some stages run in parallel.
+Some requests branch into different downstream paths. Some stages are optional.</span></p>
+<p><span class="book-ko">다른 패턴은 다른 절충을 의미합니다.</span><span class="book-en" lang="en">Different patterns mean different trade-offs.</span></p>
+<figure>
+<img alt="Figure 1. Four common multi-model pipeline patterns." loading="lazy" src="images/multi-model-pipeline-patterns.svg"/>
+<figcaption><span class="book-ko">그림 1. 4가지 공통 멀티 모델 파이프라인 패턴입니다.</span><span class="book-en" lang="en"><b>Figure 1.</b> Four common multi-model pipeline patterns.</span></figcaption>
+</figure>
+<p><span class="book-ko">다음 절에서는 각 패턴에 대해 더 자세히 설명합니다.</span><span class="book-en" lang="en">The following sections explain each pattern in more detail.</span></p>
+<h3 id="sequential-pipelines"><span class="book-ko">순차 파이프라인</span><span class="book-en" lang="en">Sequential pipelines</span><a aria-label="이 절 링크" class="anchor" href="#sequential-pipelines">#</a></h3>
+<p><span class="book-ko">가장 간단한 설정입니다. 각 단계는 다음 단계로 공급됩니다.</span><span class="book-en" lang="en">This is the most straightforward setup. Each stage feeds into the next.</span></p>
+<div class="codewrap"><pre><code class="language-text">Input → Stage A → Stage B → Stage C → Output
+</code></pre></div>
+<p><span class="book-ko">순차적 파이프라인은 개념적으로 단순하지만 지연 시간 합산됩니다. 각 단계가 50ms를 걸면 4단계는 최종 생성 단계가 시작되기 전까지 수백 밀리초의 끝에서 끝까지 지연 시간으로 쉽게 변할 수 있습니다.</span><span class="book-en" lang="en">Sequential pipelines are conceptually simple, but their latencies add up. If
+each stage takes 50 ms, four stages can easily turn into a few hundred
+milliseconds of end-to-end latency before the final generation step even begins.</span></p>
+<h3 id="parallel-fan-out--fan-in"><span class="book-ko">병렬 분기와 결과 병합</span><span class="book-en" lang="en">Parallel fan-out / fan-in</span><a aria-label="이 절 링크" class="anchor" href="#parallel-fan-out--fan-in">#</a></h3>
+<p><span class="book-ko">이러한 패턴에서 하나의 요청은 여러 모델에 한 번에 전송됩니다. 그런 다음 그들의 출력을 합병, 투표 또는 점수화합니다.</span><span class="book-en" lang="en">In this pattern, one request is sent to several models at once. Their outputs
+are then merged, voted on, or scored.</span></p>
+<p><span class="book-ko">예를 들어 다음과 같은 것들이 있습니다.</span><span class="book-en" lang="en">Examples include:</span></p>
+<ul>
+<li><p><span class="book-ko">앙상블 예측</span><span class="book-en" lang="en">Ensemble predictions</span></p></li>
+<li><p><span class="book-ko">여러 후보 생성기를 실행하고 최상의 결과를 선택하는 방법</span><span class="book-en" lang="en">Running several candidate generators and selecting the best result</span></p></li>
+<li><p><span class="book-ko">동일한 이미지 상에서 객체 검출 및 분할을 결합하는 방법</span><span class="book-en" lang="en">Combining object detection and segmentation on the same image</span></p></li>
+</ul>
+<p><span class="book-ko">병렬 팬아웃은 품질이나 커버리지를 향상시킬 수 있지만 총 계산 사용량을 증가시킵니다. 지연시간이 합리적으로 유지되더라도 요청당 비용은 빠르게 상승할 수 있습니다.</span><span class="book-en" lang="en">Parallel fan-out can improve quality or coverage, but it increases total compute
+use. Even if latency stays reasonable, cost per request can rise fast.</span></p>
+<h3 id="conditional-routing"><span class="book-ko">조건부 라우팅</span><span class="book-en" lang="en">Conditional routing</span><a aria-label="이 절 링크" class="anchor" href="#conditional-routing">#</a></h3>
+<p><span class="book-ko">이러한 패턴에서, 초기 단계는 다음에 무슨 일이 일어날지 결정합니다.</span><span class="book-en" lang="en">In this pattern, an early stage decides what happens next.</span></p>
+<p><span class="book-ko">예를 들어 다음과 같은 것들이 있습니다.</span><span class="book-en" lang="en">Examples include:</span></p>
+<ul>
+<li><p><span class="book-ko">작은 분류기는 더 큰 모델에 어려운 요청만 전송합니다.</span><span class="book-en" lang="en">A small classifier sends only difficult requests to a larger model</span></p></li>
+<li><p><span class="book-ko">언어 검출기가 올바른 다운스트림 모델을 선택합니다.</span><span class="book-en" lang="en">A language detector picks the right downstream model</span></p></li>
+<li><p><span class="book-ko">안전 필터가 안전하지 않은 입력들을 차단하거나 리디렉션한다</span><span class="book-en" lang="en">A safety filter blocks or redirects unsafe inputs</span></p></li>
+</ul>
+<p><span class="book-ko">이를 통해 비용을 절감하고 지연시간을 보호할 수 있지만 라우터가 안정적이어야만 효과가 있습니다. <a href="https://arxiv.org/abs/2406.18665" rel="noopener">RouteLLM</a> 연구에서 응답 품질을 낮추지 않고 특정 경우에 더 강한 LLM과 약한 LLM 사이에서 비용을 2배 이상 절감하는 라우터를 학습했습니다. 나쁜 조기 결정은 요청을 잘못된 경로로 보내 품질을 손상시킬 수 있습니다. 추론 라우팅을 참조하면 더 많은 라우팅 전략을 찾을 수 있습니다.<a aria-label="inference routing" class="ref" href="inference-routing.html" title="inference routing">[1]</a></span><span class="book-en" lang="en">This can save cost and protect latency, but it only works if the router is
+reliable. In the <a href="https://arxiv.org/abs/2406.18665" rel="noopener">RouteLLM</a> study, learned
+routers that pick between a stronger and a weaker LLM cut costs by over 2x in
+certain cases without lowering response quality. A bad early decision can send
+requests down the wrong path and hurt quality. See
+<a href="inference-routing.html">inference routing</a> for more routing
+strategies.</span></p>
+<h3 id="multimodal-pipelines"><span class="book-ko">멀티모달 파이프라인</span><span class="book-en" lang="en">Multimodal pipelines</span><a aria-label="이 절 링크" class="anchor" href="#multimodal-pipelines">#</a></h3>
+<p><span class="book-ko">이러한 시스템은 서로 다른 데이터 유형을 혼합하므로 서로 다른 모델 유형을 포함합니다.</span><span class="book-en" lang="en">These systems mix different data types and therefore different model types.</span></p>
+<p><span class="book-ko">예를 들어 다음과 같은 것들이 있습니다.</span><span class="book-en" lang="en">Examples include:</span></p>
+<ul>
+<li><p><span class="book-ko">이미지 인코더 → 언어 모델</span><span class="book-en" lang="en">Image encoder → language model</span></p></li>
+<li><p><span class="book-ko">스피치 모델 → 언어 모델 → 조절 모델</span><span class="book-en" lang="en">Speech model → language model → moderation model</span></p></li>
+<li><p><span class="book-ko">문서 파서 → 테이블 추출기 → 언어 모델</span><span class="book-en" lang="en">Document parser → table extractor → language model</span></p></li>
+</ul>
+<p><span class="book-ko">여기서 핵심 과제는 일반적으로 모델 품질만이 아닙니다. 병목 현상이나 취약한 인터페이스를 만들지 않고 중간 데이터를 단계 간 이동하고 정규화하는 방법입니다.</span><span class="book-en" lang="en">The core challenge here is usually not just model quality. It is how to move and
+normalize intermediate data between stages without creating bottlenecks or
+fragile interfaces.</span></p>
+<h2 id="why-multi-model-pipelines-matter"><span class="book-ko">여러 모델을 조합하는 이유</span><span class="book-en" lang="en">Why multi-model pipelines matter</span><a aria-label="이 절 링크" class="anchor" href="#why-multi-model-pipelines-matter">#</a></h2>
+<p><span class="book-ko">많은 운영 환경 AI 애플리케이션은 실제로 하나의 모델 문제가 아닙니다. 하나의 큰 모델은 종종 여러 작업을 합리적으로 잘 수행할 수 있지만, 그렇다고 해서 각 단계에 대한 최선의 선택이 되는 것은 아닙니다.</span><span class="book-en" lang="en">Many production AI applications aren't really one-model problems. One large
+model can often perform several tasks reasonably well, but that does not mean it
+is the best choice for each stage.</span></p>
+<h3 id="better-capability-fit"><span class="book-ko">작업에 맞는 모델 선택</span><span class="book-en" lang="en">Better capability fit</span><a aria-label="이 절 링크" class="anchor" href="#better-capability-fit">#</a></h3>
+<p><span class="book-ko">다른 모델은 다른 작업에 최적화되어 있습니다.</span><span class="book-en" lang="en">Different models are optimized for different jobs.</span></p>
+<ul>
+<li><p><span class="book-ko">OCR 모델은 잡음 이미지나 PDF에서 텍스트를 추출하기 위해 조정됩니다.</span><span class="book-en" lang="en">OCR models are tuned for extracting text from noisy images or PDFs.</span></p></li>
+<li><p><span class="book-ko">임베딩 모델은 의미 검색을 위해 조정됩니다.</span><span class="book-en" lang="en">Embedding models are tuned for semantic retrieval.</span></p></li>
+<li><p><span class="book-ko">리랭커는 관련성 점수를 위해 조정됩니다.</span><span class="book-en" lang="en">Rerankers are tuned for relevance scoring.</span></p></li>
+<li><p><span class="book-ko">더 작은 분류기 또는 가드 모델은 종종 라우팅, 필터링 또는 조절에 충분하다.</span><span class="book-en" lang="en">Smaller classifiers or guard models are often good enough for routing,
+filtering, or moderation.</span></p></li>
+<li><p><span class="book-ko">더 큰 생성 모델은 최종 추론 또는 응답 합성을 위해 가장 잘 예약됩니다.</span><span class="book-en" lang="en">Larger generative models are best reserved for final reasoning or response
+synthesis.</span></p></li>
+</ul>
+<p><span class="book-ko">그 분업은 한 모델이 모든 단계를 가로질러 확장되도록 강요하는 것보다 더 효과적인 경우가 많습니다.</span><span class="book-en" lang="en">That division of labor is often more effective than forcing one model to stretch
+across every stage.</span></p>
+<h3 id="better-hardware-fit"><span class="book-ko">모델에 맞는 하드웨어 선택</span><span class="book-en" lang="en">Better hardware fit</span><a aria-label="이 절 링크" class="anchor" href="#better-hardware-fit">#</a></h3>
+<p><span class="book-ko">모든 단계가 동일한 하드웨어를 갖춰야 하는 것은 아닙니다.</span><span class="book-en" lang="en">Not every stage deserves the same hardware.</span></p>
+<p><span class="book-ko">가벼운 전처리 또는 검증 단계는 CPU에서 잘 실행될 수 있습니다. 비전 인코더, 재랭커 또는 대형 생성기는 고성능 GPU가 필요할 수 있습니다. 어떤 단계는 잘 배치되는 반면, 다른 단계는 지연 시간에 매우 민감하여 작고 빠르기를 유지해야 합니다.<a aria-label="high-performance GPUs" class="ref" href="choosing-the-right-gpu.html" title="high-performance GPUs">[1]</a></span><span class="book-en" lang="en">A lightweight preprocessing or validation stage may run well on CPU. A vision
+encoder, reranker, or large generator may need
+<a href="choosing-the-right-gpu.html">high-performance GPUs</a>. Some stages
+batch nicely, while others are highly latency-sensitive and should stay small
+and fast.</span></p>
+<p><span class="book-ko">이를 통해 팀은 가장 비싼 단계를 중심으로 전체 파이프라인을 과도하게 공급하는 대신 워크로드와 일치하는 하드웨어에 각 단계를 배치할 수 있습니다.</span><span class="book-en" lang="en">This lets teams place each stage on the hardware that matches its workload
+instead of overprovisioning the whole pipeline around the most expensive stage.</span></p>
+<h3 id="independent-scaling"><span class="book-ko">단계별 독립 확장</span><span class="book-en" lang="en">Independent scaling</span><a aria-label="이 절 링크" class="anchor" href="#independent-scaling">#</a></h3>
+<p><span class="book-ko">스테이지마다 트래픽 프로파일이 다릅니다. 검색기는 실행하기에는 저렴하지만 모든 요청을 터트리는 반면, 대형 생성기는 비용이 많이 들고 필터링 후 트래픽의 부분집합에서만 실행될 수 있습니다. 각 스테이지가 독립적인 전개 가능한 유닛일 때, 가장 느린 컴포넌트에 결합되기보다는 자체 신호(큐 깊이, GPU 활용도, 동시성)에 따라 스케일링할 수 있습니다.</span><span class="book-en" lang="en">Different stages usually have different traffic profiles. A retriever may be
+cheap to run but hit every request, while a large generator is expensive and may
+only run on a subset of traffic after filtering. When each stage is an
+independent deployable unit, it can scale on its own signal (queue depth, GPU
+utilization, concurrency) rather than being coupled to the slowest component.</span></p>
+<h3 id="lower-cost-per-request"><span class="book-ko">요청당 비용 절감</span><span class="book-en" lang="en">Lower cost per request</span><a aria-label="이 절 링크" class="anchor" href="#lower-cost-per-request">#</a></h3>
+<p><span class="book-ko">다단계 파이프라인은 단일 모델이 쉽게 복제할 수 없는 비용 절감의 여지를 만들어줍니다.</span><span class="book-en" lang="en">Multi-stage pipelines create room for cost savings that a single model cannot
+easily replicate:</span></p>
+<ul>
+<li><p><span class="book-ko">값싼 분류기나 라우터는 더 크고 비싼 모델로 딱딱한 요청만 보낼 수 있습니다.</span><span class="book-en" lang="en">A cheap classifier or router can send only hard requests to a larger, more
+expensive model.</span></p></li>
+<li><p><span class="book-ko">경량 스테이지는 CPU 또는 더 작은 GPU에서 실행할 수 있습니다.</span><span class="book-en" lang="en">Lightweight stages can run on CPU or smaller GPUs.</span></p></li>
+<li><p><span class="book-ko">소규모 전문 모델은 좁은 작업(추출, 분류, 조절)에 대해 범용 LLM을 대체할 수 있습니다.</span><span class="book-en" lang="en">Smaller specialist models can replace general-purpose LLMs for narrow tasks
+(extraction, classification, moderation).</span></p></li>
+</ul>
+<p><span class="book-ko">이러한 절감은 파이프라인이 잘 조정된 경우에만 나타납니다. 제대로 설계되지 않은 파이프라인은 단일 모놀리식 모델보다 쉽게 비용이 많이 들 수 있습니다.</span><span class="book-en" lang="en">These savings only show up if the pipeline is well tuned. A poorly designed
+pipeline can easily cost more than a single monolithic model.</span></p>
+<h3 id="better-iteration-speed"><span class="book-ko">빠른 개선과 실험</span><span class="book-en" lang="en">Better iteration speed</span><a aria-label="이 절 링크" class="anchor" href="#better-iteration-speed">#</a></h3>
+<p><span class="book-ko">멀티 모델 시스템은 더 모듈식입니다. 검색 단계가 저조한 경우, 생성 단계를 변경하지 않고 교체하거나 재튜닝할 수 있습니다. 최종 모델이 너무 비싸면 나머지 시스템을 재설계하지 않고도 더 작은 대안을 테스트할 수 있습니다. 그런 종류의 로컬 반복은 팀들이 모놀리식 서비스보다는 추론 그래프를 채택하는 한 가지 이유입니다.</span><span class="book-en" lang="en">Multi-model systems are more modular. If the retrieval stage is underperforming,
+you can replace or retune it without changing the generation stage. If the final
+model is too expensive, you can test a smaller alternative without redesigning
+the rest of the system. That kind of local iteration is one reason teams adopt
+inference graphs rather than monolithic services.</span></p>
+<h2 id="when-not-to-use-a-multi-model-pipeline"><span class="book-ko">단일 모델이 더 적합한 경우</span><span class="book-en" lang="en">When not to use a multi-model pipeline</span><a aria-label="이 절 링크" class="anchor" href="#when-not-to-use-a-multi-model-pipeline">#</a></h2>
+<p><span class="book-ko">이거는 너무 공학적으로 조작하기 쉬워. 이미 하나의 모델이 귀하의 요구 사항을 충족한다면 간단하게 유지하십시오. 추가 단계는 명확한 가치를 추가해야 의미가 있습니다.</span><span class="book-en" lang="en">It’s easy to over-engineer this. If a single model already meets your needs,
+keep it simple. Extra stages only make sense when they add clear value.</span></p>
+<p><span class="book-ko">워크로드를 여러 단계로 나누기 전에 다음과 같이 질문합니다.</span><span class="book-en" lang="en">Before splitting a workload into multiple stages, ask:</span></p>
+<ul>
+<li><p><span class="book-ko">각 단계들은 하나의 모형이 충분히 잘 해결하지 못하는 뚜렷한 문제를 해결하는가?</span><span class="book-en" lang="en">Does each stage solve a distinct problem that one model does not solve well
+enough?</span></p></li>
+<li><p><span class="book-ko">파이프라인은 추가된 복잡성을 정당화할 만큼 품질, 비용 또는 제어를 개선합니까?</span><span class="book-en" lang="en">Does the pipeline improve quality, cost, or control by enough to justify the
+added complexity?</span></p></li>
+<li><p><span class="book-ko">지연 시간 예산은 여분의 홉과 대기 포인트를 흡수할 수 있습니까?</span><span class="book-en" lang="en">Can the latency budget absorb the extra hops and queueing points?</span></p></li>
+<li><p><span class="book-ko">모델이 진화함에 따라 단계 간의 인터페이스가 안정적으로 유지될 수 있는가?</span><span class="book-en" lang="en">Can the interfaces between stages stay stable as models evolve?</span></p></li>
+<li><p><span class="book-ko">독립적인 스케일링이 실제로 비용을 절약할 수 있습니까, 아니면 더 많은 운영 오버헤드를 창출할 수 있습니까?</span><span class="book-en" lang="en">Will independent scaling actually save money, or just create more operational
+overhead?</span></p></li>
+</ul>
+<p><span class="book-ko">모델 구성에는 실질 세금이 포함됩니다.</span><span class="book-en" lang="en">Model composition comes with a real tax:</span></p>
+<ul>
+<li><p><span class="book-ko">더 많은 서비스를 배포합니다.</span><span class="book-en" lang="en">More services to deploy</span></p></li>
+<li><p><span class="book-ko">단계 간의 더 많은 계약</span><span class="book-en" lang="en">More contracts between stages</span></p></li>
+<li><p><span class="book-ko">더 많은 <a href="comprehensive-observability.html">관측 가능성</a> 작업</span><span class="book-en" lang="en">More
+<a href="comprehensive-observability.html">observability</a>
+work</span></p></li>
+<li><p><span class="book-ko">더 많은 실패 모드</span><span class="book-en" lang="en">More failure modes</span></p></li>
+<li><p><span class="book-ko">종단 간 레벨에서 더 많은 튜닝</span><span class="book-en" lang="en">More tuning at the end-to-end level</span></p></li>
+</ul>
+<p><span class="book-ko">요구 사항을 충족하는 가장 작은 아키텍처부터 시작하여 명확하게 자신의 위치를 차지할 때만 단계를 추가합니다.</span><span class="book-en" lang="en">Start with the smallest architecture that meets the requirement, then add stages
+only when they clearly earn their place.</span></p>
+<h2 id="example-architectures"><span class="book-ko">아키텍처 예시</span><span class="book-en" lang="en">Example architectures</span><a aria-label="이 절 링크" class="anchor" href="#example-architectures">#</a></h2>
+<p><span class="book-ko">다음은 다중 모델 추론 파이프라인이 자연스러운 적합인 몇 가지 콘크리트 패턴입니다.</span><span class="book-en" lang="en">Here are a few concrete patterns where multi-model inference pipelines are a
+natural fit.</span></p>
+<h3 id="rag-pipeline"><span class="book-ko">검색 증강 생성(RAG) 파이프라인</span><span class="book-en" lang="en">RAG pipeline</span><a aria-label="이 절 링크" class="anchor" href="#rag-pipeline">#</a></h3>
+<p><span class="book-ko">일반적인 RAG 경로는 다음과 같습니다.</span><span class="book-en" lang="en">A common RAG path looks like this:</span></p>
+<div class="codewrap"><pre><code class="language-text">Query → Embed → Retrieve → Rerank → Generate → (Optional) Verify
+</code></pre></div>
+<p><span class="book-ko">각 단계는 다음과 같은 분명한 역할을 합니다.</span><span class="book-en" lang="en">Each stage has a clear role:</span></p>
+<ul>
+<li><p><span class="book-ko">임베딩 모델은 유사한 콘텐츠를 찾습니다.</span><span class="book-en" lang="en">The embedding model finds similar content</span></p></li>
+<li><p><span class="book-ko">검색기는 검색 공간을 좁힙니다.</span><span class="book-en" lang="en">The retriever narrows the search space</span></p></li>
+<li><p><span class="book-ko">재랭커는 관련성을 향상시킵니다.</span><span class="book-en" lang="en">The reranker improves relevance</span></p></li>
+<li><p><span class="book-ko">생성기는 그 증거를 응답으로 변환합니다.</span><span class="book-en" lang="en">The generator turns that evidence into a response</span></p></li>
+<li><p><span class="book-ko">최종 검증기 또는 인용 검사기가 환각 위험을 감소시킨다</span><span class="book-en" lang="en">A final verifier or citation checker reduces hallucination risk</span></p></li>
+</ul>
+<h3 id="document-ai-pipeline"><span class="book-ko">문서 AI 파이프라인</span><span class="book-en" lang="en">Document AI pipeline</span><a aria-label="이 절 링크" class="anchor" href="#document-ai-pipeline">#</a></h3>
+<p><span class="book-ko">문서 워크플로는 다음과 같습니다.</span><span class="book-en" lang="en">A document workflow might look like this:</span></p>
+<div class="codewrap"><pre><code class="language-text">Document image → OCR → Layout extraction → Classify → Summarize → Structured Output
+</code></pre></div>
+<p><span class="book-ko">정확성, 형식화 또는 추적 가능성이 중요한 경우 이를 하나의 모델로 대체하기 어렵다. OCR과 레이아웃 추출은 요약과는 매우 다른 작업입니다. 큰 중간 유물이 여러 단계를 거쳐 이동할 수 있다는 점에서 트레이드오프가 되는 것이므로, 페이로드 설계가 중요합니다. 출력이 다른 시스템에 직접 공급해야 하는 경우 <a href="structured-outputs.html">구조화된 출력</a>은 그 핸드오프를 훨씬 더 쉽게 유지 관리할 수 있습니다.</span><span class="book-en" lang="en">This is hard to replace with one model if accuracy, formatting, or traceability
+matters. OCR and layout extraction are very different tasks from summarization.
+The trade-off is that large intermediate artifacts can move across several
+stages, so payload design matters. If the output needs to feed another system
+directly, <a href="structured-outputs.html">structured outputs</a> can make
+that handoff much easier to maintain.</span></p>
+<h3 id="multimodal-assistant"><span class="book-ko">멀티모달 어시스턴트</span><span class="book-en" lang="en">Multimodal assistant</span><a aria-label="이 절 링크" class="anchor" href="#multimodal-assistant">#</a></h3>
+<p><span class="book-ko">멀티모달 애플리케이션은 다운스트림 언어 모델이 결합된 신호를 사용하기 전에 별도의 인코더들을 통해 이미지, 오디오 및 텍스트를 라우팅할 수 있습니다.</span><span class="book-en" lang="en">A multimodal application may route image, audio, and text through separate
+encoders before a downstream language model uses the combined signal.</span></p>
+<p><span class="book-ko">이러한 시스템은 종종 하드웨어 전문화의 강력한 예입니다. 스피치 스테이지, 이미지 스테이지 및 언어 스테이지는 매우 상이한 런타임 프로파일들 및 스케일링 요구들을 가질 수 있습니다.</span><span class="book-en" lang="en">These systems are often strong examples of hardware specialization. The speech
+stage, image stage, and language stage may have very different runtime profiles
+and scaling needs.</span></p>
+<h2 id="single-model-vs-multi-model-pipeline"><span class="book-ko">단일 모델과 다중 모델 파이프라인 비교</span><span class="book-en" lang="en">Single model vs. multi-model pipeline</span><a aria-label="이 절 링크" class="anchor" href="#single-model-vs-multi-model-pipeline">#</a></h2>
+<p><span class="book-ko">보편적인 승자는 없습니다. 이미 품질, 지연 시간 및 비용 목표를 충족하는 단일 모델을 선택하십시오. 특수화된 단계가 추가 지연 시간과 운영 작업을 정당화할 만큼 품질, 비용 또는 제어를 명확하게 개선할 때 다중 모델 파이프라인을 선택합니다.</span><span class="book-en" lang="en">There is no universal winner. Choose a single model when it already meets your
+quality, latency, and cost targets. Choose a multi-model pipeline when
+specialized stages clearly improve quality, cost, or control enough to justify
+the extra latency and operations work.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">치수</span><span class="book-en" lang="en">Dimension</span></th>
+<th><span class="book-ko">단일 모델</span><span class="book-en" lang="en">Single model</span></th>
+<th><span class="book-ko">다중 모델 파이프라인</span><span class="book-en" lang="en">Multi-model pipeline</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">단순성</span><span class="book-en" lang="en">Simplicity</span></td>
+<td><span class="book-ko">간이화</span><span class="book-en" lang="en">Simpler</span></td>
+<td><span class="book-ko">더 많은 이동 부품</span><span class="book-en" lang="en">More moving parts</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">지연 시간(Latency)</span><span class="book-en" lang="en">Latency</span></td>
+<td><span class="book-ko">보통은 더 낮아요</span><span class="book-en" lang="en">Usually lower</span></td>
+<td><span class="book-ko">종종 더 높습니다</span><span class="book-en" lang="en">Often higher</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">하드웨어 유연성</span><span class="book-en" lang="en">Hardware flexibility</span></td>
+<td><span class="book-ko">제한</span><span class="book-en" lang="en">Limited</span></td>
+<td><span class="book-ko">더 높아요</span><span class="book-en" lang="en">Higher</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">단계별 독립 확장</span><span class="book-en" lang="en">Independent scaling</span></td>
+<td><span class="book-ko">제한</span><span class="book-en" lang="en">Limited</span></td>
+<td><span class="book-ko">더 세</span><span class="book-en" lang="en">Stronger</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">전문화</span><span class="book-en" lang="en">Specialization</span></td>
+<td><span class="book-ko">제한</span><span class="book-en" lang="en">Limited</span></td>
+<td><span class="book-ko">더 세</span><span class="book-en" lang="en">Stronger</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">옵스 부담</span><span class="book-en" lang="en">Ops burden</span></td>
+<td><span class="book-ko">하부</span><span class="book-en" lang="en">Lower</span></td>
+<td><span class="book-ko">더 높아요</span><span class="book-en" lang="en">Higher</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">한 단계에서의 실험</span><span class="book-en" lang="en">Experimentation at one stage</span></td>
+<td><span class="book-ko">경질기</span><span class="book-en" lang="en">Harder</span></td>
+<td><span class="book-ko">더 쉬워</span><span class="book-en" lang="en">Easier</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">경험칙으로:</span><span class="book-en" lang="en">As a rule of thumb:</span></p>
+<ul>
+<li><p><span class="book-ko">이미 제품 요구 사항을 충족하는 경우 한 가지 모델로 시작하십시오. 여러 모델을 구성하기로 결정하기 전에 올바른 모델을 선택하는 방법을 배우십시오.<a aria-label="choose the right model" class="ref" href="choosing-the-right-model.html" title="choose the right model">[1]</a></span><span class="book-en" lang="en">Start with one model if it already meets your product requirement. Learn how
+to <a href="choosing-the-right-model.html">choose the right model</a> before
+you decide to compose several models.</span></p></li>
+<li><p><span class="book-ko">분명히 도움이 될 때 단계를 추가</span><span class="book-en" lang="en">Add stages when they clearly help</span></p></li>
+<li><p><span class="book-ko">스테이지 수를 가능한 한 적게 유지합니다.</span><span class="book-en" lang="en">Keep the number of stages as small as possible</span></p></li>
+</ul>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="what-is-a-compound-ai-system"><span class="book-ko">복합 AI 시스템이란?</span><span class="book-en" lang="en">What is a compound AI system?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-a-compound-ai-system">#</a></h3>
+<p><span class="book-ko">버클리 AI 리서치(BAIR) 연구진은 복합 AI 시스템을 여러 모델 호출, 검색기 또는 외부 도구와 같은 여러 상호 작용 구성 요소를 사용하여 AI 작업을 처리하는 시스템으로 정의합니다. RAG 애플리케이션, 문서 AI 파이프라인 및 AI 에이전트는 모두 복합 AI 시스템입니다. 다중 모델 추론 파이프라인은 운영 환경에서 이러한 구성 요소를 실행하는 서빙 계층입니다.<a aria-label="tackles AI tasks using multiple interacting components" class="ref" href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/" rel="noopener" title="tackles AI tasks using multiple interacting components">[1]</a></span><span class="book-en" lang="en">Researchers at Berkeley AI Research (BAIR) define a compound AI system as one
+that
+<a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/" rel="noopener">tackles AI tasks using multiple interacting components</a>,
+such as multiple model calls, retrievers, or external tools. RAG applications,
+document AI pipelines, and AI agents are all compound AI systems. A multi-model
+inference pipeline is the serving layer that runs those components in
+production.</span></p>
+<h3 id="should-every-rag-system-be-treated-as-a-multi-model-pipeline"><span class="book-ko">모든 RAG 시스템을 다중 모델로 봐야 할까?</span><span class="book-en" lang="en">Should every RAG system be treated as a multi-model pipeline?</span><a aria-label="이 절 링크" class="anchor" href="#should-every-rag-system-be-treated-as-a-multi-model-pipeline">#</a></h3>
+<p><span class="book-ko">개념적으로, 네, 검색, 재순위화 및 생성은 별도의 단계이기 때문입니다. 운영상 항상 그렇지는 않습니다. 일부 팀은 이러한 단계를 하나의 서비스 경계 뒤에 패키징하고 하나의 배치 가능한 장치로 취급합니다. 중요한 부분은 추상화가 단순해 보이더라도 단계적 병목 현상을 파악하는 것입니다.</span><span class="book-en" lang="en">Conceptually, yes, because retrieval, reranking, and generation are separate
+stages. Operationally, not always. Some teams package those stages behind one
+service boundary and treat them as one deployable unit. The important part is to
+understand the stage-level bottlenecks even if the abstraction looks simple.</span></p>
+<h3 id="should-all-stages-live-in-one-service"><span class="book-ko">모든 단계를 한 서비스에 담아야 할까?</span><span class="book-en" lang="en">Should all stages live in one service?</span><a aria-label="이 절 링크" class="anchor" href="#should-all-stages-live-in-one-service">#</a></h3>
+<p><span class="book-ko">항상 그렇지는 않아요. 하나의 서비스는 홉 지연 시간을 줄이고 지역적 조정을 간소화할 수 있습니다. 다른 하드웨어, 스케일링 정책, 릴리스 케이던스 또는 다른 단계에 대한 고장 격리가 필요할 때 별도의 서비스가 더 좋습니다.</span><span class="book-en" lang="en">Not always. One service can reduce hop latency and simplify local coordination.
+Separate services are better when you need different hardware, scaling policies,
+release cadence, or failure isolation for different stages.</span></p>
+<h3 id="can-multi-model-pipelines-lower-inference-cost"><span class="book-ko">여러 모델을 조합하면 추론 비용이 줄어들까?</span><span class="book-en" lang="en">Can multi-model pipelines lower inference cost?</span><a aria-label="이 절 링크" class="anchor" href="#can-multi-model-pipelines-lower-inference-cost">#</a></h3>
+<p><span class="book-ko">그들은 작은 전문 모델이 대형 모델이 실행되기 전에 요청을 필터링하거나 경로화할 때, 또는 다른 단계가 더 저렴한 하드웨어를 더 효율적으로 사용할 때 비용을 줄일 수 있습니다. 그러나 열악한 파이프라인 설계는 쉽게 반대 결과를 초래할 수 있습니다.</span><span class="book-en" lang="en">They can reduce cost when small specialist models filter or route requests
+before a large model runs, or when different stages use cheaper hardware more
+efficiently. However, poor pipeline design can easily do the opposite.</span></p>
+<h3 id="how-is-this-different-from-an-agentic-workflow"><span class="book-ko">에이전트 기반 워크플로와의 차이는?</span><span class="book-en" lang="en">How is this different from an agentic workflow?</span><a aria-label="이 절 링크" class="anchor" href="#how-is-this-different-from-an-agentic-workflow">#</a></h3>
+<p><span class="book-ko">두 체인 다중 모델 호출이지만 다중 모델 파이프라인은 대부분 앞에서 설계하는 고정된 그래프입니다. 에이전트는 어떤 도구나 모델을 호출할지, 몇 번, 그리고 어떤 순서로 호출할지 동적으로 결정합니다. 에이전트는 파이프라인 아이디어의 상집합으로 지연 시간 및 비용에서 더 많은 유연성과 더 많은 분산을 갖는다. 어느 설정의 스테이지 인터페이스가 예측 가능하도록 유지되기를 원한다면 <a href="function-calling.html">함수 호출</a>과 <a href="structured-outputs.html">구조화된 출력</a> 등이 종종 해결의 일부입니다.</span><span class="book-en" lang="en">Both chain multiple model calls, but a multi-model pipeline is a mostly fixed
+graph that you design up front. An agent decides dynamically which tools or
+models to call, how many times, and in what order. Agents are a superset of the
+pipeline idea, with more flexibility and more variance in latency and cost. If
+you want the stage interfaces in either setup to stay predictable,
+<a href="function-calling.html">function calling</a> and
+<a href="structured-outputs.html">structured outputs</a> are often part of
+the solution.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/" rel="noopener">모델에서 복합 AI 시스템으로의 전환</a></span><span class="book-en" lang="en"><a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/" rel="noopener">The Shift from Models to Compound AI Systems</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2312.10997" rel="noopener">대형 언어 모델에 대한 검색 증대 생성: 설문조사</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2312.10997" rel="noopener">Retrieval-Augmented Generation for Large Language Models: A Survey</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2301.12597" rel="noopener">BLIP-2: 동결된 이미지 인코더 및 대형 언어 모델을 사용하여 언어-이미지 사전 학습 부트스트래핑</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2301.12597" rel="noopener">BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="fast-scaling.html"><small>← 이전</small>LLM 오토스케일링과 콜드 스타트</a><a href="multi-cloud-and-cross-region-inference.html"><small>다음 →</small>멀티클라우드와 리전 간 추론</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#what-a-multi-model-pipeline-looks-like">다중 모델 파이프라인의 구조</a><a href="#why-multi-model-pipelines-matter">여러 모델을 조합하는 이유</a><a href="#when-not-to-use-a-multi-model-pipeline">단일 모델이 더 적합한 경우</a><a href="#example-architectures">아키텍처 예시</a><a href="#single-model-vs-multi-model-pipeline">단일 모델과 다중 모델 파이프라인 비교</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

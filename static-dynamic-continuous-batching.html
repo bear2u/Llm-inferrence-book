@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정적·동적·연속 배칭 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 정적·동적·연속 배칭">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details open><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a aria-current="page" href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>05  /  추론 최적화</span><a href="https://handbook.modular.com/inference-optimization/static-dynamic-continuous-batching/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">정적·동적·연속 배칭</span><span class="book-en" lang="en">Static, dynamic and continuous batching</span></h1>
+<p><span class="book-ko">GPU는 초당 수조 또는 심지어 사백억의 부동 소수점 연산(FLOP)을 수행할 수 있는 고도로 병렬적인 계산 워크로드용으로 설계되었습니다. 그럼에도 불구하고 LLM은 칩의 메모리 대역폭의 많은 부분이 모델 파라미터를 로딩하는데 사용되기 때문에 이러한 GPU를 완전히 활용하지 못하는 경우가 많습니다.</span><span class="book-en" lang="en">GPUs are designed for highly parallel computation workloads, capable of
+performing trillions or even quadrillions of floating-point operations per
+second (FLOPs). Nevertheless, LLMs often fail to fully utilize these GPUs
+because much of the chip's memory bandwidth is spent loading model parameters.</span></p>
+<p><span class="book-ko">배칭은 이러한 병목 현상을 완화하는 데 도움이 됩니다. 운영 환경에서는 여러 요청이 동시에 도착하여 서비스가 범람할 수 있습니다. 각각의 요청을 개별적으로 처리하는 대신, 그것들을 함께 배칭하면 여러 요청에 걸쳐 동일한 로딩된 모델 파라미터를 사용할 수 있으므로 처리량을 획기적으로 향상시킵니다.</span><span class="book-en" lang="en">Batching helps mitigate this bottleneck. In production, your service might be
+flooded with multiple requests arriving at the same time. Instead of processing
+each request individually, batching them together allows you to use the same
+loaded model parameters across multiple requests, thus dramatically improving
+throughput.</span></p>
+<p><span class="book-ko">아래의 시뮬레이터를 이용하여 다양한 배칭 전략을 높은 수준으로 이해합니다.</span><span class="book-en" lang="en">Use the simulator below to understand different batching strategies at a high
+level.</span></p>
+<div data-widget="BatchingSimulator" id="tool-BatchingSimulator"></div>
+<h2 id="static-batching"><span class="book-ko">정적 배칭</span><span class="book-en" lang="en">Static batching</span><a aria-label="이 절 링크" class="anchor" href="#static-batching">#</a></h2>
+<p><span class="book-ko">배칭의 가장 단순한 형태는 <strong>정적 배칭</strong>입니다. 여기서 서버는 정해진 수의 요청이 도착할 때까지 기다린 후 이를 하나의 배치로 함께 처리합니다.</span><span class="book-en" lang="en">The simplest form of batching is <strong>static batching</strong>. Here, the server waits
+until a fixed number of requests arrive and then processes them together as a
+single batch.</span></p>
+<figure>
+<img alt="Figure 1. Static batching: fixed-size batches processed one after another." loading="lazy" src="images/static-batching.svg"/>
+<figcaption><span class="book-ko">그림 1. 정적 배칭 : 고정 크기의 배치 가공을 잇달아 진행합니다.</span><span class="book-en" lang="en"><b>Figure 1.</b> Static batching: fixed-size batches processed one
+  after another.</span></figcaption>
+</figure>
+<p><span class="book-ko">정적 배칭은 실행이 용이한 반면, 주목할 만한 단점이 있습니다.</span><span class="book-en" lang="en">While static batching is easy to implement, it has notable downsides.</span></p>
+<ul>
+<li><p><span class="book-ko">배치 내의 첫 번째 요청은 마지막 요청을 기다려야 하며, 불필요한 지연을 추가합니다. 마지막 문서가 도착하는 데 얼마나 걸리든 정해진 수의 문서를 대기열에 올릴 때까지 인쇄를 시작하지 않는 프린터를 상상해 보세요.</span><span class="book-en" lang="en">The first request in a batch is forced to wait for the last one, adding
+unnecessary delay. Picture a printer that won’t start printing until you’ve
+queued up a set number of documents, regardless of how long it takes for the
+last document to arrive.</span></p></li>
+<li><p><span class="book-ko">배치의 모든 요청이 동일하게 생성되는 것은 아닙니다. LLM 추론에서 일부 요청은 매우 짧은 응답을 생성할 수 있는 반면 다른 요청은 길고 단계별 추론을 포함할 수 있습니다. 배치 내의 모든 요청은 가장 느린 요청이 끝날 때까지 기다려야 하기 때문에, 이것은 낭비되는 컴퓨팅 자원 및 증가된 지연 시간으로 이어질 수 있습니다.</span><span class="book-en" lang="en">Not all requests in a batch are created equal. In LLM inference, some requests
+may generate very short responses, while others could involve lengthy,
+step-by-step reasoning. Since all requests in the batch must wait until the
+slowest one finishes, this can lead to wasted compute resources and increased
+latency.</span></p></li>
+</ul>
+<h2 id="dynamic-batching"><span class="book-ko">동적 배칭</span><span class="book-en" lang="en">Dynamic batching</span><a aria-label="이 절 링크" class="anchor" href="#dynamic-batching">#</a></h2>
+<p><span class="book-ko">정적 배칭의 문제점을 해결하기 위해 많은 제도들이 <strong>동적 배칭</strong>을 사용하고 있습니다. 이 접근법은 여전히 입국 요청을 배치로 수집하지만 고정 배치 크기를 고집하지 않는다. 대신 시간 창을 설정하고 해당 시간 프레임에 도착한 요청 사항을 처리합니다. 배치량이 크기 제한에 더 빨리 도달하면 즉시 발사됩니다. 이것은 엄격한 일정으로 출발하거나 꽉 차 있을 때마다, 어떤 일이 먼저 일어나든 버스와 같습니다.</span><span class="book-en" lang="en">To address the issues in static batching, many systems use <strong>dynamic batching</strong>.
+This approach still collects incoming requests into batches, but it doesn’t
+insist on a fixed batch size. Instead, it sets a time window and processes
+whatever requests have arrived in that time frame. If the batch reaches its size
+limit sooner, it launches immediately. This is like a bus that leaves on a
+strict schedule or whenever it’s full, whichever happens first.</span></p>
+<figure>
+<img alt="Figure 2. Dynamic batching: batch size varies with arrivals." loading="lazy" src="images/dynamic-batching.svg"/>
+<figcaption><span class="book-ko">그림 2. 동적 배칭: 배치 크기는 도착에 따라 다릅니다.</span><span class="book-en" lang="en"><b>Figure 2.</b> Dynamic batching: batch size varies with
+  arrivals.</span></figcaption>
+</figure>
+<p><span class="book-ko">동적 배칭은 처리량과 지연 시간의 균형을 유지하는 데 도움이 됩니다. 초기 요청이 나중에 요청되는 요청에 의해 무기한 지연되지 않도록 합니다. 그러나 일부 배치가 출시 시 완전히 채워지지 않을 수 있기 때문에 항상 최대 GPU 효율을 달성하지는 않습니다. 정적 배칭과 마찬가지로 배치에서 가장 긴 요청이 배치 종료 시기를 여전히 지시하며 짧은 요청은 불필요하게 기다려야 한다는 것도 단점입니다.</span><span class="book-en" lang="en">Dynamic batching helps balance throughput and latency. It ensures that early
+requests aren’t delayed indefinitely by later ones. However, because some
+batches might not be completely full when launched, it doesn’t always achieve
+maximum GPU efficiency. Another drawback is that, like static batching, the
+longest request in a batch still dictates when the batch finishes; short
+requests have to wait unnecessarily.</span></p>
+<h2 id="continuous-batching"><span class="book-ko">연속 배칭</span><span class="book-en" lang="en">Continuous batching</span><a aria-label="이 절 링크" class="anchor" href="#continuous-batching">#</a></h2>
+<p><span class="book-ko">LLM 추론의 경우 출력 시퀀스의 길이가 매우 다양하다. 어떤 사용자는 간단한 질문을 할 수 있고, 다른 사용자는 자세한 설명을 요청할 수 있습니다. 정적과 동적 배칭은 짧은 요청이 가장 긴 요청을 기다리게 합니다. GPU 자원을 불포화 상태로 남겨두는 것입니다.</span><span class="book-en" lang="en">For LLM inference, output sequences vary widely in length. Some users might ask
+simple questions, while others request detailed explanations. Static and dynamic
+batching force the short requests to wait for the longest one. This leaves GPU
+resources unsaturated.</span></p>
+<p><span class="book-ko">기내 배칭이라고도 불리는 연속 배칭은 이러한 비효율성을 해결합니다. 연속 배칭은 결과를 반환하기 전에 전체 배치를 완료하도록 강요하지 않는다. 대신 배치의 각 시퀀스을 독립적으로 마무리하고 즉시 새 것으로 교체합니다. 이는 하나의 아이템이 완성되는 즉시(얼마나 시간이 걸리더라도) 새로운 아이템을 추가하여 라인을 최대 용량으로 계속 작동시키는 조립 라인과 유사하다.</span><span class="book-en" lang="en">Continuous batching, also known as in-flight batching, addresses these
+inefficiencies. Continuous batching doesn’t force the entire batch to complete
+before returning results. Instead, it lets each sequence in a batch finish
+independently and immediately replaces it with a new one. This is like an
+assembly line where, as soon as one item is finished (no matter how long it
+takes), a new item is added to keep the line running at full capacity.</span></p>
+<figure>
+<img alt="Figure 3. Generating seven sequences with continuous batching. Source: Anyscale." loading="lazy" src="images/continuous-batching-diagram.png"/>
+<figcaption><span class="book-ko">그림 3. 연속 배칭으로 7개의 시퀀스를 생성합니다. 소스: <a href="https://www.anyscale.com/blog/continuous-batching-llm-inference" rel="noopener">Anyscale</a>.</span><span class="book-en" lang="en"><b>Figure 3.</b> Generating seven sequences with continuous
+  batching. Source: <cite><a href="https://www.anyscale.com/blog/continuous-batching-llm-inference" rel="noopener">Anyscale</a></cite>.</span></figcaption>
+</figure>
+<p><span class="book-ko">이 기술은 반복-레벨 스케줄링을 사용하며, 이는 배치 구성이 각각의 디코딩 반복에서 동적으로 변한다는 것을 의미합니다. 배치 내의 시퀀스가 토큰을 생성하는 것을 종료하자마자, 서버는 그 자리에 새로운 요청을 삽입합니다. 이것은 GPU 점유를 최대화하고 배치에서 가장 느린 시퀀스가 끝날 때까지 기다리는 데 소비될 유휴 시간을 피함으로써 컴퓨팅 리소스를 바쁜 상태로 유지합니다.</span><span class="book-en" lang="en">This technique uses iteration-level scheduling, meaning the batch composition
+changes dynamically at each decoding iteration. As soon as a sequence in the
+batch finishes generating tokens, the server inserts a new request in its place.
+This maximizes GPU occupancy and keeps compute resources busy by avoiding idle
+time that would otherwise be spent waiting for the slowest sequence in a batch
+to finish.</span></p>
+<p><span class="book-ko">vLLM, SGLang, MAX, TensorRT LLM(기내 배칭), LMDeploy(지속 배칭) 등 주요 추론 프레임워크는 모두 연속 배칭 또는 이와 유사한 메커니즘을 지원합니다. 장척 또는 혼합 길이 배치에서의 메모리 관리는 <a href="pagedattention.html">PagedAttention</a>을 참조합니다.<a aria-label="inference frameworks" class="ref" href="choosing-the-right-inference-framework.html" title="inference frameworks">[1]</a></span><span class="book-en" lang="en">Major
+<a href="choosing-the-right-inference-framework.html">inference frameworks</a>
+such as vLLM, SGLang, MAX, TensorRT LLM (in-flight batching) and LMDeploy
+(persistent batching) all support continuous batching or similar mechanisms. For
+memory management in long or mixed-length batches, see
+<a href="pagedattention.html">PagedAttention</a>.</span></p>
+<h2 id="chunked-prefill"><span class="book-ko">청크 단위 프리필</span><span class="book-en" lang="en">Chunked prefill</span><a aria-label="이 절 링크" class="anchor" href="#chunked-prefill">#</a></h2>
+<p><span class="book-ko">연속 배칭은 다른 요청이 디코딩 중인 상태에서 새로운 요청이 도착하면 스케줄링 충돌을 도입합니다. 새로운 요청의 프롬프트 전체를 하나의 프리필 반복으로 처리하면 Time to First Token(TTFT)이 최소화되지만, 긴 프리필은 모든 활성 디코딩 요청에 대해 다음 토큰을 지연시킬 수 있습니다. 스트리밍 애플리케이션에서, 사용자는 다른 사용자의 프롬프트가 처리되는 동안 출력 일시 정지를 볼 수 있습니다.</span><span class="book-en" lang="en">Continuous batching introduces a scheduling conflict when a new request arrives
+while other requests are decoding. Processing the entire prompt of a new request
+in one prefill iteration minimizes the Time to First Token (TTFT), but a long
+prefill can delay the next token for every active decode request. In a streaming
+application, users may see the output pause while another user's prompt is
+processed.</span></p>
+<p><span class="book-ko"><strong>청크 단위 프리필</strong>은 프롬프트를 더 작은 토큰 범위로 분할하고 여러 반복에 걸쳐 스케줄링합니다. 각각의 청크는 요청의 KV 캐시를 확장하고, 나중의 청크들은 이전에 처리된 프롬프트 토큰에 참석합니다. 어텐션 연산은 변하지 않기 때문에(모든 토큰은 여전히 KV 캐시를 통해 모든 이전 토큰에 참석함), 청크 단위 프리필은 수학적으로 프롬프트를 한 번의 패스로 처리하는 것과 동등하며, 첫 번째 토큰은 최종 청크 이후에만 발행됩니다.</span><span class="book-en" lang="en"><strong>Chunked prefill</strong> splits a prompt into smaller token ranges and schedules them
+across multiple iterations. Each chunk extends the KV cache of the request, and
+later chunks attend to the prompt tokens processed earlier. Because the
+attention computation is unchanged (every token still attends to all earlier
+tokens through the KV cache), the chunked prefill is mathematically equivalent
+to processing the prompt in one pass, and the first token is emitted only after
+the final chunk.</span></p>
+<div data-widget="ChunkedPrefillVisualizer" id="tool-ChunkedPrefillVisualizer"></div>
+<p><span class="book-ko">스케줄러는 하나의 프리필 청크를 동일한 배치의 활성 요청로부터 디코딩 토큰과 결합할 수 있습니다. <a href="https://arxiv.org/abs/2308.16369" rel="noopener">SARATHI</a>는 이 디코딩-최대 배칭이라고 하는데, 프리필 청크는 GPU의 계산 용량을 포화시키기에 충분한 병렬 작업을 공급하는 반면, 디코딩 토큰은 별도의 추가 비용 없이 동일한 모델 실행에서 피기백됩니다. 이는 긴 프롬프트가 하나의 반복을 독점하는 것을 방지하고 <a href="data-tensor-pipeline-expert-hybrid-parallelism.html#pipeline-parallelism">파이프라인 병렬화</a> 하에서 파이프라인 버블을 줄일 수도 있습니다.</span><span class="book-en" lang="en">The scheduler can combine one prefill chunk with decode tokens from active
+requests in the same batch. <a href="https://arxiv.org/abs/2308.16369" rel="noopener">SARATHI</a> calls
+this <strong>decode-maximal batching</strong>: the prefill chunk supplies enough parallel
+work to saturate the compute capacity of the GPU, while decode tokens piggyback
+on the same model execution at little extra cost. This prevents a long prompt
+from monopolizing one iteration and can also reduce pipeline bubbles under
+<a href="data-tensor-pipeline-expert-hybrid-parallelism.html#pipeline-parallelism">pipeline parallelism</a>.</span></p>
+<p><span class="book-ko">청크 단위 프리필은 긴 프롬프트의 연산을 작은 조각으로 나눕니다. 이미 디코딩 중인 요청은 긴 프리필이 전부 끝날 때까지 기다리지 않고 각 조각을 처리하는 사이에 토큰을 계속 만들 수 있습니다. 덕분에 토큰 간 지연 시간(ITL)이 줄고 스트리밍 응답이 더 매끄러워집니다.</span><span class="book-en" lang="en">The benefit of chunked prefill is that even when a request has a long prompt,
+the prefill computation is divided into smaller chunks. Instead of waiting for
+one long prefill iteration to finish, active decode requests can continue
+generating tokens between prefill chunks. This reduces Inter-Token Latency (ITL)
+and makes streamed responses smoother.</span></p>
+<p><span class="book-ko">트레이드 오프는 프롬프트가 하나의 큰 단계 대신 다수의 더 작은 프리필 단계를 통해 처리되기 때문에 청킹은 추가적인 스케줄링 및 어텐션 오버헤드를 도입합니다. 그 결과, 특히 더 작은 청크 크기를 사용하는 경우 TTFT가 증가할 수 있습니다.</span><span class="book-en" lang="en">The trade-off is that chunking introduces additional scheduling and attention
+overhead because the prompt is processed through multiple smaller prefill steps
+instead of one large step. As a result, TTFT may increase, especially when
+smaller chunk sizes are used.</span></p>
+<p><span class="book-ko">대부분의 추론 프레임워크는 청크 크기를 조정할 수 있도록 하지만, 청크 카운트가 아닌 배치당 토큰 예산으로 표현합니다.</span><span class="book-en" lang="en">Most inference frameworks let you tune the chunk size, though they express it as
+a token budget per batch rather than a chunk count:</span></p>
+<div class="tab">MAX</div>
+<div class="codewrap"><pre><code class="language-bash">max serve --model meta-llama/Llama-3.1-8B-Instruct \
+  --enable-chunked-prefill \
+  --max-batch-input-tokens 8192 \
+  --chunked-prefill-min-chunk-size 512
+</code></pre></div>
+<p><span class="book-ko"><code>--max-batch-input-tokens</code>는 배치당 아직 인코딩하지 않은 토큰 수의 목표치를 정합니다. <code>--chunked-prefill-min-chunk-size</code>는 스케줄러가 만들 수 있는 청크의 최소 크기입니다.</span><span class="book-en" lang="en"><code>--max-batch-input-tokens</code> sets the target number of un-encoded tokens per
+batch, and <code>--chunked-prefill-min-chunk-size</code> puts a floor on how small a chunk
+the scheduler may create.</span></p>
+<div class="tab">vLLM</div>
+<div class="codewrap"><pre><code class="language-bash">vllm serve --model meta-llama/Llama-3.1-8B-Instruct \
+  --enable-chunked-prefill \
+  --max-num-batched-tokens 8192
+</code></pre></div>
+<p><span class="book-ko"><code>--max-num-batched-tokens</code>는 스케줄러가 단일 반복에서 발행할 수 있는 토큰의 수를 캡핑하므로, 더 긴 프롬프트는 반복에 걸쳐 분할됩니다.</span><span class="book-en" lang="en"><code>--max-num-batched-tokens</code> caps how many tokens the scheduler may issue in a
+single iteration, so a longer prompt is split across iterations.</span></p>
+<div class="tab">SGLang</div>
+<div class="codewrap"><pre><code class="language-bash">sglang serve --model-path meta-llama/Llama-3.1-8B-Instruct \
+  --chunked-prefill-size 8192
+</code></pre></div>
+<p><span class="book-ko"><code>--chunked-prefill-size</code>는 프리필 청크 하나의 최대 토큰 수입니다. SGLang에서는 이 값을 <code>-1</code>로 설정해 청크 단위 프리필을 끌 수 있습니다.</span><span class="book-en" lang="en"><code>--chunked-prefill-size</code> is the maximum number of tokens in one prefill chunk.
+Set it to <code>-1</code> to disable chunked prefill in SGLang.</span></p>
+<p><span class="book-ko">값을 선택할 때 다음 사항에 유의하십시오.</span><span class="book-en" lang="en">When choosing values, note that:</span></p>
+<ul>
+<li><p><span class="book-ko">더 작은 청크는 스케줄러로 하여금 디코드를 실행할 수 있는 더 많은 기회를 제공하여, 능동 요청에 대한 ITL 스파이크를 감소시킵니다.</span><span class="book-en" lang="en"><strong>Smaller chunks</strong> give the scheduler more opportunities to run decodes,
+reducing ITL spikes for active requests.</span></p></li>
+<li><p><span class="book-ko">더 큰 청크는 새로운 프롬프트를 보다 효율적으로 처리하고 일반적으로 TTFT를 개선하지만, 활성 디코드는 토큰 간에 더 오래 대기할 수 있습니다.</span><span class="book-en" lang="en"><strong>Larger chunks</strong> process the new prompt more efficiently and usually improve
+the TTFT, but active decodes may wait longer between tokens.</span></p></li>
+<li><p><span class="book-ko">너무 작은 춘크는 GPU 활용도를 낮추고 어텐션 오버헤드를 추가할 수 있는데, 이는 이후의 춘크가 이전 춘크에 의해 생성된 KV 캐시 엔트리를 다시 읽어야 하기 때문입니다.</span><span class="book-en" lang="en"><strong>Chunks that are too small</strong> can lower GPU utilization and add attention
+overhead because later chunks must reread KV cache entries created by earlier
+chunks.</span></p></li>
+</ul>
+<p><span class="book-ko">보편적인 최고의 가치는 존재하지 않는다. 적절한 크기는 모델, GPU, 프롬프트 길이 분포, 동시성 및 지연 시간 목표에 따라 달라진다. 보편적인 상수가 아닌 워크로드별 스케줄링 파라미터로 취급되어야 합니다.</span><span class="book-en" lang="en">There is no universal best value. The right size depends on the model, GPU,
+prompt-length distribution, concurrency, and latency targets. It should be
+treated as a workload-specific scheduling parameter rather than a universal
+constant.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="what-are-padding-tokens-in-llm-batching"><span class="book-ko">배칭에서 패딩 토큰이란?</span><span class="book-en" lang="en">What are padding tokens in LLM batching?</span><a aria-label="이 절 링크" class="anchor" href="#what-are-padding-tokens-in-llm-batching">#</a></h3>
+<p><span class="book-ko">텍스트 시퀀스는 토큰화 이후의 길이가 자연스럽게 다릅니다. 예를 들어서.</span><span class="book-en" lang="en">Text sequences naturally have different lengths after tokenization. For example:</span></p>
+<div class="codewrap"><pre><code class="language-bash">Sentence A: "Hello world"        # [15496, 995] - length 2
+Sentence B: "How are you today?" # [2437, 389, 345, 1909] - length 4
+</code></pre></div>
+<p><span class="book-ko">이 수열들을 하나의 조밀한 직사각형 텐서로 직접 쌓을 수 없는데, 그 이유는 그들의 길이가 다르기 때문입니다. 패딩은 배치의 모든 요청이 동일한 텐서 길이를 갖도록 더 짧은 시퀀스에 플레이스홀더 토큰을 추가하여 이를 해결합니다. 일반적인 패딩 토큰 형태에는 <code>PAD</code>, <code>&lt;pad&gt;</code> 또는 토큰 ID <code>0</code>이 포함되지만 정확한 ID는 토크나이저에 따라 다릅니다.</span><span class="book-en" lang="en">You cannot directly stack these sequences into one dense rectangular tensor
+because their lengths differ. Padding solves this by adding placeholder tokens
+to shorter sequences so every request in the batch has the same tensor length.
+Common padding token forms include <code>PAD</code>, <code>&lt;pad&gt;</code>, or token ID <code>0</code>, though the
+exact ID depends on the tokenizer.</span></p>
+<p><span class="book-ko">어텐션 마스크는 어떤 위치가 패딩인지 모델에 알려 주지만 패딩은 여전히 계산과 메모리를 낭비할 수 있습니다. 배치가 이렇게 길이를 갖는 시퀀스를 포함한다면:</span><span class="book-en" lang="en">An attention mask tells the model which positions are padding, but padding can
+still waste compute and memory. If a batch contains sequences with lengths like
+this:</span></p>
+<div class="codewrap"><pre><code class="language-bash">[1024, 1000, 50, 20]
+</code></pre></div>
+<p><span class="book-ko">더 짧은 시퀀스들은 길이(<code>1024</code>)에 대해 패딩될 수 있습니다. GPU 커널에 대한 텐서 모양을 규칙적으로 유지하지만 <code>50</code> 토큰 및 <code>20</code> 토큰 요청은 이제 사용되지 않은 위치가 많이 있습니다.</span><span class="book-en" lang="en">The shorter sequences may be padded to length <code>1024</code>. That keeps the tensor
+shape regular for GPU kernels, but the <code>50</code>-token and <code>20</code>-token requests now
+carry a lot of unused positions.</span></p>
+<h3 id="what-are-ragged-tensors-in-llm-inference"><span class="book-ko">추론에서 가변 길이 텐서란?</span><span class="book-en" lang="en">What are ragged tensors in LLM inference?</span><a aria-label="이 절 링크" class="anchor" href="#what-are-ragged-tensors-in-llm-inference">#</a></h3>
+<p><span class="book-ko">가변 길이 텐서는 서로 다른 길이의 시퀀스를 패딩으로 같은 길이에 맞추지 않고 표현합니다. 런타임은 실제 토큰과 시퀀스 길이, 오프셋, KV 캐시 블록 위치 같은 메타데이터를 저장합니다. <a href="pagedattention.html">PagedAttention</a>처럼 페이지 단위로 KV 캐시를 관리하는 방식과 결합하면 길이가 다른 프롬프트와 연속 배칭을 더 효율적으로 처리할 수 있습니다.</span><span class="book-en" lang="en">Ragged tensors represent variable-length sequences without padding them all to
+one fixed length. Instead, the runtime stores the real tokens plus metadata such
+as sequence lengths, offsets, or KV cache block locations. This helps inference
+engines handle mixed-length prompts and continuous batching more efficiently,
+especially when paired with paged KV cache layouts such as
+<a href="pagedattention.html">PagedAttention</a>.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://www.anyscale.com/blog/continuous-batching-llm-inference" rel="noopener">연속 배칭이 p50 지연 시간을 줄이면서 LLM 추론에서 23x 처리량을 가능하게 하는 방법</a></span><span class="book-en" lang="en"><a href="https://www.anyscale.com/blog/continuous-batching-llm-inference" rel="noopener">How continuous batching enables 23x throughput in LLM inference while reducing p50 latency</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2308.16369" rel="noopener">SARATHI: 청크된 프리필을 사용한 피기백 디코드에 의한 효율적인 LLM 추론</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2308.16369" rel="noopener">SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">LLM 기법 마스터링: 추론 최적화</a></span><span class="book-en" lang="en"><a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">Mastering LLM Techniques: Inference Optimization</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="llm-performance-benchmarks.html"><small>← 이전</small>LLM 성능 벤치마크</a><a href="pagedattention.html"><small>다음 →</small>PagedAttention의 작동 원리</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#static-batching">정적 배칭</a><a href="#dynamic-batching">동적 배칭</a><a href="#continuous-batching">연속 배칭</a><a href="#chunked-prefill">청크 단위 프리필</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

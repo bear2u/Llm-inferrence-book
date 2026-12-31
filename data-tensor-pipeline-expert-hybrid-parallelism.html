@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details open><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a aria-current="page" href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>05  /  추론 최적화</span><a href="https://handbook.modular.com/inference-optimization/data-tensor-pipeline-expert-hybrid-parallelism/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</span><span class="book-en" lang="en">Data, tensor, pipeline, expert and hybrid parallelisms</span></h1>
+<p><span class="book-ko">병렬화 전략은 추론 작업을 여러 장치에 분산하여 처리량 개선, 더 큰 모델 적합 및 하드웨어를 보다 효율적으로 사용합니다. 모형이 커지고 복잡해짐에 따라 새로운 병렬화 전략들이 계속 등장하고 있습니다.</span><span class="book-en" lang="en">Parallelism strategies distribute inference work across multiple devices to
+improve throughput, fit larger models, and use hardware more efficiently. New
+parallelization strategies continue to emerge as models grow larger and more
+complex.</span></p>
+<h2 id="data-parallelism"><span class="book-ko">데이터 병렬화</span><span class="book-en" lang="en">Data parallelism</span><a aria-label="이 절 링크" class="anchor" href="#data-parallelism">#</a></h2>
+<p><span class="book-ko">데이터 병렬화(DP)는 동일한 모델의 복수의 복제본에 걸쳐 개별 요청 또는 마이크로배치를 분산하여 총 처리량을 증가시킵니다. 각 복제본은 모형 가중치의 독자적인 사본을 가지고 있으며, 서로 다른 의뢰를 독립적으로 처리합니다. 복제본은 단일 GPU에서 실행될 수 있거나, 내부적으로 <a href="#tensor-parallelism">텐서 병렬화</a> 또는 <a href="#pipeline-parallelism">파이프라인 병렬화</a>를 사용하여 여러 GPU에 걸쳐 있을 수 있습니다.</span><span class="book-en" lang="en">Data parallelism (DP) increases total throughput by distributing individual
+requests or microbatches across multiple replicas of the same model. Each
+replica has its own copy of the model weights and handles different requests
+independently. A replica can run on a single GPU, or it can span multiple GPUs
+using <a href="#tensor-parallelism">tensor parallelism</a> or
+<a href="#pipeline-parallelism">pipeline parallelism</a> internally.</span></p>
+<p><span class="book-ko">AI팀은 라우터를 활용해 복제본에 걸친 독립적인 요청을 분산하는 경우가 많습니다. 배치 워크로드의 경우, 더 큰 배치는 또한 더 작은 마이크로배치로 분할될 수 있으며, 각각의 복제본은 동시에 다른 마이크로배치를 처리합니다. 이러한 접근법은 더 많은 요청이 동시에 처리될 수 있게 합니다.</span><span class="book-en" lang="en">AI teams often use a router to distribute independent requests across replicas.
+For batch workloads, a larger batch can also be split into smaller microbatches,
+with each replica processing a different microbatch at the same time. This
+approach allows more requests to be processed concurrently.</span></p>
+<figure>
+<img alt="Figure 1. Data parallelism: a full model replica on each GPU." loading="lazy" src="images/dp.svg"/>
+<figcaption><span class="book-ko">그림 1. 데이터 병렬화: 각 GPU에 대한 전체 모델 복제본.</span><span class="book-en" lang="en"><b>Figure 1.</b> Data parallelism: a full model replica on each
+  GPU.</span></figcaption>
+</figure>
+<p><span class="book-ko">결과적으로 복제본을 더 많이 추가하면 총 처리량과 동시성이 증가합니다. 개별 요청의 계산 지연 시간을 직접적으로 줄이는 것은 아니는데, 그 요청은 여전히 하나의 복제본에 의해 처리되기 때문입니다.</span><span class="book-en" lang="en">As a result, adding more replicas increases aggregate throughput and
+concurrency. It doesn't directly reduce the compute latency of an individual
+request, because that request is still processed by a single replica.</span></p>
+<p><span class="book-ko">데이터 병렬화도 고장 경계를 제공합니다. 건강 체크에 하나의 복제본이 사용 불가능한 것으로 표시되면, 라우터는 그것에 대한 새로운 요청의 송신을 중단하고 나머지 복제본을 사용할 수 있습니다. 이것은 가용성을 향상시키지만 건강한 복제본은 트래픽을 흡수하기 위해 여분의 용량이 필요합니다. 실패한 복제본 상의 임의의 기내 요청 및 로컬 KV 캐시도 손실될 수 있습니다.</span><span class="book-en" lang="en">Data parallelism also provides a failure boundary. When a health check marks one
+replica unavailable, the router can stop sending new requests to it and use the
+remaining replicas. This improves availability, though the healthy replicas need
+spare capacity to absorb the traffic. Any in-flight request and local KV cache
+on the failed replica may also be lost.</span></p>
+<p><span class="book-ko">여기서 중요한 고려 사항은 요청의 경로 지정 방법입니다. LLM 추론의 경우, 요청은 프롬프트 길이, 출력 길이 및 KV 캐시 사용량에서 크게 다를 수 있습니다. GPU 용량도 비싸서 부하 분포가 좋지 않으면 일부 복제본은 과부하되고 다른 복제본은 활용도가 떨어질 수 있습니다. 따라서 운영 환경 라우터는 복제본을 선택할 때 여러 신호를 고려하는 경우가 많습니다. 자세한 내용은 추론 라우팅을 참조합니다.<a aria-label="inference routing" class="ref" href="inference-routing.html" title="inference routing">[1]</a></span><span class="book-en" lang="en">A key consideration here is how to route requests. For LLM inference, requests
+can vary widely in prompt length, output length, and KV cache usage. GPU
+capacity is also expensive, so poor load distribution can leave some replicas
+overloaded while others sit underused. Production routers therefore often
+consider multiple signals when choosing a replica. For more information, see
+<a href="inference-routing.html">inference routing</a>.</span></p>
+<p><span class="book-ko">데이터 병렬화의 주요 비용은 메모리 중복입니다. 모든 복제본은 모형 가중치 사본이 필요하며 별도의 KV 캐시를 유지합니다. 모델의 한 부가 작업자에게 맞지 못하면 데이터 병렬화만으로는 문제를 해결하지 못합니다. 텐서나 파이프라인 병렬화와 결합해 보세요.</span><span class="book-en" lang="en">The main cost of data parallelism is memory duplication. Every replica needs a
+copy of the model weights and maintains a separate KV cache. If one copy of the
+model can't fit on a worker, data parallelism alone doesn't solve the problem.
+Combine it with tensor or pipeline parallelism.</span></p>
+<h2 id="tensor-parallelism"><span class="book-ko">텐서 병렬화</span><span class="book-en" lang="en">Tensor parallelism</span><a aria-label="이 절 링크" class="anchor" href="#tensor-parallelism">#</a></h2>
+<p><span class="book-ko">텐서 병렬화(TP)는 하나의 GPU의 메모리에 들어갈 수 없는 대형 모델을 배치하기 위해 여러 GPU에 모델의 가중치를 분산합니다. 각 모델 레이어 내의 텐서를 분할하므로 모든 장치는 레이어의 사드가 아닌 샤드를 보유합니다.</span><span class="book-en" lang="en">Tensor parallelism (TP) distributes the weights of a model across multiple GPUs
+to deploy large models that can't fit into the memory of a single GPU. It
+divides the tensors within each model layer, so every device holds a shard of a
+layer rather than a copy of it.</span></p>
+<p><span class="book-ko">이는 양자화 이후에도 특히 KV 캐시와 런타임 오버헤드를 고려할 때 많은 현대 LLM이 단일 GPU에 맞지 않기 때문에 필요합니다. 예를 들어 FP8 가중치는 매개변수 10억 개당 대략 1GB가 필요하므로 Llama 3.1 405B와 같은 모델은 가중치만 약 405GB가 필요합니다. 그것만으로도 현재 GPU의 메모리를 초과하므로 한 장치가 모델을 효율적으로 로드하거나 서빙할 수 없는 경우가 많습니다.</span><span class="book-en" lang="en">This is necessary because many modern LLMs can't fit on a single GPU, even after
+quantization, especially once you account for the KV cache and runtime overhead.
+For example, FP8 weights require roughly 1 GB per billion parameters, so a model
+like Llama 3.1 405B needs about 405 GB just for weights. That alone exceeds the
+memory of any single current GPU, so one device often can't load the model or
+serve it efficiently.</span></p>
+<p><span class="book-ko">행렬 곱셈과 같은 연산 동안, 각각의 GPU는 가중치 텐서의 샤드를 유지하고 결과의 일부를 계산합니다. GPU는 그런 다음 텐서를 어떻게 분할하느냐에 따라 올-리듀스 또는 올-게더와 같은 집단 통신 연산을 사용하여 중간 결과를 교환하거나 결합합니다.</span><span class="book-en" lang="en">During operations such as matrix multiplication, each GPU holds a shard of the
+weight tensor and computes part of the result. The GPUs then exchange or combine
+intermediate results using collective communication operations such as
+all-reduce or all-gather, depending on how the tensors are partitioned.</span></p>
+<figure>
+<img alt="Figure 2. Tensor parallelism: every layer sharded across GPUs." loading="lazy" src="images/tp-inference.svg"/>
+<figcaption><span class="book-ko">그림 2. 텐서 병렬화: GPU에 걸쳐 모든 레이어가 쪼개진다.</span><span class="book-en" lang="en"><b>Figure 2.</b> Tensor parallelism: every layer sharded across GPUs.</span></figcaption>
+</figure>
+<p><span class="book-ko">텐서 병렬화에서는 가중치, 캐시, 연산을 분산하여 단일 GPU의 용량을 초과하는 모델을 서빙에 실용화합니다. 병렬 계산으로 인한 이득이 추가된 통신 비용보다 클 때 개별 요청의 지연 시간을 낮출 수도 있습니다.</span><span class="book-en" lang="en">By distributing weights, cache, and computation, tensor parallelism makes models
+that exceed the capacity of a single GPU practical to serve. It can also lower
+the latency of an individual request when the gains from parallel computation
+outweigh the added communication cost.</span></p>
+<p><span class="book-ko">그 커뮤니케이션이 핵심적인 절충안입니다. 텐서 병렬화에서의 GPU는 트랜스포머 계층을 통해 요청이 흐르면서 중간 결과를 반복적으로 교환해야 합니다. 따라서 상호 연결 대역폭과 지연 시간은 성능에 큰 영향을 미친다.</span><span class="book-en" lang="en">That communication is the central tradeoff. GPUs in tensor parallelism must
+exchange intermediate results repeatedly as a request flows through the
+transformer layers. Interconnect bandwidth and latency therefore weigh heavily
+on performance.</span></p>
+<p><span class="book-ko">텐서 병렬화 는 NVLink과 같은 단일 노드 내의 고대역폭 상호 연결로 연결된 GPU 중에서 가장 잘 작동합니다. 별도의 노드에 위치한 GPU에 걸쳐 텐서를 분할하면 네트워크 통신이 지배적인 병목 현상으로 전환될 수 있습니다. 가로지르는 GPU의 개수도 제한되는데, 일반적으로 어텐션 헤드의 개수를 균등하게 분할해야 하므로 임의의 GPU 개수로 확장할 수 없습니다.</span><span class="book-en" lang="en">Tensor parallelism works best among GPUs linked by high-bandwidth
+interconnects within a single node, such as NVLink. Splitting tensors across
+GPUs that sit in separate nodes can turn network communication into the dominant
+bottleneck. The number of GPUs you shard across is also constrained; it
+generally has to divide the number of attention heads evenly, so you can't scale
+to arbitrary GPU counts.</span></p>
+<p><span class="book-ko">텐서 병렬화 수행을 위한 모델을 샤딩하기 전에, 특히 <a href="llm-quantization.html">양자화</a> 후에 가중치, KV 캐시 및 기타 추론 메모리 요구 사항이 단일 GPU에 편안하게 맞는지 확인합니다. 단일 GPU 서빙은 장치 간 동기화를 완전히 회피하고 텐서 병렬화로 GPU를 추가하면 선형 속도 상승이 거의 발생하지 않는다. 텐서 병렬화(텐서 병렬화)는 메모리 풋프린트 또는 지연 시간 목표가 통신 오버헤드를 정당화할 때 사용합니다.</span><span class="book-en" lang="en">Before sharding a model to perform tensor parallelism, check whether the
+weights, KV cache, and other inference memory requirements fit comfortably on a
+single GPU, especially after
+<a href="llm-quantization.html">quantization</a>. Single-GPU serving avoids
+cross-device synchronization entirely, and adding GPUs through tensor
+parallelism rarely yields a linear speedup. Use tensor parallelism when the
+memory footprint or latency targets justify the communication overhead.</span></p>
+<h2 id="pipeline-parallelism"><span class="book-ko">파이프라인 병렬화</span><span class="book-en" lang="en">Pipeline parallelism</span><a aria-label="이 절 링크" class="anchor" href="#pipeline-parallelism">#</a></h2>
+<p><span class="book-ko">파이프라인 병렬화(PP)는 모델의 계층을 단계라고 불리는 순차적인 청크로 나누며, 각각은 별도의 장치에 할당됩니다. 데이터는 조립 라인처럼 이러한 단계를 통해 흐르며, 한 장치의 출력은 다음 장치의 입력이 됩니다. 예를 들어, 4방향 파이프라인에서 각 장치는 모델의 레이어의 4분의 1을 처리합니다.</span><span class="book-en" lang="en">Pipeline parallelism (PP) divides the model’s layers into sequential chunks
+called stages, each assigned to a separate device. Data flows through these
+stages like an assembly line, with the output of one device becoming the input
+for the next. For instance, in a four-way pipeline, each device processes a
+quarter of the model’s layers.</span></p>
+<figure>
+<img alt="Figure 3. Pipeline parallelism: consecutive layers assigned to each GPU." loading="lazy" src="images/pp-diagram.svg"/>
+<figcaption><span class="book-ko">그림 3. 파이프라인 병렬화: 각 GPU에 연속적인 레이어가 할당됩니다.</span><span class="book-en" lang="en"><b>Figure 3.</b> Pipeline parallelism: consecutive layers assigned
+  to each GPU.</span></figcaption>
+</figure>
+<p><span class="book-ko">파이프라인 병렬화에는 텐서 병렬화와 달리 모든 계층 내에서 부분적인 결과를 결합하는 장치가 필요하지 않다. 한 단계는 자신의 모든 층을 마친 후에야 활성값을 다음 단계로 보낸다. 이러한 낮은 통신 주파수는 노드들 사이의 상호연결을 포함하여, 파이프라인 병렬화(파이프라인 병렬화)를 낮은 대역폭의 연결에 더 잘 맞게 할 수 있습니다.</span><span class="book-en" lang="en">Unlike tensor parallelism, pipeline parallelism doesn't require devices to
+combine partial results within every layer. A stage sends activations to the
+next stage only after finishing all of its own layers. This lower
+communication frequency can make pipeline parallelism a better fit for
+low-bandwidth connections, including the interconnects between nodes.</span></p>
+<p><span class="book-ko">트레이드오프는 파이프라인 버블입니다. 무대는 이전 단계의 작업을 기다리는 동안 공회전으로 앉아 있을 수 있습니다. 느리거나 기억이 많은 무대도 다음의 모든 단계를 견딜 수 있습니다. 따라서 스테이지 경계는 레이어의 수만이 아니라 실행 시간과 메모리 요구량의 균형을 유지해야 합니다.</span><span class="book-en" lang="en">The trade-off is a pipeline bubble. A stage can sit idle while waiting for work
+from the previous stage. A slow or memory-heavy stage can also hold up every
+stage that follows. Stage boundaries should therefore balance execution time and
+memory demand, not only the number of layers.</span></p>
+<figure>
+<img alt="Figure 4. Microbatches filling a four-stage pipeline over iterations." loading="lazy" src="images/pp-batching.svg"/>
+<figcaption><span class="book-ko">그림 4. 반복에 걸쳐 4단계 파이프라인을 채우는 마이크로배치입니다.</span><span class="book-en" lang="en"><b>Figure 4.</b> Microbatches filling a four-stage pipeline over
+  iterations.</span></figcaption>
+</figure>
+<p><span class="book-ko">유휴 기간을 줄이기 위해 서버는 비행 중에 여러 요청이나 마이크로배치를 유지할 수 있습니다. 후기 스테이지가 하나의 마이크로배치를 처리하는 동안, 초기 스테이지는 다음 마이크로배치에 대한 작업을 시작할 수 있습니다. 이 스케줄링 메커니즘은 처리량 향상을 가져오지만, 파이프라인의 시작과 종료 시 유휴 시간을 완전히 제거하지는 못합니다. 자세한 내용은 GPipe 용지를 참조하세요.<a aria-label="GPipe paper" class="ref" href="https://arxiv.org/pdf/1811.06965" rel="noopener" title="GPipe paper">[1]</a></span><span class="book-en" lang="en">To shrink idle periods, the server can keep multiple requests or microbatches in
+flight. While a later stage handles one microbatch, an earlier stage can begin
+work on the next microbatch. This scheduling mechanism improves throughput,
+though it doesn't completely eliminate idle time at the start and end of the
+pipeline. For more information, see the
+<a href="https://arxiv.org/pdf/1811.06965" rel="noopener">GPipe paper</a>.</span></p>
+<p><span class="book-ko">파이프라인 병렬화로 인해 개별 요청에 대한 지연 시간이 반드시 단축되는 것은 아니라는 점에 유의합니다. 모든 요청은 여전히 모든 단계를 순서대로 통과하고 활성화 전송 비용을 지불합니다. 파이프라인 병렬화(파이프라인 병렬화)는 파이프라인을 가득 채울 수 있는 충분한 동시 작업이 가능하거나 파이프라인 버블보다 낮은 통신 주파수가 더 중요할 때 가장 잘 작동합니다.</span><span class="book-en" lang="en">Note that pipeline parallelism doesn't necessarily reduce latency for an
+individual request. Every request still passes through all stages in order and
+pays the cost of activation transfers. Pipeline parallelism works best when
+enough concurrent work is available to keep the pipeline full or when lower
+communication frequency matters more than the pipeline bubble.</span></p>
+<h2 id="expert-parallelism"><span class="book-ko">전문가 병렬화</span><span class="book-en" lang="en">Expert parallelism</span><a aria-label="이 절 링크" class="anchor" href="#expert-parallelism">#</a></h2>
+<p><span class="book-ko">전문가 병렬화(Expert 병렬화)는 전문가 혼합(MoE) 모형에서 사용되는 전문화된 병렬화 전략입니다. 이 모델에서는 각 토큰에 대해 전문가들의 부분집합만이 활성화됩니다. 전문가 병렬화(GP)는 모든 장치(예를 들어, GPU)에 걸쳐 모든 전문가를 복제하는 대신, 전문가 스스로가 다른 장치에 걸쳐 전문가를 분할합니다.</span><span class="book-en" lang="en">Expert parallelism is a specialized parallelism strategy used in Mixture of
+Experts (MoE) models. In these models, only a subset of the experts is
+activated for each token. Instead of duplicating all experts across every device
+(e.g., GPU), expert parallelism splits the experts themselves across different
+devices.</span></p>
+<figure>
+<img alt="Figure 5. Expert parallelism: experts distributed across GPUs." loading="lazy" src="images/ep-inference.svg"/>
+<figcaption><span class="book-ko">그림 5. 전문가 병렬화: GPU에 걸쳐 분산된 전문가.</span><span class="book-en" lang="en"><b>Figure 5.</b> Expert parallelism: experts distributed across
+  GPUs.</span></figcaption>
+</figure>
+<p><span class="book-ko">각 GPU는 전부가 아닌 일부 전문가만의 전체 가중치를 보유하고 있습니다. 이는 각 GPU가 해당 GPU에 저장된 전문가에게 할당된 토큰만을 처리한다는 것을 의미합니다. 이와 달리 MoE 모델에 텐서 병렬화 적용하면 모든 전문가의 가중치 행렬을 슬라이스하여 모든 장치에 분산합니다.</span><span class="book-en" lang="en">Each GPU holds the full weights of only some experts, not all. This means that
+each GPU processes only the tokens assigned to the experts stored on that GPU.
+In contrast, if you apply tensor parallelism for MoE models, it simply slices
+the weight matrices of all experts and distributes these slices across all
+devices.</span></p>
+<p><span class="book-ko">전문가 병렬화 사용으로 GPU를 보다 효율적으로 활용할 수 있습니다. 모든 장치에서 전체 모델을 복제하는 것과 비교하여 메모리와 계산 오버헤드를 줄입니다.</span><span class="book-en" lang="en">By using expert parallelism, GPUs can be utilized more efficiently. This reduces
+memory and compute overhead compared to replicating the entire model on every
+device.</span></p>
+<h2 id="hybrid-parallelism"><span class="book-ko">혼합 병렬화</span><span class="book-en" lang="en">Hybrid parallelism</span><a aria-label="이 절 링크" class="anchor" href="#hybrid-parallelism">#</a></h2>
+<p><span class="book-ko">특정 모형의 경우 단일 병렬화 전략에 의존하는 것만으로는 충분하지 않은 경우가 많습니다. 하이브리드 병렬화는 두 개 이상의 병렬화 기법을 결합하여 더 나은 확장성, 효율성 및 하드웨어 활용을 달성합니다.</span><span class="book-en" lang="en">For certain models, relying on a single parallelism strategy is often not
+enough. Hybrid parallelism combines two or more parallelism techniques to
+achieve better scalability, efficiency, and hardware utilization.</span></p>
+<p><span class="book-ko">그림 6은 일반적인 하이브리드 설정이 어떻게 보일 수 있는지(데이터 병렬화와 텐서 병렬화 결합 시)를 보여줍니다.</span><span class="book-en" lang="en">Figure 6 illustrates what a typical hybrid setup might look like (when
+combining data parallelism and tensor parallelism).</span></p>
+<figure>
+<img alt="Figure 6. Hybrid parallelism with TP=4 and DP=2." loading="lazy" src="images/dptp.svg"/>
+<figcaption><span class="book-ko">그림 6. TP=4 및 DP=2를 갖는 하이브리드 병렬.</span><span class="book-en" lang="en"><b>Figure 6.</b> Hybrid parallelism with TP=4 and DP=2.</span></figcaption>
+</figure>
+<p><span class="book-ko">GPU가 8개인 경우 처음 4개의 GPU(TP=4)에 텐서 병렬화(ten서 병렬화)를 적용한 후 데이터 병렬화(DP=2)를 사용하여 나머지 GPU에 해당 설정을 복제할 수 있습니다.</span><span class="book-en" lang="en">If you have 8 GPUs, you could apply tensor parallelism across the first four
+GPUs (TP=4), then replicate that setup to the remaining ones using data
+parallelism (DP=2).</span></p>
+<p><span class="book-ko">이것은 가능한 조합 중 하나일 뿐이며, 각각 장단점이 있습니다. 그림 6에서 텐서 병렬화에서는 특히 추론 시 GPU 간 통신 오버헤드를 소개합니다. 따라서 높은 TP 수준을 사용하는 것이 항상 더 나은 성능으로 이어지는 것은 아닙니다.</span><span class="book-en" lang="en">Note that this is only one of the possible combinations, each with advantages
+and disadvantages. In figure 6, tensor parallelism introduces
+communication overhead between GPUs, especially during inference. Therefore,
+using a high TP degree doesn't always translate to better performance.</span></p>
+<p><span class="book-ko">대안적인 구성은 텐서 병렬화 감소 및 데이터 병렬화 증가를 의미합니다. 예를 들어, 그림 7과 같이 TP=2, DP=4를 설정할 수 있습니다.</span><span class="book-en" lang="en">An alternative configuration is to reduce tensor parallelism and increase data
+parallelism. For example, you can set TP=2 and DP=4, as shown in figure 7.</span></p>
+<figure>
+<img alt="Figure 7. Hybrid parallelism with TP=2 and DP=4." loading="lazy" src="images/dp4tp2.svg"/>
+<figcaption><span class="book-ko">그림 7. TP=2 및 DP=4를 갖는 하이브리드 병렬.</span><span class="book-en" lang="en"><b>Figure 7.</b> Hybrid parallelism with TP=2 and DP=4.</span></figcaption>
+</figure>
+<p><span class="book-ko">이는 교차 GPU 통신을 감소시켜 추론 시 지연 시간을 낮추는 데 도움이 될 수 있습니다. 하지만 모델 가중치(가중치)는 GPU 메모리의 많은 부분을 소비하는데, 특히 대형 모델의 경우 그러하다. 텐서 병렬화 하향조정이란 GPU가 모델을 더 적게 공유하여 KV 캐시에 대한 여유를 덜 남기는 것을 의미합니다. 이것은 프리픽스 캐싱과 같은 추론 최적화를 저하시킬 수 있습니다.</span><span class="book-en" lang="en">This reduces cross-GPU communication, which may help lower latency during
+inference. However, there’s a catch: model weights consume a large portion of
+GPU memory, especially for large models. Lowering tensor parallelism means fewer
+GPUs share the model, leaving less room for KV cache. This can degrade inference
+optimizations like prefix caching.</span></p>
+<p><span class="book-ko">이러한 절충관계는 텐서와 데이터 병렬화에만 있는 것은 아닙니다. 하이브리드 병렬화 계획을 설계할 때, 특정 모델 크기, 하드웨어 설정 및 추론 요구 사항에 따라 다양한 구성을 벤치마킹하는 것이 필수적입니다. 일체형 설정이 없습니다. 최적의 전략은 종종 튜닝과 실험을 통해 발견됩니다.</span><span class="book-en" lang="en">These trade-offs aren’t unique to tensor and data parallelism. When designing a
+hybrid parallelism plan, it’s essential to benchmark different configurations
+based on your specific model size, hardware setup, and inference requirements.
+There’s no one-size-fits-all setup. The optimal strategy is often found through
+tuning and experimentation.</span></p>
+<h2 id="how-to-configure-parallelism"><span class="book-ko">병렬화 설정 방법</span><span class="book-en" lang="en">How to configure parallelism</span><a aria-label="이 절 링크" class="anchor" href="#how-to-configure-parallelism">#</a></h2>
+<p><span class="book-ko">추론 프레임워크는 이러한 전략을 서버 플래그로 노출합니다. 다음은 여러 GPU에서 모델을 서빙하는 몇 가지 예입니다.</span><span class="book-en" lang="en">Inference frameworks expose these strategies as server flags. Here are some
+examples to serve models on multiple GPUs.</span></p>
+<div class="tab">MAX</div>
+<div class="codewrap"><pre><code class="language-bash"># TP=4: one replica sharded across four GPUs
+max serve --model meta-llama/Llama-3.3-70B-Instruct \
+  --devices=gpu:0,1,2,3
+
+# DP=8: eight single-GPU replicas
+max serve --model meta-llama/Llama-3.1-8B-Instruct \
+  --devices gpu:0,1,2,3,4,5,6,7 \
+  --data-parallel-degree 8
+
+# EP=8, DP=1: one replica, experts sharded across eight GPUs
+max serve --model nvidia/DeepSeek-V3.1-NVFP4 \
+  --devices gpu:0,1,2,3,4,5,6,7 \
+  --data-parallel-degree 1 \
+  --ep-size 8
+</code></pre></div>
+<p><span class="book-ko">MAX에서는 <code>--devices</code>로 GPU를 선택합니다. <code>--data-parallel-degree</code>는 선택한 GPU 전체에 TP 복제본 하나를 배치하는 <code>1</code> 또는 GPU별로 복제본을 하나씩 두는 GPU 수로 지정합니다. GPU 8개에 TP=4 × DP=2로 나누는 구성은 현재 지원하지 않습니다. <code>--ep-size</code>는 전문가 병렬화를 끄는 <code>1</code> 또는 모든 노드의 GPU 수 합계여야 합니다.</span><span class="book-en" lang="en">Use <code>--devices</code> to select GPUs in MAX. <code>--data-parallel-degree</code>
+must be either <code>1</code> (a single TP replica across all selected GPUs) or equal to
+the GPU count (one replica per GPU). Partial layouts such as TP=4 × DP=2 on
+eight GPUs are currently not supported. <code>--ep-size</code> must be either <code>1</code> (no
+expert parallelism) or the total number of GPUs across all nodes.</span></p>
+<div class="tab">vLLM</div>
+<div class="codewrap"><pre><code class="language-bash"># TP=4: one replica sharded across four GPUs
+vllm serve --model meta-llama/Llama-3.3-70B-Instruct \
+  --tensor-parallel-size 4
+
+# TP=4, DP=2: eight GPUs split into two replicas
+vllm serve --model meta-llama/Llama-3.3-70B-Instruct \
+  --tensor-parallel-size 4 \
+  --data-parallel-size 2
+
+# EP: MoE layers switch from tensor to expert parallelism
+vllm serve --model deepseek-ai/DeepSeek-V3 \
+  --tensor-parallel-size 8 \
+  --enable-expert-parallel
+</code></pre></div>
+<p><span class="book-ko">vLLM에서는 전문가 병렬화의 크기를 지정하는 대신 사용 여부를 선택합니다. TP와 DP가 이미 할당받은 GPU에 MoE 레이어를 분배합니다. <code>--enable-expert-parallel</code>을 생략하면 밀집 모델처럼 MoE 레이어도 크기가 TP × DP인 그룹에서 텐서 병렬화를 사용합니다.</span><span class="book-en" lang="en">In vLLM, expert parallelism is a toggle rather than a degree. It routes MoE
+layers over the GPUs already claimed by TP and DP. Without
+<code>--enable-expert-parallel</code>, MoE layers would use tensor parallelism (a
+TP group of size TP × DP), similar to dense models.</span></p>
+<div class="tab">SGLang</div>
+<div class="codewrap"><pre><code class="language-bash"># TP=4: one replica sharded across four GPUs
+sglang serve --model-path meta-llama/Llama-3.3-70B-Instruct \
+  --tp-size 4
+
+# TP=4, DP=2: eight GPUs split into two replicas
+sglang serve --model-path meta-llama/Llama-3.3-70B-Instruct \
+  --tp-size 4 \
+  --dp-size 2
+
+# EP=8: MoE experts sharded across all eight GPUs
+sglang serve --model-path deepseek-ai/DeepSeek-V3 \
+  --tp-size 8 \
+  --ep-size 8
+</code></pre></div>
+<p><span class="book-ko">SGLang에서는 각 플래그에 긴 별칭인 <code>--tensor-parallel-size</code>, <code>--data-parallel-size</code>, <code>--expert-parallel-size</code>도 사용할 수 있습니다.</span><span class="book-en" lang="en">In SGLang, each flag also accepts a longer alias: <code>--tensor-parallel-size</code>,
+<code>--data-parallel-size</code>, and <code>--expert-parallel-size</code>.</span></p>
+<p><span class="book-ko">어떤 프레임워크를 사용하든 가장 높은 등급이 승리한다고 가정하기보다는 레이아웃을 벤치마킹합니다.</span><span class="book-en" lang="en">Whichever framework you use, benchmark the layout rather
+than assuming the highest degree wins.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://arxiv.org/pdf/1909.08053" rel="noopener">메가트론-LM: 모델 병렬을 이용한 학습 다수-억 파라미터 언어 모델</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/pdf/1909.08053" rel="noopener">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/pdf/1811.06965" rel="noopener">G파이프: 마이크로배치 파이프라인 병렬화로 간편한 스케일링</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/pdf/1811.06965" rel="noopener">GPipe: Easy Scaling with Micro-Batch Pipeline Parallelism</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2201.05596" rel="noopener">딥스피드-MoE: 차세대 AI 규모를 강화하기 위한 전문가 혼합 추론 및 학습</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2201.05596" rel="noopener">DeepSpeed-MoE: Advancing Mixture-of-Experts Inference and Training to Power Next-Generation AI Scale</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="kv-cache-compression.html"><small>← 이전</small>KV 캐시 압축</a><a href="offline-batch-inference.html"><small>다음 →</small>오프라인 배치 추론</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#data-parallelism">데이터 병렬화</a><a href="#tensor-parallelism">텐서 병렬화</a><a href="#pipeline-parallelism">파이프라인 병렬화</a><a href="#expert-parallelism">전문가 병렬화</a><a href="#hybrid-parallelism">혼합 병렬화</a><a href="#how-to-configure-parallelism">병렬화 설정 방법</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 서빙에 필요한 GPU 메모리 계산 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM 서빙에 필요한 GPU 메모리 계산">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details open><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a aria-current="page" href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>02  /  배포 계획</span><a href="https://handbook.modular.com/getting-started/calculating-gpu-memory-for-llms/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM 서빙에 필요한 GPU 메모리 계산</span><span class="book-en" lang="en">Calculating GPU memory for serving LLMs</span></h1>
+<p><span class="book-ko">LLM을 자체적으로 호스팅할 계획이라면 가장 먼저 추정해야 할 사항 중 하나는 GPU 메모리(VRAM)가 얼마나 필요한지입니다.</span><span class="book-en" lang="en">If you're planning to self-host an LLM, one of the first things you'll need to
+estimate is how much GPU memory (VRAM) it requires.</span></p>
+<p><span class="book-ko">LLM 추론 시 모델 가중치는 모델 서빙 요청이 있는 동안 GPU 메모리에서 살아야 합니다. 이러한 고정된 기준선은 주로 모형의 크기와 가중치에 사용되는 정밀도에 의존합니다.</span><span class="book-en" lang="en">During LLM inference, the model weights must live in GPU memory while the model
+is serving requests. This fixed baseline depends mainly on the model’s size and
+the precision used for the weights.</span></p>
+<ul>
+<li><p><span class="book-ko">모델 크기(파라미터 수) 대형 모델은 더 많은 메모리가 필요합니다. 수십억 또는 수백억 개의 파라미터를 가진 모델은 일반적으로 NVIDIA H100 또는 H200과 같은 고급 GPU를 필요로 합니다.</span><span class="book-en" lang="en"><strong>Model size (number of parameters)</strong>. Larger models need more memory. Models
+with tens or hundreds of billions of parameters usually require high-end GPUs
+like NVIDIA H100 or H200.</span></p></li>
+<li><p><span class="book-ko">비트 정밀도에 따라 메모리 사용량이 달라집니다. FP16보다 낮은 FP8이나 INT8을 쓰면 메모리를 크게 절약할 수 있지만 정확도에 영향을 줄 수 있습니다. Hugging Face 모델은 보통 <code>config.json</code> 파일의 <code>torch_dtype</code> 속성에서 가중치의 정밀도를 확인할 수 있습니다. 자세한 내용은 <a href="llm-quantization.html">LLM 양자화</a>를 참조하세요.</span><span class="book-en" lang="en"><strong>Bit precision</strong>. The precision used (e.g., FP16, FP8, INT8) affects memory
+consumption. Lower precision formats can significantly reduce the memory
+footprint, but may affect accuracy. For models on Hugging Face, you can often
+find the weight data type in the <code>config.json</code> file. The <code>torch_dtype</code>
+attribute indicates the precision used for the model weights. See
+<a href="llm-quantization.html">LLM quantization</a> for details.</span></p></li>
+</ul>
+<p><span class="book-ko">가중치 메모리는 전체 서빙 요구 사항이 아닙니다. 예를 들어, FP16의 7B 모델은 가중치만 해도 대략 14GB가 필요하므로 16GB GPU에 로드할 수 있습니다. 그렇다고 GPU가 운영 환경 추론을 위한 충분한 헤드 공간을 가지고 있는 것은 아닙니다. 단일의 짧은 요청이 작동할 수 있지만, 더 긴 프롬프트, 더 큰 배치 또는 더 많은 동시 사용자들이 나머지 메모리를 빠르게 소진시킬 수 있습니다.</span><span class="book-en" lang="en">Weight memory is not the full serving requirement. For example, a 7B model in
+FP16 needs roughly 14 GB just for weights, so it may load on a 16 GB GPU.
+However, that does not mean the GPU has enough headroom for production
+inference. A single short request may work, but longer prompts, larger batches,
+or more concurrent users can quickly exhaust the remaining memory.</span></p>
+<p><span class="book-ko">KV 캐시는 일반적으로 가장 큰 런타임 오버헤드입니다. 어텐션 키와 값을 저장하여 모델이 디코딩 중에 이전 토큰을 재계산하는 대신 재사용할 수 있도록 합니다. 캐시는 시퀀스 길이 및 활성 요청의 수에 따라 증가합니다. 서빙 엔진은 또한 임시 활성값, 작업 공간 버퍼, 프레임워크 할당 및 때로는 CUDA 그래프에 대한 메모리가 필요합니다. 가중치 이상으로 GPU 메모리를 소량만 남기면 짧은 컨텍스트, 작은 배치, 낮은 동시성으로 제한됩니다.<a aria-label="KV cache" class="ref" href="kv-cache-offloading.html" title="KV cache">[1]</a></span><span class="book-en" lang="en">The <a href="kv-cache-offloading.html">KV cache</a> is usually the
+largest runtime overhead. It stores attention keys and values so the model can
+reuse previous tokens during decoding instead of recomputing them. The cache
+grows with sequence length and the number of active requests. Serving engines
+also need memory for temporary activations, workspace buffers, framework
+allocations, and sometimes CUDA graphs. If you leave only a tiny amount of GPU
+memory beyond the weights, you will be limited to short contexts, small batches,
+and low concurrency.</span></p>
+<p><span class="book-ko">서빙 메모리를 추정하기 위한 대략적인 공식은 다음과 같습니다.</span><span class="book-en" lang="en">A rough formula for estimating serving memory is:</span></p>
+<div class="codewrap"><pre><code class="language-bash">Memory (GB) = P * (Q / 8) * (1 + Overhead)
+</code></pre></div>
+<ul>
+<li><p><span class="book-ko"><strong>P</strong>: 파라미터의 수(억 단위)</span><span class="book-en" lang="en"><strong>P</strong>: Number of parameters (in billions)</span></p></li>
+<li><p><span class="book-ko"><strong>Q</strong>: 비트 정밀도(예를 들어, 16, 32) 8로 나눈 경우 비트를 바이트로 변환합니다.</span><span class="book-en" lang="en"><strong>Q</strong>: Bit precision (e.g., 16, 32), division by 8 converts bits to bytes</span></p></li>
+<li><p><span class="book-ko">오버헤드(%) 가중치 이외의 추가 서빙 메모리, 예컨대 KV 캐시, 활성화 버퍼, 작업 공간 메모리 및 프레임워크/런타임 예약</span><span class="book-en" lang="en"><strong>Overhead (%)</strong>: Additional serving memory beyond weights, such as KV cache,
+activation buffers, workspace memory, and framework/runtime reservations</span></p></li>
+</ul>
+<p><span class="book-ko">백분율 기반 오버헤드는 정확한 용량 모델이 아닌 빠른 사이징 바로가기입니다. KV 캐시 메모리는 시퀀스 길이, 배치 크기, 동시성, 레이어 수 및 숨겨진 크기에 따라 달라지기 때문에 긴 컨텍스트 워크로드에는 간단한 10-30% 추정보다 훨씬 더 많은 헤드룸이 필요할 수 있습니다.</span><span class="book-en" lang="en">The percentage-based overhead is a quick sizing shortcut, not an exact capacity
+model. KV cache memory depends on sequence length, batch size, concurrency,
+number of layers, and hidden size, so long-context workloads may need much more
+headroom than a simple 10–30% estimate.</span></p>
+<p><span class="book-ko">아래 계산기를 사용하여 모델에 대한 GPU 메모리 요구 사항을 추정하세요.</span><span class="book-en" lang="en">Use the calculator below to estimate GPU memory requirements for your model:</span></p>
+<div data-widget="GPUMemoryCalculator" id="tool-GPUMemoryCalculator"></div>
+<aside class="note">
+<p><span class="book-ko">모든 GPU가 모든 정밀 포맷을 원천적으로 지원하는 것은 아닙니다. A100 및 기타 암페어 GPU는 INT8을 지원하지만 하드웨어적으로는 FP8을 지원하지 않는다. 네이티브 FP8은 호퍼, Ada 또는 최신 아키텍처가 필요합니다. 추론 스택이 FP8 커널에 의존하는 경우 GPU가 지원하는지 확인하십시오. 일부 4비트 모델은 INT4 양자화를 사용하는 반면, 기본 FP4 지원은 최신 아키텍처 및 소프트웨어 스택에 의존합니다.</span><span class="book-en" lang="en">Not all GPUs support all precision formats natively. A100 and other Ampere GPUs
+support INT8 but don't support FP8 in hardware. Native FP8 requires Hopper,
+Ada, or newer architectures. If your inference stack relies on FP8 kernels, make
+sure your GPU supports them. Some 4-bit models use INT4 quantization, while
+native FP4 support relies on newer architectures and software stacks.</span></p>
+</aside>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="gpu-architecture-fundamentals.html">GPU 아키텍처 펀더멘털</a></span><span class="book-en" lang="en"><a href="gpu-architecture-fundamentals.html">GPU architecture fundamentals</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="choosing-the-right-gpu.html"><small>← 이전</small>GPU 선택하기</a><a href="choosing-the-right-inference-framework.html"><small>다음 →</small>추론 프레임워크 선택하기</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프리픽스 캐싱 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 프리픽스 캐싱">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details open><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a aria-current="page" href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>05  /  추론 최적화</span><a href="https://handbook.modular.com/inference-optimization/prefix-caching/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">프리픽스 캐싱</span><span class="book-en" lang="en">Prefix caching</span></h1>
+<p><span class="book-ko">프리픽스 캐싱(프롬프트 캐싱 또는 컨텍스트 캐싱이라고도 함)은 LLM 추론에서 지연 시간 및 비용을 줄이는 가장 효과적인 기술 중 하나입니다. 특히 채팅 시스템, AI 에이전트, RAG 파이프라인 등 프롬프트 구조가 반복되는 운영 환경 워크로드에서 유용합니다.</span><span class="book-en" lang="en">Prefix caching (also known as prompt caching or context caching) is one of the
+most effective techniques to reduce latency and cost in LLM inference. It's
+especially useful in production workloads with repeated prompt structures, such
+as chat systems, AI agents, and RAG pipelines.</span></p>
+<p><span class="book-ko">아이디어는 간단하다: 기존 쿼리의 KV 캐시를 캐싱함으로써, 동일한 프리픽스를 공유하는 새로운 쿼리는 프롬프트의 그 부분을 재계산하는 것을 건너뛸 수 있습니다. 대신 캐싱된 결과를 직접 재사용합니다.</span><span class="book-en" lang="en">The idea is simple: By caching the KV cache of an existing query, a new query
+that shares the same prefix can skip recomputing that part of the prompt.
+Instead, it directly reuses the cached results.</span></p>
+<p><span class="book-ko">프리픽스 캐싱은 전체 입력 및 출력 텍스트가 데이터베이스에 저장되고 정확한 일치(또는 유사한 쿼리)만이 캐시에 부딪혀 즉시 반환될 수 있는 단순한 시맨틱 캐싱과 다릅니다.</span><span class="book-en" lang="en">Prefix caching is different from simple semantic caching, where the full input
+and output text are stored in a database and only exact match (or similar
+queries) can hit the cache and return immediately.</span></p>
+<h2 id="how-does-prefix-caching-work"><span class="book-ko">프리픽스 캐싱의 동작 방식</span><span class="book-en" lang="en">How does prefix caching work?</span><a aria-label="이 절 링크" class="anchor" href="#how-does-prefix-caching-work">#</a></h2>
+<p><span class="book-ko">프리픽스 캐싱은 모델이 이미 계산되었다는 어텐션 상태를 재사용합니다.</span><span class="book-en" lang="en">Prefix caching reuses attention states that the model has already computed.</span></p>
+<ol>
+<li><p><span class="book-ko">프리필 동안, 모델은 입력 토큰에 대해 순전파를 수행하고 키·값(KV) 캐시를 구축합니다.</span><span class="book-en" lang="en">During prefill, the model performs a forward pass over the input tokens and
+builds up a key-value (KV) cache.</span></p></li>
+<li><p><span class="book-ko">디코딩 동안, 모델은 프리필 스테이지로부터의 캐시된 상태들을 사용하여, 출력 토큰을 하나씩 생성합니다. 어텐션 메커니즘은 토큰 상호작용의 행렬을 계산합니다. 각 토큰에 대한 결과 KV 쌍은 GPU 메모리에 저장됩니다.</span><span class="book-en" lang="en">During decode, the model generates output tokens one by one, using the cached
+states from the prefill stage. The attention mechanism computes a matrix of
+token interactions. The resulting KV pairs for each token are stored in GPU
+memory.</span></p></li>
+<li><p><span class="book-ko">새로운 요청이 도착하면, 모델은 처음부터 요청과 일치하는 가장 긴 캐시된 토큰 시퀀스를 찾는다. 이러한 KV 상태를 로딩하고 나머지 토큰에 대해서만 프리필을 실행합니다.</span><span class="book-en" lang="en">When a new request arrives, the model finds the longest cached token sequence
+that matches the request from the beginning. It loads those KV states and
+runs prefill only for the remaining tokens.</span></p></li>
+</ol>
+<p><span class="book-ko">이는 프리픽스가 화이트 스페이스와 포맷팅을 포함하여 정확히 동일한 경우에만 작동합니다. 한 글자 차이도 캐시를 깨뜨립니다. 이 세 가지 프롬프트를 고려해 보자.</span><span class="book-en" lang="en">This works only when the prefix is exactly identical, including whitespace and
+formatting. Even a single character difference breaks the cache. Consider these
+three prompts:</span></p>
+<div class="codewrap"><pre><code class="language-bash">Prompt 1: Summarize this incident report in one paragraph.
+Prompt 2: Summarize this incident report in three bullet points.
+Prompt 3: Write a one-paragraph summary of this incident report.
+</code></pre></div>
+<p><span class="book-ko">프롬프트 2는 앞부분의 <code>Summarize this incident report in</code>이 같으므로 해당 구간의 KV 상태를 재사용할 수 있습니다. 모델은 두 프롬프트가 달라지는 지점부터 처리하면 됩니다. 프롬프트 3은 프롬프트 1과 비슷한 결과를 요청하고 공통 단어도 많지만 첫 토큰부터 순서가 다릅니다. 따라서 프롬프트 1의 캐시를 처음부터 재사용할 수 없습니다.</span><span class="book-en" lang="en">Prompt 2 can reuse the KV states for the shared beginning
+<code>Summarize this incident report in</code>. The model only needs to process the suffix
+where the two prompts diverge. Prompt 3 asks for a similar result and contains
+many of the same words as Prompt 1, but it doesn't start with the same token
+sequence. Therefore, it cannot reuse the cache of Prompt 1 from the beginning.</span></p>
+<p><span class="book-ko">프리픽스 캐싱이 시맨틱 캐싱과 다른 이유입니다. 두 프롬프트는 동일한 의미를 가지면서 여전히 프리픽스 캐시를 놓칠 수 있는 반면, 서로 다른 최종 질문을 갖는 두 요청은 그들의 캐싱된 계산의 대부분을 공유할 수 있습니다.</span><span class="book-en" lang="en">This is why prefix caching is different from semantic caching. Two prompts can
+have the same meaning and still miss the prefix cache, while two requests with
+different final questions can share most of their cached computation.</span></p>
+<p><span class="book-ko">프리픽스 캐싱의 두 가지 일반적인 사용 사례를 소개합니다.</span><span class="book-en" lang="en">Here are two common use cases of prefix caching:</span></p>
+<h3 id="reusing-a-static-system-prompt"><span class="book-ko">고정된 시스템 프롬프트 재사용</span><span class="book-en" lang="en">Reusing a static system prompt</span><a aria-label="이 절 링크" class="anchor" href="#reusing-a-static-system-prompt">#</a></h3>
+<p><span class="book-ko">공통 캐시 가능 프리픽스는 많은 요청에 의해 공유되는 시스템 프롬프트입니다.</span><span class="book-en" lang="en">A common cacheable prefix is a system prompt shared by many requests:</span></p>
+<div class="codewrap"><pre><code class="language-bash">You are a helpful AI writer. Please write in a professional manner.
+</code></pre></div>
+<p><span class="book-ko">이 프롬프트와 직렬화가 변하지 않으면 모델은 KV 상태를 한 번 계산하고 대화에 걸쳐 재사용할 수 있습니다. 그런 다음 각 요청은 그에 뒤따르는 사용자 특정 콘텐츠에 대해서만 프리필을 실행합니다.</span><span class="book-en" lang="en">If this prompt and the serialization remain unchanged, the model can compute the
+KV states once and reuse them across conversations. Each request then runs
+prefill only for the user-specific content that follows it.</span></p>
+<h3 id="reusing-a-growing-chat-history"><span class="book-ko">길어지는 대화 기록 재사용</span><span class="book-en" lang="en">Reusing a growing chat history</span><a aria-label="이 절 링크" class="anchor" href="#reusing-a-growing-chat-history">#</a></h3>
+<p><span class="book-ko">멀티 턴 채팅은 이점이 더 눈에 띄는 곳입니다. 첫 번째 턴이 다음과 같다고 가정해 보겠습니다.</span><span class="book-en" lang="en">Multi-turn chat is where the benefit becomes more noticeable. Suppose the first
+turn is:</span></p>
+<div class="codewrap"><pre><code class="language-bash">User: Why did the checkout API slow down after deployment?
+Assistant: Trace data shows that repeated inventory database lookups added most of the latency.
+</code></pre></div>
+<p><span class="book-ko">그런 다음 사용자는 다음과 같이 질문합니다.</span><span class="book-en" lang="en">The user then asks:</span></p>
+<div class="codewrap"><pre><code class="language-bash">User: Which lookup should we optimize first?
+</code></pre></div>
+<p><span class="book-ko">모델은 최신 질문만 주어지는 것이 아닙니다. 애플리케이션은 <a href="how-does-llm-inference-work.html#what-is-a-context-window-and-how-does-it-work-in-llm-inference">컨텍스트 창</a>의 일부로서 이전 메시지들을 재송신하므로, 모델은 사용자 수단이 어떤 룩업을 의미하는지 알 수 있습니다. 따라서 직렬화된 두 번째 요청은 대략 다음과 같습니다.</span><span class="book-en" lang="en">The model isn't given only the latest question. The application resends the
+previous messages as part of the
+<a href="how-does-llm-inference-work.html#what-is-a-context-window-and-how-does-it-work-in-llm-inference">context window</a>,
+so the model knows which lookups the user means. The serialized second request
+therefore looks roughly like this:</span></p>
+<div class="codewrap"><pre><code class="language-bash">User: Why did the checkout API slow down after deployment?
+Assistant: Trace data shows that repeated inventory database lookups added most of the latency.
+User: Which lookup should we optimize first?
+</code></pre></div>
+<p><span class="book-ko">처음 두 개의 메시지는 모델이 이미 처리한 정확한 프리픽스입니다. 그들의 KV 상태들이 여전히 이용가능하다면, 모델은 그들을 재사용하고 단지 새로운 사용자 메시지만을 프리필할 수 있습니다. 프리픽스 캐싱이 없으면 전체 대화를 다시 처리해야 합니다.</span><span class="book-en" lang="en">The first two messages are an exact prefix that the model has already processed.
+If their KV states are still available, the model can reuse them and prefill
+only the new user message. Without prefix caching, it must process the entire
+conversation again.</span></p>
+<p><span class="book-ko">대화가 커질수록, 재사용 가능한 프리픽스도 함께 커진다. 반복되는 프리필을 피하면 GPU 계산이 줄어들고 TTFT가 회전하는 동안 빠르게 상승하지 않도록 합니다. 캐시 적중은 여전히 서빙 엔진이 엔트리를 보유하고, 캐시에 액세스할 수 있는 작업자에게 요청을 라우팅하고, 이전 메시지를 동일하게 직렬화하는 것에 의존합니다.<a aria-label="routing the request to a worker that can access the cache" class="ref" href="inference-routing.html" title="routing the request to a worker that can access the cache">[1]</a></span><span class="book-en" lang="en">As the conversation grows, the reusable prefix grows with it. Avoiding repeated
+prefill reduces GPU compute and keeps TTFT from rising as quickly across turns.
+Note that a cache hit still depends on the serving engine retaining the entry,
+<a href="inference-routing.html">routing the request to a worker that can access the cache</a>,
+and serializing the previous messages identically.</span></p>
+<h2 id="what-is-the-difference-between-kv-caching-and-prefix-caching"><span class="book-ko">KV 캐싱과 프리픽스 캐싱의 차이</span><span class="book-en" lang="en">What is the difference between KV caching and prefix caching?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-the-difference-between-kv-caching-and-prefix-caching">#</a></h2>
+<p><span class="book-ko">KV 캐싱은 각 토큰의 중간 어텐션 상태를 GPU 메모리에 저장하는 데 사용됩니다. 이는 원래 단일 추론 요청 내의 캐싱을 설명하는 데 사용되었으며, 특히 디코딩 단계를 가속화하는 데 중요합니다.</span><span class="book-en" lang="en">KV caching is used to store the intermediate attention states of each token in
+GPU memory. It was originally used to describe caching within a
+<strong>single inference request</strong>, especially critical for speeding up the decoding
+stage.</span></p>
+<p><span class="book-ko">LLM은 이전에 생성된 토큰(즉, KV 캐시를 재사용)을 기반으로 다음 새로운 토큰을 출력할 때 디코딩 동안 자동 회귀적으로 작동합니다. KV 캐시가 없으면 모델은 디코딩 단계마다 이전 토큰에 대한 모든 것을 재계산해야 하며(맥락은 매 단계마다 커진다), 이는 자원의 엄청난 낭비일 것입니다.</span><span class="book-en" lang="en">LLMs work autoregressively during decode as they output the next new token based
+on the previously generated tokens (i.e. reusing their KV cache). Without the KV
+cache, the model needs to recompute everything for the previous tokens in each
+decode step (and the context grows with every step), which would be a huge waste
+of resources.</span></p>
+<p><span class="book-ko">이러한 캐싱 개념을 여러 요청에 걸쳐 확장할 때 프리픽스 캐싱이라고 부르는 것이 더 정확하다. KV 캐시의 계산은 모든 이전 토큰에만 의존하기 때문에, 동일한 프리픽스를 갖는 상이한 요청은 프리픽스 토큰의 동일한 캐시를 재사용할 수 있고 그것들을 재계산하는 것을 피할 수 있습니다.</span><span class="book-en" lang="en">When extending this caching concept across <strong>multiple requests</strong>, it’s more
+accurate to call it prefix caching. Since the computation of the KV cache only
+depends on all previous tokens, different requests with identical prefixes can
+reuse the same cache of the prefix tokens and avoid recomputing them.</span></p>
+<h2 id="how-to-structure-prompts-for-maximum-cache-hits"><span class="book-ko">캐시 적중률을 높이는 프롬프트 구성</span><span class="book-en" lang="en">How to structure prompts for maximum cache hits</span><a aria-label="이 절 링크" class="anchor" href="#how-to-structure-prompts-for-maximum-cache-hits">#</a></h2>
+<p><span class="book-ko">프리픽스 캐싱은 프롬프트가 일관된 경우에만 도움이 됩니다. 캐시 적중 요금을 최대화하기 위한 모범 사례를 소개합니다.</span><span class="book-en" lang="en">Prefix caching only helps when prompts are consistent. Here are some best
+practices to maximize cache hit rates:</span></p>
+<ul>
+<li><p><span class="book-ko">정적 콘텐츠를 전방으로 로드합니다. 프롬프트의 시작 부분에 일정하거나 거의 변하지 않는 정보를 배치하세요. 이것은 다수의 질의에 걸쳐 동일하게 유지되는 시스템 메시지, 컨텍스트 또는 명령어를 포함할 수 있습니다. 동적 또는 사용자 특정 콘텐츠를 프롬프트의 끝 부분으로 이동하세요.</span><span class="book-en" lang="en"><strong>Front-load static content</strong>: Place any constant or rarely changing
+information at the beginning of your prompt. This could include system
+messages, context, or instructions that remain the same across multiple
+queries. Move dynamic or user-specific content to the end of your prompt.</span></p></li>
+<li><p><span class="book-ko">유사 요청 배치: 캐싱된 결과를 효율적으로 재사용할 수 있도록 동일한 프리픽스를 공유하는 질의(특히 서빙 다수의 사용자 또는 에이전트일 때)를 함께 그룹화합니다.</span><span class="book-en" lang="en"><strong>Batch similar requests</strong>: Group together queries (especially when serving
+multiple users or agents) that share the same prefix so that cached results
+can be reused efficiently.</span></p></li>
+<li><p><span class="book-ko">프리픽스 내의 동적 요소를 피한다: 프롬프트 초기에 타임스탬프, 요청 ID 또는 다른 요청당 변수를 삽입하지 않는다. 이것은 캐시 적중 금리를 낮춥니다.</span><span class="book-en" lang="en"><strong>Avoid dynamic elements in the prefix</strong>: Don’t insert timestamps, request
+IDs, or any other per-request variables early in the prompt. These lower your
+cache hit rate.</span></p></li>
+<li><p><span class="book-ko">결정론적 직렬화를 사용: 컨텍스트 또는 메모리 직렬화(예컨대, JSON)가 키 순서 및 구조에서 안정적인지 확인합니다. 논리적으로 내용이 동일하더라도 비결정론적 직렬화는 캐시 미스로 이어집니다.</span><span class="book-en" lang="en"><strong>Use deterministic serialization</strong>: Make sure your context or memory
+serialization (e.g., JSON) is stable in key ordering and structure.
+Non-deterministic serialization leads to cache misses even if the content is
+logically the same.</span></p></li>
+<li><p><span class="book-ko">캐시 적중률을 모니터링하고 분석: 캐시 성능을 정기적으로 검토하여 최적화 기회를 식별합니다.</span><span class="book-en" lang="en"><strong>Monitor and analyze cache hit rates</strong>: Regularly review your cache
+performance to identify opportunities for optimization.</span></p></li>
+</ul>
+<h2 id="adoption-and-performance-gains"><span class="book-ko">도입 사례와 성능 개선 효과</span><span class="book-en" lang="en">Adoption and performance gains</span><a aria-label="이 절 링크" class="anchor" href="#adoption-and-performance-gains">#</a></h2>
+<p><span class="book-ko">프리픽스 캐싱은 일부 사용 사례에서 컴퓨팅 및 지연 시간을 10배 줄일 수 있습니다.</span><span class="book-en" lang="en">Prefix caching can reduce compute and latency by an order of magnitude in some
+use cases.</span></p>
+<ul>
+<li><p><span class="book-ko">인류 클로드 소넷은 최대 90% 비용 절감, 긴 프롬프트의 경우 85% 지연 시간 단축으로 프롬프트 캐싱을 제공합니다.<a aria-label="prompt caching" class="ref" href="https://www.anthropic.com/news/prompt-caching" rel="noopener" title="prompt caching">[1]</a></span><span class="book-en" lang="en">Anthropic Claude Sonnet offers
+<a href="https://www.anthropic.com/news/prompt-caching" rel="noopener">prompt caching</a> with up to 90%
+cost savings and 85% latency reduction for long prompts.</span></p></li>
+<li><p><span class="book-ko">구글 제미니는 캐싱된 토큰과 저장 비용을 별도로 할인해줍니다.<a aria-label="discounts cached tokens" class="ref" href="https://ai.google.dev/gemini-api/docs/caching?lang=python" rel="noopener" title="discounts cached tokens">[1]</a></span><span class="book-en" lang="en">Google Gemini
+<a href="https://ai.google.dev/gemini-api/docs/caching?lang=python" rel="noopener">discounts cached tokens</a>
+and charges for storage separately.</span></p></li>
+</ul>
+<p><span class="book-ko">vLLM, SGLang 및 MAX와 같은 프레임워크는 다양한 오픈소스 LLM에 대한 프리픽스 캐싱을 지원합니다. 이들 엔진에서 프리픽스 캐싱은 KV 캐시가 할당되는 방식에 묶여 있으며 일반적으로 디폴트로 켜져 있습니다. 실제로 제어하는 것은 비활성화 여부와 캐시된 토큰이 일치하는 입도입니다.</span><span class="book-en" lang="en">Frameworks like vLLM, SGLang, and MAX support prefix caching for different
+open-source LLMs. In these engines, prefix caching is tied to how the KV cache
+is allocated and is usually on by default. What you actually control is whether
+to disable it and the granularity at which cached tokens are matched:</span></p>
+<div class="tab">MAX</div>
+<div class="codewrap"><pre><code class="language-bash">max serve --model google/gemma-3-27b-it \
+  --enable-prefix-caching \
+  --kv-cache-page-size 256
+</code></pre></div>
+<p><span class="book-ko">MAX에서는 프리픽스 캐싱이 기본으로 켜져 있습니다. <code>--no-enable-prefix-caching</code>으로 끌 수 있습니다. 페이지 크기는 128의 배수여야 합니다.</span><span class="book-en" lang="en">Prefix caching is on by default in MAX. Disable it with
+<code>--no-enable-prefix-caching</code>. The page size must be a multiple of 128.</span></p>
+<div class="tab">vLLM</div>
+<div class="codewrap"><pre><code class="language-bash">vllm serve --model google/gemma-3-27b-it \
+  --enable-prefix-caching \
+  --block-size 16
+</code></pre></div>
+<p><span class="book-ko">vLLM에서는 <code>--no-enable-prefix-caching</code>으로 끕니다.</span><span class="book-en" lang="en">Disable it in vLLM with <code>--no-enable-prefix-caching</code>.</span></p>
+<div class="tab">SGLang</div>
+<div class="codewrap"><pre><code class="language-bash">sglang serve --model-path google/gemma-3-27b-it
+</code></pre></div>
+<p><span class="book-ko">SGLang은 KV 캐시 위에 기수 트리를 구성하는 <a href="https://arxiv.org/pdf/2312.07104" rel="noopener">RadixAttention</a>으로 프리픽스 캐싱을 구현하며 기본적으로 활성화합니다. 고정 크기 블록 대신 토큰 단위로 일치 여부를 확인합니다. <code>--page-size</code>의 기본값은 <code>1</code>입니다. <code>--disable-radix-cache</code>로 끌 수 있습니다.</span><span class="book-en" lang="en">SGLang implements prefix caching as
+<a href="https://arxiv.org/pdf/2312.07104" rel="noopener">RadixAttention</a>, a radix tree over the KV
+cache, and enables it by default. It matches at token granularity rather than in
+fixed blocks (<code>--page-size</code> defaults to <code>1</code>). Disable it with
+<code>--disable-radix-cache</code>.</span></p>
+<aside class="note">
+<p><span class="book-ko">프리픽스 캐싱을 비활성화하는 것은 일반적으로 성능 최적화가 아닙니다. 캐시 없는 기준선을 설정하는 데 주로 유용합니다.</span><span class="book-en" lang="en">Disabling prefix caching is usually not a performance optimization. It is
+primarily useful for establishing a no-cache baseline.</span></p>
+</aside>
+<p><span class="book-ko">에이전트 워크플로우에서 이점은 훨씬 더 두드러집니다. 일부 사용 사례는 입력 대 출력 토큰 비율이 100:1로 큰 프롬프트 재처리 비용이 불균형적으로 높습니다.</span><span class="book-en" lang="en">In agent workflows, the benefit is even more pronounced. Some use cases have
+input-to-output token ratios of 100:1, making the cost of reprocessing large
+prompts disproportionately high.</span></p>
+<h2 id="limitations"><span class="book-ko">한계</span><span class="book-en" lang="en">Limitations</span><a aria-label="이 절 링크" class="anchor" href="#limitations">#</a></h2>
+<p><span class="book-ko">길고 반복적인 프롬프트가 있는 애플리케이션의 경우 프리픽스 캐싱은 지연 시간 및 비용 모두를 크게 줄일 수 있습니다. 그러나 시간이 지남에 따라 KV 캐시 크기가 상당히 커질 수 있습니다. GPU 메모리는 유한하며, 많은 사용자들에 걸쳐 긴 프리픽스들을 저장하면 공간을 빠르게 소모할 수 있습니다. 캐시 퇴출 전략이나 메모리 계층이 필요합니다.</span><span class="book-en" lang="en">For applications with long, repetitive prompts, prefix caching can significantly
+reduce both latency and cost. Over time, however, your KV cache size can be
+quite large. GPU memory is finite, and storing long prefixes across many users
+can eat up space quickly. You’ll need cache eviction strategies or memory
+tiering.</span></p>
+<p><span class="book-ko">오픈소스 커뮤니티는 분산 서빙 전략에 적극적으로 노력하고 있습니다. 자세한 내용은 추론 라우팅을 참조하세요.<a aria-label="inference routing" class="ref" href="inference-routing.html" title="inference routing">[1]</a></span><span class="book-en" lang="en">The open-source community is actively working on distributed serving strategies.
+See <a href="inference-routing.html">inference routing</a> for details.</span></p>
+<p><span class="book-ko">또 다른 현실적 한계는 특징 구성입니다. 프리픽스 캐싱은 모델이 하나의 표준 풀-어텐션 KV 캐시를 가질 때 추론하기 쉽습니다. 새로운 서빙 스택은 <a href="speculative-decoding.html">추측 디코딩</a>을 위한 초안 및 대상 모델 캐시, VLM을 위한 이미지 인코더 상태, 양자화된 KV 캐시에 대한 스케일링 메타데이터 또는 하이브리드 어텐션 레이어에 대한 별도의 캐시와 같은 여러 캐시 상태를 한 번에 관리해야 할 수 있습니다.</span><span class="book-en" lang="en">Another practical limitation is feature composition. Prefix caching is easy to
+reason about when the model has one standard full-attention KV cache. Newer
+serving stacks may need to manage several cache-like states at once: draft and
+target model caches for
+<a href="speculative-decoding.html">speculative decoding</a>, image
+encoder states for VLMs, scaling metadata for quantized KV cache, or separate
+caches for hybrid attention layers.</span></p>
+<p><span class="book-ko">이들 모델에 대해, 공유 텍스트 프리픽스가 항상 모든 캐싱된 상태가 동일한 방식으로 재사용될 수 있음을 의미하지는 않는다. 예를 들어, 슬라이딩-윈도우 어텐션은 바운딩된 최근 윈도우만을 유지하므로, 캐시 관리자는 어떤 토큰이 여전히 유효한지 알아야 합니다. 운영 환경에서는 프리픽스 캐시 적중률을 단일 글로벌 수치가 아닌 일실량당 지표으로 취급하고, 추론 프레임워크가 가능하게 하는 다른 최적화와 프리픽스 캐싱을 구성할 수 있는지 확인합니다.</span><span class="book-en" lang="en">For these models, a shared text prefix does not always mean every cached state
+can be reused in the same way. Sliding-window attention, for example, only keeps
+a bounded recent window, so the cache manager must know which tokens are still
+valid. In production, treat prefix cache hit rate as a per-workload metric
+rather than a single global number, and verify that your inference framework can
+compose prefix caching with the other optimizations you enable.</span></p>
+<p><span class="book-ko">LLM 프리픽스 캐싱을 최적화하려면 LLM 서빙 및 인프라 스택에서 유연한 맞춤화가 필요합니다. 빠른 자동 스케일링 및 0으로의 스케일링 기능을 갖춘 효율적인 LLM을 구현할 수 있도록 도와드립니다.</span><span class="book-en" lang="en">Optimizing LLM prefix caching requires flexible customization in your LLM
+serving and infrastructure stack. We can help you deploy efficient LLMs
+with fast auto-scaling and scaling-to-zero capabilities.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2311.04934" rel="noopener">프롬프트 캐시: 저연 시간 추론을 위한 모듈 어텐션 재사용</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2311.04934" rel="noopener">Prompt Cache: Modular Attention Reuse for Low-Latency Inference</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching" rel="noopener">클로드에서의 프롬프트 캐싱</a></span><span class="book-en" lang="en"><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching" rel="noopener">Prompt Caching in Claude</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus" rel="noopener">KV-캐시 주변의 디자인</a></span><span class="book-en" lang="en"><a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus" rel="noopener">Design Around the KV-Cache</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://www.modular.com/blog/the-five-eras-of-kvcache?utm_source=llm_handbook" rel="noopener">KVCache의 5대 시대</a></span><span class="book-en" lang="en"><a href="https://www.modular.com/blog/the-five-eras-of-kvcache?utm_source=llm_handbook" rel="noopener">The Five Eras of KVCache</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="prefill-decode-disaggregation.html"><small>← 이전</small>프리필과 디코딩 분리</a><a href="inference-routing.html"><small>다음 →</small>추론 요청 라우팅</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#how-does-prefix-caching-work">프리픽스 캐싱의 동작 방식</a><a href="#what-is-the-difference-between-kv-caching-and-prefix-caching">KV 캐싱과 프리픽스 캐싱의 차이</a><a href="#how-to-structure-prompts-for-maximum-cache-hits">캐시 적중률을 높이는 프롬프트 구성</a><a href="#adoption-and-performance-gains">도입 사례와 성능 개선 효과</a><a href="#limitations">한계</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

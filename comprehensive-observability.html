@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 관측 가능성 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM 관측 가능성">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details open><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a aria-current="page" href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>07  /  인프라와 운영</span><a href="https://handbook.modular.com/infrastructure-and-operations/comprehensive-observability/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM 관측 가능성</span><span class="book-en" lang="en">LLM observability</span></h1>
+<p><span class="book-ko">LLM 관측 가능성이란 운영 환경에서 어떻게 행동하는지 파악할 수 있도록 LLM 시스템의 각 층에서 지표, 로그, 트레이스, 이벤트를 수집하고 연결하는 실천입니다. GPU, 추론 엔진, 요청 경로 및 애플리케이션을 위주로 다룹니다. 문제를 조기에 발견하고, 문제가 발생하는 이유를 설명하며, 신속하고 신뢰할 수 있으며 저렴한 응답을 유지하는 것이 목표입니다.</span><span class="book-en" lang="en">LLM observability is the practice of collecting and connecting metrics, logs,
+traces, and events from every layer of an LLM system so you can understand how
+it behaves in production. It covers the GPUs, the inference engine, the request
+path, and the application on top. The goal is to detect problems early, explain
+why they happen, and keep responses fast, reliable, and affordable.</span></p>
+<p><span class="book-ko">관측 가능성이 없으면 지연 시간 스파이크, 스케일링 문제 또는 GPU 용량 낭비를 진단하는 것이 추측이 됩니다. 더 나쁜 점은 캐시 스래싱이나 요청 선점과 같은 침묵 문제는 누군가가 알아차리기 전에 몇 시간 동안 서비스를 저하시킬 수 있다는 것입니다.</span><span class="book-en" lang="en">Without observability, diagnosing latency spikes, scaling problems, or wasted
+GPU capacity becomes guesswork. Worse, silent issues like cache thrashing or
+request preemption can degrade the service for hours before anyone notices.</span></p>
+<p><span class="book-ko">이러한 위험은 기업들이 투자를 하도록 강요하고 있습니다. 가트너는 2028년까지 LLM 관측 가능성 투자가 2026년 15%에서 GenAI 배포의 50%를 커버할 것으로 예측합니다.<a aria-label="LLM observability investments will cover 50% of GenAI deployments" class="ref" href="https://www.gartner.com/en/newsroom/press-releases/2026-03-30-gartner-predicts-by-2028-explainable-ai-will-drive-llm-observability-investments-to-50-percent-for-secure-genai-deployment" rel="noopener" title="LLM observability investments will cover 50% of GenAI deployments">[1]</a></span><span class="book-en" lang="en">These risks are pushing organizations to invest. Gartner predicts that by 2028,
+<a href="https://www.gartner.com/en/newsroom/press-releases/2026-03-30-gartner-predicts-by-2028-explainable-ai-will-drive-llm-observability-investments-to-50-percent-for-secure-genai-deployment" rel="noopener">LLM observability investments will cover 50% of GenAI deployments</a>,
+up from 15% in 2026.</span></p>
+<p><span class="book-ko">본 페이지에서는 인프라 스택을 소유하는 <strong>자체 호스팅 LLM 추론</strong>에 대한 관측 가능성에 초점을 맞추고 있습니다.</span><span class="book-en" lang="en">This page focuses on observability for <strong>self-hosted LLM inference</strong>, where you
+own the infrastructure stack.</span></p>
+<h2 id="why-llm-inference-needs-dedicated-observability"><span class="book-ko">LLM 추론에 특화된 관측 도구가 필요한 이유</span><span class="book-en" lang="en">Why LLM inference needs dedicated observability</span><a aria-label="이 절 링크" class="anchor" href="#why-llm-inference-needs-dedicated-observability">#</a></h2>
+<p><span class="book-ko">LLM 관측 가능성 표준 클라우드 모니터링을 기반으로 하며, 일반적으로 의존하는 지표이 전체 이야기를 설명하지 않기 때문입니다. 이게 부족하네요.</span><span class="book-en" lang="en">LLM observability builds on standard cloud monitoring, since the metrics you'd
+normally rely on don't tell the whole story. Here's why they fall short:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>요청이 균일하지 않습니다</strong>. 하나의 요청은 20개의 토큰을 생성하고 또 다른 4,000개의 토큰을 생성할 수 있습니다. 초당 요청(RPS)은 GPU의 실제 부하에 대해 거의 말하지 않습니다. 토큰 수와 동시화는 훨씬 더 많은 것을 말해줍니다.</span><span class="book-en" lang="en"><strong>Requests aren't uniform.</strong> One request may generate 20 tokens and another
+4,000. Requests per second (RPS) says little about the real load on a GPU.
+Token counts and concurrency say much more.</span></p></li>
+<li><p><span class="book-ko"><strong>지연 시간은 두 단계가 있습니다</strong>. 프리필은 첫 번째 토큰이 얼마나 빨리 도착하는지 결정합니다. 디코딩은 나머지 스트림의 속도에 영향을 미친다. 어느 국면이 느린지는 하나의 "요청 지연 시간" 번호가 숨긴다. LLM 추론이 어떻게 작동하는지 확인하세요.<a aria-label="how LLM inference works" class="ref" href="how-does-llm-inference-work.html#the-two-phases-of-llm-inference" title="how LLM inference works">[1]</a></span><span class="book-en" lang="en"><strong>Latency has two phases.</strong> Prefill determines how fast the first token
+arrives. Decode affects how fast the rest stream. A single "request
+latency" number hides which phase is slow. See
+<a href="how-does-llm-inference-work.html#the-two-phases-of-llm-inference">how LLM inference works</a>.</span></p></li>
+<li><p><span class="book-ko"><strong>복제본은 상태가</strong>. 각 복제본은 활성 요청에 대한 KV 캐시를 보유하고 <a href="prefix-caching.html">프리픽스 캐싱</a>을 사용하여 요청 전반에 걸쳐 재사용합니다. 캐시 압력과 캐시 적중률은 지연 시간을 구동하지만, 일반 웹 대시보드는 둘 다 보여주지 않는다.<a aria-label="KV cache" class="ref" href="how-does-llm-inference-work.html#what-is-kv-cache" title="KV cache">[1]</a></span><span class="book-en" lang="en"><strong>Replicas are stateful.</strong> Each replica holds a
+<a href="how-does-llm-inference-work.html#what-is-kv-cache">KV cache</a>
+for active requests and, with
+<a href="prefix-caching.html">prefix caching</a>, for reuse across
+requests. Cache pressure and cache hit rate drive latency, but a generic web
+dashboard shows neither.</span></p></li>
+<li><p><span class="book-ko">GPU 사용률은 오해하기 쉬운 지표입니다. <code>nvidia-smi</code>의 <code>utilization.gpu</code>는 측정 구간에서 커널이 하나라도 실행된 시간의 비율입니다. 몇 개의 SM을 사용했는지, 메모리 대역폭을 얼마나 썼는지는 알 수 없습니다. 자원의 일부만 쓰는 커널도 쉬지 않고 실행하면 사용률이 100%로 표시될 수 있습니다.<a aria-label="fraction of each sample period during which at least one kernel was running" class="ref" href="https://nvidia.custhelp.com/app/answers/detail/a_id/3751/~/useful-nvidia-smi-queries" rel="noopener" title="fraction of each sample period during which at least one kernel was running">[1]</a></span><span class="book-en" lang="en"><strong>GPU utilization can be misleading.</strong> The standard metric (like
+<code>utilization.gpu</code> shown in <code>nvidia-smi</code>) reports the
+<a href="https://nvidia.custhelp.com/app/answers/detail/a_id/3751/~/useful-nvidia-smi-queries" rel="noopener">fraction of each sample period during which at least one kernel was running</a>.
+It doesn't measure how many of the GPU's SMs were occupied or how much memory
+bandwidth was being used. A kernel can therefore run continuously while using
+only a fraction of the GPU's available resources, yet the GPU can still report
+100% utilization.</span></p></li>
+<li><p><span class="book-ko"><strong>실패는 종종 침묵합니다</strong>. 복제본은 요청을 선점하거나 캐시를 처리하거나 더 나쁜 결과를 생성하는 동안 "건강한" 상태를 유지할 수 있습니다.</span><span class="book-en" lang="en"><strong>Failures are often silent.</strong> A replica can stay "healthy" while it preempts
+requests, thrashes the cache, or produces worse outputs.</span></p></li>
+</ul>
+<h2 id="the-four-signals-of-llm-observability"><span class="book-ko">LLM 관측의 네 가지 신호</span><span class="book-en" lang="en">The four signals of LLM observability</span><a aria-label="이 절 링크" class="anchor" href="#the-four-signals-of-llm-observability">#</a></h2>
+<p><span class="book-ko">LLM 관측 가능성에는 네 가지 주요 유형의 원격 측정에 의존합니다. 각각 다른 질문에 답합니다.</span><span class="book-en" lang="en">LLM observability relies on four major types of telemetry. Each one answers a
+different question.</span></p>
+<ul>
+<li><p><span class="book-ko">지표은 TTFT, KV 캐시 사용량 또는 GPU 메모리와 같은 수치 시계열입니다. 그들은 무슨 일이 일어나고 있는지 알려주고 저장하고 경고하는 데 저렴합니다.</span><span class="book-en" lang="en"><strong>Metrics</strong> are numeric time series, such as TTFT, KV cache usage, or GPU
+memory. They tell you what is happening and are cheap to store and alert
+on.</span></p></li>
+<li><p><span class="book-ko">로그는 컨테이너와 서비스에서 시간 날인된 기록입니다. 메모리 외(OOM) 오류나 잘못된 입력과 같은 특정 요청이나 프로세스에서 발생한 일을 알려줍니다. 복제본과 시간 창을 통해 검색할 수 있도록 중앙 집중화합니다.</span><span class="book-en" lang="en"><strong>Logs</strong> are timestamped records from containers and services. They tell you
+what happened in a specific request or process, such as an out-of-memory
+(OOM) error or a malformed input. Centralize them so you can search across
+replicas and time windows.</span></p></li>
+<li><p><span class="book-ko">트레이스는 게이트웨이, 라우터, 추론 엔진 및 임의의 툴 호출과 같은 서비스들 간에 하나의 요청을 따른다. 그들은 사용자에게 시간을 보냈던 곳을 알려줍니다. 트레이스는 하나의 사용자 요청이 많은 LLM 호출을 트리거링할 수 있는 다중 모델 파이프라인 및 에이전트 워크플로우에 필수적입니다.<a aria-label="multi-model pipelines" class="ref" href="multi-model-inference-pipelines.html" title="multi-model pipelines">[1]</a></span><span class="book-en" lang="en"><strong>Traces</strong> follow one request across services, such as a gateway, a router,
+the inference engine, and any tool calls. They tell you where time was
+spent. Traces are essential for
+<a href="multi-model-inference-pipelines.html">multi-model pipelines</a>
+and agent workflows, where one user request can trigger many LLM calls.</span></p></li>
+<li><p><span class="book-ko">이벤트들은 Pod 재시작, 스케일링 동작들, 스케줄링 지연들 및 모델 롤아웃들과 같은 클러스터의 변화들을 기록합니다. 그들은 언제 그리고 왜 시스템이 바뀌었는지 자주 설명합니다.</span><span class="book-en" lang="en"><strong>Events</strong> record changes in the cluster, such as Pod restarts, scaling
+actions, scheduling delays, and model rollouts. They explain
+when and often why the system changed.</span></p></li>
+</ul>
+<p><span class="book-ko">실제 가치는 그것들을 연관시키는 데서 나옵니다. 예를 들어, 스케일업(event)과 느린 웨이트 로딩(log)으로 늘어선 TTFT 스파이크(metric)는 콜드 스타트 문제를 바로 가리킨다.</span><span class="book-en" lang="en">The real value comes from correlating them. For example, a TTFT spike (metric)
+that lines up with a scale-up (event) and slow weight loading (log) points
+straight to a cold start problem.</span></p>
+<h2 id="what-to-monitor-llm-metrics-by-layer"><span class="book-ko">계층별로 확인할 지표</span><span class="book-en" lang="en">What to monitor: LLM metrics by layer</span><a aria-label="이 절 링크" class="anchor" href="#what-to-monitor-llm-metrics-by-layer">#</a></h2>
+<p><span class="book-ko">운영 환경 LLM 관측 가능성 스택은 5개의 주요 계층을 포함합니다. 하층의 문제는 상층의 증상으로 나타나므로 모두에 대한 가시성이 필요합니다.</span><span class="book-en" lang="en">A production LLM observability stack covers five major layers. Problems in lower
+layers show up as symptoms in higher layers, so you need visibility into all of
+them.</span></p>
+<figure>
+<img alt="Figure 1. The five layers of LLM observability, from cluster infrastructure up to the application." loading="lazy" src="images/llm-observability-layers.svg"/>
+<figcaption><span class="book-ko">그림 1. LLM 관측 가능성 5개 층, 클러스터 인프라부터 응용 프로그램까지.</span><span class="book-en" lang="en"><b>Figure 1.</b> The five layers of LLM observability, from
+  cluster infrastructure up to the application.</span></figcaption>
+</figure>
+<p><span class="book-ko">아래 절에서는 하단 군집 레벨부터 시작하여 위로 이동하는 각 계층을 설명합니다.</span><span class="book-en" lang="en">The following sections explain each layer, starting with the bottom cluster
+level and moving up.</span></p>
+<h3 id="cluster-and-containers"><span class="book-ko">클러스터와 컨테이너</span><span class="book-en" lang="en">Cluster and containers</span><a aria-label="이 절 링크" class="anchor" href="#cluster-and-containers">#</a></h3>
+<p><span class="book-ko">이러한 지표는 서빙 인프라 자체가 건전한지 여부를 알려줍니다.</span><span class="book-en" lang="en">These metrics tell you whether the serving infrastructure itself is healthy.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">지표</span><span class="book-en" lang="en"><strong>Metric</strong></span></th>
+<th><span class="book-ko"><strong>알려주는 거</strong></span><span class="book-en" lang="en"><strong>What it tells you</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">포드 상태 및 재시작</span><span class="book-en" lang="en">Pod status and restarts</span></td>
+<td><span class="book-ko">가용성에 영향을 줄 수 있는 실패, 고착 또는 충돌 루핑 포드를 감지합니다.</span><span class="book-en" lang="en">Detects failed, stuck, or crash-looping Pods that may affect availability.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">복제본의 개수</span><span class="book-en" lang="en">Number of replicas</span></td>
+<td><span class="book-ko">오토스케일링이 작동하는지 확인하고 스케일링 지연을 디버깅하는 데 도움이 됩니다.</span><span class="book-en" lang="en">Verifies that autoscaling works and helps debug scaling delays.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">스케일링 이벤트 및 콜드 스타트 시간</span><span class="book-en" lang="en">Scaling events and cold start time</span></td>
+<td><span class="book-ko">이미지 풀과 웨이트 로딩을 포함하여 서빙 트래픽까지 새로운 복제본이 얼마나 걸리는지 보여줍니다.</span><span class="book-en" lang="en">Shows how long new replicas take to serve traffic, including image pull and weight loading.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">리소스 요청 및 한계</span><span class="book-en" lang="en">Resource requests and limits</span></td>
+<td><span class="book-ko">스케줄링을 조정하고 과다 또는 과소 제공을 피하는 데 도움이 됩니다.</span><span class="book-en" lang="en">Helps you tune scheduling and avoid over- or under-provisioning.</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">느린 콜드 스타트는 교통 폭발 동안 지연 시간 급증을 유발할 수 있습니다. 이를 줄이는 방법을 위해 빠른 스케일링을 참조하세요.<a aria-label="fast scaling" class="ref" href="fast-scaling.html" title="fast scaling">[1]</a></span><span class="book-en" lang="en">Slow cold starts can cause latency spikes during
+traffic bursts. See <a href="fast-scaling.html">fast scaling</a>
+for ways to reduce them.</span></p>
+<h3 id="gpus"><span class="book-ko">GPU</span><span class="book-en" lang="en">GPUs</span><a aria-label="이 절 링크" class="anchor" href="#gpus">#</a></h3>
+<p><span class="book-ko">GPU는 스택에서 가장 비싼 부분이기 때문에 GPU 지표은 성능 튜닝과 비용 제어를 모두 주도합니다. 다음은 추적해야 할 몇 가지 일반적인 GPU 지표입니다.</span><span class="book-en" lang="en">GPUs are the most expensive part of the stack, so GPU metrics drive both
+performance tuning and cost control. Here are some common GPU metrics to track.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">지표</span><span class="book-en" lang="en"><strong>Metric</strong></span></th>
+<th><span class="book-ko"><strong>알려주는 거</strong></span><span class="book-en" lang="en"><strong>What it tells you</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">GPU 활용</span><span class="book-en" lang="en">GPU utilization</span></td>
+<td><span class="book-ko">적어도 하나의 커널이 실행 중일 때의 샘플 기간의 분율. 유휴 GPU를 감지하는 데 유용하지만 얼마나 바쁜지 측정하는 데는 유용하지 않습니다.</span><span class="book-en" lang="en">Fraction of the sample period when at least one kernel was running. Useful for spotting idle GPUs, but not for measuring how busy they are.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">SM 활동</span><span class="book-en" lang="en">SM activity</span></td>
+<td><span class="book-ko">스트리밍 멀티프로세서(SM)당 적어도 하나의 워프가 활성인 시간의 분율은 이들 간에 평균화됩니다. 활성 워프가 메모리를 기다리고 있을 수 있지만 GPU가 얼마나 넓게 점유되어 있는지 보여줍니다.</span><span class="book-en" lang="en">Fraction of time at least one warp is active per streaming multiprocessor (SM), averaged across them. It shows how broadly the GPU is occupied, though active warps may be waiting on memory.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">텐서 코어 활동</span><span class="book-en" lang="en">Tensor core activity</span></td>
+<td><span class="book-ko">행렬 수학 하드웨어가 얼마나 많이 사용되고 있는가?</span><span class="book-en" lang="en">How much matrix-math hardware is in use.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">메모리 대역폭 활동</span><span class="book-en" lang="en">Memory bandwidth activity</span></td>
+<td><span class="book-ko">GPU 메모리가 얼마나 바쁜지. 소배치 크기의 디코딩은 종종 메모리 대역폭에 제한됩니다.</span><span class="book-en" lang="en">How busy GPU memory is. Decode at small batch sizes is often memory-bandwidth bound.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">사용된 GPU 메모리</span><span class="book-en" lang="en">GPU memory used</span></td>
+<td><span class="book-ko">가중치 및 KV 캐시를 위한 용량 헤드룸입니다.</span><span class="book-en" lang="en">Capacity headroom for weights and KV cache.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">전력, 온도 및 스로틀링 표시기</span><span class="book-en" lang="en">Power, temperature, and throttling indicators</span></td>
+<td><span class="book-ko">열 또는 전력은 GPU 성능을 제한합니다.</span><span class="book-en" lang="en">Thermal or power limits on GPU performance.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">NV링크 대역폭</span><span class="book-en" lang="en">NVLink bandwidth</span></td>
+<td><span class="book-ko"><a href="distributed-inference.html">분산 추론</a>에서 NVLink 연결 GPU에 대한 상호 연결 부하.</span><span class="book-en" lang="en">Interconnect load on NVLink-connected GPUs in <a href="distributed-inference.html">distributed inference</a>.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">XID 에러</span><span class="book-en" lang="en">XID errors</span></td>
+<td><span class="book-ko">하드웨어, 드라이버 또는 애플리케이션 오류를 지적할 수 있는 GPU 오류 보고입니다.</span><span class="book-en" lang="en">GPU error reports that may point to hardware, driver, or application faults.</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">수동으로 수집할 필요가 없습니다. NVIDIA GPU용 DCGM 수출기와 같은 도구는 지원되는 건강 및 프로파일링 지표을 프로메테우스에 노출할 수 있습니다.<a aria-label="DCGM exporter" class="ref" href="https://github.com/NVIDIA/dcgm-exporter" rel="noopener" title="DCGM exporter">[1]</a></span><span class="book-en" lang="en">You don't need to collect them manually. Tools like the
+<a href="https://github.com/NVIDIA/dcgm-exporter" rel="noopener">DCGM exporter</a> for NVIDIA GPUs can
+expose supported health and profiling metrics to Prometheus for you.</span></p>
+<h3 id="inference-engine"><span class="book-ko">추론 엔진</span><span class="book-en" lang="en">Inference engine</span><a aria-label="이 절 링크" class="anchor" href="#inference-engine">#</a></h3>
+<p><span class="book-ko">추론 엔진 지표은 일반 모니터링이 가장 자주 놓치는 계층입니다. 모델 서버가 메모리 요청을 어떻게 스케줄링하고 관리하는지 보여줍니다.</span><span class="book-en" lang="en">Inference engine metrics are the layer that generic monitoring misses most
+often. They show how the model server schedules requests and manages
+memory.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">지표</span><span class="book-en" lang="en"><strong>Metric</strong></span></th>
+<th><span class="book-ko"><strong>알려주는 거</strong></span><span class="book-en" lang="en"><strong>What it tells you</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">실행 요청</span><span class="book-en" lang="en">Running requests</span></td>
+<td><span class="book-ko">현재 배치에 요청 사항이 몇 개인지요.</span><span class="book-en" lang="en">How many requests are in the current batch.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">대기(대기) 요청</span><span class="book-en" lang="en">Waiting (queued) requests</span></td>
+<td><span class="book-ko">엔진을 요청하면 아직 일정을 잡을 수 없습니다. 증가하는 대기열은 포화를 신호할 수 있습니다.</span><span class="book-en" lang="en">Requests the engine can't schedule yet. A growing queue can signal saturation.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">KV 캐시 사용량</span><span class="book-en" lang="en">KV cache usage</span></td>
+<td><span class="book-ko">KV 캐시가 얼마나 가득 차 있는지. 100% 근처에서, 새로운 요청이 대기할 수 있거나, 캐시된 블록이 퇴출될 수 있거나, 실행 요청이 선점될 수 있습니다.</span><span class="book-en" lang="en">How full the KV cache is. Near 100%, new requests may wait, cached blocks may be evicted, or running requests may be preempted.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">프리픽스 캐시 적중률</span><span class="book-en" lang="en">Prefix cache hit rate</span></td>
+<td><span class="book-ko">프롬프트 계산이 얼마나 재사용되는가. 프롬프트가 재사용 가능한 프리픽스를 포함할 때 낮은 히트율은 GPU 시간을 낭비합니다.</span><span class="book-en" lang="en">How much prompt computation is reused. Low hit rates waste GPU time when prompts contain reusable prefixes.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">선점</span><span class="book-en" lang="en">Preemptions</span></td>
+<td><span class="book-ko">KV 캐시와 같은 리소스가 부족할 때 일시 중지 또는 재계획된 요청입니다. 지속적인 비율은 경고입니다.</span><span class="book-en" lang="en">Requests paused or rescheduled when resources such as KV cache run short. A sustained rate is a warning.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">프롬프트 및 생성 토큰</span><span class="book-en" lang="en">Prompt and generation tokens</span></td>
+<td><span class="book-ko">실제 작업은 토큰으로 완료되었습니다. 용량 계획 및 비용에 있어 RPS보다 우수합니다.</span><span class="book-en" lang="en">Actual work done, in tokens. Better than RPS for capacity planning and cost.</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">실행 횟수와 대기 요청(동행)도 <a href="fast-scaling.html#scaling-metrics">오토스케일링 LLM 워크로드</a>에 가장 좋은 신호 중 하나이며, KV 캐시 사용은 KV 캐시 인식 라우팅을 위한 핵심 입력입니다.<a aria-label="KV cache-aware routing" class="ref" href="inference-routing.html" title="KV cache-aware routing">[1]</a></span><span class="book-en" lang="en">The number of running plus waiting requests (concurrency) is also one of the
+best signals for
+<a href="fast-scaling.html#scaling-metrics">autoscaling LLM workloads</a>,
+and KV cache usage is a key input for
+<a href="inference-routing.html">KV cache-aware routing</a>.</span></p>
+<p><span class="book-ko">대부분의 오픈소스 추론 엔진은 <code>/metrics</code> endpoint에서 프로메테우스 지표을 노출하므로 시작하려면 맞춤형 계측이 필요하지 않습니다.</span><span class="book-en" lang="en">Most open-source inference engines expose Prometheus metrics on a <code>/metrics</code>
+endpoint, so you don't need custom instrumentation to get started.</span></p>
+<h3 id="requests-and-latency"><span class="book-ko">요청과 지연 시간</span><span class="book-en" lang="en">Requests and latency</span><a aria-label="이 절 링크" class="anchor" href="#requests-and-latency">#</a></h3>
+<p><span class="book-ko">이 지표은 사용자가 실제로 경험하는 것을 설명합니다. LLM 추론 지표스에 대한 핸드북 페이지에서는 각각을 자세히 정의합니다.<a aria-label="LLM inference metrics" class="ref" href="llm-inference-metrics.html" title="LLM inference metrics">[1]</a></span><span class="book-en" lang="en">These metrics describe what users actually experience. The handbook page on
+<a href="llm-inference-metrics.html">LLM inference metrics</a> defines
+each one in detail.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">지표</span><span class="book-en" lang="en"><strong>Metric</strong></span></th>
+<th><span class="book-ko"><strong>알려주는 거</strong></span><span class="book-en" lang="en"><strong>What it tells you</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">제1 토큰에 대한 시간(TTFT)</span><span class="book-en" lang="en">Time to first token (TTFT)</span></td>
+<td><span class="book-ko">응답이 시작되기까지 사용자가 얼마나 기다려야 하는 가. 대기열과 프리필로 구동됩니다.</span><span class="book-en" lang="en">How long users wait before the response starts. Driven by queueing and prefill.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">토큰 간 지연 시간(ITL) / 출력 토큰당 시간(TPOT)</span><span class="book-en" lang="en">Inter-token latency (ITL) / time per output token (TPOT)</span></td>
+<td><span class="book-ko">토큰이 얼마나 원활하게 흐르는지요. 디코딩으로 구동됩니다.</span><span class="book-en" lang="en">How smoothly tokens stream. Driven by decode.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">종단 간 지연 시간</span><span class="book-en" lang="en">End-to-end latency</span></td>
+<td><span class="book-ko">전체 응답을 위한 총 시간입니다.</span><span class="book-en" lang="en">Total time for the full response.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">대기 시간</span><span class="book-en" lang="en">Queue time</span></td>
+<td><span class="book-ko">요청이 엔진을 시동하기 전에 얼마나 기다려야 하는 지.</span><span class="book-en" lang="en">How long requests wait before the engine starts them.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">초당 토큰</span><span class="book-en" lang="en">Tokens per second</span></td>
+<td><span class="book-ko">복제본당 처리량과 전체 선단.</span><span class="book-en" lang="en">Throughput per replica and across the fleet.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">에러율</span><span class="book-en" lang="en">Error rate</span></td>
+<td><span class="book-ko">요청이 실패, 시간 만료 또는 거부되었습니다.</span><span class="book-en" lang="en">Failed, timed-out, or rejected requests.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">목표를 충족한 처리량(Goodput)</span><span class="book-en" lang="en">Goodput</span></td>
+<td><span class="book-ko">지연 시간 SLO를 충족하는 초당 요청입니다. 선택된 서비스 대상에서 유용한 용량의 척도.</span><span class="book-en" lang="en">Requests per second that meet your latency SLOs. A measure of useful capacity at a chosen service target.</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">지연 시간 백분위수(P50, P90, P99)를 평균과 함께 추적합니다. 건강한 중위수는 10배 더 기다리는 사용자의 꼬리를 숨길 수 있습니다.</span><span class="book-en" lang="en">Track latency percentiles (P50, P90, P99) alongside averages. A healthy
+median can hide a tail of users who wait 10 times longer.</span></p>
+<h3 id="application-and-quality"><span class="book-ko">애플리케이션과 품질</span><span class="book-en" lang="en">Application and quality</span><a aria-label="이 절 링크" class="anchor" href="#application-and-quality">#</a></h3>
+<p><span class="book-ko">최상위 계층은 응답이 올바른지 여부, 각 기능에 대한 비용 등 인프라 지표이 할 수 없는 질문에 답변합니다. 이 수준에서 성능을 평가하기 위해 다음의 신호를 사용합니다.</span><span class="book-en" lang="en">The top layer answers questions infrastructure metrics can't, such as whether
+responses are correct and what each feature costs. Use the following signals to
+evaluate performance at this level:</span></p>
+<ul>
+<li><p><span class="book-ko">파이프라인 또는 에이전트 루프에서 각각의 LLM 호출, 검색 단계 및 툴 호출에 대한 트레이스들 및 스팬들.</span><span class="book-en" lang="en"><strong>Traces and spans</strong> for each LLM call, retrieval step, and tool call in a
+pipeline or agent loop.</span></p></li>
+<li><p><span class="book-ko">모델, 테넌트, 사용자 또는 기능별 <strong>토큰 사용 및 비용</strong>입니다. 자체 호스팅 모델의 경우 GPU 시간을 사용하여 토큰 백만 개당 계산 비용을 추정하고 API 가격과 비교합니다. <a href="build-and-maintenance-cost.html">추론 비용</a> 참조.</span><span class="book-en" lang="en"><strong>Token usage and cost</strong> by model, tenant, user, or feature. For self-hosted
+models, use GPU-hours to estimate compute cost per million tokens and compare
+with API pricing. See
+<a href="build-and-maintenance-cost.html">inference cost</a>.</span></p></li>
+<li><p><span class="book-ko">평가, 사용자 피드백 또는 LLM-as-a-judge 점수를 사용하여 모델 또는 프롬프트 변경 후 회귀를 잡는 출력 품질.</span><span class="book-en" lang="en"><strong>Output quality</strong>, using evaluations, user feedback, or LLM-as-a-judge
+scores, to catch regressions after a model or prompt change.</span></p></li>
+<li><p><span class="book-ko">무효 <a href="structured-outputs.html">구조화된 출력</a>, 실패한 기능 호출, 가드레일 트리거와 같은 안전 및 포맷 체크.<a aria-label="function calls" class="ref" href="function-calling.html" title="function calls">[1]</a></span><span class="book-en" lang="en"><strong>Safety and format checks</strong>, such as invalid
+<a href="structured-outputs.html">structured outputs</a>, failed
+<a href="function-calling.html">function calls</a>, and guardrail
+triggers.</span></p></li>
+</ul>
+<h2 id="how-to-diagnose-common-llm-inference-problems"><span class="book-ko">흔히 발생하는 추론 문제 진단하기</span><span class="book-en" lang="en">How to diagnose common LLM inference problems</span><a aria-label="이 절 링크" class="anchor" href="#how-to-diagnose-common-llm-inference-problems">#</a></h2>
+<p><span class="book-ko">LLM 추론의 많은 문제는 몇 가지 측정 기준으로 좁힐 수 있습니다. 아래 표는 확인하기 위한 지표과 일반적인 수정에 공통 증상을 매핑합니다.</span><span class="book-en" lang="en">Many LLM inference problems can be narrowed down with a few metrics.
+The table below maps common symptoms to the metrics to check and the usual fix.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko"><strong>증상</strong></span><span class="book-en" lang="en"><strong>Symptom</strong></span></th>
+<th><span class="book-ko">이 지표을 확인하세요</span><span class="book-en" lang="en"><strong>Check these metrics</strong></span></th>
+<th><span class="book-ko"><strong>원인</strong></span><span class="book-en" lang="en"><strong>Likely cause</strong></span></th>
+<th><span class="book-ko"><strong>어떻게 해야 되는지</strong></span><span class="book-en" lang="en"><strong>What to do</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">TTFT는 하중 하에서 상승한다</span><span class="book-en" lang="en">TTFT rises under load</span></td>
+<td><span class="book-ko">대기 요청, 큐 시간, KV 캐시 사용</span><span class="book-en" lang="en">Waiting requests, queue time, KV cache usage</span></td>
+<td><span class="book-ko">복제본이 포화 상태이고 요청이 줄을 잇고 있습니다</span><span class="book-en" lang="en">Replicas are saturated and requests are queueing</span></td>
+<td><span class="book-ko">스케일 아웃; KV 캐시 압력이 높으면 복제본 동시당 캡 또는 KV 캐시를 오프로드합니다<a aria-label="offload KV cache" class="ref" href="kv-cache-offloading.html" title="offload KV cache">[1]</a></span><span class="book-en" lang="en">Scale out; if KV cache pressure is high, cap per-replica concurrency or <a href="kv-cache-offloading.html">offload KV cache</a></span></td>
+</tr>
+<tr>
+<td><span class="book-ko">TTFT는 일부 복제본에서만 높습니다</span><span class="book-en" lang="en">TTFT is high on some replicas only</span></td>
+<td><span class="book-ko">큐 길이 및 캐시 적중률</span><span class="book-en" lang="en">Per-replica queue length and cache hit rate</span></td>
+<td><span class="book-ko">고르지 않은 로드 또는 캐시-불안정 라우팅</span><span class="book-en" lang="en">Uneven load or cache-unaware routing</span></td>
+<td><span class="book-ko">로드 및 캐시 인식 라우팅을 사용<a aria-label="load- and cache-aware routing" class="ref" href="inference-routing.html" title="load- and cache-aware routing">[1]</a></span><span class="book-en" lang="en">Use <a href="inference-routing.html">load- and cache-aware routing</a></span></td>
+</tr>
+<tr>
+<td><span class="book-ko">ITL 스파이크는 TTFT가 괜찮아 보이지만</span><span class="book-en" lang="en">ITL spikes while TTFT looks fine</span></td>
+<td><span class="book-ko">ITL 백분위수, 배치 크기, 프롬프트 길이</span><span class="book-en" lang="en">ITL percentiles, batch size, prompt length</span></td>
+<td><span class="book-ko">긴 프리필들이 인터럽트 디코딩을 방해하거나 배치들이 너무 커진다</span><span class="book-en" lang="en">Long prefills interrupt decode, or batches are too large</span></td>
+<td><span class="book-ko">청크 단위 프리필 또는 배치 한계를 조정하거나 <a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a> 사용</span><span class="book-en" lang="en">Tune chunked prefill or batch limits, or use <a href="prefill-decode-disaggregation.html">prefill-decode disaggregation</a></span></td>
+</tr>
+<tr>
+<td><span class="book-ko">선점 혜택이 계속 증가하고 있습니다</span><span class="book-en" lang="en">Preemptions keep increasing</span></td>
+<td><span class="book-ko">선점, KV 캐시 사용</span><span class="book-en" lang="en">Preemptions, KV cache usage</span></td>
+<td><span class="book-ko">KV 캐시의 공간이 부족합니다</span><span class="book-en" lang="en">KV cache runs out of space</span></td>
+<td><span class="book-ko">더 낮은 최대 동시 시퀀스, KV 캐시에 더 많은 메모리 제공 또는 복제본 추가</span><span class="book-en" lang="en">Lower max concurrent sequences, give the KV cache more memory, or add replicas</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">반복 프리픽스에도 불구하고 낮은 프리픽스 캐시 적중률</span><span class="book-en" lang="en">Low prefix cache hit rate despite repeated prefixes</span></td>
+<td><span class="book-ko">프리픽스 캐시 적중 대 쿼리</span><span class="book-en" lang="en">Prefix cache hits vs. queries</span></td>
+<td><span class="book-ko">프롬프트는 동적 콘텐츠로 시작하거나 복제본에 걸쳐 요청이 퍼집니다</span><span class="book-en" lang="en">Prompts start with dynamic content, or requests spread across replicas</span></td>
+<td><span class="book-ko">구조 프롬프트 및 프리픽스 인식 라우팅 사용<a aria-label="Restructure prompts" class="ref" href="prefix-caching.html#how-to-structure-prompts-for-maximum-cache-hits" title="Restructure prompts">[1]</a></span><span class="book-en" lang="en"><a href="prefix-caching.html#how-to-structure-prompts-for-maximum-cache-hits">Restructure prompts</a> and use prefix-aware routing</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">GPU 활용도는 높지만 처리량은 낮습니다</span><span class="book-en" lang="en">GPU utilization is high but throughput is low</span></td>
+<td><span class="book-ko">SM 액티비티, 텐서 액티비티, 배치 크기, 토큰 초당</span><span class="book-en" lang="en">SM activity, tensor activity, batch size, tokens per second</span></td>
+<td><span class="book-ko">소배치 또는 비계산 병목 현상</span><span class="book-en" lang="en">Small batches or non-compute bottlenecks</span></td>
+<td><span class="book-ko">배치 크기 또는 동시성을 증가시키고 토큰화와 같은 CPU 측 병목 현상을 확인합니다</span><span class="book-en" lang="en">Increase batch size or concurrency, and check for CPU-side bottlenecks such as tokenization</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">지연 시간 폭발</span><span class="book-en" lang="en">Latency spikes during traffic bursts</span></td>
+<td><span class="book-ko">복제본 카운트, 스케일링 이벤트, 모델 로드 시간</span><span class="book-en" lang="en">Replica count, scaling events, model load time</span></td>
+<td><span class="book-ko">새로운 복제본에 콜드 스타트</span><span class="book-en" lang="en">Cold starts on new replicas</span></td>
+<td><span class="book-ko">사전 보온 복제본 및 이미지 및 웨이트 로딩 속도를 높입니다<a aria-label="image and weight loading" class="ref" href="fast-scaling.html" title="image and weight loading">[1]</a></span><span class="book-en" lang="en">Pre-warm replicas and speed up <a href="fast-scaling.html">image and weight loading</a></span></td>
+</tr>
+<tr>
+<td><span class="book-ko">오류로 포드를 재시작</span><span class="book-en" lang="en">Pods restart with errors</span></td>
+<td><span class="book-ko">포드 이벤트, 로그, GPU 메모리, XID 에러</span><span class="book-en" lang="en">Pod events, logs, GPU memory, XID errors</span></td>
+<td><span class="book-ko">OOM 에러 또는 GPU, 드라이버 또는 애플리케이션 결함</span><span class="book-en" lang="en">OOM errors or GPU, driver, or application faults</span></td>
+<td><span class="book-ko">노드들을 드레인하기 전에 메모리 설정들을 체크하고 XID 코드들을 조사한다</span><span class="book-en" lang="en">Check memory settings and investigate XID codes before draining nodes</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="llm-observability-tools"><span class="book-ko">LLM 관측 도구</span><span class="book-en" lang="en">LLM observability tools</span><a aria-label="이 절 링크" class="anchor" href="#llm-observability-tools">#</a></h2>
+<p><span class="book-ko">모든 계층을 아우르는 오픈소스 LLM 관측 가능성 도구는 단 한 건도 없습니다. 대부분의 팀은 서빙 측의 인프라 스택과 응용 측의 LLM 추적 도구를 결합합니다.</span><span class="book-en" lang="en">There is no single open-source LLM observability tool that covers every layer.
+Most teams combine an infrastructure stack for the serving side with an LLM
+tracing tool for the application side.</span></p>
+<h3 id="infrastructure-and-serving"><span class="book-ko">인프라와 서빙</span><span class="book-en" lang="en">Infrastructure and serving</span><a aria-label="이 절 링크" class="anchor" href="#infrastructure-and-serving">#</a></h3>
+<ul>
+<li><p><span class="book-ko">프로메테우스: 추론 엔진, DCGM 및 쿠버네티스의 지표을 긁어 저장합니다. 서빙 지표에 대한 사실상의 표준입니다.<a aria-label="Prometheus" class="ref" href="https://prometheus.io/" rel="noopener" title="Prometheus">[1]</a></span><span class="book-en" lang="en"><a href="https://prometheus.io/" rel="noopener">Prometheus</a>: Scrapes and stores metrics from
+inference engines, DCGM, and Kubernetes. It is the de facto standard for
+serving metrics.</span></p></li>
+<li><p><span class="book-ko">그래파나: 대시보드와 프로메테우스, 로그 및 흔적 위에 경고합니다.<a aria-label="Grafana" class="ref" href="https://grafana.com/" rel="noopener" title="Grafana">[1]</a></span><span class="book-en" lang="en"><a href="https://grafana.com/" rel="noopener">Grafana</a>: Dashboards and alerting on top of
+Prometheus, logs, and traces.</span></p></li>
+<li><p><span class="book-ko">NVIDIA DCGM 수출자: GPU 건강 및 프로파일링 지표을 프로메테우스에 노출합니다.<a aria-label="NVIDIA DCGM exporter" class="ref" href="https://github.com/NVIDIA/dcgm-exporter" rel="noopener" title="NVIDIA DCGM exporter">[1]</a></span><span class="book-en" lang="en"><a href="https://github.com/NVIDIA/dcgm-exporter" rel="noopener">NVIDIA DCGM exporter</a>: Exposes
+GPU health and profiling metrics to Prometheus.</span></p></li>
+<li><p><span class="book-ko">오픈 텔레메트리: 지표, 로그 및 트레이스를 수집하기 위한 공급업체 중립 표준입니다. 오픈 텔레메트리 GenAI 의미론적 협약은 LLM 텔레메트리에 대한 표준 이름을 정의합니다. 아직 개발 상태이므로 변화를 기대하십시오.<a aria-label="OpenTelemetry" class="ref" href="https://opentelemetry.io/" rel="noopener" title="OpenTelemetry">[1]</a><a aria-label="GenAI semantic conventions" class="ref" href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener" title="GenAI semantic conventions">[2]</a></span><span class="book-en" lang="en"><a href="https://opentelemetry.io/" rel="noopener">OpenTelemetry</a>: A vendor-neutral standard for
+collecting metrics, logs, and traces. The OpenTelemetry
+<a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">GenAI semantic conventions</a>
+define standard names for LLM telemetry. They are
+still in development status, so expect changes.</span></p></li>
+<li><p><span class="book-ko">로키 또는 엘라스틱서치와 같은 로그 집계는 컨테이너에 걸친 중앙 집중식 검색을 위한 것입니다.<a aria-label="Loki" class="ref" href="https://github.com/grafana/loki" rel="noopener" title="Loki">[1]</a><a aria-label="Elasticsearch" class="ref" href="https://github.com/elastic/elasticsearch" rel="noopener" title="Elasticsearch">[2]</a></span><span class="book-en" lang="en">Log aggregation, such as <a href="https://github.com/grafana/loki" rel="noopener">Loki</a> or
+<a href="https://github.com/elastic/elasticsearch" rel="noopener">Elasticsearch</a>, for centralized
+search across containers.</span></p></li>
+</ul>
+<h3 id="application-tracing-and-evaluation"><span class="book-ko">애플리케이션 추적 및 평가</span><span class="book-en" lang="en">Application tracing and evaluation</span><a aria-label="이 절 링크" class="anchor" href="#application-tracing-and-evaluation">#</a></h3>
+<ul>
+<li><p><span class="book-ko">랑퓨즈: 오픈소스 LLM 추적, 평가 및 프롬프트 관리.<a aria-label="Langfuse" class="ref" href="https://github.com/langfuse/langfuse" rel="noopener" title="Langfuse">[1]</a></span><span class="book-en" lang="en"><a href="https://github.com/langfuse/langfuse" rel="noopener">Langfuse</a>: Open-source LLM
+tracing, evaluation, and prompt management.</span></p></li>
+<li><p><span class="book-ko">아리즈 피닉스: 오픈 텔레메트리에 구축된 소스 가용 추적 및 평가입니다.<a aria-label="Arize Phoenix" class="ref" href="https://github.com/Arize-ai/phoenix" rel="noopener" title="Arize Phoenix">[1]</a></span><span class="book-en" lang="en"><a href="https://github.com/Arize-ai/phoenix" rel="noopener">Arize Phoenix</a>: Source-available
+tracing and evaluation built on OpenTelemetry.</span></p></li>
+<li><p><span class="book-ko"><a href="https://github.com/traceloop/openllmetry" rel="noopener">OpenLLMetry</a>: LLM 제공자, 벡터 데이터베이스 및 프레임워크를 위한 오픈소스 오픈 텔레메트리 계측 장치.</span><span class="book-en" lang="en"><a href="https://github.com/traceloop/openllmetry" rel="noopener">OpenLLMetry</a>: Open-source
+OpenTelemetry instrumentation for LLM providers, vector databases, and
+frameworks.</span></p></li>
+<li><p><span class="book-ko">ML 흐름 추적 및 W&amp;B 웨이브: 인기 있는 ML 실험 플랫폼에 내장된 추적 및 평가입니다.<a aria-label="MLflow Tracing" class="ref" href="https://mlflow.org/docs/latest/genai/tracing/" rel="noopener" title="MLflow Tracing">[1]</a><a aria-label="W&amp;B Weave" class="ref" href="https://github.com/wandb/weave" rel="noopener" title="W&amp;B Weave">[2]</a></span><span class="book-en" lang="en"><a href="https://mlflow.org/docs/latest/genai/tracing/" rel="noopener">MLflow Tracing</a> and
+<a href="https://github.com/wandb/weave" rel="noopener">W&amp;B Weave</a>: Tracing and evaluation built
+into popular ML experiment platforms.</span></p></li>
+</ul>
+<p><span class="book-ko">애플리케이션 추적 도구는 외부에서 각 요청을 봅니다. 일반적으로 KV 캐시 압력, 선점 또는 GPU 상태를 자체적으로 볼 수 없습니다. 자체 호스팅 추론을 위해서는 엔진과 GPU 지표도 필요합니다.</span><span class="book-en" lang="en">Application tracing tools see each request from the outside. Generally, they
+can't see KV cache pressure, preemptions, or GPU health on their own. For
+self-hosted inference, you need engine and GPU metrics as well.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="what-metrics-should-i-monitor-for-llm-inference"><span class="book-ko">추론에서 어떤 지표를 모니터링해야 할까?</span><span class="book-en" lang="en">What metrics should I monitor for LLM inference?</span><a aria-label="이 절 링크" class="anchor" href="#what-metrics-should-i-monitor-for-llm-inference">#</a></h3>
+<p><span class="book-ko">사용자 경험을 위해 TTFT, ITL, End-to-End 지연 시간, 에러율 및 초당 토큰으로 시작하십시오. 그런 다음 추론 엔진에서 실행 및 대기 요청, KV 캐시 사용량, 프리픽스 캐시 적중 비율, 선점값을 추가합니다. 마지막으로 하드웨어에서 GPU 메모리, SM 활동 및 XID 오류를 추적합니다.</span><span class="book-en" lang="en">Start with TTFT, ITL, end-to-end latency, error rate, and tokens per second for
+user experience. Then add running and waiting requests, KV cache usage, prefix
+cache hit rate, and preemptions from the inference engine. Finally, track GPU
+memory, SM activity, and XID errors from the hardware.</span></p>
+<h3 id="what-is-a-good-ttft-for-an-llm-application"><span class="book-ko">애플리케이션의 적정 TTFT는?</span><span class="book-en" lang="en">What is a good TTFT for an LLM application?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-a-good-ttft-for-an-llm-application">#</a></h3>
+<p><span class="book-ko">사용 상황에 따라 다릅니다. 대화형 채팅은 전형적으로 약 500 밀리초 미만의 TTFT를 타겟팅하며, 코드 완성에는 100 밀리초 미만이 필요할 수 있습니다. 배치 작업은 초 이상 견딜 수 있습니다. 목표를 SLO로 설정하고 P90 또는 P99에서 측정합니다.</span><span class="book-en" lang="en">It depends on the use case. Interactive chat typically targets a TTFT under
+about 500 milliseconds, and code completion may need under 100 milliseconds.
+Batch jobs can tolerate seconds or more. Set the target as an SLO and measure
+it at P90 or P99.</span></p>
+<h3 id="how-does-observability-help-reduce-llm-inference-costs"><span class="book-ko">관측 가능성이 추론 비용 절감에 어떻게 도움이 될까?</span><span class="book-en" lang="en">How does observability help reduce LLM inference costs?</span><a aria-label="이 절 링크" class="anchor" href="#how-does-observability-help-reduce-llm-inference-costs">#</a></h3>
+<p><span class="book-ko">관측 가능성으로 유휴 복제본, 소 배치, 낮은 캐시 적중률 또는 과잉 공급 클러스터와 같이 GPU 용량이 낭비되는 곳을 보여줍니다. 모델 또는 테넌트당 토큰 및 GPU-시간을 추적하는 것은 또한 워크로드 드라이브가 어떤 비용을 지출하는지 보여줍니다. 스케일링과 최적화 결정을 모두 안내합니다.</span><span class="book-en" lang="en">Observability shows where GPU capacity is wasted, such as idle replicas, small
+batches, low cache hit rates, or over-provisioned clusters. Tracking tokens and
+GPU-hours per model or tenant also shows which workloads drive spend. Both
+guide scaling and optimization decisions.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://github.com/NVIDIA/dcgm-exporter" rel="noopener">엔비디아 DCGM 수출업체</a></span><span class="book-en" lang="en"><a href="https://github.com/NVIDIA/dcgm-exporter" rel="noopener">NVIDIA DCGM exporter</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">오픈 텔레메트리 GenAI 시맨틱 컨벤션</a></span><span class="book-en" lang="en"><a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">OpenTelemetry GenAI semantic conventions</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="distributed-inference.html"><small>← 이전</small>분산 추론</a><a href="fast-scaling.html"><small>다음 →</small>LLM 오토스케일링과 콜드 스타트</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#why-llm-inference-needs-dedicated-observability">LLM 추론에 특화된 관측 도구가 필요한 이유</a><a href="#the-four-signals-of-llm-observability">LLM 관측의 네 가지 신호</a><a href="#what-to-monitor-llm-metrics-by-layer">계층별로 확인할 지표</a><a href="#how-to-diagnose-common-llm-inference-problems">흔히 발생하는 추론 문제 진단하기</a><a href="#llm-observability-tools">LLM 관측 도구</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

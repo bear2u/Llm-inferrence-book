@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV 캐시 오프로딩 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · KV 캐시 오프로딩">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details open><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a aria-current="page" href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>05  /  추론 최적화</span><a href="https://handbook.modular.com/inference-optimization/kv-cache-offloading/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">KV 캐시 오프로딩</span><span class="book-en" lang="en">KV cache offloading</span></h1>
+<p><span class="book-ko">KV 캐시 오프로딩은 어텐션 키/값 데이터를 GPU 메모리에서 CPU 메모리나 디스크와 같은 저가 스토리지로 이동시키는 과정입니다. 재계산 없이 추론을 재개할 수 있는 기능을 보존하면서 GPU 자원을 자유롭게 해줍니다. 이는 성능과 메모리 사용량의 균형을 맞추어 LLM 워크로드의 효율적인 스케일링을 돕는다.</span><span class="book-en" lang="en">KV cache offloading is the process of moving attention key/value data from GPU
+memory to lower-cost storage like CPU memory or disk. It frees up GPU resources
+while preserving the ability to resume inference without recomputation. This
+helps scale LLM workloads efficiently by balancing performance and memory usage.</span></p>
+<h2 id="why-does-kv-cache-become-a-bottleneck-in-llm-inference"><span class="book-ko">KV 캐시가 추론의 병목이 되는 이유</span><span class="book-en" lang="en">Why does KV cache become a bottleneck in LLM inference?</span><a aria-label="이 절 링크" class="anchor" href="#why-does-kv-cache-become-a-bottleneck-in-llm-inference">#</a></h2>
+<p><span class="book-ko">LLM은 추론 속도를 높이기 위해 KV 캐시에 크게 의존합니다. 캐시는 입력 시퀀스의 모든 토큰에 대한 어텐션 키 및 값을 저장하여, 모델이 이를 재계산하는 대신 향후 단계에서 이를 재사용할 수 있게 합니다. 이는 상당한 양의 컴퓨팅 자원을 절약하고 더 빠른 추론을 전달하지만 가파른 메모리 비용을 동반합니다.</span><span class="book-en" lang="en">LLMs rely heavily on the KV cache to speed up inference. The cache stores
+attention keys and values for every token in the input sequence, allowing the
+model to reuse them in future steps instead of recalculating them. Although this
+saves a significant amount of compute resources and delivers faster inference,
+it comes with a steep memory cost.</span></p>
+<p><span class="book-ko">컨텍스트 창이 증가함에 따라 KV 캐시 크기는 시퀀스 길이에 따라 선형적으로 성장합니다. 이것은 특히 긴 컨텍스트 시나리오에서 이용 가능한 GPU 메모리를 빠르게 소진시킬 수 있습니다. GPU 메모리가 제한되기 때문에, KV 캐시는 종종 확장된 컨텍스트를 요구하는 애플리케이션들을 실행하기 위한 병목 현상이 됩니다.</span><span class="book-en" lang="en">As context windows increase,
+<strong>the KV cache size grows linearly with sequence length</strong>. This can quickly
+exhaust available GPU memory, especially in long-context scenarios. Since GPU
+memory is limited, the KV cache often becomes a bottleneck for running
+applications that require extended context.</span></p>
+<p><span class="book-ko">사실 모든 KV 캐시 데이터가 항상 GPU 메모리에 남아 있을 필요는 없습니다. 많은 실제 애플리케이션들에서, 사용자들은 LLM과 지속적으로 상호작용하지 않을 수 있습니다. 예를 들어, 사용자는 타이핑하는 동안 일시 정지하거나 몇 시간 후에 떠나서 돌아올 수 있습니다. 이러한 경우, 그들의 KV 캐시는 GPU 메모리에 남아있지만, 그것이 활발하게 사용되지 않는다. 유사하게, 여러 사용자/대리인이 동일한 대화, 문서 또는 세션을 다른 시간에 액세스할 때, 동일한 KV 캐시는 상호작용들 사이에 GPU 상에 유휴 상태로 있을 수 있다(그리고 단지 동일한 콘텐츠의 재계산만을 위해 GPU 자원들을 낭비하고 싶지 않다).</span><span class="book-en" lang="en">In fact, <strong>not all KV cache data needs to stay in GPU memory at all times</strong>. In
+many real-world applications, users may not interact with the LLM continuously.
+For example, a user might pause while typing or leave and return hours later. In
+such cases, their KV cache remains in GPU memory, even though it’s not actively
+being used. Similarly, when multiple users/agents access the same conversation,
+document, or session at different times, the same KV cache might sit idle on the
+GPU between interactions (and you don't want to waste GPU resources just for
+recalculation of the same content).</span></p>
+<p><span class="book-ko">이것은 새로운 요청을 서빙하는 데 사용되는 대신 비활성 세션들에 의해 가치 있는 GPU 메모리가 묶여 있기 때문에 비효율적인 메모리 사용을 초래합니다. 시간이 지남에 따라, 이것은 시스템이 지원할 수 있는 동시 사용자의 수를 제한하고 전체 처리량을 감소시킵니다.</span><span class="book-en" lang="en">This results in inefficient memory usage, as valuable GPU memory is tied up by
+inactive sessions instead of being used to serve new requests. Over time, this
+limits how many concurrent users the system can support and reduces overall
+throughput.</span></p>
+<p><span class="book-ko">이러한 문제점을 해결하기 위해 KV 캐시 오프로딩은 비활성화되거나 덜 자주 액세스되는 캐시 데이터를 GPU 메모리에서 CPU RAM, 로컬 SSD 또는 원격 객체 저장소와 같은 저비용, 고용량 저장소로 이동시킵니다. 사용자가 상호작용을 재개하거나 다른 사용자가 동일한 콘텐츠에 액세스하는 경우, 캐시는 요구 시 GPU 메모리에 재로딩될 수 있습니다. 이는 활성 워크로드를 위한 GPU 자원을 확보하면서 비용이 많이 드는 재계산을 방지합니다.</span><span class="book-en" lang="en">To solve these problems, KV cache offloading moves inactive or less frequently
+accessed cache data from GPU memory to lower-cost, higher-capacity storage such
+as CPU RAM, local SSDs, or remote object storage. When a user resumes
+interaction or another user accesses the same content, the cache can be reloaded
+into GPU memory on demand. This avoids costly recomputation while freeing up GPU
+resources for active workloads.</span></p>
+<h2 id="how-to-calculate-the-kv-cache-size"><span class="book-ko">KV 캐시 크기 계산하기</span><span class="book-en" lang="en">How to calculate the KV cache size</span><a aria-label="이 절 링크" class="anchor" href="#how-to-calculate-the-kv-cache-size">#</a></h2>
+<p><span class="book-ko">KV 캐시를 오프로딩할 때, 실제 얼마나 많은 메모리를 소모하는지 이해하는 것이 유용합니다.</span><span class="book-en" lang="en">When offloading the KV cache, it’s useful to understand how much memory it
+actually consumes.</span></p>
+<p><span class="book-ko">트랜스포머 기반 LLM에서 각 어텐션 레이어은 KV 헤드 및 캐시된 토큰마다 키 벡터와 값 벡터를 저장합니다. 모든 헤드는 일반적으로 동일한 치수를 가지고 있습니다. 많은 모델이 여러 어텐션 헤드가 하나의 KV 헤드를 공유하는 그룹 쿼리 어텐션(GQA)을 사용하므로 KV 헤드의 수가 어텐션 헤드의 수보다 훨씬 적은 경우가 많습니다.</span><span class="book-en" lang="en">In transformer-based LLMs, each attention layer stores a key vector and a
+value vector for every KV head and cached token. All heads typically have the
+same dimension. Many models use grouped-query attention (GQA), where several
+attention heads share one KV head, so the number of KV heads is often much
+smaller than the number of attention heads.</span></p>
+<p><span class="book-ko">KV 캐시가 얼마나 많은 메모리를 소모하는지 추정하기 위해, 다음 계산기를 사용합니다.</span><span class="book-en" lang="en">To estimate how much memory the KV cache consumes, use the following calculator:</span></p>
+<div data-widget="KVCacheCalculator" id="tool-KVCacheCalculator"></div>
+<aside class="info">
+<p><span class="book-ko">모델 아키텍처(예: 트랜스포머 디코더), 레이어 수, 숨겨진 크기, 어텐션 헤드 수, 어휘 크기 및 기타 아키텍처 하이퍼파라미터를 포함하여 Hugging Face 저장소의 <code>config.json</code> 파일에서 LLM의 아키텍처 세부 정보를 종종 찾을 수 있습니다. 가능할 때 <code>num_attention_heads</code>가 아닌 <code>num_key_value_heads</code>를 H에 사용합니다. GQA가 없는 모형의 경우 <code>H × D</code>는 숨겨진 크기와 같으므로 위의 단순 계산에서 입력할 수 있습니다. GQA, 양자화와 같은 기법들이 각 항마다 어떻게 축소되는지 알아보기 위해 <a href="kv-cache-compression.html">KV 캐시 압축</a>을 참조합니다.</span><span class="book-en" lang="en">You can often find the architecture details of an LLM in the <code>config.json</code> file
+of its Hugging Face repository, including the model architecture (e.g., a
+Transformer decoder), the number of layers, hidden size, number of attention
+heads, vocabulary size, and other architectural hyperparameters. When available,
+use <code>num_key_value_heads</code> for H, not <code>num_attention_heads</code>. For a model without
+GQA, <code>H × D</code> equals the hidden size, so you can enter that in the Simplified
+Calculation above. To see how techniques like GQA and quantization shrink each
+term, see <a href="kv-cache-compression.html">KV cache compression</a>.</span></p>
+</aside>
+<h2 id="when-should-you-offload-the-kv-cache-for-llms"><span class="book-ko">KV 캐시를 언제 오프로딩할까?</span><span class="book-en" lang="en">When should you offload the KV cache for LLMs?</span><a aria-label="이 절 링크" class="anchor" href="#when-should-you-offload-the-kv-cache-for-llms">#</a></h2>
+<p><span class="book-ko">KV 캐시 오프로딩은 특히, 다음의 경우에 유용합니다.</span><span class="book-en" lang="en">KV cache offloading is especially useful when:</span></p>
+<ul>
+<li><p><span class="book-ko">KV 캐시가 GPU 메모리를 빠르게 초과하게 할 수 있는 긴 컨텍스트 창을 가진 LLM을 전개하고 있습니다.</span><span class="book-en" lang="en">You’re deploying LLMs with long context windows, which can cause the KV cache
+to quickly exceed GPU memory.</span></p></li>
+<li><p><span class="book-ko">다수의 사용자 또는 에이전트는 세션에 걸쳐 동일한 기본 콘텐츠 또는 컨텍스트와 상호 작용할 필요가 있습니다. 예를 들어, LLM 통합이 있는 IDE에서 작업하는 개발자는 종종 동일한 코드 스니펫과 반복적으로 상호 작용합니다.</span><span class="book-en" lang="en">Multiple users or agents need to interact with the same underlying content or
+context across sessions. For example, developers working in an IDE with LLM
+integration often interact with the same code snippet repeatedly.</span></p></li>
+<li><p><span class="book-ko">귀하의 배포는 메모리에 제약이 있거나 인프라 비용을 최적화해야 합니다.</span><span class="book-en" lang="en">Your deployment is memory-constrained or you need to optimize for
+infrastructure cost.</span></p></li>
+<li><p><span class="book-ko">GPU 자원이 제한된 많은 분산 작업자를 통해 추론을 확장하고 있습니다.</span><span class="book-en" lang="en">You’re scaling inference across many distributed workers where GPU resources
+are limited.</span></p></li>
+<li><p><span class="book-ko">워크로드에는 간헐적 또는 유휴 사용자 세션이 포함되며, 여기서 GPU 메모리에 KV 캐시를 유지하는 것은 낭비가 될 것입니다.</span><span class="book-en" lang="en">Your workloads include intermittent or idle user sessions, where keeping the
+KV cache in GPU memory would be wasteful.</span></p></li>
+</ul>
+<h2 id="benefits-of-kv-cache-offloading"><span class="book-ko">KV 캐시 오프로딩의 이점</span><span class="book-en" lang="en">Benefits of KV cache offloading</span><a aria-label="이 절 링크" class="anchor" href="#benefits-of-kv-cache-offloading">#</a></h2>
+<p><span class="book-ko">KV 캐시를 오프로딩하는 것은 LLM 추론을 스케일링하고 최적화하기 위한 몇 가지 중요한 이점을 제공합니다.</span><span class="book-en" lang="en">Offloading the KV cache offers several important advantages for scaling and
+optimizing LLM inference:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>더 나은 자원 활용</strong>. GPU 메모리 밖으로 비활성화 또는 공유 KV 데이터를 이동시킴으로써 새로운 요청을 위한 공간을 확보할 수 있습니다. 이것은 동일한 GPU가 메모리 한계를 타격하지 않고 더 많은 동시 사용자 또는 더 긴 입력 시퀀스를 서빙할 수 있게 합니다.</span><span class="book-en" lang="en"><strong>Better resource utilization.</strong> By moving inactive or shared KV data out of
+GPU memory, you can free up space for new requests. This allows the same GPU
+to serve more concurrent users or longer input sequences without hitting
+memory limits.</span></p></li>
+<li><p><span class="book-ko"><strong>컴퓨팅 비용을 낮추세요</strong>. GPU 메모리는 비싸고 한계가 있습니다. 오프로딩은 워크로드가 더 저렴한 저장소(예: CPU RAM 또는 디스크)를 이용할 수 있게 하여 캐시 관리만을 위해 고사양 GPU를 과도하게 공급할 필요가 줄어듭니다.</span><span class="book-en" lang="en"><strong>Lower compute costs.</strong> GPU memory is expensive and limited. Offloading
+allows workloads to take advantage of cheaper storage (e.g., CPU RAM or disk),
+reducing the need to over-provision high-end GPUs just to manage cache.</span></p></li>
+<li><p><span class="book-ko">감소된 지연 시간: 오프로딩은 추론 동안, 특히 다중-턴 상호작용에서 중첩되는 컨텍스트에 대해 모델이 중복 KV 계산을 건너뛸 수 있게 합니다. 이는 TTFT와 전반적인 지연 시간을 크게 감소시킵니다. NVIDIA는 KV 캐시 오프로딩이 처음부터 KV 캐시를 다시 계산하는 것과 비교하여 큰 입력 시퀀스에 대해 최대 14배 더 빠른 TTFT를 제공할 수 있다고 보고합니다.<a aria-label="deliver up to 14× faster TTFT" class="ref" href="https://developer.nvidia.com/blog/nvidia-gh200-superchip-accelerates-inference-by-2x-in-multiturn-interactions-with-llama-models/" rel="noopener" title="deliver up to 14× faster TTFT">[1]</a></span><span class="book-en" lang="en"><strong>Reduced latency</strong>: Offloading allows the model to skip redundant KV
+computations during inference, especially for overlapping context in
+multi-turn interactions. This significantly reduces TTFT and overall latency.
+NVIDIA reports that KV cache offloading can
+<a href="https://developer.nvidia.com/blog/nvidia-gh200-superchip-accelerates-inference-by-2x-in-multiturn-interactions-with-llama-models/" rel="noopener">deliver up to 14× faster TTFT</a>
+for large input sequences compared to recalculating the KV cache from scratch.</span></p></li>
+</ul>
+<h2 id="trade-offs-in-kv-cache-offloading"><span class="book-ko">오프로딩에 따르는 비용과 제약</span><span class="book-en" lang="en">Trade-offs in KV cache offloading</span><a aria-label="이 절 링크" class="anchor" href="#trade-offs-in-kv-cache-offloading">#</a></h2>
+<p><span class="book-ko">KV 캐시 오프로딩이 메모리 효율 및 처리량을 크게 향상시킬 수 있는 반면, 오프로딩 대상의 속도는 매우 중요합니다. 스토리지 계층(예를 들어, CPU RAM 또는 디스크)이 너무 느리면, KV 데이터를 GPU로 다시 전송하는 오버헤드는 특히 지연 시간 민감 애플리케이션에서 이점을 무효화할 수 있습니다.</span><span class="book-en" lang="en">While KV cache offloading can significantly improve memory efficiency and
+throughput, the speed of the offloading target is critical. If the storage tier
+(e.g., CPU RAM or disk) is too slow, the overhead of transferring KV data back
+to the GPU may negate the benefits, especially in latency-sensitive
+applications.</span></p>
+<p><span class="book-ko">데이터를 전송하는 비용이 처음부터 캐시를 다시 계산하는 것보다 낮는지 확인하세요. 이것은 종종 이전 맥락을 재사용하는 것이 중요하고 재계산이 비용이 많이 드는 길고 다중 회전 대화의 경우입니다.</span><span class="book-en" lang="en">Make sure the cost of transferring data is lower than recomputing the cache from
+scratch. This is often the case in long, multi-turn conversations, where reusing
+previous context is crucial and recomputation would be expensive.</span></p>
+<p><span class="book-ko">또한 시스템이 선택적 KV 오프로딩을 사용할 때 품질 절충이 있습니다. 디코딩 동안, 런타임은 어떤 키와 값이 GPU로 복귀해야 하는지를 결정해야 할 수 있습니다. 중요한 컨텍스트 토큰을 놓치면 모델은 더 나쁜 답을 생성할 수 있습니다. 이러한 위험은 프롬프트의 많은 세부 사항이 중요할 수 있는 다중 문서 QA, 법적 검토 및 코드베이스 추론과 같은 상황 집약적인 작업에서 높습니다.</span><span class="book-en" lang="en">There is also a quality trade-off when the system uses selective KV offloading.
+During decoding, the runtime may need to decide which keys and values should
+return to the GPU. If it misses important context tokens, the model can produce
+worse answers. This risk is high in context-intensive workloads such as
+multi-document QA, legal review, and codebase reasoning, where many details from
+the prompt may matter.</span></p>
+<p><span class="book-ko">이 논문은 일부 KV 오프로딩 방법이 일반적인 긴 컨텍스트 벤치마크에서 잘 수행되지만 프롬프트에서 많은 사실을 검색해야 하는 작업에서는 저하된다는 문제를 강조합니다. 긴 컨텍스트 길이와 컨텍스트 강도는 다른 것이라는 것이 실무적 교훈입니다. 운영 환경에서의 선택적 KV 오프로딩을 가능하게 하기 전에, 워크로드와 일치하는 작업들에 대한 풀-어텐션 베이스라인과 비교합니다. TTFT, TPOT, 처리량, GPU 메모리 사용량, 호스트 간 전송과 함께 답변 품질을 추적합니다.<a aria-label="This paper" class="ref" href="https://arxiv.org/abs/2604.08426" rel="noopener" title="This paper">[1]</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2604.08426" rel="noopener">This paper</a> highlights the problem: some KV
+offloading methods perform well on common long-context benchmarks but degrade on
+tasks that require retrieving many facts from the prompt. The practical lesson
+is that long context length and context intensity are different things. Before
+enabling selective KV offloading in production, compare it with a full-attention
+baseline on tasks that match your workload. Track answer quality alongside TTFT,
+TPOT, throughput, GPU memory usage, and host-to-device transfer.</span></p>
+<h2 id="how-to-offload-the-kv-cache"><span class="book-ko">KV 캐시 오프로딩 방법</span><span class="book-en" lang="en">How to offload the KV cache</span><a aria-label="이 절 링크" class="anchor" href="#how-to-offload-the-kv-cache">#</a></h2>
+<p><span class="book-ko">구현을 직접 구축할 필요는 거의 없습니다. 모든 주요 추론 프레임워크는 이제 내장된 기능으로 KV 캐시 오프로딩을 지원하며 프레임워크 자체적으로 커버할 수 없는 경우를 위해 전용 KV 캐시 시스템의 두 번째 레이어가 존재합니다.</span><span class="book-en" lang="en">You almost certainly don't need to build the implementation yourself. Every
+major inference framework now supports KV cache offloading as a built-in
+feature, and a second layer of dedicated KV cache systems exists for the cases
+the framework can't cover on its own.</span></p>
+<h3 id="built-in-offloading-in-your-inference-framework"><span class="book-ko">추론 프레임워크의 내장 기능</span><span class="book-en" lang="en">Built-in offloading in your inference framework</span><a aria-label="이 절 링크" class="anchor" href="#built-in-offloading-in-your-inference-framework">#</a></h3>
+<p><span class="book-ko">vLLM, SGLang, MAX는 모두 별도의 인프라 없이 메모리 및 디스크를 호스팅하는 오프로딩을 지원합니다. 메커니즘은 유사하며, 그들은 완성된 블록들이 더 크고 느린 계층으로 강등되도록 기존 프리픽스 캐시를 확장한 다음, 나중에 요청이 GPU에 부딪힐 때 다시 프로모션됩니다. 전송은 DMA(Direct Memory Access) 복사 엔진에서 비동기적으로 실행될 수 있으므로 모델 실행을 지연시키기보다는 중복됩니다.<a aria-label="prefix cache" class="ref" href="prefix-caching.html" title="prefix cache">[1]</a></span><span class="book-en" lang="en">vLLM, SGLang, and MAX all support offloading to host memory and disk with no
+extra infrastructure. The mechanism is similar: they extend the existing
+<a href="prefix-caching.html">prefix cache</a> so that completed blocks
+are demoted to a larger, slower tier, then promoted back to the GPU when a later
+request hits them. Transfers can run asynchronously on DMA (Direct Memory
+Access) copy engines, so they overlap with model execution rather than stalling
+it.</span></p>
+<p><span class="book-ko">다음은 몇 가지 예입니다.</span><span class="book-en" lang="en">Here are some examples:</span></p>
+<div class="tab">MAX</div>
+<div class="codewrap"><pre><code class="language-bash">max serve --model meta-llama/Llama-3.1-8B-Instruct \
+  --kv-connector-config '{"type": "rust_tiered"}'
+</code></pre></div>
+<p><span class="book-ko">MAX는 이 층을 KV 커넥터라고 부릅니다. <code>rust_tiered</code> 커넥터 계층은 호스트 메모리 및 로컬 디스크에 걸친 블록을 제거했습니다. 다음을 원할 때 명시적으로 예산을 무시합니다.<a aria-label="a KV connector" class="ref" href="https://max.modular.com/api/python/generated/max.pipelines.lib.KVConnectorConfig/" rel="noopener" title="a KV connector">[1]</a></span><span class="book-en" lang="en">MAX calls this layer
+<a href="https://max.modular.com/api/python/generated/max.pipelines.lib.KVConnectorConfig/" rel="noopener">a KV connector</a>.
+The <code>rust_tiered</code> connector tiers evicted blocks across your host memory and
+local disk. Override the budgets explicitly when you want to:</span></p>
+<div class="codewrap"><pre><code class="language-bash">max serve --model meta-llama/Llama-3.1-8B-Instruct \
+  --kv-connector-config '{
+    "type": "rust_tiered",
+    "host_offload_max_gb": 128,
+    "disk_offload_dir": "/mnt/kv_cache",
+    "disk_offload_max_gb": 512
+  }'
+</code></pre></div>
+<div class="tab">vLLM</div>
+<div class="codewrap"><pre><code class="language-bash">vllm serve --model meta-llama/Llama-3.1-8B-Instruct \
+  --kv-offloading-backend native \
+  --kv-offloading-size 100 # the buffer size in GiB
+</code></pre></div>
+<p><span class="book-ko">최근의 vLLM 버전들은 이 두 개의 최상위 레벨 플래그들을 통해 오프로딩을 노출합니다. 기본 메커니즘은 오프로딩 커넥터이며, 다단계 설정에 대해 직접 구성할 수 있습니다.<a aria-label="OffloadingConnector" class="ref" href="https://docs.vllm.ai/en/stable/features/kv_offloading_usage/" rel="noopener" title="OffloadingConnector">[1]</a></span><span class="book-en" lang="en">Recent vLLM versions expose offloading through these two top-level flags. The
+underlying mechanism is the
+<a href="https://docs.vllm.ai/en/stable/features/kv_offloading_usage/" rel="noopener">OffloadingConnector</a>,
+which you can configure directly for multi-tier setups:</span></p>
+<div class="codewrap"><pre><code class="language-bash">vllm serve --model meta-llama/Llama-3.1-8B-Instruct \
+  --kv-transfer-config '{
+    "kv_connector": "OffloadingConnector",
+    "kv_role": "kv_both",
+    "kv_connector_extra_config": {
+      "cpu_bytes_to_use": 100000000000,
+      "spec_name": "TieringOffloadingSpec",
+      "secondary_tiers": [{"type": "fs", "root_dir": "/mnt/kv_cache"}]
+    }
+  }'
+</code></pre></div>
+<div class="tab">SGLang</div>
+<div class="codewrap"><pre><code class="language-bash">sglang serve --model-path meta-llama/Llama-3.1-8B-Instruct \
+  --enable-hierarchical-cache \
+  --hicache-ratio 2 \                     # Host memory ratio (2x GPU memory)
+  --hicache-size 100 \                    # Host memory size in GBs, will override the above ratio
+  --hicache-write-policy write_through \  # Cache write policy from GPU to CPU
+  --hicache-storage-backend               # Optional storage backend
+</code></pre></div>
+<p><span class="book-ko">SGLang의 오프로딩 계층은 <a href="https://docs.sglang.io/docs/advanced_features/hicache" rel="noopener">HiCache</a>라고 하는데, 3단계 계층적 KV 캐싱 시스템으로 RadixAttention을 확장합니다.</span><span class="book-en" lang="en">SGLang's offloading layer is called
+<a href="https://docs.sglang.io/docs/advanced_features/hicache" rel="noopener">HiCache</a>, which extends
+RadixAttention with a three-tier hierarchical KV caching system.</span></p>
+<aside class="note">
+<p><span class="book-ko">KV 캐시 오프로딩이 세 프레임워크 모두에서 활발하게 개발 중이기 때문에 이러한 플래그 이름은 구식일 수 있습니다. 실행 중인 버전에 대한 문서를 확인하십시오.</span><span class="book-en" lang="en">These flag names might be outdated, because KV cache offloading is under active
+development across all three frameworks. Check their documentation for the
+version you're running.</span></p>
+</aside>
+<h3 id="dedicated-kv-cache-systems"><span class="book-ko">전용 KV 캐시 시스템</span><span class="book-en" lang="en">Dedicated KV cache systems</span><a aria-label="이 절 링크" class="anchor" href="#dedicated-kv-cache-systems">#</a></h3>
+<p><span class="book-ko">프레임워크-네이티브 오프로딩 구현 외에도 확장된 기능을 위한 전용 KV 캐시 계층을 추가할 수 있습니다.</span><span class="book-en" lang="en">In addition to framework-native offloading implementations, you can add a
+dedicated KV cache layer for extended features:</span></p>
+<ul>
+<li><p><span class="book-ko"><a href="https://github.com/LMCache/LMCache" rel="noopener">LMCache</a>는 특히 긴 맥락 워크로드에 대해 TTFT를 줄이고 처리량을 늘려 LLM 추론을 최적화하도록 설계된 공급자 중립 KV 캐시 관리 계층입니다. CPU RAM, 로컬 디스크, 레디스, 발키, 문케이크, 인피니스토어를 포함한 다양한 스토리지 백엔드에 대한 지속적이고 계층화된 KV 캐시 오프로딩을 지원합니다.</span><span class="book-en" lang="en"><a href="https://github.com/LMCache/LMCache" rel="noopener">LMCache</a> is a vendor-neutral KV cache
+management layer designed to optimize LLM inference by reducing TTFT and
+increasing throughput, especially for long-context workloads. It supports
+persistent, tiered KV cache offloading to various storage backends including
+CPU RAM, local disk, Redis, Valkey, Mooncake, and InfiniStore.</span></p></li>
+<li><p><span class="book-ko">문케이크 스토어는 LLM 추론을 위해 특별히 설계된 분산 KV 캐시 저장 엔진입니다. 추론 엔진이 GPU, 노드, 인스턴스 전반에 걸쳐 KV 캐시를 저장, 검색, 전송할 수 있게 해 프리필과 디코딩 분리 지원 및 캐시 재사용 개선 효과가 있습니다. vLLM, SGLang, LMCache 등의 시스템과 폭넓게 통합되어 있습니다.<a aria-label="Mooncake Store" class="ref" href="https://kvcache-ai.github.io/Mooncake/design/store/mooncake-store.html" rel="noopener" title="Mooncake Store">[1]</a></span><span class="book-en" lang="en"><a href="https://kvcache-ai.github.io/Mooncake/design/store/mooncake-store.html" rel="noopener">Mooncake Store</a>
+is a distributed KV cache storage engine designed specifically for LLM
+inference. It enables inference engines to store, retrieve, and transfer KV
+caches across GPUs, nodes, and instances, supporting prefill-decode
+disaggregation and improving cache reuse. It is widely integrated with systems
+such as vLLM, SGLang, and LMCache.</span></p></li>
+<li><p><span class="book-ko">엔비디아 다이너모 KVBM(KV 블록 매니저)은 이종 및 분산 환경에 걸친 추론 작업을 위해 KV 블록의 메모리 할당, 관리, 원격 공유를 처리하는 통합 메모리 레이어다.<a aria-label="NVIDIA Dynamo KVBM" class="ref" href="https://docs.nvidia.com/dynamo/v1.4.2/knowledge-base/modular-components/kvbm/overview" rel="noopener" title="NVIDIA Dynamo KVBM">[1]</a></span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/dynamo/v1.4.2/knowledge-base/modular-components/kvbm/overview" rel="noopener">NVIDIA Dynamo KVBM</a>
+(KV Block Manager) is a unified memory layer to handle memory allocation,
+management, and remote sharing of KV blocks for inference tasks across
+heterogeneous and distributed environments.</span></p></li>
+</ul>
+<hr/>
+<p><span class="book-ko">어떤 도구를 선택하든 워크로드로 벤치마킹하여 TTFT, 처리량과 함께 계층별 캐시 적중률을 측정합니다. 올바르게 구성된 호스트 계층은 높은 히트율과 향상된 TTFT를 보여야 하는 반면, 드물게 히트를 하는 디스크 계층은 대부분 무용으로 전송 비용을 지불하고 있습니다.</span><span class="book-en" lang="en">Whichever tool you choose, benchmark it with your workloads and measure cache
+hit rate per tier alongside TTFT and throughput. A correctly configured host
+tier should show a high hit rate and improved TTFT, while a disk tier that hits
+rarely is mostly paying transfer cost for nothing.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://developer.nvidia.com/blog/nvidia-gh200-superchip-accelerates-inference-by-2x-in-multiturn-interactions-with-llama-models/" rel="noopener">NVIDIA GH200 슈퍼칩은 라마 모델과의 다중 회전 상호작용에서 추론을 2배 가속화합니다</a></span><span class="book-en" lang="en"><a href="https://developer.nvidia.com/blog/nvidia-gh200-superchip-accelerates-inference-by-2x-in-multiturn-interactions-with-llama-models/" rel="noopener">NVIDIA GH200 Superchip Accelerates Inference by 2x in Multiturn Interactions with Llama Models</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://developer.nvidia.com/blog/5x-faster-time-to-first-token-with-nvidia-tensorrt-llm-kv-cache-early-reuse/" rel="noopener">NVIDIA 텐서RT LLM KV 캐시 조기 재사용으로 토큰을 처음 입력하는 데 5배 더 빠른 시간</a></span><span class="book-en" lang="en"><a href="https://developer.nvidia.com/blog/5x-faster-time-to-first-token-with-nvidia-tensorrt-llm-kv-cache-early-reuse/" rel="noopener">5x Faster Time to First Token with NVIDIA TensorRT LLM KV Cache Early Reuse</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2604.08426" rel="noopener">컨텍스트 집약적 태스크들을 위한 KV 캐시 오프로딩</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2604.08426" rel="noopener">KV Cache Offloading for Context-Intensive Tasks</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="inference-routing.html"><small>← 이전</small>추론 요청 라우팅</a><a href="kv-cache-compression.html"><small>다음 →</small>KV 캐시 압축</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#why-does-kv-cache-become-a-bottleneck-in-llm-inference">KV 캐시가 추론의 병목이 되는 이유</a><a href="#how-to-calculate-the-kv-cache-size">KV 캐시 크기 계산하기</a><a href="#when-should-you-offload-the-kv-cache-for-llms">KV 캐시를 언제 오프로딩할까?</a><a href="#benefits-of-kv-cache-offloading">KV 캐시 오프로딩의 이점</a><a href="#trade-offs-in-kv-cache-offloading">오프로딩에 따르는 비용과 제약</a><a href="#how-to-offload-the-kv-cache">KV 캐시 오프로딩 방법</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

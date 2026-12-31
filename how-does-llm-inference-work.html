@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM은 어떻게 작동할까? · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM은 어떻게 작동할까?">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details open><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a aria-current="page" href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>01  /  추론의 기초</span><a href="https://handbook.modular.com/llm-inference-basics/how-does-llm-inference-work/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM은 어떻게 작동할까?</span><span class="book-en" lang="en">How does an LLM work?</span></h1>
+<p><span class="book-ko">일반적인 자기회귀 LLM은 텍스트를 토큰 단위로 읽고, 어텐션을 중심으로 구성된 여러 트랜스포머 레이어를 거쳐 한 번에 토큰 하나씩 결과를 생성합니다. 여기서는 텍스트가 토큰으로 바뀌는 과정부터 모델의 내부 구조, 프리필과 디코딩을 거쳐 추론이 진행되는 과정까지 살펴봅니다.</span><span class="book-en" lang="en">A typical autoregressive LLM reads text as tokens, processes them through a
+stack of Transformer layers built around the attention mechanism, and generates
+output one token at a time. This page walks through that pipeline: how text
+becomes tokens, what the model architecture looks like inside, and how inference
+proceeds through prefill and decode phases.</span></p>
+<h2 id="what-are-tokens-and-tokenization"><span class="book-ko">토큰과 토큰화란?</span><span class="book-en" lang="en">What are tokens and tokenization?</span><a aria-label="이 절 링크" class="anchor" href="#what-are-tokens-and-tokenization">#</a></h2>
+<p><span class="book-ko">토큰은 LLM이 텍스트를 처리하기 위해 사용하는 언어의 가장 작은 단위입니다. 토크나이저에 따라 단어, 하위 단어 또는 문자일 수도 있습니다. LLM마다 토큰화 알고리즘이 다른 고유 토크나이저가 있습니다.</span><span class="book-en" lang="en">A token is the smallest unit of language that LLMs use to process text. It can
+be a word, subword, or even a character, depending on the tokenizer. Each LLM
+has its own tokenizer, with different tokenization algorithms.</span></p>
+<p><span class="book-ko">텍스트가 모델에 의해 처리되기 전에 먼저 토큰화를 거쳐야 합니다. 토큰화란 문장이나 단락 등 입력 텍스트를 토큰으로 분할하는 과정입니다.</span><span class="book-en" lang="en">Before text can be processed by the model, it must first go through
+tokenization. Tokenization is the process of splitting input text, such as a
+sentence or paragraph, into tokens.</span></p>
+<p><span class="book-ko">각 LLM은 어휘를 가지고 있는데, 모형이 나타낼 수 있는 토큰의 고정된 집합입니다. 어휘의 각 토큰은 토큰 ID에 매핑됩니다. 토큰화 시 토큰은 추론 시 모델에 전달되기 전에 토큰 ID로 변환됩니다.</span><span class="book-en" lang="en">Each LLM has a vocabulary: a fixed set of tokens the model can represent. Each
+token in the vocabulary maps to a token ID. During tokenization, tokens are
+converted into token IDs before being passed into the model during inference.</span></p>
+<p><span class="book-ko">GPT-5의 토크나이저로 ‘<code>The quick brown fox jumps over the lazy dog.</code>’를 토큰화한 예입니다.<a aria-label="GPT-5's tokenizer" class="ref" href="https://platform.openai.com/tokenizer" rel="noopener" title="GPT-5's tokenizer">[1]</a></span><span class="book-en" lang="en">Here is a tokenization example for the sentence
+<code>The quick brown fox jumps over the lazy dog.</code> using
+<a href="https://platform.openai.com/tokenizer" rel="noopener">GPT-5's tokenizer</a>:</span></p>
+<div class="codewrap"><pre><code class="language-bash">Tokens: "The", " quick", " brown", " fox", " jumps", " over", " the", " lazy", " dog", "."
+
+Token IDs: [976, 4853, 19705, 68347, 65613, 1072, 290, 29082, 6446, 13]
+</code></pre></div>
+<p><span class="book-ko">출력에 대해 LLM은 자동 회귀적으로 새로운 토큰을 생성합니다. 토큰의 초기 시퀀스로부터 시작하여, 모델은 지금까지 본 모든 것을 바탕으로 다음 토큰을 예측합니다. 이는 정지 기준이 충족될 때까지 반복됩니다.</span><span class="book-en" lang="en">For output, LLMs generate new tokens autoregressively. Starting with an initial
+sequence of tokens, the model predicts the next token based on everything it has
+seen so far. This repeats until a stopping criterion is met.</span></p>
+<h2 id="whats-inside-an-llm"><span class="book-ko">LLM 내부의 구조</span><span class="book-en" lang="en">What's inside an LLM?</span><a aria-label="이 절 링크" class="anchor" href="#whats-inside-an-llm">#</a></h2>
+<p><span class="book-ko">대부분의 현대 LLM은 디코더 전용 트랜스포머 모델입니다. 높은 수준에서 아키텍처는 다음과 같은 세 가지 주요 구성 요소를 가지고 있습니다.<a aria-label="decoder-only Transformer models" class="ref" href="#are-all-llms-decoder-only-transformer-models" title="decoder-only Transformer models">[1]</a></span><span class="book-en" lang="en">Most modern LLMs are
+<a href="#are-all-llms-decoder-only-transformer-models">decoder-only Transformer models</a>.
+At a high level, the architecture has three major components:</span></p>
+<ol>
+<li><p><span class="book-ko">입력 표현: 토큰 ID는 수치 벡터(임베딩)로 변환됩니다. 모델은 또한 토큰 순서를 구별할 수 있도록 위치 정보를 통합합니다. 예컨대, 회전 위치 임베딩(RoPE)은 어텐션 계산 내의 위치를 인코딩합니다.</span><span class="book-en" lang="en"><strong>Input representation</strong>: Token IDs are converted into numerical vectors
+(embeddings). The model also incorporates positional information so it can
+distinguish token order. For example, Rotary Positional Embeddings (RoPE)
+encode position within the attention computation.</span></p></li>
+<li><p><span class="book-ko">트랜스포머 레이어의 스택: 임베딩은 많은 트랜스포머층을 통과합니다. 전형적인 계층은 토큰에 걸쳐 정보를 혼합하는 셀프 어텐션 메커니즘과 각 토큰을 독립적으로 변환하는 피드포워드 네트워크를 결합합니다.</span><span class="book-en" lang="en"><strong>A stack of Transformer layers</strong>: The embeddings pass through many
+Transformer layers. A typical layer combines a self-attention mechanism,
+which mixes information across tokens, with a feed-forward network, which
+transforms each token independently.</span></p></li>
+<li><p><span class="book-ko">출력 헤드: 최종 은닉 상태는 로짓으로 투영되며, 이는 어휘 내의 모든 토큰에 대해 하나의 원점입니다. 이 로짓들은 모델이 다음 토큰을 선택하기 위해 샘플링하는 것입니다.<a aria-label="samples from to pick the next token" class="ref" href="#how-are-tokens-selected-via-sampling" title="samples from to pick the next token">[1]</a></span><span class="book-en" lang="en"><strong>Output head</strong>: The final hidden state is projected into logits, one raw
+score for every token in the vocabulary. These logits are what the model
+<a href="#how-are-tokens-selected-via-sampling">samples from to pick the next token</a>.</span></p></li>
+</ol>
+<p><span class="book-ko">많은 추론 최적화는 어텐션 연산 또는 어텐션이 생성 동안 사용하는 KV 캐시를 대상으로 합니다.</span><span class="book-en" lang="en">Many inference optimizations target either attention computation or the KV
+cache that attention uses during generation.</span></p>
+<h2 id="the-attention-mechanism"><span class="book-ko">어텐션 메커니즘</span><span class="book-en" lang="en">The attention mechanism</span><a aria-label="이 절 링크" class="anchor" href="#the-attention-mechanism">#</a></h2>
+<p><span class="book-ko">어텐션은 모델이 다른 토큰에 다른 중요도 레벨을 할당할 수 있게 하여 시퀀스 전체의 관계를 캡처할 수 있습니다.</span><span class="book-en" lang="en">Attention lets the model assign different levels of importance to different
+tokens, so it can capture relationships across the sequence.</span></p>
+<p><span class="book-ko">이를 위해 각 어텐션 레이어는 세 가중치 행렬 <span class="math inline"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>Q</mi></msub></mrow><annotation encoding="application/x-tex">W_Q</annotation></semantics></math></span></span>(쿼리), <span class="math inline"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>K</mi></msub></mrow><annotation encoding="application/x-tex">W_K</annotation></semantics></math></span></span>(키), <span class="math inline"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">W_V</annotation></semantics></math></span></span>(값)를 학습합니다. 이 행렬들은 모든 토큰 위치에서 공유되며, 각 토큰의 은닉 표현을 다음 세 벡터로 변환합니다.</span><span class="book-en" lang="en">To do this, each attention layer learns three weight matrices:
+<span class="math inline"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>Q</mi></msub></mrow><annotation encoding="application/x-tex">W_Q</annotation></semantics></math></span></span> (query weight), <span class="math inline"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>K</mi></msub></mrow><annotation encoding="application/x-tex">W_K</annotation></semantics></math></span></span> (key weight), and <span class="math inline"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">W_V</annotation></semantics></math></span></span> (value weight).
+These matrices are shared across all token positions and transform the
+hidden representation of each token into three vectors:</span></p>
+<ul>
+<li><p><span class="book-ko">질의(Q): 토큰이 참석할 수 있는 다른 토큰로부터 수집하고자 하는 정보의 유형을 나타내는 벡터.</span><span class="book-en" lang="en"><strong>Query (Q)</strong>: A vector that represents a type of information
+the token wants to collect from the other tokens it can attend to.</span></p></li>
+<li><p><span class="book-ko">키(K): 토큰이 제공하는 정보의 유형을 나타내는 벡터. 키 벡터가 다른 토큰의 질의 벡터와 긍정적으로 정렬되면, 그 다른 토큰은 이 토큰(어텐션 스코어에 의해 특정되는 정도까지, 질의 및 키 벡터가 얼마나 잘 정렬되는지에 기초하여 계산됨)을 "참석"할 것입니다.</span><span class="book-en" lang="en"><strong>Key (K)</strong>: A vector that represents the type of information the
+token offers. If the key vector is positively aligned with another
+token’s query vector, that other token will "attend to" this token
+(to a degree specified by an attention score, calculated based on
+how well the query and key vectors align).</span></p></li>
+<li><p><span class="book-ko">값(V): 토큰이 다른 토큰에 제공하는 실제 정보를 나타내는 벡터. 다른 토큰이 이 토큰에 참석하면, 이 값의 비율을 자신의 토큰 임베딩(어텐션 점수에 의해 결정됨)에 임베딩할 것입니다.</span><span class="book-en" lang="en"><strong>Value (V)</strong>: A vector that represents the actual information the
+token offers to other tokens. If another token attends to this token,
+it will embed a proportion of this value into its token embedding
+(as determined by the attention score).</span></p></li>
+</ul>
+<p><span class="book-ko">이 세 벡터로 토큰 간의 관련도를 계산합니다. 현재 토큰의 쿼리 벡터와 참조가 허용된 각 토큰의 키 벡터 사이의 내적을 스케일링합니다(<span class="math inline"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi mathvariant="normal">⊤</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{QK^\top}{\sqrt{d_k}}</annotation></semantics></math></span></span>). 이 점수는 각 토큰이 현재 토큰과 얼마나 관련이 있는지 나타냅니다. 값 벡터는 이 단계에서 사용하지 않습니다.</span><span class="book-en" lang="en">These three vectors allow the attention mechanism to determine how much each
+token attends to every other token, and what it takes away when it does. The
+model compares the query vector of the current token with the key vectors of all
+tokens it is allowed to attend to using a scaled dot product
+(<span class="math inline"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi mathvariant="normal">⊤</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\frac{QK^\top}{\sqrt{d_k}}</annotation></semantics></math></span></span>). The resulting scores indicate how relevant each
+token is to the current one. Values play no role in this scoring step.</span></p>
+<p><span class="book-ko">그런 다음 점수는 소프트맥스 함수로 정규화되어 1로 합산되는 어텐션 가중치가 됩니다. 이러한 가중치은 각각의 가치 벡터가 현재 토큰에 얼마나 기여하는지를 결정합니다. 각각의 값 벡터에 어텐션 가중치를 곱하고, 가중치 값을 함께 합산하여 현재 토큰에 대한 어텐션 출력을 생성하며, 이는 그 표현을 업데이트합니다. 이와 같이 각 토큰은 얼마나 어텐션을 주느냐에 따라 다른 토큰으로부터의 정보를 통합합니다.</span><span class="book-en" lang="en">The scores are then normalized with a softmax function so they become attention
+weights that sum to 1. These weights determine how much each value vector
+contributes to the current token. Each value vector is multiplied by its
+attention weight, and the weighted values are summed together to produce the
+attention output for the current token, which updates its representation. In
+this way, each token incorporates information from other tokens according to how
+much attention it gives them.</span></p>
+<p><span class="book-ko">디코더 전용 LLM에서 인과적 마스크는 각각의 토큰을 현재 및 이전 위치에만 참석하도록 제한합니다. "은행"이 "강둑"과 "은행 계좌"에서 다른 의미를 갖는다는 것이 결국 이렇게 되는데, 토큰의 표상은 그것이 참석하는 토큰을 기반으로 업데이트됩니다.</span><span class="book-en" lang="en">In decoder-only LLMs, a causal mask limits each token to attending only to the
+current and earlier positions. This is how "bank" ends up meaning something
+different in "river bank" and "bank account": the representation of the token is
+updated based on the tokens it attends to.</span></p>
+<p><span class="book-ko">여기서 계산된 키와 값은 또한 모델이 KV 캐시에 저장하는 것으로, 아래의 프리필 및 디코딩 단계에서 볼 수 있습니다.</span><span class="book-en" lang="en">The keys and values computed here are also what the model stores in the KV
+cache, which you'll see in the prefill and decode phases below.</span></p>
+<p><span class="book-ko">자세한 내용은 어텐션이 필요한 모든 종이입니다.<a aria-label="Attention Is All You Need" class="ref" href="https://arxiv.org/abs/1706.03762" rel="noopener" title="Attention Is All You Need">[1]</a></span><span class="book-en" lang="en">For more information, see the
+<a href="https://arxiv.org/abs/1706.03762" rel="noopener">Attention Is All You Need</a> paper.</span></p>
+<h2 id="the-attention-mask"><span class="book-ko">어텐션 마스크</span><span class="book-en" lang="en">The attention mask</span><a aria-label="이 절 링크" class="anchor" href="#the-attention-mask">#</a></h2>
+<p><span class="book-ko">셀프 어텐션은 자연스럽게 시퀀스의 모든 토큰을 한 번에 볼 수 있지만, 항상 바람직한 것은 아닙니다. 어텐션 마스크는 각 토큰이 참석할 수 있는 토큰을 제어합니다.</span><span class="book-en" lang="en">Self-attention can naturally look at every token in the sequence at once, but
+that's not always desirable. An attention mask controls which tokens each
+token is allowed to attend to.</span></p>
+<p><span class="book-ko">표준 자기회귀 생성을 위해 디코더 전용 LLM은 인과 마스크(look-ahead mask라고도 함)를 적용합니다. 마스크는 선택적 설정이 아닌 아키텍처의 일부이며 자기회귀 모델은 그 이전의 토큰으로부터 다음 토큰을 예측하므로, 토큰은 그 뒤에 오는 토큰을 결코 볼 수 없습니다. 인과적 마스크는 Softmax 이전에 미래 위치에 대한 어텐션 점수를 음의 무한대로 설정하여 이를 강제하므로, 그들의 가중치는 0이 되고 후기 위치에서 이전 위치로 정보가 흐르지 않는다.</span><span class="book-en" lang="en">For standard autoregressive generation, decoder-only LLMs apply a causal mask
+(also called a look-ahead mask). The mask is part of the architecture rather
+than an optional setting: an autoregressive model predicts the next token from
+the tokens before it, so a token must never see tokens that come after it. The
+causal mask enforces this by setting attention scores for future positions to
+negative infinity before softmax, so their weights become zero and no
+information flows from later positions to earlier ones.</span></p>
+<p><span class="book-ko">인과적 마스크는 학습 중, 추론의 프리필 단계와 같이 많은 토큰이 병렬적으로 처리될 때마다 중요합니다. 그것이 없으면, 이전 토큰은 나중에 다른 토큰에 주의를 기울여서, 모델이 텍스트를 생성하는 방식과 일치하지 않는 표현들을 생성할 것입니다. 일반적인 단일 토큰 디코딩 시 모델은 한 번에 하나의 토큰을 생성하고 KV 캐시에 과거 토큰만 존재하므로 마스킹할 미래 위치가 남지 않는다.</span><span class="book-en" lang="en">The causal mask matters whenever many tokens are processed in parallel, such as
+during training and the prefill phase of inference. Without it, earlier tokens
+would attend to later ones, producing representations inconsistent with how the
+model generates text. During ordinary single-token decode, the model generates
+one token at a time and only past tokens exist in the KV cache, so there are no
+future positions left to mask.</span></p>
+<p><span class="book-ko">어텐션 마스크는 또한 배치에서 상이한 길이의 시퀀스를 정렬하기 위해 추가되고 그들 자신의 의미를 운반하지 않는 필러 토큰인 패딩 토큰을 숨기기 위해 사용됩니다.</span><span class="book-en" lang="en">Attention masks are also used to hide padding tokens, which are filler tokens
+added to align sequences of different lengths in a batch and carry no meaning
+of their own.</span></p>
+<h2 id="the-two-phases-of-llm-inference"><span class="book-ko">LLM 추론의 두 단계</span><span class="book-en" lang="en">The two phases of LLM inference</span><a aria-label="이 절 링크" class="anchor" href="#the-two-phases-of-llm-inference">#</a></h2>
+<p><span class="book-ko">GPT-4와 같은 디코더 전용 트랜스포머 모델의 경우 추론 프로세스 전체가 프리필과 디코딩의 두 단계로 분해됩니다.</span><span class="book-en" lang="en">For decoder-only Transformer models like GPT-4, the entire inference process
+breaks down into two phases: <strong>prefill and decode</strong>.</span></p>
+<h3 id="prefill"><span class="book-ko">프리필(Prefill)</span><span class="book-en" lang="en">Prefill</span><a aria-label="이 절 링크" class="anchor" href="#prefill">#</a></h3>
+<p><span class="book-ko">사용자가 질의를 보낼 때, LLM의 토크나이저는 프롬프트를 토큰의 시퀀스로 변환합니다. 프리필 단계는 토큰화 이후 시작됩니다.</span><span class="book-en" lang="en">When a user sends a query, the LLM's tokenizer converts the prompt into a
+sequence of tokens. The prefill phase begins after tokenization:</span></p>
+<ol>
+<li><p><span class="book-ko">이러한 토큰(또는 토큰 ID)은 LLM이 이해할 수 있는 수치 벡터로 내장되어 있습니다.</span><span class="book-en" lang="en">These tokens (or token IDs) are embedded as numerical vectors that the LLM
+can understand.</span></p></li>
+<li><p><span class="book-ko">벡터는 각각 셀프 어텐션 메커니즘을 포함하는 여러 형질전환체 층을 통과합니다. 여기서, 질의(Q), 키(K) 및 값(V) 벡터는 각 토큰에 대해 계산됩니다. 이 벡터은 토큰이 서로 어떻게 참석하는지를 결정하며(인과적 마스크의 대상이 되므로), 맥락적 의미를 포착합니다.<a aria-label="query (Q), key (K), and value (V) vectors" class="ref" href="#the-attention-mechanism" title="query (Q), key (K), and value (V) vectors">[1]</a><a aria-label="causal mask" class="ref" href="#the-attention-mask" title="causal mask">[2]</a></span><span class="book-en" lang="en">The vectors pass through multiple transformer layers, each containing a
+self-attention mechanism. Here,
+<a href="#the-attention-mechanism">query (Q), key (K), and value (V) vectors</a> are
+computed for each token. These vectors determine how tokens attend to each
+other (subject to the <a href="#the-attention-mask">causal mask</a>), capturing
+contextual meaning.</span></p></li>
+<li><p><span class="book-ko">모델이 프롬프트를 처리함에 따라 KV 캐시를 구축하여 모든 계층에서 모든 토큰에 대한 키 및 값 벡터를 저장합니다. 디코딩 중에 더 빠른 룩업을 위한 내부 메모리로 작동합니다.</span><span class="book-en" lang="en">As the model processes the prompt, it builds a KV cache to store the key and
+value vectors for every token at every layer. It acts as an internal memory
+for faster lookups during decoding.</span></p></li>
+</ol>
+<p><span class="book-ko">프리필 단계 동안, LLM이 임의의 실제 계산을 시작하기 전에 전체 프롬프트(즉, 입력 토큰의 전체 시퀀스)가 이미 이용가능합니다. 이는 LLM이 특히 어텐션 계산에서 고도로 병렬화된 행렬 연산을 통해 모든 토큰을 동시에 처리할 수 있음을 의미합니다.</span><span class="book-en" lang="en">During the prefill stage, the entire prompt (namely, the whole sequence of input
+tokens) is already available before the LLM starts any actual computation. This
+means the LLM can process all tokens simultaneously through highly parallelized
+matrix operations, particularly in the attention computations.</span></p>
+<p><span class="book-ko">결과적으로 프리필 단계는 연산 병목으로 GPU 활용을 포화시키는 경우가 많습니다. 실제 활용도는 시퀀스 길이, 배치 크기 및 하드웨어 사양과 같은 요인에 따라 달라진다.</span><span class="book-en" lang="en">As a result, the prefill stage is compute-bound and often saturates GPU
+utilization. The actual utilization depends on factors like sequence length,
+batch size, and hardware specifications.</span></p>
+<p><span class="book-ko">프리필을 모니터링하는 핵심 지표은 프롬프트 제출에서 첫 번째 토큰 생성까지의 지연 시간을 측정하는 Time to First Token(TTFT)입니다. <a href="inference-optimization.html">추론 최적화</a> 장에서 더 자세한 내용을 다룰 것입니다.</span><span class="book-en" lang="en">A key metric to monitor for prefill is the Time to First Token (TTFT), which
+measures the latency from prompt submission to first token generation. More
+details will be covered in the
+<a href="inference-optimization.html">inference optimization</a> chapter.</span></p>
+<figure>
+<img alt="Figure 1. The prefill stage and Time to First Token." loading="lazy" src="images/llm-inference-prefill.svg"/>
+<figcaption><span class="book-ko">그림 1. 프리필 단계와 타임 투 퍼스트 토큰.</span><span class="book-en" lang="en"><b>Figure 1.</b> The prefill stage and Time to First Token.</span></figcaption>
+</figure>
+<h3 id="decode"><span class="book-ko">디코딩(Decode)</span><span class="book-en" lang="en">Decode</span><a aria-label="이 절 링크" class="anchor" href="#decode">#</a></h3>
+<p><span class="book-ko">프리필 이후 LLM은 디코딩 단계로 진입하여, 차례로 하나씩 새로운 토큰을 생성합니다.</span><span class="book-en" lang="en">After prefill, the LLM enters the decode stage where it generates new tokens
+sequentially, one at a time.</span></p>
+<p><span class="book-ko">각각의 새로운 토큰에 대해, 모델은 프롬프트 및 이전에 생성된 모든 토큰에 기초하여 생성된 확률 분포로부터 샘플링합니다. 이 과정은 자기회귀(magn회귀)로, 토큰 T0부터 Tn-1까지를 토큰 Tn을 생성하기 위해 사용하다가 T0부터 Tn을 통해 Tn+1을 생성하는 등입니다.<a aria-label="samples from a probability distribution" class="ref" href="#how-are-tokens-selected-via-sampling" title="samples from a probability distribution">[1]</a></span><span class="book-en" lang="en">For each new token, the model
+<a href="#how-are-tokens-selected-via-sampling">samples from a probability distribution</a>
+generated based on the prompt and all previously generated tokens. This process
+is autoregressive, meaning tokens T₀ through Tₙ₋₁ are used to generate token Tₙ,
+then T₀ through Tₙ to generate Tₙ₊₁, and so on.</span></p>
+<p><span class="book-ko">모델은 디코딩 중에 자신의 어휘로만 토큰을 예측할 수 있습니다. 더 큰 어휘는 더 많은 텍스트 패턴을 직접적으로 나타낼 수 있지만, 모델이 가능한 모든 다음 토큰을 점수화하기 때문에 최종 예측 계층을 더 크게 만듭니다.</span><span class="book-en" lang="en">The model can only predict tokens from its own vocabulary during decoding. A
+larger vocabulary can represent more text patterns directly, but it also makes
+the final prediction layer larger because the model scores every possible next
+token.</span></p>
+<p><span class="book-ko">아래의 스텝퍼를 이용하여 자기회귀 루프를 슬로우 모션으로 보시면 됩니다. 각 클릭은 지금까지 구축된 전체 시퀀스에서 하나의 새로운 토큰을 예측합니다.</span><span class="book-en" lang="en">Use the stepper below to see the autoregressive loop in slow motion. Each click
+predicts one new token from the full sequence built so far.</span></p>
+<div data-widget="AutoregressiveDecodeStepper" id="tool-AutoregressiveDecodeStepper"></div>
+<p><span class="book-ko">새로 생성된 각 토큰은 성장하는 시퀀스에 추가됩니다. 이 자기회귀 고리는 다음과 같이 이어집니다.</span><span class="book-en" lang="en">Each newly generated token is appended to the growing sequence. This
+autoregressive loop continues until:</span></p>
+<ul>
+<li><p><span class="book-ko">최대 토큰 한도에 도달합니다.</span><span class="book-en" lang="en">A maximum token limit is reached,</span></p></li>
+<li><p><span class="book-ko">정지어가 생성됩니다.</span><span class="book-en" lang="en">A stop word is generated,</span></p></li>
+<li><p><span class="book-ko">또는 특별한 시퀀스 종료 토큰(예를 들어, <code>&lt;end&gt;</code>)이 나타난다.</span><span class="book-en" lang="en">Or a special end-of-sequence token (e.g., <code>&lt;end&gt;</code>) appears.</span></p></li>
+</ul>
+<p><span class="book-ko">마지막으로, 생성된 토큰의 시퀀스는 사람이 읽을 수 있는 텍스트로 다시 디코딩됩니다.</span><span class="book-en" lang="en">Finally, the sequence of generated tokens is decoded back into human-readable
+text.</span></p>
+<p><span class="book-ko">프리필에 비해 디코딩은 모형 가중치와 성장하는 KV 캐시를 메모리에서 자주 읽어야 하기 때문에 더 많은 메모리 병목입니다. KV 캐싱은 이러한 키 및 값 행렬을 메모리에 저장하므로, 후속 토큰 생성 동안 LLM은 처음부터 모든 것을 재계산하기보다는 새로운 토큰에 대한 키 및 값을 계산하기만 하면 됩니다.</span><span class="book-en" lang="en">Compared with prefill, decode is more memory-bound because it requires the model
+weights and the growing KV cache to be frequently read from memory. KV caching
+stores these key and value matrices in memory so that, during subsequent token
+generation, the LLM only needs to compute the keys and values for the new tokens
+rather than recomputing everything from scratch.</span></p>
+<p><span class="book-ko">이 KV 캐싱 메커니즘은 중복 계산을 피함으로써 추론을 상당히 빠르게 합니다. 그러나 생성된 시퀀스의 길이에 따라 캐시가 증가하기 때문에 메모리 소비가 증가하는 비용을 부담합니다. KV 캐시 메모리는 모델 가중치가 GPU에 이미 핏이 된 경우에도 서빙 병목 현상이 될 수 있습니다. 일부 추론 시스템은 <a href="kv-cache-compression.html">KV 캐시 압축</a>을 통해 이 압력을 감소시키는 반면, 다른 추론 시스템은 KV캐시 오프로딩을 통해 비활성 캐시 블록을 더 저렴한 메모리로 이동시킵니다.<a aria-label="KV cache offloading" class="ref" href="kv-cache-offloading.html" title="KV cache offloading">[1]</a></span><span class="book-en" lang="en">This KV caching mechanism significantly speeds up inference by avoiding
+redundant computation. However, it comes at the cost of increased memory
+consumption, since the cache grows with the length of the generated sequence. KV
+cache memory can become a serving bottleneck even when the model weights already
+fit on the GPU. Some inference systems reduce this pressure through
+<a href="kv-cache-compression.html">KV cache compression</a>, while
+others move inactive cache blocks to cheaper memory through
+<a href="kv-cache-offloading.html">KV cache offloading</a>.</span></p>
+<p><span class="book-ko">디코딩을 모니터링하기 위한 핵심 지표은 시퀀스에서 연속 토큰의 생성 사이의 시간인 인터-토큰 지연 시간(ITL)입니다.</span><span class="book-en" lang="en">A key metric to monitor for decode is Inter-Token Latency (ITL), the time
+between the generation of consecutive tokens in a sequence.</span></p>
+<div data-widget="LatencyTimelineVisualizer" id="tool-LatencyTimelineVisualizer"></div>
+<h3 id="collocating-prefill-and-decode"><span class="book-ko">프리필과 디코딩을 같은 장치에서 처리하기</span><span class="book-en" lang="en">Collocating prefill and decode</span><a aria-label="이 절 링크" class="anchor" href="#collocating-prefill-and-decode">#</a></h3>
+<p><span class="book-ko">전통적인 LLM 서빙 시스템은 전형적으로 프리필 및 디코딩 단계 모두를 동일한 하드웨어 상에서 실행합니다. 그러나 이 설정은 몇 가지 문제를 제기합니다.</span><span class="book-en" lang="en">Traditional LLM serving systems typically run both the prefill and decode phases
+on the same hardware. However, this setup introduces several challenges.</span></p>
+<p><span class="book-ko">한 가지 주요 문제는 프리필과 디코딩 단계가 완전히 병렬로 실행될 수 없기 때문에 간섭입니다. 운영 환경에서는 여러 요청이 한 번에 도착할 수 있으며, 각각 다른 요청에 걸쳐 중첩되는 고유한 프리필 및 디코딩 단계를 갖는다. 하지만 한 번에 한 단계만 실행할 수 있습니다. GPU가 컴퓨팅이 많은 프리필 작업으로 점유될 때 디코딩 작업은 기다려야 하며, 토큰 지연 시간 및 그 반대의 경우도 증가합니다. 이는 두 단계에 대한 자원 일정을 잡기 어렵게 만듭니다.</span><span class="book-en" lang="en">One major issue is the interference between the prefill and decode phases, as
+they cannot run fully in parallel. In production, multiple requests can arrive
+at once, each with its own prefill and decode stages that overlap across
+different requests. However, only one phase can run at a time. When the GPU is
+occupied with compute-heavy prefill tasks, decode tasks must wait, increasing
+token latency, and vice versa. This makes it difficult to schedule resources for
+both phases.</span></p>
+<p><span class="book-ko">오픈소스 커뮤니티는 프리필과 디코딩을 분리하기 위한 다양한 전략을 적극적으로 진행하고 있습니다. 자세한 내용은 <a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a> 참조합니다.</span><span class="book-en" lang="en">The open-source community is actively working on different strategies to
+separate prefill and decode. For more information, see
+<a href="prefill-decode-disaggregation.html">prefill-decode disaggregation</a>.</span></p>
+<h2 id="what-is-a-context-window-and-how-does-it-work-in-llm-inference"><span class="book-ko">컨텍스트 창이란 무엇이며 추론에서 어떻게 작동할까?</span><span class="book-en" lang="en">What is a context window and how does it work in LLM inference?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-a-context-window-and-how-does-it-work-in-llm-inference">#</a></h2>
+<p><span class="book-ko">컨텍스트 창은 LLM이 추론 패스를 한 장으로 처리할 수 있는 토큰의 개수입니다. 일관성을 유지하기 위해 매번 재발송해야 하는 전체 대화 이력을 포함합니다.</span><span class="book-en" lang="en">The context window is the number of tokens an LLM can process in a single
+inference pass. It includes the entire conversation history that must be resent
+each turn to maintain coherence.</span></p>
+<div data-widget="ContextWindowSimulator" id="tool-ContextWindowSimulator"></div>
+<p><span class="book-ko">기술적으로 LLM은 실제 기억력이 없습니다. 맥락을 유지하기 위해 모든 새로운 요청은 모델이 전체 대화를 다시 "볼 수" 있도록 모든 이전 메시지를 다시 보내야 합니다. 즉, 매번 입력 프롬프트를 통해 맥락을 재구성하여 연속성을 유지합니다.</span><span class="book-en" lang="en">Technically, LLMs don’t have real memory. To keep context, every new request
+must resend all previous messages so the model can “see” the full conversation
+again (it happens under the hood and users don’t see it). In other words,
+continuity is maintained by reconstructing the context through the input prompt
+each time.</span></p>
+<figure>
+<img alt="Figure 2. The context window grows with every conversation turn." loading="lazy" src="images/context-window.svg"/>
+<figcaption><span class="book-ko">그림 2. 컨텍스트 창은 대화가 돌아갈 때마다 커진다.</span><span class="book-en" lang="en"><b>Figure 2.</b> The context window grows with every conversation
+  turn.</span></figcaption>
+</figure>
+<p><span class="book-ko">이 실행되는 텍스트 히스토리는 컨텍스트 창이라고 하며, 최대 길이(예를 들어, 8K, 32K 또는 128K 토큰)를 갖는다.</span><span class="book-en" lang="en">This running text history is called the context window, which has a maximum
+length (e.g., 8K, 32K, or 128K tokens).</span></p>
+<p><span class="book-ko">앞서 언급한 바와 같이, LLM은 디코딩 단계에서 모든 것을 완전히 재처리하는 것을 피하기 위해 이전 토큰의 KV 캐시를 사용하며, 이는 지연 시간에도 도움이 됩니다. 복수의 요청에 걸쳐 KV 캐시를 재사용할 때, 이 기술을 <a href="prefix-caching.html">프리픽스 캐싱</a>이라고 부르는 것이 더 정확하다.</span><span class="book-en" lang="en">As mentioned above, LLMs use the KV cache from previous tokens to avoid fully
+reprocessing everything in the decode phase, which helps with latency. When
+reusing the KV cache across multiple requests, it is more accurate to call this
+technique <a href="prefix-caching.html">prefix caching</a>.</span></p>
+<h2 id="diffusion-llms-dllms"><span class="book-ko">확산형 LLM(dLLM)</span><span class="book-en" lang="en">Diffusion LLMs (dLLMs)</span><a aria-label="이 절 링크" class="anchor" href="#diffusion-llms-dllms">#</a></h2>
+<p><span class="book-ko">LLM의 자기회귀 패턴은 느리고 계산적으로 비용이 많이 드는 자연스러운 병목 현상을 가지고 있습니다.</span><span class="book-en" lang="en">The autoregressive pattern of LLMs has a natural bottleneck: slow and
+computationally expensive.</span></p>
+<p><span class="book-ko">확산 LLM(dLLMs)은 그 논리를 뒤집는다. 이들은 Stable Diffusion과 같은 이미지 생성 모델에서 영감을 받은 노이즈 제거 과정을 통해 전체 응답을 병렬로 출력합니다.</span><span class="book-en" lang="en">Diffusion LLMs (dLLMs) flip that logic. They output the entire response in
+parallel through a denoising process inspired by image generation models like
+Stable Diffusion.</span></p>
+<p><span class="book-ko">기본 아이디어는 다음과 같습니다.</span><span class="book-en" lang="en">Here’s the basic idea:</span></p>
+<ol>
+<li><p><span class="book-ko">모델은 가능한 출력의 대략적인 스케치를 나타내는 잡음 구름으로 시작합니다.</span><span class="book-en" lang="en">The model starts with a cloud of noise, representing a rough sketch of
+possible outputs.</span></p></li>
+<li><p><span class="book-ko">여러 단계의 노이즈 제거 단계를 거쳐, 그 노이즈를 점차적으로 일관성 있는 텍스트로 정제합니다.</span><span class="book-en" lang="en">Through several denoising steps, it gradually refines that noise into
+coherent text.</span></p></li>
+<li><p><span class="book-ko">최종적인 답은 마치 초점으로 들어오는 이미지와 같이 한꺼번에 나타난다.</span><span class="book-en" lang="en">The final answer emerges all at once, like an image coming into focus.</span></p></li>
+</ol>
+<p><span class="book-ko">이 병렬 프로세스는 토큰별 병목 현상을 제거합니다. 또한 생성 중에 dLLM을 반복하고 자체 수정할 수 있도록 하여 편집, 수학적 추론 및 코드 완료와 같은 작업에서 특히 강력합니다.</span><span class="book-en" lang="en">This parallel process removes the token-by-token bottleneck. It also allows
+dLLMs to iterate and self-correct during generation, which makes them
+particularly strong at tasks like editing, mathematical reasoning, and code
+completion.</span></p>
+<p><span class="book-ko">dLLM의 초기 예로는 다음과 같은 것들이 있습니다.</span><span class="book-en" lang="en">Early examples of dLLMs include:</span></p>
+<ul>
+<li><p><span class="book-ko">인셉션 AI에 의한 수은: 추론을 기존 LLM보다 최대 10배 빠르고 효율적으로 전달하는 것으로 알려졌다.<a aria-label="Mercury" class="ref" href="https://x.com/_inception_ai/status/1894847919624462794" rel="noopener" title="Mercury">[1]</a></span><span class="book-en" lang="en"><a href="https://x.com/_inception_ai/status/1894847919624462794" rel="noopener">Mercury</a> by Inception
+AI: reportedly delivers inference up to 10× faster and more efficient than
+traditional LLMs.</span></p></li>
+<li><p><span class="book-ko">구글 딥마인드의 '제미니 디퓨전'(<a href="https://deepmind.google/models/gemini-diffusion/" rel="noopener">Gemini Diffusion</a> by Google DeepMind) : 텍스트 생성에 대한 디퓨전의 적용에 대한 초기 탐구입니다. 미래 모델 개발 및 정제 작업을 돕기 위해 실험용 데모로 사용할 수 있습니다.</span><span class="book-en" lang="en"><a href="https://deepmind.google/models/gemini-diffusion/" rel="noopener">Gemini Diffusion</a> by Google
+DeepMind: an early exploration of applying diffusion to text generation. It is
+available as an experimental demo to help develop and refine future models.</span></p></li>
+</ul>
+<p><span class="book-ko">현재로서는 자기회귀 LLM이 주류 아키텍처로 남아 있습니다. 그러나 dLLM은 차세대 추론 시스템에 힘을 실어주는 가장 유망한 방향 중 하나입니다. 오늘 자기회귀 LLM으로 작업 중이라면 dLLM을 주시해 볼 만합니다.</span><span class="book-en" lang="en">For now, autoregressive LLMs remain the mainstream architecture. However, dLLMs
+represent one of the most promising directions to power the next generation of
+inference systems. If you’re working with autoregressive LLMs today, it’s worth
+keeping an eye on dLLMs.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="are-all-llms-decoder-only-transformer-models"><span class="book-ko">모든 LLM이 디코더 전용 트랜스포머일까?</span><span class="book-en" lang="en">Are all LLMs decoder-only Transformer models?</span><a aria-label="이 절 링크" class="anchor" href="#are-all-llms-decoder-only-transformer-models">#</a></h3>
+<p><span class="book-ko">아니. LLM은 인코더 전용, 인코더-디코더 및 디코더 전용 모델을 포함하는 다양한 트랜스포머 아키텍처를 사용하여 구축될 수 있습니다.</span><span class="book-en" lang="en">No. LLMs can be built using different Transformer architectures, including
+encoder-only, encoder-decoder, and decoder-only models.</span></p>
+<p><span class="book-ko">오늘날 LLM이라고 하면 보통 디코더 전용 트랜스포머를 뜻합니다. 챗봇과 코딩 도우미 같은 생성형 AI 앱에서 이 구조를 널리 씁니다. KV 캐싱, 연속 배칭, 추측 디코딩, 프리필과 디코딩 분리 등 주요 추론 기법도 대부분 이 구조를 바탕으로 설계했습니다.</span><span class="book-en" lang="en">However, when people talk about LLMs today, they are usually referring to
+decoder-only Transformer models. They dominate modern generative AI applications
+such as chatbots and coding assistants. Most inference techniques discussed
+today, including KV caching, continuous batching, speculative decoding, and
+prefill-decode disaggregation, are designed around this architecture.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">건축</span><span class="book-en" lang="en">Architecture</span></th>
+<th><span class="book-ko">예시</span><span class="book-en" lang="en">Examples</span></th>
+<th><span class="book-ko">프리필 및 디코딩 페이즈</span><span class="book-en" lang="en">Prefill and decode phases</span></th>
+<th><span class="book-ko">노트</span><span class="book-en" lang="en">Note</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">인코더 전용</span><span class="book-en" lang="en">Encoder-only</span></td>
+<td><span class="book-ko">베르트, 로베르타</span><span class="book-en" lang="en">BERT, RoBERTa</span></td>
+<td><span class="book-ko">아니. 자기회귀 발생 없이 단일 순전파로 입력을 처리합니다.</span><span class="book-en" lang="en">No. The input is processed in a single forward pass with no autoregressive generation.</span></td>
+<td><span class="book-ko">분류, 임베딩 및 검색에 주로 사용됩니다</span><span class="book-en" lang="en">Mostly used for classification, embeddings, and search</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">인코더-디코더</span><span class="book-en" lang="en">Encoder-decoder</span></td>
+<td>T5, FLAN-T5, BART</td>
+<td><span class="book-ko">부분적으로. 인코더는 입력에 대해 한 번 처리하는 반면, 디코더는 토큰을 자동 회귀적으로 생성합니다.</span><span class="book-en" lang="en">Partially. The encoder processes the input once, while the decoder generates tokens autoregressively.</span></td>
+<td><span class="book-ko">프론티어 LLM에 대해 덜 흔한</span><span class="book-en" lang="en">Less common for frontier LLMs</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">디코더 전용</span><span class="book-en" lang="en">Decoder-only</span></td>
+<td><span class="book-ko">GPT, 라마, 큐웬, DeepSeek, 클로드</span><span class="book-en" lang="en">GPT, Llama, Qwen, DeepSeek, Claude</span></td>
+<td><span class="book-ko">네. 추론은 프리필 단계에 이어 토큰별 디코딩 단계로 구성됩니다.</span><span class="book-en" lang="en">Yes. Inference consists of a prefill phase followed by a token-by-token decode phase.</span></td>
+<td><span class="book-ko">현대 LLM을 위한 지배적인 아키텍처</span><span class="book-en" lang="en">The dominant architecture for modern LLMs</span></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="note">
+<p><span class="book-ko">달리 명시되지 않는 한, 본 핸드북의 "LLM"은 디코더 전용 트랜스포머 모델을 지칭합니다.</span><span class="book-en" lang="en">Unless stated otherwise, "LLM" in this handbook refers to decoder-only
+Transformer models.</span></p>
+</aside>
+<h3 id="what-is-kv-cache"><span class="book-ko">KV 캐시란?</span><span class="book-en" lang="en">What is KV cache?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-kv-cache">#</a></h3>
+<p><span class="book-ko">KV 캐시는 LLM이 이미 계산한 키(K) 및 값(V) 벡터를 저장하기 위해 사용하는 메모리이므로 다시 계산할 필요가 없습니다.</span><span class="book-en" lang="en">The KV cache is the memory an LLM uses to store the key (K) and value (V)
+vectors it has already computed, so it doesn't have to compute them again.</span></p>
+<p><span class="book-ko">어텐션은 각 토큰이 그 전에 모든 토큰을 방문하도록 함으로써 작동합니다. 캐시가 없으면 토큰 1,000을 생성하는 것은 먼저 나온 999개의 토큰에 대한 키와 값을 다시 계산한 다음 토큰 1,001에 대해 그 작업을 반복한다는 것을 의미합니다. 그 벡터은 토큰 자체에만 의존하고 다음에 오는 것에 의존하지 않기 때문에, 한 번 계산되면 결코 변하지 않는다. 그것들을 캐싱하면 각 디코딩 단계가 하나의 새로운 토큰에 대해 K와 V를 계산하고 나머지는 메모리로부터 다시 읽게 됩니다. KV 캐시 메커니즘이 추론 속도를 높이는 데 도움이 되는 방식입니다.</span><span class="book-en" lang="en">Attention works by having each token attend to every token before it. Without a
+cache, generating token 1,000 would mean recomputing the keys and values for the
+999 tokens that came first, then repeating that work for token 1,001. Because
+those vectors depend only on the tokens themselves and not on what comes after,
+they never change once computed. Caching them turns each decode step into
+computing K and V for a single new token and reading the rest back from memory.
+This is how the KV cache mecahnism helps speed up inference.</span></p>
+<p><span class="book-ko">추론 동안 시퀀스 길이가 증가함에 따라 KV 캐시는 메모리 사용량의 지배적인 요소가 됩니다. 예를 들어, FP16의 Llama 3 8B의 경우, 단일 8K-토큰 시퀀스는 약 1GB의 KV 캐시를 보유한다(계산에 대해 자세히 알아본다). 가중치에는 약 16GB가 소요됩니다. 80 GB GPU에서 이것은 KV 캐시 및 기타 런타임 데이터에 대해 최대 약 64 GB를 남기며, 이러한 시퀀스의 이론적 상한은 대략 60입니다. 모델 가중치가 아닌 KV 캐시가 일반적으로 서버가 처리할 수 있는 사용자 수를 제한하는 이유입니다.<a aria-label="the calculation" class="ref" href="kv-cache-offloading.html#how-to-calculate-the-kv-cache-size" title="the calculation">[1]</a></span><span class="book-en" lang="en">As the sequence length grows during inference, the KV cache becomes the dominant
+factor in memory usage. For Llama 3 8B in FP16, for example, a single 8K-token
+sequence holds about 1 GB of KV cache (learn more about
+<a href="kv-cache-offloading.html#how-to-calculate-the-kv-cache-size">the calculation</a>).
+The weights take roughly 16 GB. On an 80 GB GPU, this leaves at most around 64
+GB for the KV cache and other runtime data, giving a theoretical upper bound of
+roughly 60 such sequences. This is why the KV cache, not the model weights, is
+usually what limits how many users a server can handle.</span></p>
+<p><span class="book-ko">KV 캐시는 이 핸드북의 여러 최적화 기법이 다음과 같이 구성된 것입니다.</span><span class="book-en" lang="en">The KV cache is the thing several optimization techniques in this handbook are
+built around:</span></p>
+<ul>
+<li><p><span class="book-ko">페이지드 어텐션은 단편화 및 과잉 예약 방지를 위해 고정 크기의 블록에 캐시를 저장합니다.<a aria-label="PagedAttention" class="ref" href="pagedattention.html" title="PagedAttention">[1]</a></span><span class="book-en" lang="en"><a href="pagedattention.html">PagedAttention</a> stores the cache in
+fixed-size blocks to avoid fragmentation and over-reservation</span></p></li>
+<li><p><span class="book-ko"><a href="prefix-caching.html">프리픽스 캐싱</a>은 요청에 걸쳐 공유 프롬프트 프리픽스에 대한 캐시를 재사용한다</span><span class="book-en" lang="en"><a href="prefix-caching.html">Prefix caching</a> reuses the cache for
+a shared prompt prefix across requests</span></p></li>
+<li><p><span class="book-ko"><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a>은 비활성 블록들을 CPU 메모리 또는 디스크로 이동시키며, 상기 예에 대한 계산기를 포함합니다.</span><span class="book-en" lang="en"><a href="kv-cache-offloading.html">KV cache offloading</a> moves
+inactive blocks to CPU memory or disk, and includes a calculator for the
+example above</span></p></li>
+<li><p><span class="book-ko"><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a> 작업자를 가로질러 두 단계를 분할하고 이들 사이에 캐시를 전달합니다.</span><span class="book-en" lang="en"><a href="prefill-decode-disaggregation.html">Prefill-decode disaggregation</a>
+splits the two phases across workers and transfers the cache between them</span></p></li>
+</ul>
+<h3 id="how-are-tokens-selected-via-sampling"><span class="book-ko">샘플링으로 토큰을 선택하는 방법은?</span><span class="book-en" lang="en">How are tokens selected via sampling?</span><a aria-label="이 절 링크" class="anchor" href="#how-are-tokens-selected-via-sampling">#</a></h3>
+<p><span class="book-ko">각 디코딩 단계에서, 모델은 직접 단어를 출력하지 않는다. 대신, 그것은 가능한 모든 토큰에 대한 확률 분포를 생성합니다.</span><span class="book-en" lang="en">At each decode step, the model does not directly output a word. Instead, it
+produces a probability distribution over all possible tokens.</span></p>
+<p><span class="book-ko">샘플링은 이 분포에서 다음 토큰을 선택하는 과정입니다.</span><span class="book-en" lang="en">Sampling is the process of selecting the next token from this distribution.</span></p>
+<p><span class="book-ko">샘플링 전에 로짓(원시 사전 소프트맥스 점수)에 온도를 적용합니다. 확률을 계산하기 전에 분포의 모양을 바꾸는 것을 재조정합니다.</span><span class="book-en" lang="en">Before sampling, temperature is applied to the logits (the raw pre-softmax
+scores). It rescales them, which changes the shape of the distribution before
+probabilities are computed.</span></p>
+<ul>
+<li><p><span class="book-ko">낮은 온도: 분포가 더 피크(몇 개의 토큰이 지배)가 됩니다.</span><span class="book-en" lang="en"><strong>Lower temperature</strong>: the distribution becomes more peaked (a few tokens
+dominate)</span></p></li>
+<li><p><span class="book-ko">온도가 높을수록 분포가 평평해진다(확률이 더 많은 토큰에 퍼진다)</span><span class="book-en" lang="en"><strong>Higher temperature</strong>: the distribution becomes flatter (probability spreads
+across more tokens)</span></p></li>
+</ul>
+<p><span class="book-ko">온도를 적용하고 로짓을 확률로 변환한 후 샘플링 전략은 어떤 토큰이 선택되는지 결정합니다. 일반적인 것은 욕심 디코딩, top-k, top-p 등이 있습니다.</span><span class="book-en" lang="en">After applying temperature and converting logits into probabilities, a sampling
+strategy determines which token gets picked. Common ones include greedy
+decoding, top-k, and top-p.</span></p>
+<p><span class="book-ko"><a href="inference-parameters.html">LLM 추론 파라미터</a>에 대해 자세히 알아본다.</span><span class="book-en" lang="en">Learn more about
+<a href="inference-parameters.html">LLM inference parameters</a>.</span></p>
+<h3 id="what-happens-step-by-step-during-llm-inference"><span class="book-ko">LLM 추론은 어떤 순서로 진행될까?</span><span class="book-en" lang="en">What happens step by step during LLM inference?</span><a aria-label="이 절 링크" class="anchor" href="#what-happens-step-by-step-during-llm-inference">#</a></h3>
+<p><span class="book-ko">높은 수준에서 LLM 추론은 간단한 루프를 따른다.</span><span class="book-en" lang="en">At a high level, LLM inference follows a simple loop:</span></p>
+<ol>
+<li><p><span class="book-ko">입력 텍스트는 토큰으로 변환됩니다.</span><span class="book-en" lang="en">The input text is converted into tokens</span></p></li>
+<li><p><span class="book-ko">토큰은 프리필 단계에서 처리되어 컨텍스트 및 KV 캐시를 구축합니다.</span><span class="book-en" lang="en">Tokens are processed in the prefill phase to build context and KV cache</span></p></li>
+<li><p><span class="book-ko">모델은 디코딩 단계에 들어갑니다. 각 단계에서:</span><span class="book-en" lang="en">The model enters the decode phase. At each step:
+</span></p><ul>
+<li><p><span class="book-ko">모델은 확률 분포를 생성합니다.</span><span class="book-en" lang="en">The model produces a probability distribution</span></p></li>
+<li><p><span class="book-ko">샘플링 전략은 다음 토큰을 선택합니다.</span><span class="book-en" lang="en">A sampling strategy selects the next token</span></p></li>
+</ul>
+</li>
+<li><p><span class="book-ko">정지 조건이 충족될 때까지 프로세스가 반복됩니다.</span><span class="book-en" lang="en">The process repeats until a stopping condition is met</span></p></li>
+<li><p><span class="book-ko">토큰이 다시 읽을 수 있는 텍스트로 변환됩니다.</span><span class="book-en" lang="en">Tokens are converted back into readable text</span></p></li>
+</ol>
+<p><span class="book-ko">출력이 즉각적으로 느껴지더라도 이 프로세스는 디코딩 중에 한 번에 하나의 토큰을 실행합니다.</span><span class="book-en" lang="en">Even though the output feels instant, this process runs one token at a time
+during decoding.</span></p>
+<h3 id="why-is-llm-inference-slow"><span class="book-ko">LLM 추론이 느린 이유는?</span><span class="book-en" lang="en">Why is LLM inference slow?</span><a aria-label="이 절 링크" class="anchor" href="#why-is-llm-inference-slow">#</a></h3>
+<p><span class="book-ko">LLM 추론은 크게 두 가지 이유로 느릴 수 있습니다.</span><span class="book-en" lang="en">LLM inference can be slow for two main reasons:</span></p>
+<ul>
+<li><p><span class="book-ko">순차 디코딩: 병렬성을 제한하는 토큰이 하나씩 생성됩니다.</span><span class="book-en" lang="en"><strong>Sequential decoding</strong>: tokens are generated one by one, which limits
+parallelism</span></p></li>
+<li><p><span class="book-ko">메모리 병목 현상: 디코딩 중에, 모델은 GPU 메모리의 KV 캐시로부터 반복적으로 판독한다</span><span class="book-en" lang="en"><strong>Memory bottlenecks</strong>: during decoding, the model repeatedly reads from KV
+cache in GPU memory</span></p></li>
+</ul>
+<p><span class="book-ko">기타 요인들도 지연 시간에 영향을 미칩니다.</span><span class="book-en" lang="en">Other factors also affect latency:</span></p>
+<ul>
+<li><p><span class="book-ko">모델 크기(더 많은 파라미터는 더 많은 계산을 의미한다)</span><span class="book-en" lang="en">Model size (more parameters mean more computation)</span></p></li>
+<li><p><span class="book-ko">입력 길이(프롬프트 증가 프리필 시간)</span><span class="book-en" lang="en">Input length (longer prompts increase prefill time)</span></p></li>
+<li><p><span class="book-ko">하드웨어(GPU 타입 및 메모리 대역폭)</span><span class="book-en" lang="en">Hardware (GPU type and memory bandwidth)</span></p></li>
+</ul>
+<p><span class="book-ko"><a href="inference-optimization.html">추론 최적화</a>가 운영 환경 시스템에서 주요한 초점이 되는 이유입니다.</span><span class="book-en" lang="en">This is why <a href="inference-optimization.html">inference optimization</a> is a major focus
+in production systems.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2401.09670" rel="noopener">DistServe: 굿풋 최적화된 큰 언어 모델 서빙을 위한 프리필 및 디코딩 분해</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2401.09670" rel="noopener">DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2502.09992" rel="noopener">큰 언어 확산 모델</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2502.09992" rel="noopener">Large Language Diffusion Models</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="training-inference-differences.html"><small>← 이전</small>학습과 추론의 차이</a><a href="cpu-vs-gpu-vs-tpu.html"><small>다음 →</small>LLM 추론은 어디서 실행할까?</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#what-are-tokens-and-tokenization">토큰과 토큰화란?</a><a href="#whats-inside-an-llm">LLM 내부의 구조</a><a href="#the-attention-mechanism">어텐션 메커니즘</a><a href="#the-attention-mask">어텐션 마스크</a><a href="#the-two-phases-of-llm-inference">LLM 추론의 두 단계</a><a href="#what-is-a-context-window-and-how-does-it-work-in-llm-inference">컨텍스트 창이란 무엇이며 추론에서 어떻게 작동할까?</a><a href="#diffusion-llms-dllms">확산형 LLM(dLLM)</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

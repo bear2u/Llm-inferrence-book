@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>추론 프레임워크 선택하기 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 추론 프레임워크 선택하기">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details open><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a aria-current="page" href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>02  /  배포 계획</span><a href="https://handbook.modular.com/getting-started/choosing-the-right-inference-framework/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">추론 프레임워크 선택하기</span><span class="book-en" lang="en">Choosing the right inference framework</span></h1>
+<p><span class="book-ko">모델을 선택하면 다음 단계는 실행 방법을 선택하는 것입니다. 추론 프레임워크의 선택은 지연 시간, 처리량, 하드웨어 효율성 및 기능 지원에 직접적인 영향을 미친다. 일대일로 솔루션이 없습니다. 올바른 선택은 배포 시나리오, 워크로드, 모델 및 인프라에 따라 다릅니다.</span><span class="book-en" lang="en">Once you’ve selected a model, the next step is choosing how to run it. Your
+choice of inference framework directly affects latency, throughput, hardware
+efficiency, and feature support. There's no one-size-fits-all solution. The
+right choice depends on your deployment scenario, workload, model, and
+infrastructure.</span></p>
+<h2 id="what-are-inference-frameworks"><span class="book-ko">추론 프레임워크란?</span><span class="book-en" lang="en">What are inference frameworks?</span><a aria-label="이 절 링크" class="anchor" href="#what-are-inference-frameworks">#</a></h2>
+<p><span class="book-ko">추론 프레임워크는 모델을 불러와 적합한 하드웨어에서 실행하고 애플리케이션에 결과를 전달하는 소프트웨어 계층입니다. LLM의 경우 모델의 <code>forward()</code> 함수를 호출하는 일 외에도 토큰 생성, KV 캐시, 배칭, 응답 스트리밍, 메모리 한도, 요청 처리를 관리합니다.<a aria-label="KV cache" class="ref" href="kv-cache-offloading.html" title="KV cache">[1]</a></span><span class="book-en" lang="en">An inference framework is the software layer that loads a model, runs it on the
+right hardware, and serves outputs to applications. For LLMs, this usually means
+more than calling the <code>forward()</code> function of the model. A framework also
+manages token generation,
+<a href="kv-cache-offloading.html">KV cache</a>, batching, streaming
+responses, memory limits, and request handling.</span></p>
+<p><span class="book-ko">추론 런타임, 추론 엔진, 추론 백엔드 또는 모델 서버라고 불리는 이러한 도구도 볼 수 있습니다. 정확한 의미는 프로젝트별로 다르지만 핵심 업무는 학습 노트북 밖에서 모델 실행을 효율적이고 사용 가능하게 만드는 것이 동일합니다.</span><span class="book-en" lang="en">You may also see these tools called inference runtimes, inference engines,
+inference backends, or model servers. The exact meaning varies by project, but
+the core job is the same: make model execution efficient and usable outside a
+training notebook.</span></p>
+<p><span class="book-ko">그 직업은 LLM에 새로운 것이 아닙니다. 이보다 훨씬 앞서 텐서플로우 서빙, 토치서브, 엔비디아 트리톤 추론 서버 등 범용 모델 서버가 운영환경에서 이미 하고 있었습니다. 이들은 주로 고전적인 기계학습과 추천, 표형 예측과 같은 워크로드 딥러닝을 위해 구축되었습니다. 이러한 요청은 짧은 입력, 고정된 모양 및 예측 가능한 실행 시간을 갖는 경향이 있습니다. LLM 요청은 그렇지 않습니다. 그들의 길이는 광범위하게 다양하고, 토큰은 한 번에 하나씩 생성되며, 각각의 요청은 성장하는 KV 캐시를 보유합니다. LLM 추론 프레임워크는 이러한 문제를 정확히 처리하도록 구축됩니다.<a aria-label="TensorFlow Serving" class="ref" href="https://github.com/tensorflow/serving" rel="noopener" title="TensorFlow Serving">[1]</a><a aria-label="TorchServe" class="ref" href="https://github.com/pytorch/serve" rel="noopener" title="TorchServe">[2]</a><a aria-label="NVIDIA Triton Inference Server" class="ref" href="https://github.com/triton-inference-server/server" rel="noopener" title="NVIDIA Triton Inference Server">[3]</a></span><span class="book-en" lang="en">That job isn't new to LLMs. Long before them, general-purpose model servers such
+as <a href="https://github.com/tensorflow/serving" rel="noopener">TensorFlow Serving</a>,
+<a href="https://github.com/pytorch/serve" rel="noopener">TorchServe</a>, and
+<a href="https://github.com/triton-inference-server/server" rel="noopener">NVIDIA Triton Inference Server</a>
+were already doing it in production. They were mainly built for classic machine
+learning and deep learning workloads like recommendation and tabular prediction.
+Those requests tend to have short inputs, fixed shapes, and predictable
+runtimes. LLM requests don't. Their lengths vary widely, tokens are generated
+one at a time, and each request holds a growing KV cache. LLM inference
+frameworks are built to handle exactly these challenges.</span></p>
+<h2 id="why-do-i-need-an-inference-framework"><span class="book-ko">추론 프레임워크가 필요한 이유</span><span class="book-en" lang="en">Why do I need an inference framework?</span><a aria-label="이 절 링크" class="anchor" href="#why-do-i-need-an-inference-framework">#</a></h2>
+<p><span class="book-ko">PyTorch 또는 Hugging Face 트랜스포머에서 원시 모델로 추론을 직접 실행할 수 있습니다. 실험, 현지 테스트 또는 한 번에 한 번 요청하는 데는 그 정도가 충분합니다. 운영 환경 추론으로는 대개 부족하다.</span><span class="book-en" lang="en">You can run inference directly with a raw model in PyTorch or Hugging Face
+Transformers. That's often enough for experiments, local testing, or one
+request at a time. It usually isn't enough for production inference.</span></p>
+<p><span class="book-ko">학습 프레임워크는 가중치 학습을 중심으로 구축됩니다. 역전파, 최적화기 단계, 기울기 축적 및 대규모 학습 배치를 지원합니다. 추론은 지연시간이 낮고 처리량이 많으며 안정적인 메모리 사용, 스트리밍 출력, 동시 트래픽 하에서의 예측 가능한 행동 등 다양한 목표를 가지고 있습니다.</span><span class="book-en" lang="en">Training frameworks are built around learning weights. They support
+backpropagation, optimizer steps, gradient accumulation, and large training
+batches. Inference has different goals: low latency, high throughput, stable
+memory use, streaming output, and predictable behavior under concurrent traffic.</span></p>
+<p><span class="book-ko">추론 프레임워크는 원시 모델 실행이 잘 해결하지 못하는 서빙-특정 작업을 처리하는데, 예를 들어 다음과 같습니다.</span><span class="book-en" lang="en">Inference frameworks handle the serving-specific work that raw model execution
+doesn't solve well, such as:</span></p>
+<ul>
+<li><p><span class="book-ko">배칭 및 스케줄링: 활성 요청을 결합하여 GPU가 바쁘게 유지되도록 합니다.</span><span class="book-en" lang="en"><strong>Batching and scheduling</strong>: Combine active requests so GPUs stay busy.</span></p></li>
+<li><p><span class="book-ko">KV 캐시 관리: 긴 프롬프트 및 멀티 턴 채팅을 위해 어텐션 상태를 효율적으로 저장합니다.</span><span class="book-en" lang="en"><strong>KV cache management</strong>: Store attention state efficiently for long prompts
+and multi-turn chats.</span></p></li>
+<li><p><span class="book-ko">스트리밍: 전체 응답을 기다리는 대신 토큰을 생성된 대로 반환합니다.</span><span class="book-en" lang="en"><strong>Streaming</strong>: Return tokens as they're generated instead of waiting for the
+full response.</span></p></li>
+<li><p><span class="book-ko">메모리 제어: 더 큰 모델과 더 많은 동시 요청을 제한된 GPU 메모리에 맞출 수 있습니다.</span><span class="book-en" lang="en"><strong>Memory control</strong>: Fit larger models and more concurrent requests into
+limited GPU memory.</span></p></li>
+<li><p><span class="book-ko"><strong>운영 환경 API</strong>: OpenAI 호환 또는 프레임워크별 엔드포인트를 노출합니다.<a aria-label="OpenAI-compatible" class="ref" href="openai-compatible-api.html" title="OpenAI-compatible">[1]</a></span><span class="book-en" lang="en"><strong>Production APIs</strong>: Expose
+<a href="openai-compatible-api.html">OpenAI-compatible</a> or
+framework-specific endpoints.</span></p></li>
+<li><p><span class="book-ko">멀티 GPU 지원: GPU 하나만 부족하면 대형 모델을 장치에 분할합니다.</span><span class="book-en" lang="en"><strong>Multi-GPU support</strong>: Split large models across devices when one GPU isn't
+enough.</span></p></li>
+</ul>
+<p><span class="book-ko">각 프레임워크는 복잡한 모델 실행 과정을 사용자가 조정할 수 있는 서빙 옵션으로 제공합니다. 아래는 Gemma 4 31B를 서빙하는 예입니다. 플래그 이름과 허용 값은 달라도 모델 병렬화, 메모리 사용률, 최대 시퀀스 길이 등 조절할 항목은 비슷합니다. 모델 자체를 수정할 필요도 없습니다.</span><span class="book-en" lang="en">These frameworks hide much of the model execution complexity behind serving
+options you can tune. Here's an example of serving Gemma 4 31B. The flag names
+and accepted values differ, but each framework exposes similar categories of
+knobs, such as model parallelism, memory utilization, and maximum sequence
+length. You tune these directly without touching the model itself.</span></p>
+<div class="tab">MAX</div>
+<div class="codewrap"><pre><code class="language-bash">max serve --model google/gemma-4-31B-it \
+  --devices gpu:0,1 \
+  --max-batch-size 16 \
+  --device-memory-utilization 0.95 \
+  --max-length 262144
+</code></pre></div>
+<div class="tab">vLLM</div>
+<div class="codewrap"><pre><code class="language-bash">vllm serve --model google/gemma-4-31B-it \
+  --tensor-parallel-size 2 \
+  --gpu-memory-utilization 0.90 \
+  --enable-auto-tool-choice \
+  --reasoning-parser gemma4 \
+  --tool-call-parser gemma4 \
+  --chat-template examples/tool_chat_template_gemma4.jinja \
+  --limit-mm-per-prompt '{"image": 4, "audio": 1}' \
+  --async-scheduling
+</code></pre></div>
+<div class="tab">SGLang</div>
+<div class="codewrap"><pre><code class="language-bash">sglang serve --model-path google/gemma-4-31B-it \
+  --reasoning-parser gemma4 \
+  --tool-call-parser gemma4 \
+  --mem-fraction-static 0.9 \
+  --host 0.0.0.0 --port 30000
+</code></pre></div>
+<p><span class="book-ko">추론 프레임워크는 낮은 수준의 인프라 작업을 추상화하여 모델 아키텍처별 추론 로직을 재구현하는 대신 애플리케이션 구축에 집중할 수 있도록 합니다.</span><span class="book-en" lang="en">By abstracting away low-level infrastructure work, inference frameworks let you
+focus on building applications instead of reimplementing inference logic for
+each model architecture.</span></p>
+<p><span class="book-ko">혜택은 편의성만 있는 게 아닙니다. 좋은 추론 프레임워크는 동일한 하드웨어에서 동일한 모델의 지연 시간, 처리량 및 비용 프로파일을 개선할 수 있습니다. 예를 들어, 2023 벤치마크에서 vLLM 팀은 기본 모델 아키텍처에 대한 변경 없이 Hugging Face 트랜스포머보다 최대 24배 더 높은 처리량을 보고했습니다.<a aria-label="in a 2023 benchmark" class="ref" href="https://vllm.ai/blog/2023-06-20-vllm" rel="noopener" title="in a 2023 benchmark">[1]</a></span><span class="book-en" lang="en">The benefit isn't just convenience. A good inference framework can improve the
+latency, throughput, and cost profile of the same model on the same hardware.
+For example, <a href="https://vllm.ai/blog/2023-06-20-vllm" rel="noopener">in a 2023 benchmark</a>, the
+vLLM team reported up to 24× higher throughput than Hugging Face Transformers
+without requiring any changes to the underlying model architecture.</span></p>
+<p><span class="book-ko">추론 프레임워크 사이에도 동일한 격차가 나타난다고 할 수 있으며, 이는 단순히 원형 변환기에 대해서만 나타나는 것이 아닙니다. 2026 벤치마크에서 모듈러는 2.5배 더 빠른 P99 <a href="llm-inference-metrics.html">TTFT</a> 및 1.5배 더 빠른 vLLM 처리량에서 NVIDIA B200에서 MAX를 사용하여 서빙 <code>google/gemma-4-31B-it</code>를 보고했습니다. 이와 같은 숫자는 워크로드별이므로, 어디에나 잡히는 순위라기보다는 자신의 트래픽을 벤치마킹해야 하는 이유로 다루어야 합니다.<a aria-label="2026 benchmark" class="ref" href="https://www.modular.com/blog/three-trends-from-mlsys-2026" rel="noopener" title="2026 benchmark">[1]</a></span><span class="book-en" lang="en">The same gap shows up between inference frameworks, not just against raw
+Transformers. In a
+<a href="https://www.modular.com/blog/three-trends-from-mlsys-2026" rel="noopener">2026 benchmark</a>,
+Modular reported serving <code>google/gemma-4-31B-it</code> with MAX on an NVIDIA B200 at
+2.5× faster P99 <a href="llm-inference-metrics.html">TTFT</a> and 1.5×
+the throughput of vLLM. Numbers like these are workload-specific, so treat them
+as a reason to benchmark your own traffic rather than as a ranking that holds
+everywhere.</span></p>
+<h2 id="inference-frameworks-and-tools"><span class="book-ko">추론 프레임워크와 도구</span><span class="book-en" lang="en">Inference frameworks and tools</span><a aria-label="이 절 링크" class="anchor" href="#inference-frameworks-and-tools">#</a></h2>
+<p><span class="book-ko">고처리량, 저연 시간 LLM 애플리케이션을 구축하기 위한 인기 추론 프레임워크에는 다음과 같은 것들이 포함됩니다.</span><span class="book-en" lang="en">Popular inference frameworks for building high-throughput, low-latency LLM
+applications include:</span></p>
+<ul>
+<li><p><span class="book-ko"><a href="https://github.com/vllm-project/vllm" rel="noopener">vLLM</a>. 서빙 LLM에 최적화된 고성능 추론 엔진입니다. GPU 자원을 효율적으로 사용하고 빠른 디코딩 기능으로 유명합니다.</span><span class="book-en" lang="en"><a href="https://github.com/vllm-project/vllm" rel="noopener">vLLM</a>. A high-performance inference
+engine optimized for serving LLMs. It's known for its efficient use of GPU
+resources and fast decoding capabilities.</span></p></li>
+<li><p><span class="book-ko"><a href="https://github.com/sgl-project/sglang" rel="noopener">SGLang</a>. LLM 및 비전 언어 모델을 위한 빠른 서빙 프레임워크입니다. 백엔드 런타임과 프론트엔드 언어를 공동 설계하여 모델과의 상호 작용을 더 빠르고 제어할 수 있게 합니다.</span><span class="book-en" lang="en"><a href="https://github.com/sgl-project/sglang" rel="noopener">SGLang</a>. A fast serving framework for
+LLMs and vision language models. It makes your interaction with models faster
+and more controllable by co-designing the backend runtime and frontend
+language.</span></p></li>
+<li><p><span class="book-ko"><a href="https://github.com/modular/modular" rel="noopener">MAX</a>. 모듈러의 고성능 AI 서빙 프레임워크입니다. CPU와 GPU에 걸쳐 AI 워크로드를 위한 통합된 도구 제품군을 제공하고 모델과 커널 수준 모두에서 맞춤화를 지원합니다.<a aria-label="kernel level" class="ref" href="kernel-optimization-tools.html" title="kernel level">[1]</a></span><span class="book-en" lang="en"><a href="https://github.com/modular/modular" rel="noopener">MAX</a>. A high-performance AI serving
+framework from Modular. It provides an integrated suite of tools for AI
+compute workloads across CPUs and GPUs and supports customization at both the
+model and <a href="kernel-optimization-tools.html">kernel level</a>.</span></p></li>
+<li><p><span class="book-ko"><a href="https://github.com/InternLM/lmdeploy" rel="noopener">LMDeploy</a>. 높은 디코딩 속도 및 동시 요청의 효율적인 처리를 제공하는 데 초점을 맞춘 추론 백엔드. 다양한 양자화 기법을 지원하여 메모리 요구량이 줄어든 대형 모델을 배치하기에 적합합니다.</span><span class="book-en" lang="en"><a href="https://github.com/InternLM/lmdeploy" rel="noopener">LMDeploy</a>. An inference backend
+focusing on delivering high decoding speed and efficient handling of
+concurrent requests. It supports various quantization techniques, making it
+suitable for deploying large models with reduced memory requirements.</span></p></li>
+<li><p><span class="book-ko">텐서RT LLM. NVIDIA의 텐서RT를 활용한 추론 백엔드, 고성능 딥러닝 추론 라이브러리입니다. NVIDIA GPU에서 대형 모델을 실행할 수 있도록 최적화되어 있어 빠른 추론과 양자화와 같은 고급 최적화를 지원합니다.<a aria-label="TensorRT LLM" class="ref" href="https://github.com/NVIDIA/TensorRT-LLM" rel="noopener" title="TensorRT LLM">[1]</a></span><span class="book-en" lang="en"><a href="https://github.com/NVIDIA/TensorRT-LLM" rel="noopener">TensorRT LLM</a>. An inference backend
+that leverages NVIDIA's TensorRT, a high-performance deep learning inference
+library. It's optimized for running large models on NVIDIA GPUs, providing
+fast inference and support for advanced optimizations like quantization.</span></p></li>
+<li><p><span class="book-ko">토큰스피드. 에이전트 기반 워크로드를 목표로 하는 라이트시크 재단의 추론 엔진입니다. 플러그 가능, 레이어드 커널 시스템, 안전한 KV 캐시 관리 기능이 있는 정교한 스케줄러, 컴파일러 지원 병렬화, OpenAI 호환 서빙 API가 특징입니다.<a aria-label="TokenSpeed" class="ref" href="https://github.com/lightseekorg/tokenspeed" rel="noopener" title="TokenSpeed">[1]</a></span><span class="book-en" lang="en"><a href="https://github.com/lightseekorg/tokenspeed" rel="noopener">TokenSpeed</a>. An inference
+engine from the LightSeek Foundation aimed at agentic workloads. It features a
+pluggable, layered kernel system, a sophisticated scheduler with safe KV cache
+management, compiler-backed parallelism, and an OpenAI-compatible serving API.</span></p></li>
+<li><p><span class="book-ko">안고 있는 얼굴 TGI. LLM을 배치하고 서빙하기 위한 툴킷입니다. Hugging Face에서 운영 환경으로 추론 API와 추론 Endpoint을 활용하여 Hugging Chat에 전원을 공급하고 있습니다. <a href="https://github.com/huggingface/text-generation-inference" rel="noopener">Hugging Face TGI</a>는 현재 유지보수 모드입니다. 이는 여전히 지원되고 사용 가능하지만 더 이상 주요 기능 개발이나 새로운 성능 최적화가 필요하지 않음을 의미합니다. 운영 환경 TGI를 운영하고 있다면 성능이나 스케일링 요구가 커질수록 업그레이드 경로를 계획할 가치가 있습니다.</span><span class="book-en" lang="en"><a href="https://github.com/huggingface/text-generation-inference" rel="noopener">Hugging Face TGI</a>.
+A toolkit for deploying and serving LLMs. It's used in production at Hugging
+Face to power Hugging Chat, the Inference API and Inference Endpoint. Note
+that Hugging Face TGI is now in <strong>maintenance mode</strong>. This means it's still
+supported and usable, but there will no longer be major feature development or
+new performance optimizations. If you’re running TGI in production, it’s worth
+planning an upgrade path as your performance or scaling needs grow.</span></p></li>
+</ul>
+<p><span class="book-ko">제한된 하드웨어로 작업하거나 데스크탑/엣지 장치를 대상으로 하는 경우, 이 도구는 저자원 환경에 최적화됩니다.</span><span class="book-en" lang="en">If you're working with limited hardware or targeting desktop/edge devices, these
+tools are optimized for low-resource environments:</span></p>
+<ul>
+<li><p><span class="book-ko">라마.cpp. LLM에 대한 경량 추론 런타임으로 외부 의존성이 없는 일반 C/C++로 구현됩니다. LLM 추론을 빠르고 휴대 가능하며 광범위한 하드웨어에서 실행하기 쉬운 것이 주요 목표입니다. 이름에도 불구하고 라마.cpp는 라마 모델만 지원하는 것이 훨씬 더 많습니다. 큐웬, DeepSeek, 미스트랄과 같은 많은 인기 있는 아키텍처를 지원합니다. 이 도구는 저연 시간 추론에 이상적이며 소비자 등급 GPU에서 성능이 좋습니다.<a aria-label="llama.cpp" class="ref" href="https://github.com/ggml-org/llama.cpp" rel="noopener" title="llama.cpp">[1]</a></span><span class="book-en" lang="en"><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">llama.cpp</a>. A lightweight inference
+runtime for LLMs, implemented in plain C/C++ with no external dependencies.
+Its primary goal is to make LLM inference fast, portable, and easy to run
+across a wide range of hardware. Despite the name, llama.cpp supports far more
+than just Llama models. It supports many popular architectures like Qwen,
+DeepSeek, and Mistral. The tool is ideal for low-latency inference and
+performs well on consumer-grade GPUs.</span></p></li>
+<li><p><span class="book-ko"><a href="https://github.com/mlc-ai/mlc-llm" rel="noopener">MLC-LLM</a>. LLM용 ML 컴파일러 및 고성능 배포 엔진입니다. 아파치 TVM 위에 구축되어 서빙 모델 이전에 컴파일 및 가중치 변환이 필요합니다. MLC-LLM은 다양한 하드웨어 플랫폼에 사용할 수 있으며, 리눅스, 윈도우, macOS, iOS, 안드로이드 및 웹 브라우저 전반에 걸쳐 AMD, NVIDIA, Apple 및 인텔 GPU를 지원합니다.</span><span class="book-en" lang="en"><a href="https://github.com/mlc-ai/mlc-llm" rel="noopener">MLC-LLM</a>. An ML compiler and
+high-performance deployment engine for LLMs. It's built on top of Apache TVM
+and requires compilation and weight conversion before serving models. MLC-LLM
+can be used for a wide range of hardware platforms, supporting AMD, NVIDIA,
+Apple, and Intel GPUs across Linux, Windows, macOS, iOS, Android, and web
+browsers.</span></p></li>
+<li><p><span class="book-ko">올라마. 라마.cpp 위에 구축된 사용자 친화적인 로컬 추론 도구입니다. 간편하고 사용하기 쉽게 설계되어 최소한의 설정으로 노트북에서 모델을 실행하는 데 이상적입니다. 하지만 올라마는 주로 단일 요청 사용 사례에 사용됩니다. vLLM, SGLang 또는 MAX와 같은 런타임과 달리 동시 요청을 지원하지 않습니다. 페이징된 어텐션, 프리픽스 캐싱 및 동적 배칭과 같은 많은 추론 최적화는 여러 요청을 병렬로 처리할 때만 효과적이기 때문에 이러한 차이가 중요합니다.<a aria-label="Ollama" class="ref" href="https://ollama.com/" rel="noopener" title="Ollama">[1]</a></span><span class="book-en" lang="en"><a href="https://ollama.com/" rel="noopener">Ollama</a>. A user-friendly local inference tool built on
+top of llama.cpp. It’s designed for simplicity and ease of use, ideal for
+running models on your laptop with minimal setup. However, Ollama is mainly
+used for single-request use cases. Unlike runtimes like vLLM, SGLang, or MAX,
+it doesn’t support concurrent requests. This difference matters since many
+inference optimizations, such as paged attention, prefix caching, and dynamic
+batching, are only effective when handling multiple requests in parallel.</span></p></li>
+</ul>
+<p><span class="book-ko">이러한 프레임워크 중 일부는 텍스트 생성을 넘어 서빙 확산 모델로 진화했습니다.</span><span class="book-en" lang="en">Several of these frameworks have also evolved beyond text generation to serve
+diffusion models.</span></p>
+<ul>
+<li><p><span class="book-ko">SGLang 디퓨전은 플럭스, 완, 큐엔이미지 등 이미지 및 영상 모델을 지원합니다.<a aria-label="SGLang Diffusion" class="ref" href="https://docs.sglang.io/docs/sglang-diffusion" rel="noopener" title="SGLang Diffusion">[1]</a></span><span class="book-en" lang="en"><a href="https://docs.sglang.io/docs/sglang-diffusion" rel="noopener">SGLang Diffusion</a> supports
+image and video models like FLUX, Wan, and Qwen-Image.</span></p></li>
+<li><p><span class="book-ko">vLLM-옴니는 vLLM을 텍스트, 이미지, 비디오 및 오디오에 걸쳐 디퓨전 트랜스포머(DiT) 및 기타 병렬, 비자기회귀 생성 모델로 확장합니다.<a aria-label="vLLM-Omni" class="ref" href="https://docs.vllm.ai/projects/vllm-omni/en/latest/" rel="noopener" title="vLLM-Omni">[1]</a></span><span class="book-en" lang="en"><a href="https://docs.vllm.ai/projects/vllm-omni/en/latest/" rel="noopener">vLLM-Omni</a> extends vLLM
+to Diffusion Transformers (DiT) and other parallel, non-autoregressive
+generation models across text, image, video, and audio.</span></p></li>
+<li><p><span class="book-ko"><a href="https://www.modular.com/solutions/image-generation?utm_source=llm_handbook" rel="noopener">MAX</a>는 FLUX와 같은 확산 모델을 네이티브 PyTorch보다 최대 4배 빠르게 제공합니다.</span><span class="book-en" lang="en"><a href="https://www.modular.com/solutions/image-generation?utm_source=llm_handbook" rel="noopener">MAX</a>
+serves diffusion models like FLUX up to 4x faster than native PyTorch.</span></p></li>
+</ul>
+<h2 id="library-mode-vs-server-mode"><span class="book-ko">라이브러리 모드와 서버 모드</span><span class="book-en" lang="en">Library mode vs. server mode</span><a aria-label="이 절 링크" class="anchor" href="#library-mode-vs-server-mode">#</a></h2>
+<p><span class="book-ko">vLLM, SGLang 등 많은 모형 추론 프레임워크는 두 가지 배포 패턴을 지원합니다. 실행에 대한 더 나은 제어를 위해 프레임워크를 애플리케이션 내부에 라이브러리로 내장하거나 HTTP API를 통해 외부 클라이언트가 호출하는 독립형 서버로 실행할 수 있습니다.</span><span class="book-en" lang="en">Many model inference frameworks, such as vLLM and SGLang, support two deployment
+patterns. You can embed the framework as a library inside your application for
+better control over execution, or run it as a standalone server that external
+clients call through an HTTP API.</span></p>
+<h3 id="embed-the-framework-as-a-library"><span class="book-ko">라이브러리로 앱에 내장하기</span><span class="book-en" lang="en">Embed the framework as a library</span><a aria-label="이 절 링크" class="anchor" href="#embed-the-framework-as-a-library">#</a></h3>
+<p><span class="book-ko">라이브러리 모드는 귀하의 애플리케이션과 동일한 프로세스에서 추론 엔진을 로드합니다. 이는 추가 네트워크 홉 없이 엔진 출력에 직접 액세스해야 하는 오프라인 배치 작업, 평가 파이프라인 및 맞춤형 서비스에 잘 적용됩니다.</span><span class="book-en" lang="en">Library mode loads the inference engine in the same process as your application.
+This works well for offline batch jobs, evaluation pipelines, and custom
+services that need direct access to engine outputs without an extra network hop.</span></p>
+<p><span class="book-ko">예를 들어, vLLM과 SGLang 모두 이를 위한 공정 중 엔진을 노출합니다.</span><span class="book-en" lang="en">For example, both vLLM and SGLang expose an in-process engine for this:</span></p>
+<div class="tab">vLLM</div>
+<p><span class="book-ko">v<code>LLM</code> 오프라인 추론 API는 LLM 클래스를 노출합니다.<a aria-label="vLLM offline inference API" class="ref" href="https://docs.vllm.ai/en/latest/serving/offline_inference.html" rel="noopener" title="vLLM offline inference API">[1]</a></span><span class="book-en" lang="en">The
+<a href="https://docs.vllm.ai/en/latest/serving/offline_inference.html" rel="noopener">vLLM offline inference API</a>
+exposes an <code>LLM</code> class:</span></p>
+<div class="codewrap"><pre><code class="language-python">from vllm import LLM, SamplingParams
+
+model = "meta-llama/Llama-3.1-8B-Instruct"
+llm = LLM(model=model)
+
+outputs = llm.generate(
+    ["Explain continuous batching in two sentences."],
+    SamplingParams(temperature=0.2, max_tokens=64),
+)
+</code></pre></div>
+<div class="tab">SGLang</div>
+<p><span class="book-ko">SGLang의 오프라인 엔진은 다음과 같은 유사한 인터페이스를 제공합니다.<a aria-label="SGLang's offline engine" class="ref" href="https://docs.sglang.io/docs/basic_usage/offline_engine_api" rel="noopener" title="SGLang's offline engine">[1]</a></span><span class="book-en" lang="en"><a href="https://docs.sglang.io/docs/basic_usage/offline_engine_api" rel="noopener">SGLang's offline engine</a>
+provides a similar interface:</span></p>
+<div class="codewrap"><pre><code class="language-python">import sglang as sgl
+
+model = "meta-llama/Llama-3.1-8B-Instruct"
+llm = sgl.Engine(model_path=model)
+
+outputs = llm.generate(
+    ["Explain continuous batching in two sentences."],
+    {"temperature": 0.2, "max_new_tokens": 64},
+)
+</code></pre></div>
+<p><span class="book-ko">이제 응용 프로그램은 엔진 라이프사이클을 소유합니다. 충돌, 의존성 충돌 또는 GPU 메모리 외 오류가 전체 프로세스에 영향을 미칠 수 있으므로 이 패턴은 신중한 자원 및 동시성 관리가 필요합니다.</span><span class="book-en" lang="en">The application now owns the engine lifecycle. A crash, dependency conflict, or
+GPU out-of-memory error can affect the entire process, so this pattern requires
+careful resource and concurrency management.</span></p>
+<h3 id="run-the-framework-as-a-standalone-server"><span class="book-ko">독립 서버로 실행하기</span><span class="book-en" lang="en">Run the framework as a standalone server</span><a aria-label="이 절 링크" class="anchor" href="#run-the-framework-as-a-standalone-server">#</a></h3>
+<p><span class="book-ko">서버 모드는 추론 엔진을 별도의 프로세스에서 실행하고 REST 또는 스트리밍 API를 노출시킵니다. 이는 다수의 애플리케이션이 모델을 공유하거나, 클라이언트가 상이한 프로그래밍 언어를 사용하거나, 서빙 계층이 독립적으로 스케일링 및 배포해야 하는 경우 일반적으로 더 나은 경계입니다.</span><span class="book-en" lang="en">Server mode runs the inference engine in a separate process and exposes a REST
+or streaming API. This is usually a better boundary when multiple applications
+share a model, clients use different programming languages, or the serving layer
+needs to scale and deploy independently.</span></p>
+<p><span class="book-ko">OpenAI 호환 서버를 시작하세요:</span><span class="book-en" lang="en">Start an OpenAI-compatible server:</span></p>
+<div class="tab">MAX</div>
+<div class="codewrap"><pre><code class="language-bash">max serve --model meta-llama/Llama-3.1-8B-Instruct
+</code></pre></div>
+<div class="tab">vLLM</div>
+<div class="codewrap"><pre><code class="language-bash">vllm serve --model meta-llama/Llama-3.1-8B-Instruct
+</code></pre></div>
+<div class="tab">SGLang</div>
+<div class="codewrap"><pre><code class="language-bash">sglang serve --model-path meta-llama/Llama-3.1-8B-Instruct
+</code></pre></div>
+<p><span class="book-ko">이들 서버는 <a href="openai-compatible-api.html">OpenAI 호환 API</a>를 노출하기 때문에, 애플리케이션 코드는 다음과 같이 동일한 클라이언트 인터페이스를 사용할 수 있습니다.</span><span class="book-en" lang="en">Because these servers expose an
+<a href="openai-compatible-api.html">OpenAI-compatible API</a>, the
+application code can use the same client interface like this:</span></p>
+<div class="codewrap"><pre><code class="language-python">from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://localhost:8000/v1",
+    api_key="EMPTY",
+)
+
+response = client.chat.completions.create(
+    model="meta-llama/Llama-3.1-8B-Instruct",
+    messages=[
+        {"role": "user", "content": "Explain continuous batching in two sentences."}
+    ],
+    temperature=0.2,
+    max_tokens=64,
+)
+
+print(response.choices[0].message.content)
+</code></pre></div>
+<p><span class="book-ko">서버 경계에는 네트워크와 직렬화 오버헤드가 추가되지만 추론 런타임은 응용 코드에서 분리됩니다. 이는 라우팅, 인증, 관측 가능성 및 독립적인 스케일링을 더하기 쉽습니다. 어느 모드에서든, 프레임워크는 여전히 모델 실행, 배칭 및 KV 캐시 관리를 처리합니다. 구체적인 선택은 사용 사례와 응용 프로그램이 엔진과 통합되는 방식에 따라 다릅니다.</span><span class="book-en" lang="en">The server boundary adds network and serialization overhead, but it isolates the
+inference runtime from application code. This makes routing, authentication,
+observability, and independent scaling easier to add. In either mode, the
+framework still handles model execution, batching, and KV cache management. The
+specific choice depends on your use case and how your application integrates
+with that engine.</span></p>
+<h2 id="how-to-select-the-right-inference-framework"><span class="book-ko">추론 프레임워크 선택 기준</span><span class="book-en" lang="en">How to select the right inference framework</span><a aria-label="이 절 링크" class="anchor" href="#how-to-select-the-right-inference-framework">#</a></h2>
+<p><span class="book-ko">선택지가 너무 많아서 순서대로 몇 가지 질문을 통해 작업을 수행하여 분야를 좁히는 데 도움이 됩니다. 각각은 일반적으로 벤치마킹을 해야 하기 전에 일부 프레임워크를 제외합니다.</span><span class="book-en" lang="en">With so many options, it helps to narrow the field by working through a few
+questions in order. Each one usually rules out some frameworks before you need
+to benchmark anything.</span></p>
+<ol>
+<li><p><span class="book-ko"><strong>모델은 어디로 실행됩니까?</strong> 일부 프레임워크는 하나의 공급자 또는 하나의 장치 클래스에 연결됩니다. 예를 들어, 텐서RT LLM은 NVIDIA GPU에서만 실행되는 반면, llama.cpp와 MLC-LLM은 노트북과 엣지 장치에 초점을 맞춘다. MAX와 같은 다른 것들은 데이터 센터 클러스터에서 로컬 머신에 이르기까지 여러 공급업체의 모든 하드웨어에 걸쳐 AI 모델을 실행하도록 제작되었습니다. 하드웨어 믹스가 변경될 것으로 예상하면 휴대성은 단일 장치에서 최고 속도만큼 중요할 수 있습니다. 하드웨어에 대한 자세한 내용은 올바른 GPU를 선택하는 것을 참조하세요.<a aria-label="choosing the right GPU" class="ref" href="choosing-the-right-gpu.html" title="choosing the right GPU">[1]</a></span><span class="book-en" lang="en"><strong>Where will the model run?</strong> Some frameworks are tied to one vendor or one
+class of device. For example, TensorRT LLM runs only on NVIDIA GPUs, while
+llama.cpp and MLC-LLM focus on laptops and edge devices. Others, like MAX,
+are built to run AI models across any hardware from multiple vendors, from
+data center clusters to local machines. If you expect your hardware mix to
+change, portability can matter as much as peak speed on a single device. See
+<a href="choosing-the-right-gpu.html">choosing the right GPU</a> for more
+on hardware.</span></p></li>
+<li><p><span class="book-ko">모델을 지원합니까? 새로운 아키텍처는 다른 프레임워크보다 먼저, 때로는 몇 주 간격으로 일부 프레임워크에 도착합니다. 모델군만이 아닌 정확한 모델, 모델 크기, 정밀도 또는 <a href="llm-quantization.html">양자화</a> 형식에 대한 지원을 확인합니다.</span><span class="book-en" lang="en"><strong>Does it support your model?</strong> New architectures land in some frameworks
+before others, sometimes weeks apart. Confirm support for the exact model,
+model size, and precision or
+<a href="llm-quantization.html">quantization</a> format, not just the
+model family.</span></p></li>
+<li><p><span class="book-ko"><strong>워크로드가 어떻게 생겼나요?</strong> 대화형 채팅은 TTFT와 ITL에 가장 신경을 쓴다. 프롬프트가 공유된 에이전트 및 RAG 앱은 강력한 <a href="prefix-caching.html">프리픽스 캐싱</a>의 이점을 누릴 수 있습니다. 매우 큰 모델은 하나의 GPU에 맞지 않을 때 다중 GPU 병렬화가 필요할 수 있습니다. 프리필과 디코딩 트래픽이 혼합된 경우 프리필과 디코드 분리가 지연 시간 조절에 도움이 될 수 있습니다.<a aria-label="TTFT and ITL" class="ref" href="llm-inference-metrics.html" title="TTFT and ITL">[1]</a><a aria-label="multi-GPU parallelism" class="ref" href="data-tensor-pipeline-expert-hybrid-parallelism.html" title="multi-GPU parallelism">[2]</a><a aria-label="prefill-decode disaggregation" class="ref" href="prefill-decode-disaggregation.html" title="prefill-decode disaggregation">[3]</a></span><span class="book-en" lang="en"><strong>What does your workload look like?</strong> Interactive chat cares most about
+<a href="llm-inference-metrics.html">TTFT and ITL</a>. Agents and RAG
+apps with shared prompts benefit from strong
+<a href="prefix-caching.html">prefix caching</a>. Very large models
+may need
+<a href="data-tensor-pipeline-expert-hybrid-parallelism.html">multi-GPU parallelism</a>
+when they don't fit on one GPU. For mixed prefill and decode traffic,
+<a href="prefill-decode-disaggregation.html">prefill-decode disaggregation</a>
+can help control latency.</span></p></li>
+<li><p><span class="book-ko"><strong>어떤 기능이 필요하세요?</strong> <a href="structured-outputs.html">구조화된 출력</a>, <a href="speculative-decoding.html">추측 디코딩</a>, LoRA 어댑터, 도구 호출 또는 멀티모달 입력과 같은 필수 항목을 나열합니다. 각 기능이 문서에 나타나는지 아닌 얼마나 성숙되었는지 확인합니다.</span><span class="book-en" lang="en"><strong>Which features do you need?</strong> List the must-haves, such as
+<a href="structured-outputs.html">structured outputs</a>,
+<a href="speculative-decoding.html">speculative decoding</a>, LoRA
+adapters, tool calling, or multimodal inputs. Check how mature each feature
+is, not just whether it appears in the docs.</span></p></li>
+<li><p><span class="book-ko"><strong>어떻게 운영하실 건가요?</strong> API 표면(OpenAI 호환성), 지표 및 관측 가능성, 컨테이너 이미지, 릴리스 케이던스, 커뮤니티 활동 및 라이선스를 참조하세요. 빠르고 업그레이드 또는 디버깅이 어려운 프레임워크는 시간이 지남에 따라 비용이 더 많이 들 수 있습니다.</span><span class="book-en" lang="en"><strong>How will you operate it?</strong> Look at the API surface (OpenAI compatibility),
+metrics and observability, container images, release cadence, community
+activity, and license. A framework that is fast but hard to upgrade or debug
+can cost more over time.</span></p></li>
+<li><p><span class="book-ko"><strong>트래픽에 어떤 영향을 미치나요?</strong> 2~3명의 후보를 선발하고 자신의 모델, 프롬프트 길이 및 동시성으로 벤치마킹합니다. 게시된 숫자는 실제 워크로드와 거의 일치하지 않으며 기본 설정이 최적인 경우는 거의 없으므로 각 프레임워크를 조정한 후 비교합니다.<a aria-label="benchmark them" class="ref" href="llm-performance-benchmarks.html" title="benchmark them">[1]</a></span><span class="book-en" lang="en"><strong>How does it perform on your traffic?</strong> Shortlist two or three candidates
+and <a href="llm-performance-benchmarks.html">benchmark them</a>
+with your own model, prompt lengths, and concurrency. Published numbers
+rarely match real workloads, and default settings are rarely optimal, so
+tune each framework before comparing.</span></p></li>
+</ol>
+<p><span class="book-ko">대답이 모두 같은 틀을 가리키는 것은 아닐 수 있습니다. 그건 당연한 일이며, 팀이 하나 이상 운영되는 주요 이유 중 하나입니다.</span><span class="book-en" lang="en">Your answers may not all point to the same framework. That's normal, and it's
+one of the main reasons teams end up running more than one.</span></p>
+<h2 id="why-do-you-need-multiple-inference-runtimes"><span class="book-ko">여러 추론 런타임이 필요한 이유</span><span class="book-en" lang="en">Why do you need multiple inference runtimes?</span><a aria-label="이 절 링크" class="anchor" href="#why-do-you-need-multiple-inference-runtimes">#</a></h2>
+<p><span class="book-ko">실제 구현에서 모든 시나리오에 완벽한 단일 실행 시간은 없습니다. AI 팀이 한 개 이상을 사용하는 경우가 많은 이유도 여기에 있습니다.</span><span class="book-en" lang="en">In real-world deployments, no single runtime is perfect for every scenario.
+Here’s why AI teams often end up using more than one:</span></p>
+<h3 id="different-use-cases-have-different-needs"><span class="book-ko">사용 목적에 따른 요구 사항</span><span class="book-en" lang="en">Different use cases have different needs</span><a aria-label="이 절 링크" class="anchor" href="#different-use-cases-have-different-needs">#</a></h3>
+<p><span class="book-ko">모델, 하드웨어 및 작업 로드는 다양합니다. 최상의 성능은 종종 각각의 사용 사례를 그 환경에 맞춘 런타임과 매칭하는 데서 나옵니다.</span><span class="book-en" lang="en">Models, hardware, and workloads vary. The best performance often comes from
+matching each use case with a runtime tailored to that environment.</span></p>
+<ul>
+<li><p><span class="book-ko">고처리량, 배칭: vLLM, SGLang, MAX, LMDeploy, TensorRT LLM(더 나은 성능을 위해 필요한 튜닝)</span><span class="book-en" lang="en"><strong>High-throughput, batching</strong>: vLLM, SGLang, MAX, LMDeploy, TensorRT LLM
+(tuning needed for better performance)</span></p></li>
+<li><p><span class="book-ko">에지/모바일 배포: MLC-LLM, 라마.cpp</span><span class="book-en" lang="en"><strong>Edge/mobile deployment</strong>: MLC-LLM, llama.cpp</span></p></li>
+<li><p><span class="book-ko">로컬 실험 또는 단일 사용자 시나리오: 올라마 및 라마.cpp</span><span class="book-en" lang="en"><strong>Local experimentation or single-user scenario</strong>: Ollama and llama.cpp</span></p></li>
+<li><p><span class="book-ko">확산 모델 서빙(이미지/비디오, 멀티모달): SGLang 확산, vLLM-Omni, MAX</span><span class="book-en" lang="en"><strong>Diffusion model serving (image/video, multimodal)</strong>: SGLang Diffusion,
+vLLM-Omni, MAX</span></p></li>
+</ul>
+<h3 id="toolchains-and-frameworks-evolve-fast"><span class="book-ko">빠르게 변하는 도구와 프레임워크</span><span class="book-en" lang="en">Toolchains and frameworks evolve fast</span><a aria-label="이 절 링크" class="anchor" href="#toolchains-and-frameworks-evolve-fast">#</a></h3>
+<p><span class="book-ko">추론 런타임은 지속적으로 업데이트됩니다. 오늘 가장 좋은 도구는 다음 달에 기능이 누락될 수 있습니다. 또한 일부 모델은 출시 시 특정 런타임에서만 최적화(또는 지원)됩니다.</span><span class="book-en" lang="en">Inference runtimes are constantly updated. The best tool today may be missing
+features next month. Additionally, some models are only optimized (or supported)
+in specific runtimes at launch.</span></p>
+<p><span class="book-ko">유연성을 유지하려면 인프라가 런타임에 민감해야 합니다. 이를 통해 단일 스택에 갇히지 않고도 각 도구의 최고를 결합할 수 있습니다.</span><span class="book-en" lang="en">To stay flexible, your infrastructure should be runtime-agnostic. This lets you
+combine the best of each tool without getting locked into a single stack.</span></p>
+<h2 id="scaling-from-local-llms-to-distributed-inference"><span class="book-ko">로컬 LLM에서 분산 추론까지 확장하기</span><span class="book-en" lang="en">Scaling from local LLMs to distributed inference</span><a aria-label="이 절 링크" class="anchor" href="#scaling-from-local-llms-to-distributed-inference">#</a></h2>
+<p><span class="book-ko">LLM 추론을 스케일링할 때 많은 팀들이 동일한 일반적인 경로를 따르고 있습니다.</span><span class="book-en" lang="en">Many teams follow the same general path as they scale LLM inference.</span></p>
+<p><span class="book-ko">그들은 종종 Ollama와 같은 도구로 시작하여 노트북이나 작은 워크스테이션에서 모델을 로컬로 실행합니다. 빠른 데모와 초기 프로토타이핑에 잘 작동합니다. 단순하고 사적인데, 실제 동시성이나 배칭이 없는 1인 워크로드로 한정됩니다.</span><span class="book-en" lang="en">They often begin with tools like Ollama to run models locally on a laptop or
+small workstation. This works well for quick demos and early prototyping. It’s
+simple and private, but limited to single-user workloads with no real
+concurrency or batching.</span></p>
+<p><span class="book-ko">거기에서 팀은 고성능 서버 런타임으로 이동하여 데이터 센터 GPU에서 연속 배칭, KV 캐시 최적화 및 향상된 GPU 활용을 제공합니다. 그러나 이러한 런타임의 대부분은 내장된 다중 영역 라우팅, 자동 실패 및 진정한 수평 스케일링이 부족하다. GPU 프로비저닝, 성능 튜닝 및 고장 허용 오차도 또한 구현하는 데 복잡하고 시간이 많이 걸린다.</span><span class="book-en" lang="en">From there, teams move to high-performance server runtimes, which provide
+continuous batching, KV cache optimizations, and improved GPU utilization on
+data center GPUs. However, most of these runtimes lack built-in multi-region
+routing, automatic failover, and true horizontal scaling. GPU provisioning,
+performance tuning, and fault tolerance also remain complex and time-consuming
+to implement.</span></p>
+<p><span class="book-ko">팀들이 여러 GPU 클러스터, 지역 또는 클라우드에 걸쳐 추론을 실행하고 스케일링해야 하는 경우, 그들은 일반적으로 운영 환경 규모에서 오토스케일링, 라우팅, 관측 가능성 및 컴플라이언스 요구 사항을 처리하기 위해 <a href="distributed-inference.html">분산 추론</a> 플랫폼을 채택합니다. 이러한 플랫폼은 고급 기능을 제공하므로 엔지니어링 팀이 인프라 구축 및 유지보수 대신 제품 혁신에 집중할 수 있습니다.</span><span class="book-en" lang="en">When teams need to run and scale inference across multiple GPU clusters,
+regions, or clouds, they typically adopt
+<a href="distributed-inference.html">distributed inference</a>
+platforms to handle autoscaling, routing, observability, and compliance
+requirements at production scale. These platforms provide advanced features out
+of the box, which means your engineering team can focus on product innovation
+instead of building and maintaining infrastructure.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="are-all-inference-frameworks-compatible-with-every-llm"><span class="book-ko">모든 추론 프레임워크가 모든 LLM을 지원할까?</span><span class="book-en" lang="en">Are all inference frameworks compatible with every LLM?</span><a aria-label="이 절 링크" class="anchor" href="#are-all-inference-frameworks-compatible-with-every-llm">#</a></h3>
+<p><span class="book-ko">항상 그렇지는 않아요. 일부 프레임워크는 먼저 특정 아키텍처를 지원합니다. 다른 것들은 멀티 GPU 지원, 추측 디코딩 및 맞춤형 어텐션 백엔드와 같은 고급 기능을 추가하는 데 시간이 걸립니다. 런타임을 선택하기 전에 항상 모델별 호환성을 확인하세요.</span><span class="book-en" lang="en">Not always. Some frameworks support specific architectures first. Others take
+time to add advanced features like multi-GPU support, speculative decoding, and
+custom attention backends. Always check model-specific compatibility before
+selecting a runtime.</span></p>
+<h3 id="which-inference-frameworks-support-distributed-inference-for-llms"><span class="book-ko">분산 추론을 지원하는 프레임워크는?</span><span class="book-en" lang="en">Which inference frameworks support distributed inference for LLMs?</span><a aria-label="이 절 링크" class="anchor" href="#which-inference-frameworks-support-distributed-inference-for-llms">#</a></h3>
+<p><span class="book-ko">일부 모델은 너무 커서 단일 GPU에 맞출 수 없으므로 분산 추론이 필요합니다. vLLM, SGLang 및 MAX와 같은 프레임워크는 프리필과 디코딩 분리 또는 여러 작업자에 대한 KV 인식 라우팅과 같은 고급 최적화를 제공합니다. 메모리 한계를 타격하지 않고 더 큰 모델을 실행하고 더 긴 컨텍스트 창을 처리하며 더 많은 동시 트래픽을 서빙할 수 있습니다.</span><span class="book-en" lang="en">Some models are too large to fit on a single GPU, so you need distributed
+inference. Frameworks like vLLM, SGLang, and MAX offer advanced optimizations
+like prefill-decode disaggregation or KV-aware routing across multiple workers.
+They let you run larger models, handle longer context windows, and serve more
+concurrent traffic without hitting memory limits.</span></p>
+<h3 id="whats-the-best-way-to-start-experimenting-with-inference-frameworks"><span class="book-ko">추론 프레임워크 실험은 어디서 시작할까?</span><span class="book-en" lang="en">What’s the best way to start experimenting with inference frameworks?</span><a aria-label="이 절 링크" class="anchor" href="#whats-the-best-way-to-start-experimenting-with-inference-frameworks">#</a></h3>
+<p><span class="book-ko">좋은 길은 작게 시작하고 갈수록 레벨을 높이는 것입니다. 올라마는 거의 설정 없이 노트북에서 실행되기 때문에 많은 사람들이 올라마로 시작합니다. 빠른 테스트, 프롬프트 팅커링 또는 다양한 모델이 어떻게 행동하는지 느낄 수 있습니다. 기본을 이해하고 운영환경에 대한 실적 평가를 하고자 하면 vLLM, SGLang 또는 MAX로 이동합니다. 이러한 프레임워크는 운영 환경 수준의 워크로드를 위해 구축되어 있어 실감 환경 속에서 지연 시간, 처리량, 배칭 거동, GPU 효율 등을 측정할 수 있습니다.<a aria-label="prompt tinkering" class="ref" href="prompt-engineering.html" title="prompt tinkering">[1]</a></span><span class="book-en" lang="en">A good path is to begin small and level up as you go. Many people start with
+Ollama because it runs on a laptop with almost no setup. It’s perfect for quick
+tests, <a href="prompt-engineering.html">prompt tinkering</a>, or getting a
+feel for how different models behave. Once you understand the basics and want to
+evaluate real performance for production, move to vLLM, SGLang, or MAX. These
+frameworks are built for production-level workloads, so you can measure latency,
+throughput, batching behavior, and GPU efficiency in a realistic environment.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a></span><span class="book-en" lang="en"><a href="llm-performance-benchmarks.html">LLM performance benchmarks</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="calculating-gpu-memory-for-llms.html"><small>← 이전</small>LLM 서빙에 필요한 GPU 메모리 계산</a><a href="bring-your-own-cloud.html"><small>다음 →</small>자체 클라우드 활용 방식(BYOC)</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#what-are-inference-frameworks">추론 프레임워크란?</a><a href="#why-do-i-need-an-inference-framework">추론 프레임워크가 필요한 이유</a><a href="#inference-frameworks-and-tools">추론 프레임워크와 도구</a><a href="#library-mode-vs-server-mode">라이브러리 모드와 서버 모드</a><a href="#how-to-select-the-right-inference-framework">추론 프레임워크 선택 기준</a><a href="#why-do-you-need-multiple-inference-runtimes">여러 추론 런타임이 필요한 이유</a><a href="#scaling-from-local-llms-to-distributed-inference">로컬 LLM에서 분산 추론까지 확장하기</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

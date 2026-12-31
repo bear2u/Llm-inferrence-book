@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 미세 조정 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM 미세 조정">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details open><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a aria-current="page" href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>03  /  모델 준비</span><a href="https://handbook.modular.com/model-preparation/llm-fine-tuning/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM 미세 조정</span><span class="book-en" lang="en">LLM fine-tuning</span></h1>
+<p><span class="book-ko">미세 조정은 LLM을 특정 사용 사례에 맞게 적용하는 가장 효과적인 방법 중 하나입니다. 새로운 과제별 데이터를 활용하여 사전학습된 모델에 대한 학습 과정을 지속합니다. 이는 전체 모델 또는 특정 계층을 업데이트하는 것을 포함할 수 있습니다.</span><span class="book-en" lang="en">Fine-tuning is one of the most effective ways to adapt an LLM for a specific use
+case. It continues the training process on a pre-trained model using new,
+task-specific data. This can involve updating the entire model or just specific
+layers.</span></p>
+<p><span class="book-ko">미세 조정의 핵심 동인은 효율성입니다. 처음부터 모델을 학습하는 대신(매우 자원 집약적임), 이미 대규모 데이터 세트에서 일반적인 언어 패턴을 학습한 기본 모델 위에 구축하는 것이 훨씬 쉽고 비용 효율적입니다. 미세 조정은 특정 작업에 대한 이러한 광범위한 기능을 선명하게 만듭니다.</span><span class="book-en" lang="en">A key driver behind fine-tuning is efficiency. Instead of training a model from
+scratch (which is extremely resource-intensive), it's far easier and more
+cost-effective to build on top of a base model that has already learned general
+language patterns from massive datasets. Fine-tuning sharpens those broad
+capabilities for your particular task.</span></p>
+<p><span class="book-ko">예를 들어 미세 조정은 모델의 다음을 크게 개선할 수 있습니다.</span><span class="book-en" lang="en">For example, fine-tuning can significantly improve a model’s:</span></p>
+<ul>
+<li><p><span class="book-ko">도메인 전문성 법률, 의료 또는 프로그래밍 관련 업무에 대한 모델 적응.</span><span class="book-en" lang="en"><strong>Domain expertise</strong>: Adapting a model for legal, medical, or
+programming-related tasks.</span></p></li>
+<li><p><span class="book-ko">다음 명령어: 모델이 응답에서 특정 형식, 톤 또는 스타일을 준수하는지 확인합니다.</span><span class="book-en" lang="en"><strong>Instruction following</strong>: Ensuring the model adheres to specific formats,
+tones, or styles in its responses.</span></p></li>
+<li><p><span class="book-ko">안전 및 정렬: 모델이 민감하거나 고위험 <a href="prompt-engineering.html">프롬프트</a>를 처리하는 방법을 강화합니다.</span><span class="book-en" lang="en"><strong>Safety and alignment</strong>: Reinforcing how the model handles sensitive or
+high-risk <a href="prompt-engineering.html">prompts</a>.</span></p></li>
+</ul>
+<h2 id="where-fine-tuning-fits-in-the-customization-stack"><span class="book-ko">모델 맞춤화 과정에서 미세 조정의 역할</span><span class="book-en" lang="en">Where fine-tuning fits in the customization stack</span><a aria-label="이 절 링크" class="anchor" href="#where-fine-tuning-fits-in-the-customization-stack">#</a></h2>
+<p><span class="book-ko">미세 조정은 맞춤화에 대한 접근법 중 하나일 뿐입니다. 모형 가중치로 변경하여 <a href="prompt-engineering.html">프롬프트 엔지니어링</a>, <a href="function-calling.html">함수 호출</a>, <a href="structured-outputs.html">구조화된 출력</a> 등 다른 기법과 차별화됩니다.</span><span class="book-en" lang="en">Fine-tuning is only one approach to customization. It changes model weights,
+which makes it different from other techniques such as
+<a href="prompt-engineering.html">prompt engineering</a>,
+<a href="function-calling.html">function calling</a>, and
+<a href="structured-outputs.html">structured outputs</a>.</span></p>
+<p><span class="book-ko">운영 환경의 차이는 중요합니다. 런타임 기법은 일반적으로 테스트가 더 빠르고, 롤백이 더 쉽고, 모델 공급자 간에 걸쳐서 더 휴대성이 있습니다. 미세 조정은 원하는 행동이 안정적이고 많은 요청에 걸쳐 나타나며 프롬프트나 검색된 컨텍스트만으로는 깨끗하게 처리할 수 없을 때 더 적절하다.</span><span class="book-en" lang="en">The difference matters in production. Runtime techniques are usually faster to
+test, easier to roll back, and more portable across model providers. Fine-tuning
+is more appropriate when the behavior you want is stable, appears across many
+requests, and cannot be handled cleanly by prompts or retrieved context alone.</span></p>
+<p><span class="book-ko">실제적인 개선 루프는 종종 다음과 같이 보입니다.</span><span class="book-en" lang="en">A practical improvement loop often looks like this:</span></p>
+<ol>
+<li><p><span class="book-ko">실제 또는 대표 입력으로 평가 세트를 구축합니다.</span><span class="book-en" lang="en">Build an evaluation set from real or representative inputs.</span></p></li>
+<li><p><span class="book-ko">프롬프트, 예제, 검색, 도구 및 출력 검증을 개선합니다.</span><span class="book-en" lang="en">Improve prompts, examples, retrieval, tools, and output validation.</span></p></li>
+<li><p><span class="book-ko">동일한 평가 세트로 결과를 측정합니다.</span><span class="book-en" lang="en">Measure the result with the same evaluation set.</span></p></li>
+<li><p><span class="book-ko">미세 조정 남은 실패들이 체계적이고 모델로 옮길 가치가 있는 경우에만.</span><span class="book-en" lang="en">Fine-tune only if the remaining failures are systematic and worth moving into
+the model.</span></p></li>
+</ol>
+<h2 id="common-fine-tuning-frameworks"><span class="book-ko">주요 미세 조정 프레임워크</span><span class="book-en" lang="en">Common fine-tuning frameworks</span><a aria-label="이 절 링크" class="anchor" href="#common-fine-tuning-frameworks">#</a></h2>
+<p><span class="book-ko">미세 조정 LLM은 모든 것을 처음부터 구축하는 것을 의미할 필요는 없습니다. 프로세스를 간소화하기 위해 여러 오픈소스 프레임워크가 설계되었습니다.</span><span class="book-en" lang="en">Fine-tuning LLMs doesn’t have to mean building everything from the ground up.
+Several open-source frameworks are designed to streamline the process.</span></p>
+<p><span class="book-ko">이러한 도구는 맞춤형 데이터 세트에서 학습 개방 가중치 모델에 대한 박스 외 지원을 제공합니다. 복잡한 학습 코드를 직접 작성하지 않고도 현대적인 최적화 기술을 적용하기 쉽게 만듭니다.</span><span class="book-en" lang="en">These tools provide out-of-the-box support for training open-weight models on
+custom datasets. They make it easier to apply modern optimization techniques
+without having to write complex training code yourself.</span></p>
+<p><span class="book-ko">이러한 프레임워크 중 많은 것도 효율성을 염두에 두고 구축되어 사용자가 제한된 하드웨어에서도 메모리 사용량을 줄이고 학습 속도를 높이는 데 도움이 됩니다.</span><span class="book-en" lang="en">Many of these frameworks are also built with efficiency in mind, helping users
+reduce memory usage and speed up training, even on limited hardware.</span></p>
+<h3 id="axolotl">Axolotl<a aria-label="이 절 링크" class="anchor" href="#axolotl">#</a></h3>
+<p><span class="book-ko"><a href="https://axolotl.ai/" rel="noopener">Axolotl</a>은 LLM의 사후학습을 단순화하기 위한 사용자 친화적인 미세 조정 프레임워크입니다. 풀 미세 조정, 명령어 튜닝, LoRA/QLoRA 또는 정렬 작업을 수행하든, Axolotl은 학습 내부에 깊이 파고들지 않고도 쉽게 시작할 수 있습니다.</span><span class="book-en" lang="en"><a href="https://axolotl.ai/" rel="noopener">Axolotl</a> is a user-friendly fine-tuning framework to
+simplify post-training for LLMs. Whether you’re doing full fine-tuning,
+instruction tuning, LoRA/QLoRA, or alignment work, Axolotl makes it easy to get
+started, without diving deep into training internals.</span></p>
+<p><span class="book-ko">Hugging Face의 트랜스포머 라이브러리 위에 구축되었지만 깨끗한 YAML 기반 구성 시스템에서 복잡성의 많은 부분을 감싸줍니다. 데이터 세트, 모델 및 학습 전략과 같은 학습 설정을 단일 구성 파일에서 정의합니다. 나머지는 Axolotl이 알아서 합니다.</span><span class="book-en" lang="en">It’s built on top of Hugging Face’s Transformers library but wraps much of the
+complexity in a clean, YAML-based configuration system. You define your training
+setup like datasets, models, and training strategy in a single config file.
+Axolotl takes care of the rest.</span></p>
+<p><span class="book-ko">주요 특징:</span><span class="book-en" lang="en">Key features:</span></p>
+<ul>
+<li><p><span class="book-ko">래마, 피티아, 팔콘, MPT와 같은 인기 있는 오픈 웨이트 모델을 지원합니다.</span><span class="book-en" lang="en">Supports popular open-weight models like Llama, Pythia, Falcon, and MPT.</span></p></li>
+<li><p><span class="book-ko">유연한 학습 옵션: 전체 미세 조정, LoRA, QLoRA, ReLoRA 및 GPTQ.</span><span class="book-en" lang="en">Flexible training options: full fine-tuning, LoRA, QLoRA, ReLoRA, and GPTQ.</span></p></li>
+<li><p><span class="book-ko">xFormers, <a href="flashattention.html">FlashAttention</a>, ROPE 스케일링, 라이거 커널 및 샘플 패킹과 같은 고급 기술과 호환됩니다.</span><span class="book-en" lang="en">Compatible with advanced techniques like xFormers,
+<a href="flashattention.html">FlashAttention</a>, ROPE scaling, Liger
+kernel, and sample packing.</span></p></li>
+<li><p><span class="book-ko">단일 GPU 설정에서 FSDP 또는 딥스피드를 사용하는 다중 GPU 학습까지의 스케일링.</span><span class="book-en" lang="en">Scales from single GPU setups to multi-GPU training using FSDP or DeepSpeed.</span></p></li>
+<li><p><span class="book-ko">도커 또는 클라우드 인프라를 사용하여 현지에서 쉽게 실행할 수 있습니다.</span><span class="book-en" lang="en">Easy to run locally with Docker or on cloud infrastructure.</span></p></li>
+</ul>
+<p><span class="book-ko">Axolotl은 딥러닝 내부의 세부 사항 대신 데이터와 작업에 집중하려는 사용자에게 좋습니다. 합리적인 디폴트, 강력한 커뮤니티 지원 및 다양한 통합으로 개방형 모델의 실제 미세 조정에 대한 선택입니다.</span><span class="book-en" lang="en">Axolotl is great for users who want to focus on their data and tasks instead of
+the details of deep learning internals. With sensible defaults, strong community
+support, and various integrations, it's a go-to choice for practical fine-tuning
+of open models.</span></p>
+<h3 id="unsloth">Unsloth<a aria-label="이 절 링크" class="anchor" href="#unsloth">#</a></h3>
+<p><span class="book-ko">언슬로스는 특히 제한된 하드웨어(예: 무료 구글 콜랩 GPU)에서 학습 LLM을 더 빠르고 가볍고 접근이 용이하도록 설계된 미세 조정 프레임워크입니다.<a aria-label="Unsloth" class="ref" href="https://unsloth.ai/" rel="noopener" title="Unsloth">[1]</a></span><span class="book-en" lang="en"><a href="https://unsloth.ai/" rel="noopener">Unsloth</a> is a fine-tuning framework designed to make
+training LLMs faster, lighter, and more accessible, especially on limited
+hardware (e.g., free Google Colab GPUs).</span></p>
+<p><span class="book-ko">언슬로스는 커널 수준에서 깊이 최적화되어 있습니다. 트리톤에서 맞춤형 어텐션 구현으로 구축되어 최대 80%의 메모리 사용량 감소로 2배 더 빠른 학습이 가능합니다. CUDA 및 컴파일러 기반 접근법에 비해 트리톤이 어디에 맞는지에 대한 더 많은 배경을 원하시면 커널 최적화 도구를 참조하세요.<a aria-label="Triton" class="ref" href="https://openai.com/index/triton" rel="noopener" title="Triton">[1]</a><a aria-label="kernel optimization tools" class="ref" href="kernel-optimization-tools.html" title="kernel optimization tools">[2]</a></span><span class="book-en" lang="en">Unsloth is deeply optimized at the kernel level. Built with a custom attention
+implementation in <a href="https://openai.com/index/triton" rel="noopener">Triton</a>, it enables 2×
+faster training with up to 80% less memory usage. If you want more background on
+where Triton fits relative to CUDA and compiler-based approaches, see
+<a href="kernel-optimization-tools.html">kernel optimization tools</a>.</span></p>
+<p><span class="book-ko">Unsloth 팀은 Llama 4, Mistral, Qwen, Gemma, Phi 등의 모델 개발자와 직접 협업하며 프롬프트 처리, 정확도, 안정성을 개선하는 오류 수정과 업데이트에 기여했습니다.</span><span class="book-en" lang="en">The Unsloth team has collaborated directly with developers behind models like
+Llama 4, Mistral, Qwen, Gemma, and Phi, often contributing bug fixes and updates
+that improve prompt handling, accuracy, and overall stability.</span></p>
+<p><span class="book-ko">주요 특징:</span><span class="book-en" lang="en">Key features:</span></p>
+<ul>
+<li><p><span class="book-ko">Llama, Mistral, Phi, Gemma 등 가중치가 공개된 모델의 미세 조정을 지원합니다.</span><span class="book-en" lang="en">Supports fine-tuning open-weight models like Llama, Mistral, Phi, Gemma, and
+more.</span></p></li>
+<li><p><span class="book-ko">LoRA, QLoRA, full 미세 조정, 강화 학습(DPO, ORPO)까지 지원합니다.</span><span class="book-en" lang="en">Supports LoRA, QLoRA, full fine-tuning, and even reinforcement learning (DPO,
+ORPO).</span></p></li>
+<li><p><span class="book-ko">필요에 따라 채팅 템플릿, 데이터셋 형식 및 학습 구성을 편집하여 사용자 정의가 가능합니다.</span><span class="book-en" lang="en">Highly customizable: edit chat templates, dataset formats, and training
+configs as needed.</span></p></li>
+<li><p><span class="book-ko">vLLM, SGLang, MAX와 같은 추론 프레임워크와 호환됩니다.<a aria-label="inference frameworks" class="ref" href="choosing-the-right-inference-framework.html" title="inference frameworks">[1]</a></span><span class="book-en" lang="en">Compatible with
+<a href="choosing-the-right-inference-framework.html">inference frameworks</a>
+like vLLM, SGLang, and MAX.</span></p></li>
+<li><p><span class="book-ko">구글 콜랩, 카글 및 이전 소비자 GPU와 같은 플랫폼에서 쉽게 실행됩니다.</span><span class="book-en" lang="en">Runs easily on platforms like Google Colab, Kaggle, and even older consumer
+GPUs.</span></p></li>
+</ul>
+<p><span class="book-ko">리소스 제약 설정에 대한 모델을 미세 조정하려고 한다면 언슬롯이 최선입니다. 최소한의 자원으로 할 수 있는 일을 극대화하도록 제작되었습니다.</span><span class="book-en" lang="en">If you're trying to fine-tune a model on resource-constrained setups, Unsloth is
+a top choice. It’s built to maximize what you can do with minimal resources.</span></p>
+<h3 id="torchtune">Torchtune<a aria-label="이 절 링크" class="anchor" href="#torchtune">#</a></h3>
+<p><span class="book-ko"><a href="https://github.com/pytorch/torchtune" rel="noopener">Torchtune</a>은 PyTorch 기반 LLM 미세 조정 라이브러리입니다. 고수준 추상화나 내부 구현을 알기 어려운 학습 프레임워크에 의존하지 않고 학습 파이프라인 전체를 제어하려는 사용자를 위해 만들었습니다.</span><span class="book-en" lang="en"><a href="https://github.com/pytorch/torchtune" rel="noopener">Torchtune</a> is a PyTorch-native library
+for fine-tuning LLMs. It's built for users who want full control over the
+training pipeline without relying on high-level abstractions or opaque training
+frameworks.</span></p>
+<p><span class="book-ko">토르크툰은 PyTorch의 핵심 원칙인 다른 모든 것보다 사용성을 따릅니다. 불필요한 추상화를 피하고 다음과 같은 점을 강조합니다.</span><span class="book-en" lang="en">Torchtune follows PyTorch’s core principles: usability over everything else. It
+avoids unnecessary abstractions and emphasizes:</span></p>
+<ul>
+<li><p><span class="book-ko">네이티브 파이토치 구성요소</span><span class="book-en" lang="en">Native PyTorch components</span></p></li>
+<li><p><span class="book-ko">상속을 통한 구성</span><span class="book-en" lang="en">Composition over inheritance</span></p></li>
+<li><p><span class="book-ko">숨겨진 프레임워크 메커니즘 대신 명확한 학습 로직</span><span class="book-en" lang="en">Clear training logic instead of hidden framework mechanics</span></p></li>
+<li><p><span class="book-ko">모든 수준에서 테스트 기반 개발 및 정확성</span><span class="book-en" lang="en">Test-driven development and correctness at every level</span></p></li>
+</ul>
+<p><span class="book-ko">주요 특징:</span><span class="book-en" lang="en">Key features:</span></p>
+<ul>
+<li><p><span class="book-ko">순수한 PyTorch로 작성된 모듈형 LLM 구현입니다.</span><span class="book-en" lang="en">Modular LLM implementations written in pure PyTorch.</span></p></li>
+<li><p><span class="book-ko">풀 미세 조정, LoRA, QLoRA 등 다양한 미세 조정 기법에 대한 학습 레시피.</span><span class="book-en" lang="en">Training recipes for a variety of fine-tuning techniques like full
+fine-tuning, LoRA, and QLoRA.</span></p></li>
+<li><p><span class="book-ko">데이터 세트, 모델, 하이퍼파라미터 및 하드웨어 설정을 관리하기 위해 YAML 파일로 쉽게 구성할 수 있습니다.</span><span class="book-en" lang="en">Easy configuration with YAML files to manage datasets, models,
+hyperparameters, and hardware settings.</span></p></li>
+<li><p><span class="book-ko">체크포인트 변환 도구를 통한 모델 동물원과의 상호 작용성입니다.</span><span class="book-en" lang="en">Interoperability with model zoos through checkpoint conversion tools.</span></p></li>
+</ul>
+<p><span class="book-ko">토치툰은 PyTorch에서 직접 작업하고 데이터 전처리에서 학습 로직에 이르기까지 모든 것을 사용자 정의하고 싶다면 이상적입니다. 특히 투명한 코드, 재현성 및 모델 내부에 대한 직접적인 액세스를 중요하게 생각하는 연구원, 개발자 및 엔지니어에게 유용합니다.</span><span class="book-en" lang="en">Torchtune is ideal if you prefer working directly in PyTorch and want to
+customize everything, from data preprocessing to training logic. It’s especially
+useful for researchers, developers, and engineers who value transparent code,
+reproducibility, and direct access to model internals.</span></p>
+<h3 id="llama-factory">LLaMA Factory<a aria-label="이 절 링크" class="anchor" href="#llama-factory">#</a></h3>
+<p><span class="book-ko"><a href="https://github.com/hiyouga/LLaMA-Factory" rel="noopener">LLaMA Factory</a>는 간편성과 효율성을 위해 제작된 오픈소스 미세 조정 툴킷입니다. 명령어 라인 인터페이스와 제로 코드 워크플로우를 위한 웹 UI를 모두 갖춘 100개 이상의 LLM을 지원합니다.</span><span class="book-en" lang="en"><a href="https://github.com/hiyouga/LLaMA-Factory" rel="noopener">LLaMA Factory</a> is an open-source
+fine-tuning toolkit built for simplicity and efficiency. It supports more than
+100 LLMs, with both a command-line interface and a Web UI for zero-code
+workflows.</span></p>
+<p><span class="book-ko">LLaMA 팩토리는 전문 이용자를 대상으로 하는 많은 프레임워크와 달리 초보자 친화적으로 설계됐습니다. 웹 인터페이스를 통해 사용자는 코딩 없이 모델을 선택하고 데이터 세트를 업로드하고 몇 가지 매개변수를 조정하고 학습을 시작할 수 있습니다.</span><span class="book-en" lang="en">Unlike many frameworks that target expert users, LLaMA Factory is designed to be
+beginner-friendly. Through its web interface, users can select a model, upload a
+dataset, adjust a few parameters, and launch training, with no coding required.</span></p>
+<p><span class="book-ko">하지만 초보자만 하는 것은 아닙니다. 이면에는 LLaMA Factory가 광범위한 튜닝 방식을 지원해 경험이 풍부한 연구자와 개발자에게도 똑같이 유용합니다.</span><span class="book-en" lang="en">But it’s not just for beginners. Behind the scenes, LLaMA Factory supports a
+wide range of tuning methods, making it equally useful for experienced
+researchers and developers.</span></p>
+<p><span class="book-ko">주요 특징:</span><span class="book-en" lang="en">Key features:</span></p>
+<ul>
+<li><p><span class="book-ko">미세 조정 방법: 지도형 SFT(멀티모달 포함), 보상 모델링 및 강화 학습(PPO, DPO, ORPO, KTO)</span><span class="book-en" lang="en">Fine-tuning methods: supervised SFT (including multimodal), reward modeling,
+and reinforcement learning (PPO, DPO, ORPO, KTO).</span></p></li>
+<li><p><span class="book-ko">양자화 및 어댑터 지원: GPTQ, AWQ, HQQ, AQLM과 같은 형식을 통해 16비트 풀 튜닝, 동결 튜닝, LoRA 및 2-8비트 QLoRA를 제공합니다.</span><span class="book-en" lang="en">Quantization and adapter support: 16-bit full-tuning, freeze-tuning, LoRA, and
+2–8 bit QLoRA via formats like GPTQ, AWQ, HQQ, and AQLM.</span></p></li>
+<li><p><span class="book-ko">고급 최적화: GaLore, DoRA, LongLoRA, LoftQ, LLaMA Pro, 믹스 오브 딥스 등입니다.</span><span class="book-en" lang="en">Advanced optimization: GaLore, DoRA, LongLoRA, LoftQ, LLaMA Pro,
+Mixture-of-Depths, and more.</span></p></li>
+</ul>
+<hr/>
+<p><span class="book-ko">미세 조정 모델을 직접 제작하는 대신 <a href="choosing-the-right-model.html#hugging-face">Hugging Face</a>에서 기존의 미세조정 또는 명령어 조정이 가능한 모델로 시작하는 경우가 많습니다. 커뮤니티의 대규모 컬렉션을 호스팅하고 박스 밖으로 사용할 준비가 된 정교한 모델이 공식적으로 출시되었습니다. 동시에 완전한 통제를 원하고 모델을 직접 미세 조정할 계획이라면 베이스 모델과 파운데이션 체크포인트도 제공합니다. 실무적으로 팀들은 기존 모델을 재사용할지 아니면 맞춤 미세 조정에 투자할지 결정하기 전에 Hugging Face에서 두 가지 옵션을 모두 탐색하는 경우가 많습니다.</span><span class="book-en" lang="en">Instead of fine-tuning a model yourself, you can often start with an existing
+fine-tuned or instruction-tuned model from
+<a href="choosing-the-right-model.html#hugging-face">Hugging Face</a>. It
+hosts a large collection of community and officially released fine-tuned models
+that are ready to use out of the box. At the same time, it also provides base
+models and foundation checkpoints if you want full control and plan to fine-tune
+the model yourself. In practice, teams frequently explore both options on
+Hugging Face before deciding whether to reuse an existing model or invest in
+custom fine-tuning.</span></p>
+<h2 id="fine-tuning-through-a-hosted-provider"><span class="book-ko">호스팅 서비스를 통한 미세 조정</span><span class="book-en" lang="en">Fine-tuning through a hosted provider</span><a aria-label="이 절 링크" class="anchor" href="#fine-tuning-through-a-hosted-provider">#</a></h2>
+<p><span class="book-ko">호스팅된 제공자를 통한 미세 조정은 학습 인프라를 직접 관리할 필요가 없기 때문에 편리할 수 있습니다. 그러나 미세 조정된 모델은 제공자와 학습된 기본 모델에 따라 달라집니다.</span><span class="book-en" lang="en">Fine-tuning through a hosted provider can be convenient because you don't need
+to manage training infrastructure yourself. However, it also means your
+fine-tuned model depends on the provider and the base model it was trained from.</span></p>
+<p><span class="book-ko">OpenAI의 자체서빙 미세 조정 업데이트가 유용한 예입니다. 2026년 5월 7일 이후에는 신규 조직은 미세 조정 일자리를 더 이상 창출할 수 없으며, 기존의 적극적인 고객들은 2027년 1월 6일까지만 신규 일자리를 창출할 수 있습니다. 기존의 미세 조정 모델은 기본 모델이 폐기될 때까지 계속 실행할 수 있습니다.<a aria-label="self-serve fine-tuning update" class="ref" href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning" rel="noopener" title="self-serve fine-tuning update">[1]</a></span><span class="book-en" lang="en">OpenAI's
+<a href="https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning" rel="noopener">self-serve fine-tuning update</a>
+is a useful example. After May 7, 2026, new organizations can no longer create
+fine-tuning jobs, and active existing customers can create new jobs only until
+January 6, 2027. Existing fine-tuned models can still run until their base
+models are deprecated.</span></p>
+<p><span class="book-ko">그렇다고 해서 주최 미세 조정이 나쁜 선택이라는 의미는 아닙니다. 미세 조정된 호스트 모델을 팀이 유지 관리 운영 환경 아티팩트로 취급해야 한다는 의미다. 기본 모델 라이프사이클을 추적하고 대체 테스트를 위한 평가 세트를 보관하며 필요 시 다른 호스팅 모델 또는 오픈소스 미세 조정으로 마이그레이션할 수 있는지 여부를 알고 있습니다.</span><span class="book-en" lang="en">That does not mean hosted fine-tuning is a bad choice. It means teams should
+treat a fine-tuned hosted model as a maintained production artifact. Track the
+base model lifecycle, keep evaluation sets for replacement testing, and know
+whether you can migrate to another hosted model or open-source fine-tuning if
+needed.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="how-is-fine-tuning-different-from-inference"><span class="book-ko">미세 조정과 추론의 차이는?</span><span class="book-en" lang="en">How is fine-tuning different from inference?</span><a aria-label="이 절 링크" class="anchor" href="#how-is-fine-tuning-different-from-inference">#</a></h3>
+<p><span class="book-ko">미세 조정은 학습의 작은 형태입니다. 자신의 데이터 세트를 이용하여 모델의 가중치 중 일부를 업데이트합니다. 추론은 가중치에 전혀 변화가 없습니다. 출력을 생산하기 위해 기존 모델만 실행합니다.</span><span class="book-en" lang="en">Fine-tuning is a small form of training. You update some of the model’s weights
+using your own dataset. Inference doesn’t change weights at all. It only runs
+the existing model to produce output.</span></p>
+<p><span class="book-ko">좀 더 명확한 나란한 비교를 해보면 다음과 같습니다.</span><span class="book-en" lang="en">Here’s a clearer side-by-side comparison:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">아이템</span><span class="book-en" lang="en">Item</span></th>
+<th><span class="book-ko">추론</span><span class="book-en" lang="en">Inference</span></th>
+<th><span class="book-ko">미세 조정</span><span class="book-en" lang="en">Fine-tuning</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">용도</span><span class="book-en" lang="en">Purpose</span></td>
+<td><span class="book-ko">출력(답변, 이미지 등)을 생성합니다</span><span class="book-en" lang="en">Generate outputs (answers, images, etc.)</span></td>
+<td><span class="book-ko">특정 작업 또는 도메인에서 더 나은 수행을 위해 모델을 조정</span><span class="book-en" lang="en">Adapt the model to perform better on a specific task or domain</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">가중치 업데이트</span><span class="book-en" lang="en">Weights updated</span></td>
+<td><span class="book-ko">아니, 가중치 얼어붙는다</span><span class="book-en" lang="en">No, weights stay frozen</span></td>
+<td><span class="book-ko">네, 가중치의 일부 또는 전부가 업데이트됩니다</span><span class="book-en" lang="en">Yes, some or all weights are updated</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">요구되는 데이터</span><span class="book-en" lang="en">Data required</span></td>
+<td><span class="book-ko">입력 프롬프트만</span><span class="book-en" lang="en">Just the input prompt</span></td>
+<td><span class="book-ko">사용 사례에 특정한 데이터 세트(일반적으로 라벨링됨)</span><span class="book-en" lang="en">A dataset (often labeled) specific to your use case</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">계산 비용</span><span class="book-en" lang="en">Compute cost</span></td>
+<td><span class="book-ko">로우(단일 순전파)</span><span class="book-en" lang="en">Low (single forward pass)</span></td>
+<td><span class="book-ko">하이(다중 학습 에폭스)</span><span class="book-en" lang="en">High (multiple epochs of training)</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">시간</span><span class="book-en" lang="en">Time</span></td>
+<td><span class="book-ko">밀리초 내지 초</span><span class="book-en" lang="en">Milliseconds to seconds</span></td>
+<td><span class="book-ko">분부터 일(모델 크기 &amp; 데이터에 따라)</span><span class="book-en" lang="en">Minutes to days (depending on model size &amp; data)</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">모델 변경</span><span class="book-en" lang="en">Model changes</span></td>
+<td><span class="book-ko">모델은 그대로입니다</span><span class="book-en" lang="en">The model stays the same</span></td>
+<td><span class="book-ko">모델의 새 버전/체크포인트를 얻으십시오</span><span class="book-en" lang="en">Get a new version/checkpoint of the model</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">예시</span><span class="book-en" lang="en">Examples</span></td>
+<td><span class="book-ko">LLM 질문</span><span class="book-en" lang="en">Asking an LLM questions</span></td>
+<td><span class="book-ko">내부 문서 또는 의료 Q&amp;A에 미세 조정된 라마 3</span><span class="book-en" lang="en">Llama 3 fine-tuned on internal docs or medical Q&amp;A</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-does-llm-fine-tuning-compare-to-other-techniques-like-prompt-engineering"><span class="book-ko">프롬프트 엔지니어링 등 다른 기법과의 차이는?</span><span class="book-en" lang="en">How does LLM fine-tuning compare to other techniques like prompt engineering?</span><a aria-label="이 절 링크" class="anchor" href="#how-does-llm-fine-tuning-compare-to-other-techniques-like-prompt-engineering">#</a></h3>
+<p><span class="book-ko"><a href="prompt-engineering.html">프롬프트 엔지니어링</a>은 더 나은 답변을 얻기 위해 모델에 어떻게 질문하는지 조정합니다. 빠르고 저렴하며 학습이 필요 없지만 한계가 있습니다. 긴 프롬프트는 지저분해질 수 있으며 모델은 여전히 일관되지 않게 행동할 수 있습니다.</span><span class="book-en" lang="en"><a href="prompt-engineering.html">Prompt engineering</a> adjusts how you ask
+the model to get better answers. It’s quick, cheap, and doesn’t require
+training, but it has limits. Long prompts can get messy, and the model may still
+behave inconsistently.</span></p>
+<p><span class="book-ko">미세 조정은 실제로 모델을 변경합니다. "좋은" 모습이 무엇인지에 대한 예시를 먹이고, 그 패턴을 스스로 따라가는 법을 배운다. 특히 일관된 톤, 도메인 지식 또는 엄격한 포맷이 필요할 때 장기간 사용하기에 더 안정적입니다.</span><span class="book-en" lang="en">Fine-tuning actually changes the model. You feed it examples of what “good”
+looks like, and it learns to follow that pattern on its own. It’s more reliable
+for long-term use, especially when you need consistent tone, domain knowledge,
+or strict formatting.</span></p>
+<p><span class="book-ko">요컨대 프롬프트 엔지니어링은 초기 탐사에 좋지만 미세 조정은 안정적이고 반복 가능한 규모의 성능을 제공합니다.</span><span class="book-en" lang="en">In short, prompt engineering is great for early exploration, but fine-tuning
+gives you stable, repeatable performance at scale.</span></p>
+<h3 id="when-should-i-avoid-fine-tuning"><span class="book-ko">미세 조정을 피해야 할 때는?</span><span class="book-en" lang="en">When should I avoid fine-tuning?</span><a aria-label="이 절 링크" class="anchor" href="#when-should-i-avoid-fine-tuning">#</a></h3>
+<p><span class="book-ko">미세 조정 주 문제가 누락되거나 정보를 자주 변경하는 경우 피합니다. 추론 시간에 새로운 데이터를 가져올 수 있기 때문에 <a href="multi-model-inference-pipelines.html#rag-pipeline">RAG 파이프라인</a>, 프롬프트 템플릿 또는 툴 콜이 일반적으로 더 적합합니다.</span><span class="book-en" lang="en">Avoid fine-tuning when the main problem is missing or frequently changing
+information. A
+<a href="multi-model-inference-pipelines.html#rag-pipeline">RAG pipeline</a>,
+prompt template, or tool call is usually a better fit because it can fetch fresh
+data at inference time.</span></p>
+<p><span class="book-ko">미세 조정도 신뢰할 수 있는 평가 세트가 없을 때 좋지 않은 첫걸음입니다. 그것이 없다면 미세 조정된 모델이 실제로 목표 행동을 개선했는지 아니면 단순히 스타일을 변경했는지 구별하기 어렵다.</span><span class="book-en" lang="en">Fine-tuning is also a poor first step when you don't have a reliable evaluation
+set. Without it, it is hard to tell whether a fine-tuned model actually improved
+the target behavior or simply changed its style.</span></p>
+<p><span class="book-ko">마지막으로 배포 경로가 불확실한 경우 미세 조정하지 않도록 합니다. 미세 조정된 모델은 기본 모델, 학습 방법, 서빙 스택 및 제공자 라이프사이클에 따라 달라진다. 곧 공급자 또는 베이스 모델을 전환할 것으로 예상되는 경우 시스템이 안정화될 때까지 휴대용 런타임 로직에서 더 많은 행동을 유지합니다.</span><span class="book-en" lang="en">Finally, avoid fine-tuning if the deployment path is uncertain. A fine-tuned
+model depends on a base model, training method, serving stack, and provider
+lifecycle. If you expect to switch providers or base models soon, keep more
+behavior in portable runtime logic until the system stabilizes.</span></p>
+<h3 id="how-much-data-do-i-need-to-fine-tune-an-llm"><span class="book-ko">미세 조정에 필요한 데이터는 얼마나 될까?</span><span class="book-en" lang="en">How much data do I need to fine-tune an LLM?</span><a aria-label="이 절 링크" class="anchor" href="#how-much-data-do-i-need-to-fine-tune-an-llm">#</a></h3>
+<p><span class="book-ko">업무에 따라 다릅니다. 많은 팀들이 수천 개의 고품질의 사례로 확실한 결과를 얻는다. 복잡한 도메인의 경우 수십만 또는 수십만 개가 필요할 수 있습니다. 양보다 품질이 더 중요합니다.</span><span class="book-en" lang="en">It depends on the task. Many teams get solid results with a few thousand
+high-quality examples. For complex domains, you may need tens or hundreds of
+thousands. Quality matters more than quantity.</span></p>
+<h3 id="do-i-need-powerful-gpus-to-fine-tune-an-llm"><span class="book-ko">미세 조정에 고성능 GPU가 필요할까?</span><span class="book-en" lang="en">Do I need powerful GPUs to fine-tune an LLM?</span><a aria-label="이 절 링크" class="anchor" href="#do-i-need-powerful-gpus-to-fine-tune-an-llm">#</a></h3>
+<p><span class="book-ko">항상 그렇지는 않아요. 언슬로스, 악솔롯, LLaMA 팩토리와 같은 프레임워크는 LoRA 및 QLoRA와 같은 효율적인 방법을 지원하여 단일 소비자 GPU 또는 Google Colab에서 대형 모델을 조정할 수 있습니다. 풀 미세 조정에는 종종 더 강력한 하드웨어가 필요합니다.</span><span class="book-en" lang="en">Not always. Frameworks like Unsloth, Axolotl, and LLaMA Factory support
+efficient methods like LoRA and QLoRA, which let you fine-tune large models on a
+single consumer GPU or even Google Colab. Full fine-tuning often requires
+stronger hardware.</span></p>
+</article>
+<div class="pager"><a href="model-preparation.html"><small>← 이전</small>모델 준비</a><a href="llm-quantization.html"><small>다음 →</small>LLM 양자화</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#where-fine-tuning-fits-in-the-customization-stack">모델 맞춤화 과정에서 미세 조정의 역할</a><a href="#common-fine-tuning-frameworks">주요 미세 조정 프레임워크</a><a href="#fine-tuning-through-a-hosted-provider">호스팅 서비스를 통한 미세 조정</a><a href="#faqs">자주 묻는 질문</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

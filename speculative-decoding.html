@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>추측 디코딩 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 추측 디코딩">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details open><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a aria-current="page" href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>05  /  추론 최적화</span><a href="https://handbook.modular.com/inference-optimization/speculative-decoding/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">추측 디코딩</span><span class="book-en" lang="en">Speculative decoding</span></h1>
+<p><span class="book-ko">추측 디코딩은 추론-시간 최적화로 출력 품질을 저하시키지 않으면서 LLM 토큰 생성을 빠르게 합니다. 두 가지 모델을 페어링하여 작동합니다.</span><span class="book-en" lang="en">Speculative decoding is an inference-time optimization that speeds up LLM token
+generation without reducing output quality. It works by pairing two models:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>초안 모델</strong>: 더 작고 빠른 모델은 몇 가지 드래프트 토큰을 앞쪽으로 제안합니다.</span><span class="book-en" lang="en"><strong>Draft model</strong>: A smaller, fast model proposes several draft tokens ahead.</span></p></li>
+<li><p><span class="book-ko"><strong>대상 모델</strong>: 더 큰 모델은 이러한 제안된 토큰을 병렬로 검증하고 자체 예측과 일치하는 토큰을 수용합니다.</span><span class="book-en" lang="en"><strong>Target model</strong>: A larger model verifies these proposed tokens in parallel
+and accepts those that match its own predictions.</span></p></li>
+</ul>
+<p><span class="book-ko">이 초안-대후-검증 패턴은 최종 산출물이 원래 대상 모델이 자체적으로 생산했을 것과 정확히 일치함을 보장합니다. 따라서 출력 품질을 희생하지 않습니다.</span><span class="book-en" lang="en">This draft-then-verify pattern guarantees the final output matches exactly what
+the original target model would have produced on its own. Therefore, it does not
+sacrifice output quality.</span></p>
+<h2 id="why-speculative-decoding"><span class="book-ko">추측 디코딩을 사용하는 이유</span><span class="book-en" lang="en">Why speculative decoding</span><a aria-label="이 절 링크" class="anchor" href="#why-speculative-decoding">#</a></h2>
+<p><span class="book-ko">트랜스포머 기반 LLM은 이전 토큰에 각각 의존하여 한 번에 하나의 토큰으로 자동 회귀적으로 텍스트를 생성합니다. 모든 새로운 토큰은 전체 순전파를 필요로 하고, 샘플링을 수행한 다음 다음 단계가 시작되기 전에 해당 토큰을 입력에 추가합니다.<a aria-label="Transformer-based LLMs generate text autoregressively" class="ref" href="how-does-llm-inference-work.html#the-two-phases-of-llm-inference" title="Transformer-based LLMs generate text autoregressively">[1]</a></span><span class="book-en" lang="en"><a href="how-does-llm-inference-work.html#the-two-phases-of-llm-inference">Transformer-based LLMs generate text autoregressively</a>:
+one token at a time, each depending on the previous ones. Every new token
+requires a full forward pass, sampling, and then appending that token to the
+input before the next step begins.</span></p>
+<p><span class="book-ko">이 순차적 프로세스에는 다음과 같은 두 가지 주요 문제가 있습니다.</span><span class="book-en" lang="en">This sequential process has two major issues:</span></p>
+<ul>
+<li><p><span class="book-ko">높은 토큰 간 지연 시간(ITL): 토큰 간의 지연으로 인해 생성 속도가 느려집니다.<a aria-label="The delay between tokens" class="ref" href="llm-inference-metrics.html" title="The delay between tokens">[1]</a></span><span class="book-en" lang="en"><strong>High Inter-Token Latency (ITL)</strong>:
+<a href="llm-inference-metrics.html">The delay between tokens</a> makes
+generation feel slow.</span></p></li>
+<li><p><span class="book-ko">GPU 활용 불량: GPU가 유휴 상태일 경우에도 모델이 미래 토큰을 미리 계산할 수 없습니다.</span><span class="book-en" lang="en"><strong>Poor GPU utilization</strong>: The model can’t compute future tokens in advance
+even if the GPU is idle.</span></p></li>
+</ul>
+<p><span class="book-ko">만약 생성 과정의 전부는 아니더라도 일부를 병렬화할 수 있다면 어떨까?</span><span class="book-en" lang="en">What if you could parallelize parts of the generation process, even if not all
+of it?</span></p>
+<p><span class="book-ko">추측 디코딩은 미리 연산하고 필요 없는 결과를 버리는 추측 실행에서 착안해 토큰 생성의 일부를 병렬로 처리합니다. 대상 모델이 초안 토큰 여러 개를 한꺼번에 검증하면 GPU 자원을 더 잘 활용하고 토큰 간 지연 시간(ITL)을 줄일 수 있습니다. 챗봇과 코드 자동 완성처럼 빠른 응답이 중요한 곳에서 특히 유용합니다.</span><span class="book-en" lang="en">Inspired by speculative execution (operations are computed ahead of time and
+discarded if unnecessary), speculative decoding allows parts of token generation
+to run in parallel. When the target model verifies multiple draft tokens at
+once, it makes better use of GPU resources and reduces ITL. This is especially
+useful for latency-sensitive applications like chatbots and code completion
+tools.</span></p>
+<p><span class="book-ko">이 기술은 LLM 추론에 대한 두 가지 주요 관찰을 기반으로 합니다.<a aria-label="two key observations about LLM inference" class="ref" href="https://research.google/blog/looking-back-at-speculative-decoding/" rel="noopener" title="two key observations about LLM inference">[1]</a></span><span class="book-en" lang="en">This technique builds on
+<a href="https://research.google/blog/looking-back-at-speculative-decoding/" rel="noopener">two key observations about LLM inference</a>:</span></p>
+<ol>
+<li><p><span class="book-ko">LLM 추론은 메모리 병목입니다. GPU는 대용량 계산 용량을 가지고 있지만 메모리 대역폭은 제한적입니다. 메모리 액세스를 기다리는 동안 컴퓨터의 많은 부분이 사용하지 않습니다.</span><span class="book-en" lang="en"><strong>LLM inference is memory-bound</strong>. GPUs have massive compute capacity but
+limited memory bandwidth. Much of their compute sits unused while waiting on
+memory access.</span></p></li>
+<li><p><span class="book-ko">어떤 토큰은 다른 토큰보다 예측하기 쉽습니다. 많은 다음 토큰은 맥락상 명백하며 더 작은 모델에 의해 제안될 수 있습니다.</span><span class="book-en" lang="en"><strong>Some tokens are easier to predict than others</strong>. Many next tokens are
+obvious from context and can be proposed by a smaller model.</span></p></li>
+</ol>
+<p><span class="book-ko">초안-그 후-검증 개념은 Stern 등에 의해 처음 도입되었으며, 이후 DeepMind에 의해 통계적으로 근거가 있는 방법인 투기 표본 추출로 확장되었습니다. 추측 디코딩은 트랜스포머와 같이 자기회귀 모델에서 추론에 투기적 샘플링을 적용하는 것입니다.<a aria-label="Stern et al. (2018)" class="ref" href="https://arxiv.org/abs/1811.03115" rel="noopener" title="Stern et al. (2018)">[1]</a><a aria-label="extended by DeepMind" class="ref" href="https://arxiv.org/pdf/2302.01318" rel="noopener" title="extended by DeepMind">[2]</a></span><span class="book-en" lang="en">The draft-then-verify idea was first introduced by
+<a href="https://arxiv.org/abs/1811.03115" rel="noopener">Stern et al. (2018)</a>, and later
+<a href="https://arxiv.org/pdf/2302.01318" rel="noopener">extended by DeepMind</a> into a statistically
+grounded method called <strong>Speculative Sampling</strong>. Speculative decoding is the
+application of speculative sampling to inference from autoregressive models,
+like transformers.</span></p>
+<h2 id="how-does-speculative-decoding-work"><span class="book-ko">추측 디코딩의 동작 방식</span><span class="book-en" lang="en">How does speculative decoding work</span><a aria-label="이 절 링크" class="anchor" href="#how-does-speculative-decoding-work">#</a></h2>
+<p><span class="book-ko">높은 레벨에서 추측 디코딩은 루프로 실행됩니다.</span><span class="book-en" lang="en">At a high level, speculative decoding runs in a loop:</span></p>
+<ol>
+<li><p><span class="book-ko">초안 모델은 입력 시퀀스 이후의 다음 K개의 토큰을 예측합니다.</span><span class="book-en" lang="en">The draft model predicts the next <em>K tokens</em> after the input sequence.</span></p></li>
+<li><p><span class="book-ko">대상 모델은 그런 다음 이러한 K 토큰을 병렬로 검증하여 예측할 수 있는지 확인합니다.</span><span class="book-en" lang="en">The target model then verifies these <em>K tokens</em> in parallel to see if it
+would also predict them.</span></p></li>
+<li><p><span class="book-ko">대상 모델은 자신이 동의하는 이들 K개의 토큰 중 가장 긴 프리픽스를 수용합니다.</span><span class="book-en" lang="en">The target model accepts the longest prefix of these <em>K tokens</em> that it
+agrees with.</span></p></li>
+<li><p><span class="book-ko">h 토큰을 받아들인다면, *(h+1)*th 토큰 자체를 생성한다(생성이 트랙에 남아 있도록).</span><span class="book-en" lang="en">If it accepts <em>h</em> tokens, it then generates the *(h+1)*th token itself (so
+that generation remains on track).</span></p></li>
+<li><p><span class="book-ko">초안 모델이 이 새로운 확장된 시퀀스를 기반으로 다음 K 토큰을 제안하는 과정을 반복합니다.</span><span class="book-en" lang="en">The process repeats: the draft model proposes the next <em>K tokens</em> based on
+this new extended sequence.</span></p></li>
+</ol>
+<figure>
+<img alt="Figure 1. One iteration of speculative decoding." loading="lazy" src="images/spec-decoding.svg"/>
+<figcaption><span class="book-ko">그림 1. 추측 디코딩의 한 번 반복.</span><span class="book-en" lang="en"><b>Figure 1.</b> One iteration of speculative decoding.</span></figcaption>
+</figure>
+<h2 id="understanding-the-performance-of-speculative-decoding"><span class="book-ko">추측 디코딩의 성능 이해하기</span><span class="book-en" lang="en">Understanding the performance of speculative decoding</span><a aria-label="이 절 링크" class="anchor" href="#understanding-the-performance-of-speculative-decoding">#</a></h2>
+<p><span class="book-ko">추측 디코딩은 LLM 추론을 가속화할 수 있지만, 초안과 목표 모델이 잘 정렬되어야만 가능합니다. 운영 환경에서 활성화하기 전에 항상 워크로드 아래 성능을 벤치마킹합니다. 빠른 테스트를 위해 이 추론 최적화 기법에 대한 내장 지원을 제공하는 vLLM, SGLang 및 MAX와 같은 추론 프레임워크를 선택할 수 있습니다.<a aria-label="inference frameworks" class="ref" href="choosing-the-right-inference-framework.html" title="inference frameworks">[1]</a></span><span class="book-en" lang="en">Speculative decoding can accelerate LLM inference, but only when the draft and
+target models align well. Before enabling it in production, always benchmark
+performance under your workload. For a quick test, you can choose
+<a href="choosing-the-right-inference-framework.html">inference frameworks</a>
+like vLLM, SGLang, and MAX, which provide built-in support for this inference
+optimization technique.</span></p>
+<h3 id="key-metrics"><span class="book-ko">핵심 지표</span><span class="book-en" lang="en">Key metrics</span><a aria-label="이 절 링크" class="anchor" href="#key-metrics">#</a></h3>
+<p><span class="book-ko">추측 디코딩을 평가할 때 세 가지 지표이 가장 중요합니다.</span><span class="book-en" lang="en">When evaluating speculative decoding, three metrics matter most:</span></p>
+<ul>
+<li>
+<p><span class="book-ko">수용률(α): 대상 모델이 드래프트 토큰을 수용할 확률. 이 수치는 디코딩 전략(예: 핵 대 무작위 샘플링) 및 응용 도메인과 같은 여러 요인에 따라 다릅니다.</span><span class="book-en" lang="en"><strong>Acceptance rate (α)</strong>: The probability of accepting draft tokens by the
+target model. This figure varies by several factors like decoding strategy
+(e.g., nucleus vs. random sampling) and application domain.</span></p>
+<p><span class="book-ko">α 값이 높으면 라운드당 더 많은 토큰이 수락되고 대상 모델 포워드 패스가 적다는 것을 의미합니다. 이는 지연시간이 낮아지고 처리량이 높으며 GPU 활용도가 향상됩니다. 반대로 낮은 α는 많은 토큰이 거절되었음을 나타냅니다. 이것은 초안 작성 및 검증에 대한 계산을 낭비한다는 것을 의미합니다. 순차적 디코딩으로 더 자주 회귀하는 것을 의미하기도 합니다.</span><span class="book-en" lang="en">A high α value means more tokens are accepted per round and you have fewer
+target model forward passes. This results in lower latency, higher throughput,
+and better GPU utilization. On the contrary, a low α indicates many tokens are
+rejected. This means you waste compute on drafting and verification. It also
+means reverting to sequential decoding more frequently.</span></p>
+</li>
+<li>
+<p><span class="book-ko">투기적 토큰 카운트(γ): 초안 모델이 각 단계별로 제안하는 토큰의 개수입니다. 대부분의 추론 프레임워크에서 구성할 수 있습니다.</span><span class="book-en" lang="en"><strong>Speculative token count (γ)</strong>: The number of tokens the draft model proposes
+each step. It is configurable in most inference frameworks.</span></p>
+</li>
+<li>
+<p><span class="book-ko">수락 길이(τ): 디코딩 라운드당 수락된 토큰의 평균 개수입니다. <a href="https://arxiv.org/pdf/2211.17192" rel="noopener">추측 디코딩을 통한 트랜스포머로부터의 빠른 추론</a>이라는 논문에 따르면 다음과 같은 이론식으로 계산할 수 있습니다.</span><span class="book-en" lang="en"><strong>Acceptance length (τ)</strong>: The average number of tokens accepted per round of
+decoding. According to the paper
+<a href="https://arxiv.org/pdf/2211.17192" rel="noopener">Fast Inference from Transformers via Speculative Decoding</a>,
+you can calculate it with a theoretical formula:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>α</mi><mrow><mi>γ</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau = \frac{1 - \alpha^{\gamma+1}}{1 - \alpha}</annotation></semantics></math></span></div>
+</li>
+</ul>
+<h3 id="how-acceptance-rate-impacts-performance"><span class="book-ko">수락률이 성능에 미치는 영향</span><span class="book-en" lang="en">How acceptance rate impacts performance</span><a aria-label="이 절 링크" class="anchor" href="#how-acceptance-rate-impacts-performance">#</a></h3>
+<p><span class="book-ko">이론적으로 추측 디코딩의 효과는 수락률에 크게 좌우됩니다. 이 변수만 따로 살펴보려면 실제 초안 모델을 실행하지 않고 미리 정한 확률로 초안 토큰을 수락하는 실험을 할 수 있습니다. BentoML의 한 벤치마크는 이를 위해 vLLM을 수정했고, Modular MAX는 같은 종류의 통제 실험을 위한 <code>--synthetic-acceptance-rate</code> 옵션을 제공합니다.<a aria-label="BentoML benchmark" class="ref" href="https://www.bentoml.com/blog/3x-faster-llm-inference-with-speculative-decoding" rel="noopener" title="BentoML benchmark">[1]</a><a aria-label="Modular MAX supports speculative decoding" class="ref" href="https://max.modular.com/serve/speculative-decoding/" rel="noopener" title="Modular MAX supports speculative decoding">[2]</a></span><span class="book-en" lang="en">In theory, the effectiveness of speculative decoding depends heavily on
+acceptance rate. To isolate this variable, you can simulate speculation by
+accepting each drafted token at a preset probability instead of running a real
+draft model. For example, a
+<a href="https://www.bentoml.com/blog/3x-faster-llm-inference-with-speculative-decoding" rel="noopener">BentoML benchmark</a>
+used a patched vLLM setup for this purpose;
+<a href="https://max.modular.com/serve/speculative-decoding/" rel="noopener">Modular MAX supports speculative decoding</a>
+and exposes a <code>--synthetic-acceptance-rate</code> knob for the same kind of controlled
+test.</span></p>
+<p><span class="book-ko">모의 벤치마크는 다음과 같은 네 가지 패턴을 보였다.</span><span class="book-en" lang="en">The simulated benchmark showed four patterns:</span></p>
+<ol>
+<li><p><span class="book-ko">α가 높을수록 더 큰 스피드업을 생성합니다.</span><span class="book-en" lang="en">Higher α produces greater speedup.</span></p></li>
+<li><p><span class="book-ko">γ를 증가시키는 것은 τ가 높을 때만 도움이 되며, 그렇지 않으면 성능에 부정적인 영향을 미칠 수 있습니다.</span><span class="book-en" lang="en">Increasing γ helps only when τ is high; otherwise, performance may be
+negatively affected.</span></p></li>
+<li><p><span class="book-ko">지연 시간 강하 및 처리량 상승은 α와 거의 선형으로 증가합니다.</span><span class="book-en" lang="en">Latency drops and throughput rises almost linearly with α.</span></p></li>
+<li><p><span class="book-ko">α ≥ 0.6 및 γ ≥ 5에서 추측 디코딩은 기준선 디코딩보다 2-3배 속도 향상을 달성했습니다.</span><span class="book-en" lang="en">At α ≥ 0.6 and γ ≥ 5, speculative decoding achieved 2–3× speedups over
+baseline decoding.</span></p></li>
+</ol>
+<p><span class="book-ko">그러나 실제로는 속도상승이 예상보다 낮았습니다.</span><span class="book-en" lang="en">In practice, however, the speedup was lower than expected.</span></p>
+<h3 id="how-performance-varies-under-different-workloads"><span class="book-ko">워크로드에 따른 성능 차이</span><span class="book-en" lang="en">How performance varies under different workloads</span><a aria-label="이 절 링크" class="anchor" href="#how-performance-varies-under-different-workloads">#</a></h3>
+<p><span class="book-ko">합성 수용률 테스트는 α와 γ의 효과를 분리하지만 실제 배포도 동시성과 병렬성과 싸워야 합니다. 이러한 요인이 어떻게 상호 작용하는지 확인하기 위해 별도의 벤치마크 세트는 서로 다른 동시 수준 및 텐서 병렬화(TP) 구성에서 추측 디코딩을 측정했으며, 서빙 Llama-3.3-70B-H100 GPU에서 vLLM으로 설명합니다.<a aria-label="a separate set of benchmarks" class="ref" href="https://www.bentoml.com/blog/3x-faster-llm-inference-with-speculative-decoding" rel="noopener" title="a separate set of benchmarks">[1]</a></span><span class="book-en" lang="en">The synthetic acceptance-rate test isolates the effect of α and γ, but real
+deployments also have to contend with concurrency and parallelism. To see how
+those factors interact,
+<a href="https://www.bentoml.com/blog/3x-faster-llm-inference-with-speculative-decoding" rel="noopener">a separate set of benchmarks</a>
+measured speculative decoding under different concurrency levels and tensor
+parallelism (TP) configurations, serving Llama-3.3-70B-Instruct with vLLM on
+H100 GPUs.</span></p>
+<figure>
+<img alt="Figure 2. Llama-3.3-70B-Instruct served with vLLM on a single H100 GPU." loading="lazy" src="images/tp-1-spec-decoding.png"/>
+<figcaption><span class="book-ko">그림 2. Llama-3.3-70B-Instruct는 단일 H100 GPU에서 vLLM과 함께 제공되었습니다.</span><span class="book-en" lang="en"><b>Figure 2.</b> Llama-3.3-70B-Instruct served with vLLM on a single H100 GPU.</span></figcaption>
+</figure>
+<p><span class="book-ko">TP = 1일 때 총 처리량은 기준선에 비해 더 일찍(약 20-30개의 동시 요청) 안정되었습니다. 이는 초안과 목표 모델 간의 조정이 더 높은 부하에서 오버헤드를 가져올 수 있음을 나타냅니다. 그래도 TPOT(Time Per Output Token)는 2배 정도 개선됐습니다.</span><span class="book-en" lang="en">With TP = 1, the total throughput plateaued earlier (around 20–30 concurrent
+requests) compared to the baseline. This indicates that the coordination between
+the draft and target models might bring overhead at higher loads. Still, Time
+Per Output Token (TPOT) improved by roughly 2×.</span></p>
+<figure>
+<img alt="Figure 3. Llama-3.3-70B-Instruct served with vLLM on 2 H100 GPUs." loading="lazy" src="images/tp-2-spec-decoding.png"/>
+<figcaption><span class="book-ko">그림 3. Llama-3.3-70B-Instruct는 2 H100 GPU에서 vLLM과 함께 제공되었습니다.</span><span class="book-en" lang="en"><b>Figure 3.</b> Llama-3.3-70B-Instruct served with vLLM on 2 H100 GPUs.</span></figcaption>
+</figure>
+<p><span class="book-ko">TP = 2로 추측 디코딩의 성능이 향상되어 기준선보다 명확한 처리량 이득을 보였다. 그러나 투기 토큰 수가 더 많을수록(γ = 5) 높은 동시성(40+ 요청)에서 지연 시간 급증이 더 크게 나타났다.</span><span class="book-en" lang="en">With TP = 2, the performance of speculative decoding improved, showing clear
+throughput gains over baseline. However, a higher speculative token count
+(γ = 5) saw larger latency spikes under heavy concurrency (40+ requests).</span></p>
+<p><span class="book-ko">전반적으로, 결과는 추측 디코딩이 다른 워크로드에 걸쳐 TPOT를 감소시켰음을 보여줍니다. 병렬성(TP = 2)을 추가하면 처리량도 향상되지만, 높은 부하에서 지연 시간 스파이크를 피하기 위해 γ를 튜닝해야 합니다.</span><span class="book-en" lang="en">Overall, the results show that speculative decoding reduced TPOT across
+different workloads. Adding parallelism (TP = 2) improves throughput, but you
+need to tune γ to avoid latency spikes at high load.</span></p>
+<aside class="note">
+<p><span class="book-ko">이러한 결과는 비공식 테스트에서 얻은 것이며 참고용으로만 제공됩니다. 모델, 하드웨어, 워크로드 및 프레임워크 선택에 따라 성능이 다릅니다. 운영 환경 채택을 위해 항상 자신의 조건에서 추측 디코딩을 벤치마킹합니다.</span><span class="book-en" lang="en">These results are from informal tests and for reference only. Performance varies
+depending on your model, hardware, workload, and framework choices. Always
+benchmark speculative decoding under your own conditions for production
+adoption.</span></p>
+</aside>
+<h2 id="tips-for-using-speculative-decoding"><span class="book-ko">추측 디코딩 활용 팁</span><span class="book-en" lang="en">Tips for using speculative decoding</span><a aria-label="이 절 링크" class="anchor" href="#tips-for-using-speculative-decoding">#</a></h2>
+<p><span class="book-ko">추측 디코딩은 실제 이득을 전달할 수 있지만, 신중하게 설정해야 합니다. 요령은 그것이 가장 도움이 되는 곳과 역효과를 일으킬 수 있는 곳을 아는 것입니다.</span><span class="book-en" lang="en">Speculative decoding can deliver real gains, but only if you set it up
+carefully. The trick is knowing where it helps most and where it might backfire.</span></p>
+<h3 id="watch-out-for-memory-overhead"><span class="book-ko">추가 메모리 사용량 확인</span><span class="book-en" lang="en">Watch out for memory overhead</span><a aria-label="이 절 링크" class="anchor" href="#watch-out-for-memory-overhead">#</a></h3>
+<p><span class="book-ko">초안 모델과 대상 모델을 모두 GPU 메모리에 로드해야 합니다. 단일 GPU에서 다른 작업(예: 배치 처리)을 위한 공간을 빠르게 짜낼 수 있고, 무거운 부하 하에서 또는 더 큰 모델에서 성능을 손상시킬 수 있습니다.</span><span class="book-en" lang="en">You need to load both the draft model and the target model into GPU memory. On a
+single GPU, it can quickly squeeze out space for other tasks (e.g., batch
+processing) and hurt performance under heavy load or with larger models.</span></p>
+<p><span class="book-ko">멀티-GPU 셋업(예를 들어, TP 1 이상)의 경우, 스토리는 상이하다. 여러 GPU에 걸쳐 모델을 분할하면 병목 현상이 줄어듭니다. 위의 테스트에서 γ = 3 또는 γ = 5를 사용한 추측 디코딩은 50개의 동시 요청에서도 기준선을 능가하는 성능을 유지했습니다.</span><span class="book-en" lang="en">For a multi-GPU setup (e.g., TP &gt; 1), the story is different. Splitting models
+across multiple GPUs reduces the bottleneck. In the tests above, speculative
+decoding with γ = 3 or γ = 5 kept outperforming baseline even at 50 concurrent
+requests.</span></p>
+<h3 id="dont-ignore-wasted-compute"><span class="book-ko">낭비되는 연산 고려</span><span class="book-en" lang="en">Don’t ignore wasted compute</span><a aria-label="이 절 링크" class="anchor" href="#dont-ignore-wasted-compute">#</a></h3>
+<p><span class="book-ko">대상 모델이 너무 많은 드래프트 토큰을 거부할 때, GPU는 여전히 이를 생성하고 검증하는 데 시간을 소비합니다. 그 작업은 결실을 맺지 못하고 투기적 가속의 지점을 물리친다. 또한 합격률이 중요한 이유이기도 합니다.</span><span class="book-en" lang="en">When the target model rejects too many draft tokens, your GPU still spends time
+generating and verifying them. The work doesn’t pay off and it defeats the point
+of speculative acceleration. It is also why acceptance rate matters so much.</span></p>
+<h3 id="get-the-draft-model-right"><span class="book-ko">적절한 초안 모델 선택</span><span class="book-en" lang="en">Get the draft model right</span><a aria-label="이 절 링크" class="anchor" href="#get-the-draft-model-right">#</a></h3>
+<p><span class="book-ko">초안 모델의 분포가 대상 모델과 얼마나 밀접하게 일치하는지가 수용률을 결정합니다. 상자 밖 초안 모델은 어떤 경우에는 잘 작동할 수 있지만, 도메인 특정 작업이나 매우 긴 컨텍스트로 어려움을 겪는 경우가 많습니다.</span><span class="book-en" lang="en">How closely your draft model’s distribution matches with the target model
+determines the acceptance rate. Out-of-the-box draft models may work fine in
+some cases, but they often struggle with domain-specific tasks or very long
+contexts.</span></p>
+<p><span class="book-ko">워크로드가 고유한 특성을 가지고 있다면 미세 조정 a 초안 모델을 데이터에 적용하면 더 나은 결과를 얻을 수 있을 것입니다. 그렇게 하면 타겟을 더 가깝게 모방하여 수용률과 속도를 높이는 방법을 배운다. 반대로, 이미 좋은 수용을 본다면 학습을 건너뛰고 여전히 혜택을 받을 수 있습니다.</span><span class="book-en" lang="en">If your workload has its own characteristics, you’ll likely get better results
+by fine-tuning a draft model on your data. That way, it learns to mimic the
+target more closely, boosting acceptance rates and speedups. On the flip side,
+if you already see good acceptance, you can skip the training and still benefit.</span></p>
+<h2 id="speculative-decoding-methods"><span class="book-ko">추측 디코딩 기법</span><span class="book-en" lang="en">Speculative decoding methods</span><a aria-label="이 절 링크" class="anchor" href="#speculative-decoding-methods">#</a></h2>
+<p><span class="book-ko">위의 초안-그 다음-검증 패턴은 별도의 더 작은 모델이 초안을 작성하는 고전적인 설정을 설명합니다. 그러나 드래프트 토큰을 생성하는 것은 한 가지 방법일 뿐입니다. 시간이 지남에 따라 연구자들은 주로 초안 토큰이 제안되는 방식에서 다른 여러 방법을 개발했습니다.</span><span class="book-en" lang="en">The draft-then-verify pattern above describes the classic setup, where a
+separate, smaller model does the drafting. However, it is only one way to
+generate draft tokens. Over time, researchers have developed a number of methods
+that differ mainly in how the draft tokens are proposed.</span></p>
+<p><span class="book-ko">크게 네 가지 방식으로 나눌 수 있습니다.</span><span class="book-en" lang="en">Broadly, the approaches fall into four groups:</span></p>
+<ul>
+<li><p><span class="book-ko">독립형 초안 모델. 별도의 더 작은 모델은 토큰(위에 설명한 고전적인 것)을 제안합니다.</span><span class="book-en" lang="en"><strong>Standalone draft model</strong>. A separate smaller model proposes tokens (the
+classic one described above).</span></p></li>
+<li><p><span class="book-ko">타겟별 보조 드래퍼입니다. 타겟을 위해 특별히 학습된 경량 모델은 토큰 또는 숨겨진 특징을 제안합니다. 이글, DFlash, DSpark 등이 이 그룹에 속하며 대상 특정 초안 가중치(Go중치)를 필요로 하는데, 이는 별도로 포장하거나 대상 체크포인트와 묶어 사용할 수 있습니다.</span><span class="book-en" lang="en"><strong>Target-specific auxiliary drafter</strong>. A lightweight model trained
+specifically for the target proposes tokens or hidden features. EAGLE,
+DFlash, and DSpark belong to this group and require target-specific draft
+weights, which may be packaged separately or bundled with the target
+checkpoint.</span></p></li>
+<li><p><span class="book-ko">모델 일체형 드래퍼입니다. 메두사 또는 네이티브 MTP 모델과 마찬가지로 추가 예측 헤드 또는 모듈이 타겟 체크포인트에 포함됩니다.</span><span class="book-en" lang="en"><strong>Model-integrated drafter</strong>. Extra prediction heads or modules are included
+in the target checkpoint, as with Medusa or native MTP models.</span></p></li>
+<li><p><span class="book-ko">학습 프리 또는 검색 기반 방법. 후보들은 학습된 초안 컴포넌트 없이 프롬프트 및 이전에 생성된 컨텍스트로부터 알고리즘적으로 생성되거나 검색됩니다.</span><span class="book-en" lang="en"><strong>Training-free or retrieval-based methods</strong>. Candidates are generated
+algorithmically or retrieved from the prompt and previously generated context,
+without a trained draft component.</span></p></li>
+</ul>
+<p><span class="book-ko">좀 더 자세히 살펴보겠습니다.</span><span class="book-en" lang="en">Let’s take a look at them in more detail.</span></p>
+<h3 id="medusa">Medusa<a aria-label="이 절 링크" class="anchor" href="#medusa">#</a></h3>
+<p><span class="book-ko"><a href="https://arxiv.org/abs/2401.10774" rel="noopener">메두사</a>는 별도의 초안 모델을 제거합니다. 대상 모델의 최종 은닉 상태 위에 여러 개의 경량 디코딩 헤드를 부착합니다. 각 헤드는 미래의 위치(t+2, t+3, t+4, ...)에서 토큰을 예측하는 반면, 모델의 원래 LM 헤드는 여전히 바로 다음 토큰(t+1)을 처리합니다.</span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2401.10774" rel="noopener">Medusa</a> removes the separate draft model. It
+attaches several lightweight <strong>decoding heads</strong> on top of the target model's
+final hidden state. Each head predicts a token at a future position (t+2, t+3,
+t+4, …), while the original LM head of the model still handles the immediate
+next token (t+1).</span></p>
+<p><span class="book-ko">이 두 사람의 상위 후보들은 가능한 연속들의 트리로 결합됩니다. 그 다음 대상 모델은 트리 어텐션을 사용하여 하나의 순전파에서 트리를 평가하며, 이는 각 후보 지점 내의 인과 관계를 보존하는 어텐션 마스크를 적용합니다. 고전적인 추측 디코딩 방법과 유사하게, 가장 긴 수용된 후보 프리픽스가 다음 디코딩 단계에 사용될 것입니다.</span><span class="book-en" lang="en">The top candidates from these heads are combined into a tree of possible
+continuations. The target model then evaluates the tree in one forward pass
+using tree attention, which applies an attention mask that preserves the causal
+relationships within each candidate branch. Similar to the classic speculative
+decoding method, the longest accepted candidate prefix will be used for the next
+decoding phase.</span></p>
+<p><span class="book-ko">메두사는 두 가지 맛으로 제공됩니다.</span><span class="book-en" lang="en">Medusa comes in two flavors:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>Medusa-1</strong>은 냉동된 백본 LLM에서 새로운 헤드만 훈련시켜 백본 가중치에 변함이 없습니다. 이 논문은 발전 품질을 손상시키지 않으면서 2.2배 이상의 속도 향상을 보고합니다.</span><span class="book-en" lang="en"><strong>Medusa-1</strong> trains only the new heads on a frozen backbone LLM, leaving the
+backbone weights unchanged. The paper reports speedups above 2.2× without
+compromising generation quality.</span></p></li>
+<li><p><span class="book-ko">메두사-2는 머리와 골격을 함께 미세 조정합니다. 이는 초안 정확도를 향상시키지만 원래 대상 모델을 수정합니다. 이 논문은 백본 LLM의 기능을 보존하는 학습 레시피를 사용하여 약 2.3~3.6배의 속도 향상을 보고합니다.</span><span class="book-en" lang="en"><strong>Medusa-2</strong> fine-tunes the heads and backbone together. This improves draft
+accuracy but modifies the original target model. The paper reports speedups of
+approximately 2.3–3.6× by using a training recipe that preserves the
+capabilities of the backbone LLM.</span></p></li>
+</ul>
+<h3 id="multi-token-prediction-mtp"><span class="book-ko">다중 토큰 예측(MTP)</span><span class="book-en" lang="en">Multi-Token Prediction (MTP)</span><a aria-label="이 절 링크" class="anchor" href="#multi-token-prediction-mtp">#</a></h3>
+<p><span class="book-ko">멀티 토큰 예측은 학습 목표로 시작되었는데, 다음 토큰만을 예측하는 대신 모형이 여러 미래 토큰을 한 번에 예측하도록 학습됩니다. 이것은 모델에 더 조밀한 학습 신호를 제공하고 부수적인 이점으로 초안을 작성하기 위한 내장 기계를 제공합니다.<a aria-label="Multi-Token Prediction" class="ref" href="https://arxiv.org/abs/2404.19737" rel="noopener" title="Multi-Token Prediction">[1]</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2404.19737" rel="noopener">Multi-Token Prediction</a> started as a training
+objective: instead of only predicting the next token, the model is trained to
+predict several future tokens at once. This gives the model denser training
+signal and, as a side benefit, built-in machinery for drafting.</span></p>
+<p><span class="book-ko"><a href="https://arxiv.org/abs/2412.19437" rel="noopener">DeepSeek-V3</a>는 각 예측 깊이에서 전체 인과 사슬을 보존하는 순차적 MTP 모듈을 사용하여 MTP를 규모로 대중화했습니다. 추론 시, 이러한 MTP 모듈은 추측 디코딩을 위한 기본 드래프트 헤드로 재용도될 수 있으므로 모델은 별도의 초안 모델이 없고 볼트 온 헤드가 없는 자체 차세대 토큰에 대해 추측합니다. MTP 모듈은 메인 모델과 공동으로 학습되기 때문에 예측이 목표 분포와 밀접하게 일치하며, 이는 높은 수용률을 산출하는 경향이 있습니다.</span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2412.19437" rel="noopener">DeepSeek-V3</a> popularized MTP at scale, using
+sequential MTP modules that preserve the full causal chain at each prediction
+depth. At inference time, these MTP modules can be repurposed as native draft
+heads for speculative decoding, so the model speculates on its own next tokens
+with no separate draft model and no bolt-on heads. Because the MTP modules are
+trained jointly with the main model, their predictions align closely with the
+target distribution, which tends to yield high acceptance rates.</span></p>
+<h3 id="n-gram-speculation"><span class="book-ko">N-그램 기반 추측</span><span class="book-en" lang="en">N-gram speculation</span><a aria-label="이 절 링크" class="anchor" href="#n-gram-speculation">#</a></h3>
+<p><span class="book-ko">N-gram 추측은 별도의 초안 모델을 실행하거나 학습된 예측 헤드를 추가하지 않고도 드래프트 토큰을 생성합니다. 반복되는 토큰 시퀀스에 대해 기존의 컨텍스트를 검색하고 이전 매치를 따랐던 연속을 재사용합니다.</span><span class="book-en" lang="en">N-gram speculation generates draft tokens without running a separate draft model
+or adding trained prediction heads. It searches the existing context for
+repeated token sequences and reuses the continuation that followed an earlier
+match.</span></p>
+<p><span class="book-ko">일반적인 구현은 다음의 네 가지 단계를 따릅니다.</span><span class="book-en" lang="en">A typical implementation follows four steps:</span></p>
+<ol>
+<li><p><span class="book-ko">가장 최근의 2개, 3개 또는 4개의 토큰과 같은 현재 시퀀스에서 접미사를 취합니다.</span><span class="book-en" lang="en">Take a suffix from the current sequence, such as the most recent two, three,
+or four tokens.</span></p></li>
+<li><p><span class="book-ko">프롬프트나 이전에 생성된 텍스트에서 해당 접미사의 더 이른 발생을 검색합니다.</span><span class="book-en" lang="en">Search the prompt or previously generated text for an earlier occurrence of
+that suffix.</span></p></li>
+<li><p><span class="book-ko">앞선 발생을 따라온 토큰을 복사하여 드래프트로 사용합니다.</span><span class="book-en" lang="en">Copy the tokens that followed the earlier occurrence and use them as a draft.</span></p></li>
+<li><p><span class="book-ko">대상 모델에게 제안된 토큰을 검증하도록 요청합니다.</span><span class="book-en" lang="en">Ask the target model to verify the proposed tokens.</span></p></li>
+</ol>
+<p><span class="book-ko">N-그램 추측은 원하는 출력이 프롬프트에서 이미 이용 가능한 언어를 반복하거나 밀접하게 따를 때 도움이 됩니다. 일반적인 예로는 다음과 같은 것들이 있습니다.</span><span class="book-en" lang="en">N-gram speculation is helpful when the desired output repeats or closely follows
+language already available in the prompt. Common examples include:</span></p>
+<ul>
+<li><p><span class="book-ko">공급된 텍스트의 요약 또는 재작성</span><span class="book-en" lang="en">Summarizing or rewriting supplied text</span></p></li>
+<li><p><span class="book-ko">코드 또는 구성 파일 편집</span><span class="book-en" lang="en">Editing code or configuration files</span></p></li>
+<li><p><span class="book-ko">미리 정의된 템플릿을 채우는 방법</span><span class="book-en" lang="en">Filling predefined templates</span></p></li>
+<li><p><span class="book-ko">검색된 문서에서 질문에 대한 답변</span><span class="book-en" lang="en">Answering questions from retrieved documents</span></p></li>
+<li><p><span class="book-ko">입력으로부터 이름, 날짜, 식별자 또는 기술 용어를 재생산하는 방법</span><span class="book-en" lang="en">Reproducing names, dates, identifiers, or technical terms from the input</span></p></li>
+<li><p><span class="book-ko">프롬프트에 이미 포함된 스키마 또는 예제로부터 구조화된 출력을 생성하는 기법</span><span class="book-en" lang="en">Generating structured output from a schema or example already included in the
+prompt</span></p></li>
+</ul>
+<h3 id="eagle">EAGLE<a aria-label="이 절 링크" class="anchor" href="#eagle">#</a></h3>
+<p><span class="book-ko">EAGLE(Extrapolation Algorithm for Greater Language-model Efficiency)는 핵심적인 관찰을 하는데, 자기회귀는 토큰 수준보다 특징 수준(제2~상위 계층의 은닉 상태)에서 모델링하기가 더 쉽습니다. 따라서 경량형 EAGLE 초안 모델은 다음 토큰을 예측하는 대신 다음 특징을 예측한 다음 대상 모델의 LM 헤드를 재사용하여 해당 특징을 토큰 확률로 변환합니다.<a aria-label="EAGLE (Extrapolation Algorithm for Greater Language-model Efficiency)" class="ref" href="https://arxiv.org/pdf/2401.15077" rel="noopener" title="EAGLE (Extrapolation Algorithm for Greater Language-model Efficiency)">[1]</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/pdf/2401.15077" rel="noopener">EAGLE (Extrapolation Algorithm for Greater Language-model Efficiency)</a>
+makes a key observation: autoregression is easier to model at the feature level
+(the hidden states of the second-to-top layer) than at the token level. So
+instead of predicting the next token, the lightweight EAGLE draft model predicts
+the next feature, then reuses the LM head of the target model to turn that
+feature into token probabilities.</span></p>
+<p><span class="book-ko">확률적 샘플링에서는 현재 특징만으로 해당 분포에서 뽑힌 토큰을 알 수 없습니다. 예를 들어 생성한 텍스트의 끝이 <code>I</code>라면 다음 토큰은 <code>am</code>, <code>always</code>, <code>think</code> 등이 될 수 있습니다. 실제로 뽑은 토큰에 따라 다음 특징이 달라지므로 <code>I am</code>과 <code>I always</code>는 서로 다른 은닉 상태를 만듭니다.</span><span class="book-en" lang="en">Under stochastic sampling, the current feature does not reveal which token was
+sampled from the corresponding distribution. For example, if the generated text
+currently ends with <code>I</code>, sampling might produce <code>am</code>, <code>always</code>, or <code>think</code>. The
+next feature depends on the token actually drawn: <code>I am</code> and <code>I always</code> lead to
+different hidden states.</span></p>
+<p><span class="book-ko">이글의 해결책은 간단합니다. 말해보세요. 특징과 함께, 실제로 샘플링된 토큰을 피드하고, 각 특징이 그 뒤에 온 토큰과 페어링되도록 한 위치만큼 오프셋합니다. 이렇게 하면 초안 머리는 각 단계에서 "이곳 은닉 상태이고, 여기에서 샘플러가 실제로 선택한 토큰"을 보게 되는데, 이는 순서가 어디로 갔는지 알기 위해 필요한 누락된 정보입니다.</span><span class="book-en" lang="en">The fix from EAGLE is simple: tell it. Along with the features, feed in the
+tokens that were actually sampled, offset by one position so that each feature
+is paired with the token that came after it. This way, at each step the draft
+head sees "here's the hidden state, and here's the token that the sampler
+actually picked from it", which is exactly the missing information needed to
+know where the sequence went.</span></p>
+<p><span class="book-ko">이글은 다음과 같은 세 가지 버전에서 발전했습니다.</span><span class="book-en" lang="en">EAGLE has evolved across three versions:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>EAGLE-1</strong>: 작은 초안 모델을 사용한 특징 수준 자동 회귀.</span><span class="book-en" lang="en"><strong>EAGLE-1</strong>: Feature-level autoregression with a small draft model.</span></p></li>
+<li><p><span class="book-ko"><strong>EAGLE-2</strong>: 상황 인식 동적 드래프트 트리를 추가합니다. 초안 모델의 신뢰도 점수를 활용하여 수용 가능성이 높은 직위에 후보 지점을 배정합니다. 이 논문은 평가에서 약 3.05~4.26배의 속도 향상을 보고합니다.<a aria-label="The paper" class="ref" href="https://arxiv.org/abs/2406.16858" rel="noopener" title="The paper">[1]</a></span><span class="book-en" lang="en"><strong>EAGLE-2</strong>: Adds a context-aware dynamic draft tree. It uses the confidence
+scores from the draft model to allocate candidate branches to positions where
+acceptance is more likely. <a href="https://arxiv.org/abs/2406.16858" rel="noopener">The paper</a>
+reports speedups of approximately 3.05–4.26× in evaluations.</span></p></li>
+<li><p><span class="book-ko"><strong>EAGLE-3</strong>는 특징을 예측해야 한다는 제약을 없애고 토큰을 직접 예측합니다. 대상 모델의 하위·중간·상위 특징을 융합합니다. 논문은 평가 대상 모델과 작업에서 기본 자기회귀 생성보다 약 3.0~6.5배 빨랐다고 보고합니다.<a aria-label="The paper" class="ref" href="https://arxiv.org/abs/2503.01840" rel="noopener" title="The paper">[1]</a></span><span class="book-en" lang="en"><strong>EAGLE-3</strong>: Drops the feature-prediction constraint and predicts tokens
+directly. It fuses low-, mid-, and high-level features from the target model.
+<a href="https://arxiv.org/abs/2503.01840" rel="noopener">The paper</a> reports speedups of
+approximately 3.0×–6.5× over vanilla autoregressive generation across the
+evaluated models and tasks.</span></p></li>
+</ul>
+<p><span class="book-ko">EAGLE은 vLLM, MAX, SGLang과 같은 프레임워크에서 널리 채택되고 네이티브로 지원됩니다. EAGLE 논문은 강력한 속도 강화를 보고하지만 실제 이득은 대상 모델, 초안 체크포인트, 워크로드, 하드웨어 및 서빙 구현에 따라 다릅니다.</span><span class="book-en" lang="en">EAGLE is widely adopted and supported natively in frameworks like vLLM, MAX, and
+SGLang. The EAGLE papers report strong speedups, but actual gains depend on the
+target model, draft checkpoint, workload, hardware, and serving implementation.</span></p>
+<h3 id="dflash">DFlash<a aria-label="이 절 링크" class="anchor" href="#dflash">#</a></h3>
+<p><span class="book-ko">DFlash는 가벼운 블록 확산 모델을 드래프터로 사용하는 추측 디코딩 방법입니다. 하나의 토큰을 예측하고 루핑하는 대신 마스킹된 위치의 블록을 병렬로 채우고, 이를 모두 하나의 순전파로 드래프트합니다.</span><span class="book-en" lang="en">DFlash is a speculative decoding method that uses a lightweight
+<strong>block diffusion</strong> model as the drafter. Instead of predicting one token and
+looping, it fills in a block of masked positions in parallel and drafts all of
+them in <strong>a single forward pass</strong>.</span></p>
+<p><span class="book-ko">이는 초안이 추측 디코딩의 순차적인 부분이기 때문에 중요합니다. EAGLE와 고전 초안 모델은 토큰을 한 번에 하나씩 생성하므로 γ 드래프트 토큰 비용은 γ 포워드 패스입니다. 각 단계는 저렴하지만 체인은 여전히 한 번의 검증 라운드에 얼마나 많은 투기를 넣을 수 있는지 제한합니다. DFlash는 하나의 패스로 전체 블록을 드래프트하므로, 더 이상 드래프트 비용은 드래프트 토큰의 개수에 따라 단계적으로 증가하지 않는다.</span><span class="book-en" lang="en">This matters because drafting is the sequential part of speculative decoding.
+EAGLE and the classic draft model generate tokens one at a time, so γ draft
+tokens cost γ forward passes. Each step is cheap, but the chain still caps how
+much speculation you can fit into one verification round. DFlash drafts the
+whole block in one pass, so drafting cost no longer grows step by step with the
+number of draft tokens.</span></p>
+<aside class="note">
+<p><span class="book-ko">왜 확산을 차단합니까? 표준 풀-시퀀스 확산은 매 단계마다 모든 위치를 정제하고, 일반적으로 고정된 생성 길이를 사용하며, 자기회귀 디코딩과 동일한 방식으로 KV 캐시를 재사용할 수 없습니다. 블록 확산은 전체 시퀀스 확산과 일회성 자동 회귀 사이에 있습니다. 블록에 걸쳐 자기회귀를 유지하면서 한 번에 하나의 블록을 소음 제거합니다. 생성 길이는 유연하게 유지되며, 완성된 블록들의 KV 캐시는 재사용될 수 있습니다.<a aria-label="Block diffusion" class="ref" href="https://arxiv.org/abs/2503.09573" rel="noopener" title="Block diffusion">[1]</a></span><span class="book-en" lang="en">Why block diffusion? Standard full-sequence diffusion refines every position at
+every step, typically uses a fixed generation length, and can't reuse a KV
+cache in the same way as autoregressive decoding.
+<a href="https://arxiv.org/abs/2503.09573" rel="noopener">Block diffusion</a> sits between full-sequence
+diffusion and one-token-at-a-time autoregression. It denoises one block at a
+time while staying autoregressive across blocks. Generation length stays
+flexible, and the KV cache of finished blocks can be reused.</span></p>
+</aside>
+<p><span class="book-ko">DFlash는 확산 LLM의 병렬 생성 메커니즘을 차용하지만 전체 응답이 아닌 블록별로 적용하며 드래프팅에만 적용합니다. 대상 모델은 자기회귀로 남아 모든 토큰을 검증합니다.<a aria-label="diffusion LLMs" class="ref" href="how-does-llm-inference-work.html#diffusion-llms-dllms" title="diffusion LLMs">[1]</a></span><span class="book-en" lang="en">DFlash borrows the parallel generation mechanism of
+<a href="how-does-llm-inference-work.html#diffusion-llms-dllms">diffusion LLMs</a>,
+but applies it block by block rather than to the whole response, and only for
+drafting. The target model stays autoregressive and verifies every token.</span></p>
+<p><span class="book-ko">병렬로 만든 초안의 정확도를 유지하기 위해 초안 모델에 대상 모델의 정보를 제공합니다. 얕은 층부터 깊은 층까지 미리 골라 둔 대상 레이어의 은닉 상태를 모든 초안 레이어의 키와 값 투영에 직접 넣습니다. 각 초안 위치는 이전 토큰과 함께 대상 모델의 풍부한 특징을 참조합니다. 검증 절차가 같으므로 출력의 무손실 특성은 유지됩니다.</span><span class="book-en" lang="en">To keep those parallel drafts accurate, the drafter conditions on the target
+model. Hidden states from a fixed set of target layers (sampled from shallow to
+deep) are injected directly into the key and value projections of every draft
+layer. Therefore, each draft position attends over rich target features rather
+than just previous tokens. Verification is unchanged, so the output is still
+lossless.</span></p>
+<p><span class="book-ko">DFlash 논문은 Qwen3-8B에서 6배 이상의 무손실 가속도를 보고하고 평가된 모델 전체에 걸쳐 자기회귀 기준선보다 평균 4.9배를 보고하며, EAGLE-3보다 최대 2.5배 높으며 수학 및 코딩 작업에서 가장 큰 이득을 보였다. DFlash 드래프터는 다양한 오픈 모델에 사용할 수 있으며 vLLM, SGLang 및 MAX와 같은 주요 추론 프레임워크가 모두 이를 지원합니다.<a aria-label="DFlash paper" class="ref" href="https://arxiv.org/abs/2602.06036" rel="noopener" title="DFlash paper">[1]</a></span><span class="book-en" lang="en">The <a href="https://arxiv.org/abs/2602.06036" rel="noopener">DFlash paper</a> reports over 6× lossless
+acceleration on Qwen3-8B and an average of 4.9× over the autoregressive baseline
+across the evaluated models, up to 2.5× higher than EAGLE-3, with the largest
+gains on math and coding tasks. DFlash drafters are available for a range of
+open models, and major inference frameworks like vLLM, SGLang and MAX all
+support it.</span></p>
+<h3 id="dspark">DSpark<a aria-label="이 절 링크" class="anchor" href="#dspark">#</a></h3>
+<p><span class="book-ko">DSpark은 DFlash 스타일의 병렬 드래프팅을 기반으로 하는 DeepSeek의 추측 디코딩 방법입니다. 초안 블록에 가벼운 순차 보정을 추가하고 각 블록이 실제로 얼마나 검증할 가치가 있는지 결정합니다.</span><span class="book-en" lang="en">DSpark is a speculative decoding method from DeepSeek that builds on
+DFlash-style parallel drafting. It adds a lightweight sequential correction to
+the draft block and decides how much of each block is actually worth verifying.</span></p>
+<p><span class="book-ko">두 변화 모두 DSpark 저자가 접미사 붕괴 또는 수용 붕괴라고 부르는 DFlash와 같은 병렬 초안의 약점을 목표로 합니다. 블록 내의 초안 토큰은 자동 회귀적으로가 아니라 독립적으로 생성되기 때문에, 블록 내의 나중의 포지션들에 대한 수용은 빠르게 떨어집니다.</span><span class="book-en" lang="en">Both changes target a weakness of parallel drafters like DFlash, which the
+DSpark authors call <strong>suffix decay</strong> or <strong>acceptance decay</strong>. Because the draft
+tokens in a block are generated independently, not autoregressively, acceptance
+drops off quickly for later positions in the block.</span></p>
+<p><span class="book-ko">썩음새는 이렇게 생겼어. 사용자가 모델에게 "고맙습니다!"라고 보낸다고 가정해 보자. 모델은 "물론" 또는 "문제없다"라고 답할 수 있습니다. 병렬 드래프터는 두 단어를 동시에 선택합니다.</span><span class="book-en" lang="en">Decay looks like this. Suppose the user sends "Thanks!" to the model. The model
+could reply either "Of course" or "No problem". A parallel drafter picks both
+words at the same time:</span></p>
+<ul>
+<li><p><span class="book-ko">첫 번째 단어는 "Of" 또는 "No"입니다.</span><span class="book-en" lang="en">The first word is either "Of" or "No".</span></p></li>
+<li><p><span class="book-ko">두 번째 단어는 "코스" 또는 "문제" 중 하나입니다. 초안가는 어떤 첫 번째 단어를 선택했는지 모른 채 하나를 선택합니다.</span><span class="book-en" lang="en">The second word is either "course" or "problem". The drafter picks one without
+knowing which first word was chosen.</span></p></li>
+</ul>
+<p><span class="book-ko">각각의 단어가 그 자체로 의미가 있지만 함께 "문제의 여지가 있다" 또는 "코스가 없다"로 나올 수 있습니다. 대상 모델은 이러한 불일치를 거부합니다. 논문은 이러한 유형의 문제를 다중 모드 충돌이라고 부릅니다. 블록의 깊숙이 더 심해지는데, 각각의 후발 위치에는 볼 수 없는 더 많은 미해결된 초기 선택이 있습니다.<a aria-label="paper" class="ref" href="https://arxiv.org/pdf/2607.05147" rel="noopener" title="paper">[1]</a></span><span class="book-en" lang="en">Each word makes sense on its own, but together they can come out as "Of problem"
+or "No course". The target model rejects this mismatch.
+The <a href="https://arxiv.org/pdf/2607.05147" rel="noopener">paper</a> calls this type of problem a
+<strong>multi-modal collision</strong>. It gets worse deeper into the block: each later
+position has more unresolved earlier choices it can't see.</span></p>
+<p><span class="book-ko">저가 꼬리 토큰을 검증하는 것은 낭비이며, 무거운 부하 하에서 다른 요청을 처리할 수 있는 배치 용량과 경쟁합니다.</span><span class="book-en" lang="en">Verifying those low-value tail tokens is wasted work, and under heavy load it
+competes with batch capacity that could serve other requests.</span></p>
+<p><span class="book-ko">DSpark은 두 가지 보완 메커니즘으로 이를 해결합니다.</span><span class="book-en" lang="en">DSpark addresses this with two complementary mechanisms:</span></p>
+<ul>
+<li><p><span class="book-ko">반자기회귀 초안. DSpark는 DFlash 스타일의 병렬 백본(동결된 임베딩 레이어와 타겟의 LM 헤드를 공유함)을 유지하되, 경량 순차 헤드를 추가합니다. 좌에서 우로 걸으며 그 직전에 실제로 선택된 것을 기반으로 각 위치를 조정합니다. 위의 예에서 "Of"가 선택되면 "코스"를 촉진하고 "문제"를 억제합니다.</span><span class="book-en" lang="en"><strong>Semi-autoregressive drafting</strong>. DSpark keeps a DFlash-style parallel
+backbone (sharing the frozen embedding layer and LM head of the target), but
+adds a lightweight sequential head. It walks left to right and adjusts each
+position based on what was actually picked just before it. In the above
+example, once "Of" is chosen, it boosts "course" and suppresses "problem".</span></p></li>
+<li><p><span class="book-ko">신뢰 스케줄 검증. DSpark는 경량 신뢰 헤드를 사용하여, 선행 초안 프리픽스가 수용되는 조건으로, 각 초안화된 토큰의 수용 확률을 추정합니다. 이러한 위치별 확률을 곱하면 주어진 길이의 프리픽스가 검증에서 살아남을 것이라는 추정된 확률이 주어집니다. 하드웨어 인식 스케줄러는 이러한 생존 확률과 프로파일링된 엔진 처리량 및 검증 비용의 균형을 유지합니다. 이를 통해 DSpark는 각 드래프트 블록의 검증 가치가 얼마나 되는지 동적으로 선택할 수 있습니다.</span><span class="book-en" lang="en"><strong>Confidence-scheduled verification</strong>. DSpark uses a lightweight confidence
+head to estimate the acceptance probability of each drafted token, conditioned
+on the preceding draft prefix being accepted. Multiplying these per-position
+probabilities gives the estimated probability that a prefix of a given length
+will survive verification. A hardware-aware scheduler then balances these
+survival probabilities against profiled engine throughput and verification
+cost. This enables DSpark to dynamically choose how much of each draft block
+is worth verifying.</span></p></li>
+</ul>
+<p><span class="book-ko">DSpark은 적응적 추측 디코딩의 내장형태로 효과적으로 사용됩니다. DSpark 논문은 Qwen3 모델에서 DFlash보다 16-18% 더 길고 EAGLE-3보다 27-31% 더 길며 DeepSeek-V4-플래시의 운영 환경에서 처리량 대 MTP-1 기준선에서 사용자당 생성 속도가 60-85% 더 빠르다고 보고했습니다. vLLM, SGLang, MAX와 같은 주요 추론 프레임워크는 DSpark를 지원합니다.<a aria-label="adaptive speculative decoding" class="ref" href="#adaptive-speculative-decoding" title="adaptive speculative decoding">[1]</a><a aria-label="DSpark paper" class="ref" href="https://arxiv.org/pdf/2607.05147" rel="noopener" title="DSpark paper">[2]</a></span><span class="book-en" lang="en">DSpark is effectively a built-in form of
+<a href="#adaptive-speculative-decoding">adaptive speculative decoding</a>. The
+<a href="https://arxiv.org/pdf/2607.05147" rel="noopener">DSpark paper</a> reports 16–18% longer accepted
+lengths than DFlash and 27–31% longer than EAGLE-3 on Qwen3 models, and 60–85%
+faster per-user generation at matched throughput versus an MTP-1 baseline in
+production on DeepSeek-V4-Flash. Major inference frameworks like vLLM, SGLang
+and MAX support DSpark.</span></p>
+<h3 id="choosing-a-method"><span class="book-ko">기법 선택 기준</span><span class="book-en" lang="en">Choosing a method</span><a aria-label="이 절 링크" class="anchor" href="#choosing-a-method">#</a></h3>
+<p><span class="book-ko">보편적으로 가장 좋은 방법은 없습니다. 올바른 선택은 귀하의 필요에 따라 다릅니다.</span><span class="book-en" lang="en">There's no universally best method. The right choice depends on your needs:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">방법</span><span class="book-en" lang="en">Method</span></th>
+<th><span class="book-ko">초안 모델</span><span class="book-en" lang="en">Extra draft model</span></th>
+<th><span class="book-ko">학습 요구</span><span class="book-en" lang="en">Training required</span></th>
+<th><span class="book-ko">노트</span><span class="book-en" lang="en">Note</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">바닐라 추측 디코딩</span><span class="book-en" lang="en">Vanilla speculative decoding</span></td>
+<td><span class="book-ko">네</span><span class="book-en" lang="en">Yes</span></td>
+<td><span class="book-ko">아니요(선택 미세 조정)</span><span class="book-en" lang="en">No (optional fine-tuning)</span></td>
+<td><span class="book-ko">좋은 초안 모델을 맞추는 것은 까다로울 수 있습니다</span><span class="book-en" lang="en">Matching a good draft model can be tricky</span></td>
+</tr>
+<tr>
+<td>Medusa</td>
+<td><span class="book-ko">아니요(엑스트라 헤드)</span><span class="book-en" lang="en">No (extra heads)</span></td>
+<td><span class="book-ko">네 (머리)</span><span class="book-en" lang="en">Yes (heads)</span></td>
+<td><span class="book-ko">적당한 속도 상승</span><span class="book-en" lang="en">Moderate speedup</span></td>
+</tr>
+<tr>
+<td>MTP</td>
+<td><span class="book-ko">아니</span><span class="book-en" lang="en">No</span></td>
+<td><span class="book-ko">네 (공동으로, 사전 훈련 시)</span><span class="book-en" lang="en">Yes (jointly, at pretraining)</span></td>
+<td><span class="book-ko">MTP(예를 들어, DeepSeek-V3)로 학습된 모델</span><span class="book-en" lang="en">Models trained with MTP (e.g., DeepSeek-V3)</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">N-그램</span><span class="book-en" lang="en">N-gram</span></td>
+<td><span class="book-ko">아니</span><span class="book-en" lang="en">No</span></td>
+<td><span class="book-ko">아니</span><span class="book-en" lang="en">No</span></td>
+<td><span class="book-ko">제로 설정 이득, 입력 기반 작업</span><span class="book-en" lang="en">Zero-setup gains, input-grounded tasks</span></td>
+</tr>
+<tr>
+<td>EAGLE</td>
+<td><span class="book-ko">네</span><span class="book-en" lang="en">Yes</span></td>
+<td><span class="book-ko">네 (초안 모델)</span><span class="book-en" lang="en">Yes (draft model)</span></td>
+<td><span class="book-ko">강력한 보고된 속도 향상, 광범위한 프레임워크 지원</span><span class="book-en" lang="en">Strong reported speedups, broad framework support</span></td>
+</tr>
+<tr>
+<td>DFlash</td>
+<td><span class="book-ko">네</span><span class="book-en" lang="en">Yes</span></td>
+<td><span class="book-ko">네 (초안 모델)</span><span class="book-en" lang="en">Yes (draft model)</span></td>
+<td><span class="book-ko">하나의 순전파에서 병렬 블록 드래프팅</span><span class="book-en" lang="en">Parallel block drafting in one forward pass</span></td>
+</tr>
+<tr>
+<td>DSpark</td>
+<td><span class="book-ko">네</span><span class="book-en" lang="en">Yes</span></td>
+<td><span class="book-ko">네 (초안 모델)</span><span class="book-en" lang="en">Yes (draft model)</span></td>
+<td><span class="book-ko">병렬 초안 작성 및 신뢰 스케줄링된 검증</span><span class="book-en" lang="en">Parallel drafting plus confidence-scheduled verification</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">추론 프레임워크인 vLLM, MAX, SGLang은 이러한 방법 중 몇 가지를 구현하므로 커밋하기 전에 자신의 워크로드에 대해 벤치마킹할 수 있습니다.<a aria-label="Inference frameworks" class="ref" href="choosing-the-right-inference-framework.html" title="Inference frameworks">[1]</a></span><span class="book-en" lang="en"><a href="choosing-the-right-inference-framework.html">Inference frameworks</a>
+like vLLM, MAX, and SGLang implement several of these methods, so you can
+benchmark them against your own workload before committing.</span></p>
+<h2 id="adaptive-speculative-decoding"><span class="book-ko">적응형 추측 디코딩</span><span class="book-en" lang="en">Adaptive speculative decoding</span><a aria-label="이 절 링크" class="anchor" href="#adaptive-speculative-decoding">#</a></h2>
+<p><span class="book-ko">대부분의 추측 디코딩 배포는 고정된 투기 토큰 카운트 또는 초안 단계의 수(γ)를 사용합니다. 벤치마크에 적합할 수 있지만 운영 환경의 모든 요청에 최적인 경우는 거의 없습니다.</span><span class="book-en" lang="en">Most speculative decoding deployments use a fixed speculative token count or
+number of draft steps (γ). It may work for a benchmark, but it is rarely optimal
+for every request in production.</span></p>
+<p><span class="book-ko">실제 워크로드는 역동적입니다. 다음 토큰의 예측 가능성은 생성 전반에 걸쳐 변하고 배치 크기는 요청이 시스템에 들어오고 나가는 대로 변동합니다. 초안 모델의 정확도가 높고 배치크기가 작을 때 큰 투기창이 잘 작동할 수 있습니다. 모든 불필요한 초안 단계는 더 많은 시퀀스에 걸쳐 추가 계산을 소비하기 때문에 동일한 창은 수용률이 떨어지거나 배치 크기가 커질 때 비효율적일 수 있습니다.</span><span class="book-en" lang="en">Real workloads are dynamic. The predictability of the next token changes
+throughout generation, and batch sizes fluctuate as requests enter and leave the
+system. A large speculative window can work well when the draft model is highly
+accurate and batch sizes are small. The same window may become inefficient when
+acceptance rates fall or batch sizes grow, because every unnecessary draft step
+consumes additional compute across more sequences.</span></p>
+<p><span class="book-ko">따라서 고정된 γ는 절충입니다. GPU가 여유 용량을 갖고 더 공격적인 드래프팅의 혜택을 받을 수 있는 경우 너무 보수적일 수 있고, 시스템이 바쁜 경우 너무 공격적이고 거부된 드래프트 토큰이 낭비되는 작업이 될 수 있습니다.</span><span class="book-en" lang="en">A fixed γ is therefore a compromise. It may be too conservative when the GPU has
+spare capacity and could benefit from more aggressive drafting, and too
+aggressive when the system is busy and rejected draft tokens become wasted work.</span></p>
+<p><span class="book-ko">적응적 추측 디코딩은 단일 구성에 의존하는 대신 실행 시간에 추측 디코딩 파라미터를 조정함으로써 이 문제를 해결합니다. 투기를 현재 조건에 맞추는 것이 목표입니다.</span><span class="book-en" lang="en">Adaptive speculative decoding addresses this problem by adjusting speculative
+decoding parameters at runtime instead of relying on a single configuration. The
+goal is to keep speculation aligned with current conditions.</span></p>
+<h3 id="what-can-be-adaptive"><span class="book-ko">동적으로 조절할 수 있는 요소</span><span class="book-en" lang="en">What can be adaptive?</span><a aria-label="이 절 링크" class="anchor" href="#what-can-be-adaptive">#</a></h3>
+<p><span class="book-ko">적응적 추측 디코딩은 추측 과정의 하나 이상의 측면을 수정할 수 있습니다.</span><span class="book-en" lang="en">Adaptive speculative decoding can modify one or more aspects of the speculation
+process.</span></p>
+<ul>
+<li><p><span class="book-ko">추측 길이. 초안 모델이 검증 대상으로 넘기기 전에 몇 개의 토큰을 제안하는지 확인합니다. 이를 조정하는 것은 가장 흔하고 가장 낮은 위험 형태의 적응력입니다. 그것은 속도만 변화시키고, 출력은 목표가 생산했을 것과 동일하게 유지된다(손실이 없다). 예를 들어, 시스템은 수용률이 높고 자원을 사용할 수 있을 때 투기 길이를 늘린 다음 수용률이 감소하거나 시스템이 포화 상태가 될 때 이를 줄일 수 있습니다.</span><span class="book-en" lang="en"><strong>Speculative length</strong>. How many tokens the draft model proposes before
+handing off to the target for verification. Tuning this is the most common and
+lowest-risk form of adaptivity. It changes speed only, and the output remains
+identical to what the target would have produced (lossless). For example, the
+system may increase speculative length when acceptance rates are high and
+resources are available, then reduce it when acceptance rates decline or the
+system becomes saturated.</span></p></li>
+<li><p><span class="book-ko">인정 기준. 타겟이 각 드래프트 토큰을 얼마나 엄격하게 검증하는지 여부입니다. 완화된 검증은 더 많은 "충분히 가까운" 토큰을 통과시킬 수 있게 하여 생성을 가속화하지만 출력이 대상 모델(lossy)에 의한 정확한 분포에서 표류할 수 있게 합니다. 이는 추가 속도를 위해 소량의 품질을 교환하므로 의도적으로 사용해야 합니다.</span><span class="book-en" lang="en"><strong>Acceptance criterion</strong>. How strictly the target verifies each draft token.
+Relaxing verification lets more "close enough" tokens through, which
+accelerates generation but allows the output to drift from the exact
+distribution by the target model (lossy). This trades a small amount of
+quality for additional speed and should be used deliberately.</span></p></li>
+</ul>
+<h3 id="existing-solutions"><span class="book-ko">기존 솔루션</span><span class="book-en" lang="en">Existing solutions</span><a aria-label="이 절 링크" class="anchor" href="#existing-solutions">#</a></h3>
+<p><span class="book-ko">적응적 추측 디코딩은 활성 영역이며 현재 솔루션은 운영 환경 준비 기능에서 프로토타입 연구까지 다양한 범위에 걸쳐 있습니다.</span><span class="book-en" lang="en">Adaptive speculative decoding is an active area, and current solutions span a
+spectrum from production-ready features to research prototypes.</span></p>
+<h4 id="sglang-adaptive-speculative-decoding"><span class="book-ko">SGLang의 적응형 추측 디코딩</span><span class="book-en" lang="en">SGLang adaptive speculative decoding</span><a aria-label="이 절 링크" class="anchor" href="#sglang-adaptive-speculative-decoding">#</a></h4>
+<p><span class="book-ko">SGLang은 추론 시에 투기 길이를 동적으로 조절하는 적응형 추측 디코딩 메커니즘을 내장하여 제공합니다.<a aria-label="built-in adaptive speculative decoding mechanism" class="ref" href="https://docs.sglang.io/docs/advanced_features/adaptive_speculative_decoding" rel="noopener" title="built-in adaptive speculative decoding mechanism">[1]</a></span><span class="book-en" lang="en">SGLang provides a
+<a href="https://docs.sglang.io/docs/advanced_features/adaptive_speculative_decoding" rel="noopener">built-in adaptive speculative decoding mechanism</a>
+that dynamically adjusts speculative length during inference.</span></p>
+<p><span class="book-ko">SGLang은 각 검증 라운드가 끝난 후, 승인된 드래프트 토큰의 수를 측정하고, 승인된 길이의 지수 이동 평균(EMA)을 유지합니다. 이 값을 기반으로 미리 정의된 사행 길이 계층(예: <code>[1, 3, 7]</code> 디폴트로)의 작은 세트 사이에서 전환합니다.</span><span class="book-en" lang="en">After each verification round, SGLang measures the number of accepted draft
+tokens and maintains an exponential moving average (EMA) of the accepted length.
+Based on this value, it switches between a small set of predefined
+speculative-length tiers (for example, <code>[1, 3, 7]</code> by default).</span></p>
+<p><span class="book-ko">각 계층은 자체적으로 미리 캡처된 CUDA 그래프를 가지고 있으므로 계층 간 전환은 저렴하고 그래프 재캡처가 필요하지 않다. 이 방법은 반응성, 배치 수준, 손실이 없는데, 이는 추측 길이만 조정하고 원래의 검증 알고리즘을 보존하기 때문입니다.</span><span class="book-en" lang="en">Each tier has its own pre-captured CUDA graph, so switching between tiers is
+inexpensive and does not require graph recapture. The method is reactive,
+batch-level, and lossless because it only adjusts speculative length and
+preserves the original verification algorithm.</span></p>
+<h4 id="adaspec">AdaSpec<a aria-label="이 절 링크" class="anchor" href="#adaspec">#</a></h4>
+<p><span class="book-ko"><a href="https://arxiv.org/abs/2503.05096" rel="noopener">AdaSpec</a>은 vLLM을 기반으로 구축된 연구 LLM 추론 시스템으로 보다 정교하고 예측적인 접근 방식을 취합니다. 초안 작성이 시작되기 전에 다양한 투기 길이의 효율성을 예측하려고 시도합니다.</span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2503.05096" rel="noopener">AdaSpec</a> is a research LLM inference system
+built on vLLM that takes a more sophisticated, predictive approach. It attempts
+to predict the efficiency of different speculative lengths before drafting
+begins.</span></p>
+<p><span class="book-ko">AdaSpec는 초안 모델 신뢰 점수를 사용하여 수용률을 추정하고 배치 크기 및 컨텍스트 길이와 같은 요인을 고려하는 성능 모델과 이러한 추정치를 결합합니다. 그런 다음 TPOT 타겟과 같은 서비스 수준 목표(SLO)를 유지하면서 성능을 극대화하는 투기적 구성을 선택합니다.</span><span class="book-en" lang="en">AdaSpec uses draft-model confidence scores to estimate acceptance rates and
+combines those estimates with a performance model that accounts for factors such
+as batch size and context length. It then selects a speculative configuration
+that maximizes performance while maintaining service-level objectives (SLOs),
+such as TPOT targets.</span></p>
+<p><span class="book-ko">저자들은 AdaSpec가 높은 SLO 도달률을 일관되게 달성하고 실제 서빙 흔적에 대한 이전 투기 서빙 시스템에 비해 최대 66%의 속도를 전달한다고 보고합니다.</span><span class="book-en" lang="en">The authors report that AdaSpec consistently achieves high SLO attainment and
+delivers up to 66% speedup compared to prior speculative serving systems on
+real-world serving traces.</span></p>
+<h4 id="adasd">AdaSD<a aria-label="이 절 링크" class="anchor" href="#adasd">#</a></h4>
+<p><span class="book-ko"><a href="https://arxiv.org/abs/2512.11280" rel="noopener">AdaSD</a>는 주로 기성 초안 및 대상 모델 쌍을 위해 설계된 리서치 디코딩 알고리즘입니다. 대부분의 적응적 접근 방식과 달리 AdaSD는 투기 길이와 수용 기준을 모두 조정합니다. 런타임 통계로부터 도출된 두 가지 동적으로 조정된 임계값을 도입합니다.</span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2512.11280" rel="noopener">AdaSD</a> is a research decoding algorithm
+designed primarily for off-the-shelf draft and target model pairs. Unlike most
+adaptive approaches, AdaSD adapts both speculative length and the acceptance
+criterion. It introduces two dynamically adjusted thresholds derived from
+runtime statistics:</span></p>
+<ul>
+<li><p><span class="book-ko">초안 모델이 추가적인 투기 토큰 생성을 중단해야 하는 시기를 드래프트-토큰 엔트로피가 결정합니다.</span><span class="book-en" lang="en"><strong>Draft-token entropy</strong> determines when the draft model should stop generating
+additional speculative tokens.</span></p></li>
+<li><p><span class="book-ko">초안과 목표 분포 사이의 Jensen-Shannon(JS) 거리는 초안 토큰이 수용될 목표 분포에 충분히 근접한지 여부를 결정합니다.</span><span class="book-en" lang="en"><strong>Jensen–Shannon (JS) distance</strong> between the draft and target distributions
+determines whether a draft token is sufficiently close to the target
+distribution to be accepted.</span></p></li>
+</ul>
+<p><span class="book-ko">AdaSD는 원래 추측 디코딩 허용 규칙을 엄격하게 충족하지 않는 토큰을 수용할 수 있기 때문에 손실이 나는 접근법입니다. 저자는 바닐라 추측 디코딩에 대해 최대 1.46배 속도를 보고하는 동시에 정확도 저하를 벤치마크에서 1.8% 미만으로 제한합니다.</span><span class="book-en" lang="en">Because AdaSD can accept tokens that don't strictly satisfy the original
+speculative decoding acceptance rule, it is a lossy approach. The authors report
+up to 1.46× speedup over vanilla speculative decoding while limiting accuracy
+degradation to less than 1.8% on their benchmarks.</span></p>
+<p><span class="book-ko">AdaSD는 초안과 대상 모델이 동일한 어휘를 공유하도록 요구합니다. 엔트로피와 JS-거리 계산은 두 모형이 생성한 토큰 확률 분포에 직접적으로 작용하기 때문입니다. 어휘가 다르면 이러한 분포를 일관되게 비교할 수 없습니다.</span><span class="book-en" lang="en">AdaSD requires the draft and target models to share the same vocabulary. This is
+because entropy and JS-distance calculations operate directly on the token
+probability distributions produced by the two models. If the vocabularies
+differ, these distributions cannot be compared consistently.</span></p>
+<h3 id="when-is-adaptive-speculative-decoding-worth-it"><span class="book-ko">적응형 추측 디코딩이 유용한 경우</span><span class="book-en" lang="en">When is adaptive speculative decoding worth it?</span><a aria-label="이 절 링크" class="anchor" href="#when-is-adaptive-speculative-decoding-worth-it">#</a></h3>
+<p><span class="book-ko">적응적 추측 디코딩은 서빙 조건이 시간에 따라 크게 변할 때 가장 유용합니다. 버스티 트래픽 패턴, 급변 배치 크기, 워크로드 혼재 또는 수용률이 크게 흔들리는 애플리케이션 등이 대표적입니다.</span><span class="book-en" lang="en">Adaptive speculative decoding is most useful when serving conditions vary
+significantly over time. Examples include bursty traffic patterns, rapidly
+changing batch sizes, mixed workloads, or applications where acceptance rates
+swing widely.</span></p>
+<p><span class="book-ko">이러한 경우 현재 조건에 동적으로 적응하는 것은 종종 고정된 추측 길이를 능가합니다. 반면에, 워크로드가 안정적이고 이미 모델과 하드웨어에 대해 정적 γ를 조정했다면, 적응 메커니즘은 단지 한계적인 이점을 제공할 수 있습니다.</span><span class="book-en" lang="en">In those cases, dynamically adapting to current conditions often outperforms any
+single fixed speculative length. On the other hand, if your workload is stable
+and you have already tuned a static γ for your model and hardware, adaptive
+mechanisms may provide only marginal benefits.</span></p>
+<p><span class="book-ko">추측 디코딩 일반과 마찬가지로 운영 환경 적용 전에 자신의 모델, 하드웨어, 워크로드 아래에서 벤치마킹하는 것만이 확실한 방법입니다.</span><span class="book-en" lang="en">As with speculative decoding in general, the only reliable way to know is to
+benchmark under your own model, hardware, and workload before applying it in
+production.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://research.google/blog/looking-back-at-speculative-decoding/" rel="noopener">추측 디코딩을 돌아보는 것</a></span><span class="book-en" lang="en"><a href="https://research.google/blog/looking-back-at-speculative-decoding/" rel="noopener">Looking back at speculative decoding</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://docs.sglang.io/docs/advanced_features/adaptive_speculative_decoding" rel="noopener">SGLang에서의 적응적 추측 디코딩</a></span><span class="book-en" lang="en"><a href="https://docs.sglang.io/docs/advanced_features/adaptive_speculative_decoding" rel="noopener">Adaptive Speculative Decoding in SGLang</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2503.05096" rel="noopener">AdaSpec: 빠른 슬로-알림 대형 언어 모델 서빙을 위한 적응적 추측 디코딩</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2503.05096" rel="noopener">AdaSpec: Adaptive Speculative Decoding for Fast, SLO-Aware Large Language Model Serving</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2512.11280" rel="noopener">AdaSD: 효율적인 언어 모델 추론을 위한 적응적 추측 디코딩</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2512.11280" rel="noopener">AdaSD: Adaptive Speculative Decoding for Efficient Language Model Inference</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/pdf/2401.15077" rel="noopener">EAGLE: 추측적 샘플링은 특징 불확실성을 재고해야 한다</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/pdf/2401.15077" rel="noopener">EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2602.06036" rel="noopener">플래시 추측 디코딩을 위한 블록 확산</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2602.06036" rel="noopener">DFlash: Block Diffusion for Flash Speculative Decoding</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2607.05147" rel="noopener">DSpark: 세미자기회귀 생성을 이용한 신뢰 스케줄링 추측 디코딩</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2607.05147" rel="noopener">DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2211.17192" rel="noopener">추측 디코딩을 통한 트랜스포머로부터의 빠른 추론</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2211.17192" rel="noopener">Fast Inference from Transformers via Speculative Decoding</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2302.01318" rel="noopener">추측적 샘플링을 이용한 큰 언어 모델 디코딩의 가속화</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2302.01318" rel="noopener">Accelerating Large Language Model Decoding with Speculative Sampling</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="pagedattention.html"><small>← 이전</small>PagedAttention의 작동 원리</a><a href="prefill-decode-disaggregation.html"><small>다음 →</small>프리필과 디코딩 분리</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#why-speculative-decoding">추측 디코딩을 사용하는 이유</a><a href="#how-does-speculative-decoding-work">추측 디코딩의 동작 방식</a><a href="#understanding-the-performance-of-speculative-decoding">추측 디코딩의 성능 이해하기</a><a href="#tips-for-using-speculative-decoding">추측 디코딩 활용 팁</a><a href="#speculative-decoding-methods">추측 디코딩 기법</a><a href="#adaptive-speculative-decoding">적응형 추측 디코딩</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

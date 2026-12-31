@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 추론을 위한 커널 최적화 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM 추론을 위한 커널 최적화">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details open><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a aria-current="page" href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>06  /  커널 최적화</span><a href="https://handbook.modular.com/kernel-optimization/kernel-optimization-for-llm-inference/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM 추론을 위한 커널 최적화</span><span class="book-en" lang="en">Kernel optimization for LLM inference</span></h1>
+<p><span class="book-ko">사람들은 LLM 추론을 가속화할 때 일반적으로 배칭, 캐싱 또는 라우팅으로 뛰어듭니다. 말이 되네. 그것들은 시스템 수준의 가시적인 레버입니다.</span><span class="book-en" lang="en">When people talk about speeding up LLM inference, they usually jump to batching,
+caching, or routing. That makes sense. Those are visible, system-level levers.</span></p>
+<p><span class="book-ko">이 모든 것의 밑에는 실제 작업을 수행하는 더 조용한 층인 GPU 커널이 있습니다.</span><span class="book-en" lang="en">Underneath all of that, there’s a quieter layer doing the actual work: GPU
+kernels.</span></p>
+<h2 id="what-is-kernel-optimization"><span class="book-ko">커널 최적화란?</span><span class="book-en" lang="en">What is kernel optimization?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-kernel-optimization">#</a></h2>
+<p><span class="book-ko">LLM이 토큰을 생성할 때, GPU는 행렬 곱셈, 어텐션, 정규화 및 활성화 함수와 같은 매우 병렬적인 연산의 시퀀스를 실행합니다. 이러한 동작들은 GPU 커널: 다수의 GPU 스레드들에 걸쳐 동시에 실행되는 함수들을 사용하여 구현됩니다.</span><span class="book-en" lang="en">When an LLM generates a token, the GPU executes a sequence of highly parallel
+operations, such as matrix multiplications, attention, normalization, and
+activation functions. These operations are implemented using GPU kernels:
+functions that run across a large number of GPU threads simultaneously.</span></p>
+<p><span class="book-ko">일부 연산들은 단일 커널에 맵핑되는 반면, 다른 연산들은 다수의 커널들로 구성됩니다. 많은 경우, 다수의 연산은 또한 단일 커널로 융합될 수 있으며, 이는 이용가능한 가장 영향력 있는 최적화들 중 하나입니다.</span><span class="book-en" lang="en">Some operations map to a single kernel, while others are composed of multiple
+kernels. In many cases, multiple operations can also be fused into a single
+kernel, which is one of the most impactful optimizations available.</span></p>
+<p><span class="book-ko">커널을 LLM 추론의 내부 고리로 생각해 보자. 그들은 각 토큰 생성 단계 뒤에 있는 핵심 수치 작업을 처리하며 실제로 대부분의 계산 시간이 소비되는 곳입니다.</span><span class="book-en" lang="en">Think of kernels as the inner loops of LLM inference. They handle the core
+numerical work behind each token generation step and are where most of the
+compute time is actually spent.</span></p>
+<p><span class="book-ko">커널 최적화는 다음과 같이 함수를 더 빠르고 효율적으로 실행시키는 관행입니다.</span><span class="book-en" lang="en">Kernel optimization is the practice of making these functions run faster and
+more efficiently by:</span></p>
+<ul>
+<li><p><span class="book-ko">작업당 지연시간 감소</span><span class="book-en" lang="en">Reducing latency per operation</span></p></li>
+<li><p><span class="book-ko">하드웨어 활용도 증가(컴퓨트 유닛, 메모리 대역폭 등)</span><span class="book-en" lang="en">Increasing hardware utilization (compute units, memory bandwidth, etc.)</span></p></li>
+<li><p><span class="book-ko">메모리 이동 및 데이터 전송을 최소화하는 방법</span><span class="book-en" lang="en">Minimizing memory movement and data transfers</span></p></li>
+</ul>
+<p><span class="book-ko">높은 레벨에서는 GPU에 대한 제어량을 얼마나 원하는지에 따라 커널 최적화에 대한 두 가지 일반적인 접근법이 있습니다.</span><span class="book-en" lang="en">At a high level, there are two common approaches to kernel optimization
+depending on how much control you want over the GPU.</span></p>
+<ul>
+<li>
+<p><span class="book-ko">전통적인 방법은 커널을 직접 작성하는 것입니다. CUDA나 Triton 같은 더 높은 수준의 전용 언어로 GPU 커널을 작성하고 조정합니다. 몇 가지 예를 살펴보겠습니다.</span><span class="book-en" lang="en"><strong>Hand-written kernels</strong>. This is the traditional path. You write and tune GPU
+kernels directly, often using CUDA or higher-level kernel DSLs like Triton.
+Examples include:</span></p>
+<ul>
+<li><p><span class="book-ko">커스텀 CUDA 커널</span><span class="book-en" lang="en">Custom CUDA kernels</span></p></li>
+<li><p><span class="book-ko">플래시 어텐션과 같은 최적화된 어텐션 구현</span><span class="book-en" lang="en">Optimized attention implementations like FlashAttention</span></p></li>
+</ul>
+<p><span class="book-ko">이것은 미세한 제어를 제공합니다. 메모리 액세스, 스레드 레이아웃 및 계산 일정을 처음부터 설계하고 조정할 수 있습니다. 하지만 GPU 아키텍처에 대한 깊은 지식이 필요하기 때문에 어렵기도 합니다.</span><span class="book-en" lang="en">This gives you fine-grained control. You can design and tune memory access,
+thread layout, and computation schedule from scratch. However, it’s also
+hard as it requires deep knowledge of GPU architecture.</span></p>
+<p><span class="book-ko">Triton에서도 커널을 직접 작성합니다. 다만 타일 기반 프로그래밍 모델을 쓰므로 일반적인 패턴에서는 워프를 수동 관리하거나 공유 메모리 사용 일정을 명시할 필요가 없습니다. 따라서 CUDA로 직접 작성할 때보다 쉽고, 모든 결정을 컴파일러에 맡길 때보다 세밀하게 제어할 수 있습니다.</span><span class="book-en" lang="en">
+For Triton, you're still writing kernels, but the tile-based programming
+model hides many of the low-level details: no manual warp management, no
+explicit shared memory scheduling for common patterns. This makes Triton
+easier than writing raw CUDA kernels. It also provides more control than
+fully compiler-driven methods.
+</span></p>
+</li>
+<li>
+<p><span class="book-ko">컴파일러 기반 최적화입니다. TVM이나 XLA와 같은 컴파일러 시스템에 의존하여 더 높은 수준의 계산 기술로부터 최적화된 커널을 생성합니다. 이러한 시스템은 다음과 같이 할 수 있습니다.</span><span class="book-en" lang="en"><strong>Compiler-driven optimization</strong>. You rely on compiler systems such as TVM or
+XLA to generate optimized kernels from a higher-level description of
+computation. These systems can:</span></p>
+<ul>
+<li><p><span class="book-ko">다수의 연산을 하나의 커널로 융합</span><span class="book-en" lang="en">Fuse multiple operations into one kernel</span></p></li>
+<li><p><span class="book-ko">더 나은 효율성을 위한 재순서 계산</span><span class="book-en" lang="en">Reorder computation for better efficiency</span></p></li>
+<li><p><span class="book-ko">최적화된 커널을 자동으로 생성</span><span class="book-en" lang="en">Generate optimized kernels automatically</span></p></li>
+</ul>
+<p><span class="book-ko">이 모델에서 무엇을 계산해야 하는지 설명하고 컴파일러는 목표 하드웨어 백엔드에 대해 이를 어떻게 효율적으로 실행할지를 결정합니다. 이는 진입 장벽을 크게 낮춥니다. 그러나, 그것은 낮은 레벨의 실행에 대한 직접적인 제어를 덜 제공하고 새로운 모델 아키텍처들 또는 전문화된 계산 패턴들을 지원할 때 손으로 작성된 커널들에 뒤처질 수 있습니다.</span><span class="book-en" lang="en">In this model, you describe what to compute, and the compiler determines how
+to execute it efficiently for the target hardware backend. This
+significantly lowers the barrier to entry. However, it offers less direct
+control over low-level execution and may lag behind hand-written kernels
+when supporting new model architectures or specialized computation patterns.</span></p>
+</li>
+</ul>
+<h2 id="what-kernel-optimization-is-not"><span class="book-ko">커널 최적화의 범위 밖에 있는 작업</span><span class="book-en" lang="en">What kernel optimization is not</span><a aria-label="이 절 링크" class="anchor" href="#what-kernel-optimization-is-not">#</a></h2>
+<p><span class="book-ko"><a href="inference-optimization.html">추론 최적화</a> 장에서 다룬 다른 최적화 기법과 혼용하기 쉽습니다. 커널 최적화는 다음이 아닙니다.</span><span class="book-en" lang="en">It’s easy to mix it up with other optimization techniques covered in the
+<a href="inference-optimization.html">Inference Optimization</a> chapter. Kernel optimization
+is not:</span></p>
+<ul>
+<li><p><span class="book-ko">연속 또는 동적 배칭</span><span class="book-en" lang="en">Continuous or dynamic batching</span></p></li>
+<li><p><span class="book-ko">프리픽스 캐싱</span><span class="book-en" lang="en">Prefix caching</span></p></li>
+<li><p><span class="book-ko">KV 캐시 라우팅 또는 오프로딩</span><span class="book-en" lang="en">KV cache routing or offloading</span></p></li>
+<li><p><span class="book-ko">GPU 전반에 걸친 부하 분산</span><span class="book-en" lang="en">Load balancing across GPUs</span></p></li>
+<li><p><span class="book-ko">다중-영역 또는 다중-클라우드 배포</span><span class="book-en" lang="en">Multi-region or multi-cloud deployment</span></p></li>
+</ul>
+<p><span class="book-ko">이들은 커널 위의 시스템 및 런타임 계층에서 작동합니다. 커널 최적화는 실제로 계산을 수행하는 GPU 코드로 한 단계 더 깊숙이 들어갑니다.</span><span class="book-en" lang="en">Those operate at the system and runtime layer above the kernels. Kernel
+optimization goes one level deeper, into the GPU code that actually does the
+computation.</span></p>
+<p><span class="book-ko">그것들을 분리하는 간단한 방법:</span><span class="book-en" lang="en">A simple way to separate them:</span></p>
+<ul>
+<li><p><span class="book-ko">커널 최적화: GPU에서 단일 작업이 얼마나 빠르게 실행되는지</span><span class="book-en" lang="en">Kernel optimization: how fast a single operation runs on a GPU</span></p></li>
+<li><p><span class="book-ko">시스템 최적화: 전체 서빙 인프라를 통해 요청이 얼마나 효율적으로 흐르는지</span><span class="book-en" lang="en">System optimization: how efficiently requests flow through the overall serving
+infrastructure</span></p></li>
+</ul>
+<p><span class="book-ko">둘 다 중요합니다. 그들은 근본적으로 다른 문제를 해결합니다.</span><span class="book-en" lang="en">Both matter. They just solve fundamentally different problems.</span></p>
+<h2 id="why-most-teams-never-touch-this-layer"><span class="book-ko">대부분의 팀이 커널을 직접 다루지 않는 이유</span><span class="book-en" lang="en">Why most teams never touch this layer</span><a aria-label="이 절 링크" class="anchor" href="#why-most-teams-never-touch-this-layer">#</a></h2>
+<p><span class="book-ko">대부분의 AI 엔지니어는 GPU 커널을 절대 작성하지 않으며 그럴 이유가 있습니다. 추론 프레임워크는 vLLM, SGLang 및 TensorRT LLM과 같이 모든 저수준의 실행을 추상화합니다.</span><span class="book-en" lang="en">Most AI engineers never write a GPU kernel, and for good reason. Inference
+frameworks like vLLM, SGLang, and TensorRT LLM abstract away all low-level
+execution.</span></p>
+<p><span class="book-ko">이것은 간단히 할 수 있다는 것을 의미합니다.</span><span class="book-en" lang="en">This means you can simply:</span></p>
+<ul>
+<li><p><span class="book-ko">모델을 로드합니다</span><span class="book-en" lang="en">Load a model</span></p></li>
+<li><p><span class="book-ko">API 호출</span><span class="book-en" lang="en">Call an API</span></p></li>
+<li><p><span class="book-ko">제품 기능에 집중합니다</span><span class="book-en" lang="en">Focus on product features</span></p></li>
+</ul>
+<p><span class="book-ko">이 추상화는 의도적인 것입니다. 현대 추론 프레임워크의 목표 중 하나는 GPU 복잡성을 보이지 않게 만드는 것입니다. 또한, 프레임워크가 이미 허용 가능한 성능을 제공한다면 더 깊이 들어갈 명백한 이유가 없습니다.</span><span class="book-en" lang="en">This abstraction is intentional. One of the goals of modern inference frameworks
+is to make GPU complexity invisible. Additionally, if a framework already
+delivers acceptable performance, there is no obvious reason to go deeper.</span></p>
+<h2 id="why-kernel-optimization-still-matters"><span class="book-ko">커널 최적화가 여전히 중요한 이유</span><span class="book-en" lang="en">Why kernel optimization still matters</span><a aria-label="이 절 링크" class="anchor" href="#why-kernel-optimization-still-matters">#</a></h2>
+<p><span class="book-ko">커널을 직접 작성하지 않더라도 커널 계층은 그 위에 있는 모든 것에 대한 한계를 설정합니다.</span><span class="book-en" lang="en">Even if you never write a kernel yourself, the kernel layer sets the ceiling for
+everything above it.</span></p>
+<h3 id="new-architectures-need-new-kernels"><span class="book-ko">새로운 아키텍처에 필요한 새 커널</span><span class="book-en" lang="en">New architectures need new kernels</span><a aria-label="이 절 링크" class="anchor" href="#new-architectures-need-new-kernels">#</a></h3>
+<p><span class="book-ko">새로운 모델 아키텍처가 나오면 종종 새로운 패턴을 가져옵니다.</span><span class="book-en" lang="en">When a new model architecture comes out, it often brings new patterns:</span></p>
+<ul>
+<li><p><span class="book-ko">새로운 어텐션 메커니즘</span><span class="book-en" lang="en">New attention mechanisms</span></p></li>
+<li><p><span class="book-ko">새로운 텐서 형상들</span><span class="book-en" lang="en">New tensor shapes</span></p></li>
+<li><p><span class="book-ko">새로운 계산 명령</span><span class="book-en" lang="en">New compute orders</span></p></li>
+</ul>
+<p><span class="book-ko">그것을 지원하는 것은 PyTorch로만 쓰는 것이 아닙니다. 종종 새로운 커널이나 연산을 융합하는 새로운 방법이 필요합니다.</span><span class="book-en" lang="en">Supporting it is not just writing it in PyTorch. You often need new kernels or
+new ways to fuse operations.</span></p>
+<p><span class="book-ko">vLLM 또는 SGLang과 같은 프레임워크는 미리 구축되고 사전 최적화된 커널 라이브러리에 의존합니다. 그들은 첫날에 모든 새로운 아이디어를 자동으로 지원하지 않습니다. 누군가가 새로운 계산 패턴을 위한 효율적인 커널들을 작성하고 통합하기 전까지는, 프레임워크는 느린 일반 구현들로 되돌아갈 수 있거나 아키텍처를 전혀 지원하지 않는다.</span><span class="book-en" lang="en">Frameworks like vLLM or SGLang rely on prebuilt, pre-optimized kernel libraries.
+They don’t automatically support every new idea on day one. Until someone writes
+and integrates efficient kernels for the new computation pattern, the framework
+either falls back to slower generic implementations or doesn't support the
+architecture at all.</span></p>
+<p><span class="book-ko">그래서 이렇게 간격이 생기는 경우가 많습니다.</span><span class="book-en" lang="en">That’s why there’s often a gap between:</span></p>
+<ul>
+<li><p><span class="book-ko">출시되는 모델</span><span class="book-en" lang="en">A model being released</span></p></li>
+<li><p><span class="book-ko">운영 환경에서 효율적으로 실행되는 모델</span><span class="book-en" lang="en">That model running efficiently in production</span></p></li>
+</ul>
+<p><span class="book-ko">플래시 어텐션 자체가 좋은 예입니다. 어떤 추론 프레임워크가 발명한 특징은 아니었습니다. 프레임워크가 가치를 입증한 후 채택한 독립형 커널 최적화였다.</span><span class="book-en" lang="en">FlashAttention itself is a good example. It wasn't a feature that any inference
+framework invented. It was a standalone kernel optimization that frameworks
+adopted after it proved its value.</span></p>
+<h3 id="the-performance-ceiling-is-real"><span class="book-ko">실제로 존재하는 성능의 한계</span><span class="book-en" lang="en">The performance ceiling is real</span><a aria-label="이 절 링크" class="anchor" href="#the-performance-ceiling-is-real">#</a></h3>
+<p><span class="book-ko">하이 레벨 프레임워크는 어떤 면에서 커널들의 컬렉션들 위에 구축된 오케스트레이션 계층들입니다. vLLM, SGLang 및 TensorRT LLM은 모두 궁극적으로 실제 계산을 위해 커널을 디스패치합니다. 추론 속도가 기본 커널이 허용하는 것을 초과할 수 없다는 것을 의미합니다.</span><span class="book-en" lang="en">High-level frameworks are, in a way, orchestration layers built on top of
+collections of kernels. vLLM, SGLang, and TensorRT LLM all ultimately dispatch
+kernels for the actual computation. This means inference speed cannot exceed
+what the underlying kernels allow.</span></p>
+<p><span class="book-ko">시스템 수준의 최적화는 도움이 될 수 있지만 비효율적인 커널을 완전히 보상할 수는 없습니다. 병목 현상이 커널 자체에 있다면, 런타임 레벨의 변경이 없을 경우 그 간격을 좁힐 것입니다.</span><span class="book-en" lang="en">System-level optimizations can help, but they can’t fully compensate for
+inefficient kernels. If the bottleneck is in the kernel itself, no runtime-level
+change will close the gap.</span></p>
+<h3 id="hardware-portability"><span class="book-ko">하드웨어 간 이식성</span><span class="book-en" lang="en">Hardware portability</span><a aria-label="이 절 링크" class="anchor" href="#hardware-portability">#</a></h3>
+<p><span class="book-ko">커스텀 CUDA 커널을 쓰면 NVIDIA GPU에서만 실행됩니다. 로크인을 생성합니다.</span><span class="book-en" lang="en">If you write custom CUDA kernels, they only run on NVIDIA GPUs. That creates
+lock-in:</span></p>
+<ul>
+<li><p><span class="book-ko">AMD GPU 또는 기타 가속기로 이동하는 것이 어려워집니다.</span><span class="book-en" lang="en">Moving to AMD GPUs or other accelerators becomes hard</span></p></li>
+<li><p><span class="book-ko">커널을 처음부터 다시 작성해야 할 수도 있습니다.</span><span class="book-en" lang="en">You may need to rewrite kernels from scratch</span></p></li>
+</ul>
+<p><span class="book-ko">휴대성 계층과 컴파일러 기반 솔루션이 중요해지고 있는 이유다. 그들은 어려운 균형을 해결하려고 노력합니다.</span><span class="book-en" lang="en">This is why portability layers and compiler-based solutions are becoming more
+important. They try to solve a tough tradeoff:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>특정 백엔드 상의 피크 성능</strong></span><span class="book-en" lang="en"><strong>Peak performance on a specific backend</strong></span></p></li>
+<li><p><span class="book-ko"><strong>하드웨어 백엔드들에 걸친 더 넓은 휴대성</strong></span><span class="book-en" lang="en"><strong>Broader portability across hardware backends</strong></span></p></li>
+</ul>
+<p><span class="book-ko">대부분의 팀들이 둘 다 원해요. 오늘날 그것을 완전히 전달하는 솔루션은 거의 없습니다. 하나의 GPU 아키텍처에 대해 주의 깊게 튜닝된 커널은 종종 상당한 재작업 없이 다른 GPU에서 잘 수행되지 않는다.</span><span class="book-en" lang="en">Most teams want both. Few solutions fully deliver it today. A kernel carefully
+tuned for one GPU architecture often does not perform well on another without
+significant rework.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="what-is-a-gpu-kernel"><span class="book-ko">GPU 커널이란?</span><span class="book-en" lang="en">What is a GPU kernel?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-a-gpu-kernel">#</a></h3>
+<p><span class="book-ko">GPU 커널은 다수의 GPU 스레드에 걸쳐 병렬로 실행되는 작은 프로그램입니다.</span><span class="book-en" lang="en">A GPU kernel is a small program that runs in parallel across a large number of
+GPU threads.</span></p>
+<p><span class="book-ko">LLM 추론에서 커널은 실제 수학을 다루는데, 예컨대 다음과 같습니다.</span><span class="book-en" lang="en">In LLM inference, kernels handle the actual math, such as:</span></p>
+<ul>
+<li><p><span class="book-ko">매트릭스 곱셈</span><span class="book-en" lang="en">Matrix multiplications</span></p></li>
+<li><p><span class="book-ko">어텐션 계산</span><span class="book-en" lang="en">Attention computations</span></p></li>
+<li><p><span class="book-ko">정규화 및 활성화 기능</span><span class="book-en" lang="en">Normalization and activation functions</span></p></li>
+</ul>
+<p><span class="book-ko">커널을 GPU에서 실행되는 일의 단위로 생각할 수 있습니다. 모델이 토큰을 생성하면 후드 아래에서 많은 커널을 트리거합니다.</span><span class="book-en" lang="en">You can think of a kernel as a unit of work executed on the GPU. When your model
+generates a token, it triggers many kernels under the hood.</span></p>
+<h3 id="what-is-kernel-fusion"><span class="book-ko">커널 융합이란?</span><span class="book-en" lang="en">What is kernel fusion?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-kernel-fusion">#</a></h3>
+<p><span class="book-ko">커널 융합은 여러 연산을 하나의 GPU 커널로 결합하는 것을 의미합니다. 핵심 이점은 메모리 이동 및 커널 론칭 오버헤드를 줄이는 것입니다.</span><span class="book-en" lang="en">Kernel fusion means combining multiple operations into a single GPU kernel. The
+key benefit is reducing memory movement and kernel launch overhead.</span></p>
+<p><span class="book-ko">샌드위치 만드는 것을 고려해 보세요. 융합이 없다면, 체인의 모든 작업은 별개의 작업입니다.</span><span class="book-en" lang="en">Consider making a sandwich. Without fusion, every operation in a chain is a
+separate job:</span></p>
+<ol>
+<li><p><span class="book-ko">직무1: 냉장고 가서 빵을 가져와서 카운터로 가져와서 토스트한 다음 다시 놔두세요.</span><span class="book-en" lang="en"><strong>Job 1</strong>: Go to the fridge, get the bread, bring it to the counter, toast
+it, then put it back</span></p></li>
+<li><p><span class="book-ko">2번 작업: 냉장고 가서 그 구운 빵을 가져와서 카운터로 다시 가져와 햄을 넣은 다음 다시 넣어.</span><span class="book-en" lang="en"><strong>Job 2</strong>: Go to the fridge, get that toasted bread, bring it back to the
+counter, add ham, then put it back</span></p></li>
+<li><p><span class="book-ko">3번 작업: 다시 냉장고에 가서 햄 샌드위치를 가져와서 카운터로 다시 가져와 치즈를 넣은 다음 다시 넣어주세요</span><span class="book-en" lang="en"><strong>Job 3</strong>: Go to the fridge again, get the ham sandwich, bring it back to the
+counter, add cheese, then put it back</span></p></li>
+</ol>
+<p><span class="book-ko">GPU 용어로 냉장고는 글로벌 메모리(HBM)를 나타내고 카운터는 빠른 온칩 메모리(레지스터, 공유 메모리, 캐시)를 나타냅니다. 핵심 문제는 HBM과 온칩 메모리 사이에서 데이터를 이동하는 것이 계산 자체보다 훨씬 더 비싸다는 것입니다.</span><span class="book-en" lang="en">In GPU terms, the fridge represents global memory (HBM) and the counter
+represents fast on-chip memory (registers, shared memory, caches). The key issue
+is that moving data between HBM and on-chip memory is much more expensive than
+the computation itself.</span></p>
+<p><span class="book-ko">융합이 없는:</span><span class="book-en" lang="en">Without fusion:</span></p>
+<ul>
+<li><p><span class="book-ko">각 연산은 종종 중간 결과를 글로벌 메모리로 다시 기록합니다.</span><span class="book-en" lang="en">Each operation often writes intermediate results back to global memory</span></p></li>
+<li><p><span class="book-ko">다음 동작은 다시 읽습니다.</span><span class="book-en" lang="en">The next operation reads them again</span></p></li>
+<li><p><span class="book-ko">이는 반복되는 메모리 왕복 및 높은 대역폭 압력을 의미합니다.</span><span class="book-en" lang="en">This means repeated memory round-trips and high bandwidth pressure</span></p></li>
+</ul>
+<p><span class="book-ko">퓨전으로.</span><span class="book-en" lang="en">With fusion:</span></p>
+<ul>
+<li><p><span class="book-ko">다수의 연산이 단일 커널로 결합된다</span><span class="book-en" lang="en">Multiple operations are combined into a single kernel</span></p></li>
+<li><p><span class="book-ko">중간 결과는 종종 빠른 온칩 메모리에 머물 수 있습니다.</span><span class="book-en" lang="en">Intermediate results can often stay in fast on-chip memory</span></p></li>
+<li><p><span class="book-ko">불필요한 글로벌 메모리 읽기/쓰기를 방지합니다.</span><span class="book-en" lang="en">You avoid unnecessary global memory reads/writes</span></p></li>
+</ul>
+<div data-widget="KernelFusionVisualizer" id="tool-KernelFusionVisualizer"></div>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/" rel="noopener">CUDA 프로그래밍 가이드</a></span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/" rel="noopener">CUDA Programming Guide</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://www.modular.com/blog/democratizing-compute-part-2-what-exactly-is-cuda?utm_source=llm_handbook" rel="noopener">정확히 CUDA가 뭐죠?</a></span><span class="book-en" lang="en"><a href="https://www.modular.com/blog/democratizing-compute-part-2-what-exactly-is-cuda?utm_source=llm_handbook" rel="noopener">What exactly is “CUDA”?</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="kernel-optimization.html"><small>← 이전</small>커널 최적화</a><a href="gpu-architecture-fundamentals.html"><small>다음 →</small>GPU 아키텍처</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#what-is-kernel-optimization">커널 최적화란?</a><a href="#what-kernel-optimization-is-not">커널 최적화의 범위 밖에 있는 작업</a><a href="#why-most-teams-never-touch-this-layer">대부분의 팀이 커널을 직접 다루지 않는 이유</a><a href="#why-kernel-optimization-still-matters">커널 최적화가 여전히 중요한 이유</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스트리밍 멀티프로세서(SM) · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 스트리밍 멀티프로세서(SM)">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details open><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a aria-current="page" href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>06  /  커널 최적화</span><a href="https://handbook.modular.com/kernel-optimization/gpu-architecture-fundamentals/streaming-multiprocessors/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">스트리밍 멀티프로세서(SM)</span><span class="book-en" lang="en">Streaming multiprocessors</span></h1>
+<p><span class="book-ko">스트리밍 멀티프로세서(SM)는 NVIDIA GPU의 주요 연산 장치입니다. GPU는 많은 SM을 포함하고, 각 SM은 스레드 블록을 받아들이고, 워프의 스케줄링을 하고, 온칩 컴퓨팅 및 메모리 자원으로 명령어를 실행합니다. AMD 하드웨어는 다른 명칭을 사용하고 그룹은 다르게 작동하지만, 많은 병렬 컴퓨팅 유닛이 워크로드를 공유한다는 동일한 넓은 개념이 적용됩니다.<a aria-label="thread blocks" class="ref" href="threads-warps-blocks.html#thread-blocks" title="thread blocks">[1]</a></span><span class="book-en" lang="en">A <strong>streaming multiprocessor (SM)</strong> is the main compute unit of an NVIDIA GPU.
+A GPU contains many SMs, and each SM accepts
+<a href="threads-warps-blocks.html#thread-blocks">thread blocks</a>,
+schedules their warps, and executes instructions with on-chip compute and memory
+resources.
+AMD hardware uses different names and groups work differently, but the same
+broad idea applies: many parallel compute units share the workload.</span></p>
+<h2 id="what-an-sm-contains"><span class="book-ko">SM의 구성 요소</span><span class="book-en" lang="en">What an SM contains</span><a aria-label="이 절 링크" class="anchor" href="#what-an-sm-contains">#</a></h2>
+<p><span class="book-ko">GPU 세대마다 정확한 설계가 달라지지만, SM은 일반적으로 다음과 같은 내용을 포함합니다.</span><span class="book-en" lang="en">The exact design changes between GPU generations, but an SM typically contains:</span></p>
+<ul>
+<li><p><span class="book-ko">정수 및 부동 소수점 연산을 위한 연산 실행 유닛(NVIDIA GPU 상의 CUDA 코어, AMD GPU 상의 실행 유닛)의 세트</span><span class="book-en" lang="en">A set of arithmetic execution units (CUDA cores on NVIDIA GPUs, execution
+units on AMD GPUs) for integer and floating-point arithmetic</span></p></li>
+<li><p><span class="book-ko">가속화된 매트릭스 연산을 위한 <a href="tensor-cores.html">텐서 코어</a>(현대 아키텍처에 대해)</span><span class="book-en" lang="en"><a href="tensor-cores.html">Tensor Cores</a>
+for accelerated matrix operations (on modern architectures)</span></p></li>
+<li><p><span class="book-ko">준비된 워프를 선택하고 각 주기마다 명령을 발행하는 워프 스케줄러</span><span class="book-en" lang="en">Warp schedulers that pick ready warps and issue instructions each cycle</span></p></li>
+<li><p><span class="book-ko">레지스터 파일, 공유 메모리 및 L1 캐시입니다. 많은 아키텍처에서 공유 메모리 및 L1은 온칩 자원을 공유하고 구성할 수 있습니다. 자세한 내용은 <a href="gpu-memory.html">GPU 메모리 계층 구조</a>를 참조하세요.</span><span class="book-en" lang="en">A register file, shared memory, and L1 cache. On many architectures, shared
+memory and L1 share on-chip resources and can be configured. For more
+information, see the
+<a href="gpu-memory.html">GPU memory hierarchy</a>.</span></p></li>
+</ul>
+<aside class="note">
+<p><span class="book-ko">온칩은 GPU 실리콘 다이 자체에 물리적으로 위치하는 것을 의미하며, 컴퓨팅 유닛 바로 옆에 있습니다. 오프-칩은 GPU 칩 외부를 의미하며, 이는 메모리 인터페이스(와이어, 컨트롤러)를 가로질러 이동해야 합니다.</span><span class="book-en" lang="en">On-chip means physically located on the GPU silicon die itself, right next to
+the compute units. Off-chip means outside the GPU chip, which requires traveling
+across memory interfaces (wires, controllers).</span></p>
+</aside>
+<p><span class="book-ko">일부 리소스는 4개의 프로세싱 블록에 걸쳐 분할되는 반면, 다른 리소스는 SM에 걸쳐 공유됩니다. H100 SM에서, 각각의 프로세싱 블록은 전용 스케줄러, 레지스터 파일 및 실행 유닛을 갖는다. 4개의 프로세싱 블록들은 모두 L1 및 공유 메모리 풀을 공유합니다.</span><span class="book-en" lang="en">Some resources are partitioned across four processing blocks, while others are
+shared across the SM. In an H100 SM, each processing block has a dedicated
+scheduler, register file, and execution units. All four processing blocks share
+the L1 and shared memory pool.</span></p>
+<div data-widget="SMFloorplan" id="tool-SMFloorplan"></div>
+<aside class="note">
+<p><span class="book-ko">처리 블록(SM 서브 파티션이라고도 함)은 스레드 블록과 동일하지 않다. 프로세싱 블록은 SM의 고정된 하드웨어 분할입니다. 스레드 블록은 출시 시 선택한 스레드의 소프트웨어 그룹입니다. GPU는 하나의 SM에 스레드 블록을 할당하고, 그 블록의 워프는 그 다음 SM의 프로세싱 블록들에 걸쳐 분산됩니다.<a aria-label="SM sub-partition" class="ref" href="https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#streaming-multiprocessor" rel="noopener" title="SM sub-partition">[1]</a><a aria-label="thread block" class="ref" href="threads-warps-blocks.html#thread-blocks" title="thread block">[2]</a></span><span class="book-en" lang="en">A <strong>processing block</strong> (also called an
+<a href="https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#streaming-multiprocessor" rel="noopener">SM sub-partition</a>)
+is not the same as a
+<a href="threads-warps-blocks.html#thread-blocks">thread block</a>.
+A processing block is a fixed hardware division of the SM. A thread block is a
+software grouping of threads that you choose at launch. The GPU assigns a thread
+block to one SM, and that block's warps are then distributed across the SM's
+processing blocks.</span></p>
+</aside>
+<p><span class="book-ko">현대적인 데이터 센터 GPU는 많은 SM을 가지고 있습니다. 예를 들어, NVIDIA H100 SXM에는 132개의 SM이 있고 A100에는 108개가 있습니다. GPU의 총 처리량은 커널이 유용한 작업으로 SM을 얼마나 잘 바쁘게 유지하느냐에 달려 있습니다.</span><span class="book-en" lang="en">A modern data center GPU has many SMs. For example, the NVIDIA H100 SXM has 132
+SMs and the A100 has 108. The total throughput of a GPU depends on how well your
+kernel keeps these SMs busy with useful work.</span></p>
+<p><span class="book-ko">각각의 SM은 사용 가능한 충분한 레지스터, 공유 메모리 및 워프 슬롯이 있는 한, 다수의 스레드 블록을 동시에 보유 및 실행할 수 있습니다.</span><span class="book-en" lang="en">Each SM can hold and execute multiple thread blocks concurrently, as long as
+there are enough registers, shared memory, and warp slots available.</span></p>
+<h2 id="how-warp-scheduling-hides-latency"><span class="book-ko">워프 스케줄링으로 지연 시간을 숨기는 원리</span><span class="book-en" lang="en">How warp scheduling hides latency</span><a aria-label="이 절 링크" class="anchor" href="#how-warp-scheduling-hides-latency">#</a></h2>
+<p><span class="book-ko">SM은 많은 워프 거주자를 유지할 수 있습니다. 워프 스케줄러는 준비된 워프를 선택하고, 요구되는 실행 유닛들에 명령어를 발행합니다. 하나의 워프가 메모리 부하 또는 종속성을 대기하면, 스케줄러는 다른 준비된 워프로부터 작업을 발행할 수 있습니다.</span><span class="book-en" lang="en">An SM can keep many warps resident. A warp scheduler selects a ready warp and
+issues an instruction to the required execution units. If one warp waits for a
+memory load or a dependency, the scheduler can issue work from another ready
+warp.</span></p>
+<p><span class="book-ko">이러한 신속 스위칭은 운영체제 컨텍스트 스위치를 필요로 하지 않는다. 레지던트 워프에 대한 레지스터 및 스케줄링 상태는 이미 SM에 존재합니다. GPU는 지연 시간을 숨기고 처리량을 유지하기 위해 이 준비 작업 풀을 사용합니다.</span><span class="book-en" lang="en">This rapid switching does not require an operating-system context switch.
+Registers and scheduling state for resident warps are already present on the
+SM. The GPU uses this pool of ready work to hide latency and sustain throughput.</span></p>
+<p><span class="book-ko">더 많은 거주 워프가 유용한 대안을 제공할 때만 도움이 됩니다. 모든 워프가 동일한 병목 현상을 기다리는 경우, 또는 커널이 이미 컴퓨팅 파이프라인을 포화시킨 경우, 더 많은 워프를 추가하는 것은 거의 이점을 제공하지 않을 수 있습니다.</span><span class="book-en" lang="en">More resident warps only help when they provide useful alternatives. If every
+warp waits on the same bottleneck, or if the kernel already saturates a compute
+pipeline, adding more warps may provide little benefit.</span></p>
+<p><span class="book-ko">아래의 시나리오를 선택하여 각 열을 위에서 아래로 읽어라. 워프 행은 각 워프가 발행 중인지, 메모리에 대기 중인지, 준비 중인지를 보여줍니다. 마지막 행은 스케줄러가 어떤 워프를 선택하는지 보여줍니다.</span><span class="book-en" lang="en">Choose a scenario below and read each column from top to bottom. The warp rows
+show whether each warp is issuing, waiting on memory, or ready. The final row
+shows which warp the scheduler selects.</span></p>
+<div data-widget="WarpSchedulerVisualizer" id="tool-WarpSchedulerVisualizer"></div>
+<h2 id="block-residency"><span class="book-ko">SM에 상주하는 블록</span><span class="book-en" lang="en">Block residency</span><a aria-label="이 절 링크" class="anchor" href="#block-residency">#</a></h2>
+<p><span class="book-ko">GPU는 각 블록을 하나의 SM에 할당합니다. 정상적인 실행 하에서, 블록은 완료될 때까지 그 SM 상에 남아 있고, 블록 내의 모든 스레드는 그 SM 상의 자원으로부터 끌어당긴다.</span><span class="book-en" lang="en">The GPU assigns each block to one SM. Under normal execution, a block remains on
+that SM until completion, and all threads in the block draw from resources on
+that SM.</span></p>
+<p><span class="book-ko">몇 개의 한계들이 얼마나 많은 블록과 워프가 함께 존재할 수 있는지를 결정합니다.</span><span class="book-en" lang="en">Several limits determine how many blocks and warps can reside together:</span></p>
+<ul>
+<li><p><span class="book-ko">SM당 스레드 및 워프</span><span class="book-en" lang="en">Threads and warps per SM</span></p></li>
+<li><p><span class="book-ko">SM 당 블록</span><span class="book-en" lang="en">Blocks per SM</span></p></li>
+<li><p><span class="book-ko">SM 당 레지스터 및 각 스레드에 의해 사용되는 레지스터</span><span class="book-en" lang="en">Registers per SM and registers used by each thread</span></p></li>
+<li><p><span class="book-ko">SM당 공유 메모리 및 각 블록에 의해 사용되는 공유 메모리</span><span class="book-en" lang="en">Shared memory per SM and shared memory used by each block</span></p></li>
+<li><p><span class="book-ko">아키텍처-특정 스케줄링 한계들</span><span class="book-en" lang="en">Architecture-specific scheduling limits</span></p></li>
+</ul>
+<p><span class="book-ko">한 한계는 일반적으로 먼저 구속력이 됩니다. 예를 들어, 큰 공유-메모리 타일을 할당하는 블록은 스레드 슬롯이 이용가능한 상태로 남아있는 경우에도 다른 블록이 동일한 SM 상에 상주하는 것을 방지할 수 있습니다.</span><span class="book-en" lang="en">One limit usually becomes binding first. For example, a block that allocates a
+large shared-memory tile can prevent another block from residing on the same
+SM, even when thread slots remain available.</span></p>
+<h2 id="occupancy"><span class="book-ko">점유율</span><span class="book-en" lang="en">Occupancy</span><a aria-label="이 절 링크" class="anchor" href="#occupancy">#</a></h2>
+<p><span class="book-ko"><strong>점유율</strong>은 SM에 의해 지원되는 최대 활성 워프 수에 대한 SM의 활성 워프 비율입니다.</span><span class="book-en" lang="en"><strong>Occupancy</strong> is the ratio of active warps on an SM to the maximum number of
+active warps supported by that SM:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Occupancy</mtext><mo>=</mo><mfrac><mtext>Active Warps per SM</mtext><mtext>Maximum Active Warps per SM</mtext></mfrac></mrow><annotation encoding="application/x-tex">\text{Occupancy} = \frac{\text{Active Warps per SM}}{\text{Maximum Active Warps per SM}}</annotation></semantics></math></span></div>
+<p><span class="book-ko">점유율이 높을수록 스케줄러에게 워프 풀이 더 커지고 지연 시간을 숨기는 데 도움이 될 수 있습니다. 스레드당 등록 사용 및 블록당 공유 메모리 사용은 종종 점유 상한선을 설정합니다.</span><span class="book-en" lang="en">Higher occupancy gives the scheduler a larger pool of warps and can help hide
+latency. Register use per thread and shared-memory use per block often
+set the occupancy ceiling.</span></p>
+<p><span class="book-ko">점유는 맹목적으로 극대화할 수 있는 점수가 아닙니다. 커널은 공유 메모리에 유용한 타일을 유지하거나, 레지스터에 중간 값을 유지하거나, 반복되는 HBM 트래픽을 줄이기 위해 더 낮은 점유를 받아들일 수 있습니다. <a href="flashattention.html">플래시 어텐션</a>은 이 패턴을 따릅니다: 더 많은 온칩 스토리지는 훨씬 더 비싼 오프칩 메모리 이동을 줄이면서 점유율을 낮출 수 있습니다.</span><span class="book-en" lang="en">Occupancy is not a score to maximize blindly. A kernel may accept lower
+occupancy to keep a useful tile in shared memory, hold intermediate values in
+registers, or reduce repeated HBM traffic.
+<a href="flashattention.html">FlashAttention</a> follows this pattern:
+more on-chip storage can lower occupancy while cutting far more expensive
+off-chip memory movement.</span></p>
+<p><span class="book-ko">점유를 측정의 대용으로 사용하지 말고 성능을 설명하는 데 사용합니다. 프로파일링은 SM이 적격 워프가 결여되어 있는지, 메모리에 스톨(stall)하고 있는지 또는 관련 실행 파이프라인을 이미 포화시키고 있는지를 보여줄 수 있습니다.</span><span class="book-en" lang="en">Use occupancy to explain performance, not to replace measurement. Profiling can
+show whether the SM lacks eligible warps, stalls on memory, or already saturates
+the relevant execution pipeline.</span></p>
+<h2 id="why-sm-utilization-matters-for-inference"><span class="book-ko">추론에서 SM 활용률이 중요한 이유</span><span class="book-en" lang="en">Why SM utilization matters for inference</span><a aria-label="이 절 링크" class="anchor" href="#why-sm-utilization-matters-for-inference">#</a></h2>
+<p><span class="book-ko">추론 워크로드는 하나의 이상적인 행렬 곱셈으로 구성되는 경우는 드물다. 어텐션, 정규화, 샘플링, 데이터 이동 및 많은 작은 커널은 모두 SM 시간 경쟁을 합니다. 발사 기하학적 불량이나 병렬 작업이 충분하지 않으면 SM이 유휴 상태로 남아 지연 시간이 증가할 수 있습니다. 과도한 자원 사용은 상주 블록의 수를 줄이고 지연 시간을 더 쉽게 숨기게 할 수 있습니다.</span><span class="book-en" lang="en">An inference workload rarely consists of one ideal matrix multiplication.
+Attention, normalization, sampling, data movement, and many small kernels all
+compete for SM time. Poor launch geometry or insufficient parallel work can
+leave SMs idle, increasing latency. Excessive resource use can reduce the number
+of resident blocks and make latency harder to hide.</span></p>
+<p><span class="book-ko">배치 크기 및 시퀀스 모양도 병렬 작업량에 영향을 미친다. <a href="how-does-llm-inference-work.html#prefill">프리필</a> 동안 GPU를 채우는 커널은 단일-토큰 <a href="how-does-llm-inference-work.html#decode">디코딩</a> 동안 동일한 GPU를 과소사용할 수 있습니다. 활용도를 하나의 총 백분율로 해석하지 않고 실제 추론 단계에 대해 해석해야 하는 이유입니다.</span><span class="book-en" lang="en">Batch size and sequence shape also affect the amount of parallel work. A kernel
+that fills the GPU during
+<a href="how-does-llm-inference-work.html#prefill">prefill</a> may
+underuse the same GPU during single-token
+<a href="how-does-llm-inference-work.html#decode">decode</a>. This is why
+utilization has to be interpreted for the actual inference phase rather than as
+one aggregate percentage.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="does-a-gpu-with-more-sms-always-run-a-kernel-faster"><span class="book-ko">SM이 많으면 항상 커널 실행이 빨라질까?</span><span class="book-en" lang="en">Does a GPU with more SMs always run a kernel faster?</span><a aria-label="이 절 링크" class="anchor" href="#does-a-gpu-with-more-sms-always-run-a-kernel-faster">#</a></h3>
+<p><span class="book-ko">아니. 런치는 추가된 SM을 사용하기 위해 충분한 독립적인 블록이 필요하며, 커널은 HBM 대역폭과 같은 또 다른 바인딩 한계를 피해야 합니다. SM 설계와 클록 레이트도 GPU 세대마다 다르기 때문에 SM 카운트만으로는 완전한 성능 비교가 되지 않는다.</span><span class="book-en" lang="en">No. The launch needs enough independent blocks to use the added SMs, and the
+kernel must avoid another binding limit such as HBM bandwidth. SM designs and
+clock rates also differ across GPU generations, so SM count alone is not a
+complete performance comparison.</span></p>
+<h3 id="is-low-occupancy-always-a-problem"><span class="book-ko">낮은 점유율은 항상 문제일까?</span><span class="book-en" lang="en">Is low occupancy always a problem?</span><a aria-label="이 절 링크" class="anchor" href="#is-low-occupancy-always-a-problem">#</a></h3>
+<p><span class="book-ko">아니. SM이 ready 워프가 부족하고 지연 시간을 숨길 수 없을 때 낮은 점유율이 문제가 됩니다. 연산 병목 커널 또는 온칩 데이터 재사용이 강한 커널은 중간 점유에서 좋은 성능을 발휘할 수 있습니다.</span><span class="book-en" lang="en">No. Low occupancy becomes a concern when the SM lacks ready warps and cannot
+hide latency. A compute-bound kernel or a kernel with strong on-chip data reuse
+can perform well at moderate occupancy.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/#occupancy" rel="noopener">CUDA C++ 모범 사례 가이드: 점유</a></span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/#occupancy" rel="noopener">CUDA C++ Best Practices Guide: Occupancy</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://docs.nvidia.com/cuda/archive/10.1/cuda-occupancy-calculator/index.html" rel="noopener">Nsight 컴퓨팅 점유율 계산기</a></span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/cuda/archive/10.1/cuda-occupancy-calculator/index.html" rel="noopener">Nsight Compute Occupancy Calculator</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/" rel="noopener">NVIDIA 호퍼 아키텍처 인 딥</a></span><span class="book-en" lang="en"><a href="https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/" rel="noopener">NVIDIA Hopper Architecture In-Depth</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="threads-warps-blocks.html"><small>← 이전</small>GPU 스레드·워프·블록·그리드</a><a href="gpu-memory.html"><small>다음 →</small>GPU 메모리 계층</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#what-an-sm-contains">SM의 구성 요소</a><a href="#how-warp-scheduling-hides-latency">워프 스케줄링으로 지연 시간을 숨기는 원리</a><a href="#block-residency">SM에 상주하는 블록</a><a href="#occupancy">점유율</a><a href="#why-sm-utilization-matters-for-inference">추론에서 SM 활용률이 중요한 이유</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

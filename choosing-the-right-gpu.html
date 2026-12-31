@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU 선택하기 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · GPU 선택하기">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details open><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a aria-current="page" href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>02  /  배포 계획</span><a href="https://handbook.modular.com/getting-started/choosing-the-right-gpu/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">GPU 선택하기</span><span class="book-en" lang="en">Choosing the right GPU</span></h1>
+<p><span class="book-ko">LLM을 자체적으로 진행하는 AI 팀의 경우 적절한 GPU를 선택하는 것은 가장 중요한 초기 결정 중 하나입니다. 선택은 처리량, 지연 시간, 메모리 한계 및 전체 비용에 직접적인 영향을 미친다. GPU 벤치마크나 GPU 비교 차트에 의존하여 그 결정을 이끌어 내기 쉽습니다. 그러나 이러한 숫자는 특정 사용 사례에서 LLM 워크로드의 전체 이야기를 거의 포착하지 못합니다.</span><span class="book-en" lang="en">For AI teams self-hosting LLMs, selecting the right GPU is one of the most
+important early decisions. The choice directly impacts throughput, latency,
+memory limits, and overall cost. It’s easy to rely on a GPU benchmark or a GPU
+comparison chart to guide that decision. However, those numbers rarely capture
+the full story of LLM workloads in a specific use case.</span></p>
+<h2 id="gpus-vs-graphics-cards-vs-accelerators"><span class="book-ko">GPU·그래픽 카드·가속기의 차이</span><span class="book-en" lang="en">GPUs vs. Graphics Cards vs. Accelerators</span><a aria-label="이 절 링크" class="anchor" href="#gpus-vs-graphics-cards-vs-accelerators">#</a></h2>
+<p><span class="book-ko">먼저 흔히 혼용되어 사용되나 실제로는 다른 의미를 갖는 몇 가지 용어를 명확히 해보자.</span><span class="book-en" lang="en">First, let’s clarify a few terms that are often used interchangeably but
+actually mean different things.</span></p>
+<h3 id="gpu-graphics-processing-unit"><span class="book-ko">그래픽 처리 장치(GPU)</span><span class="book-en" lang="en">GPU (Graphics Processing Unit)</span><a aria-label="이 절 링크" class="anchor" href="#gpu-graphics-processing-unit">#</a></h3>
+<p><span class="book-ko">GPU는 프로세서 칩 자체입니다. 원래 그래픽 렌더링을 위해 설계된 이 제품은 수천 번의 계산을 한 번에 실행할 수 있습니다. 현대 AI 워크로드에서 GPU는 무거운 계산 작업을 수행하는 "뇌"입니다.</span><span class="book-en" lang="en">The GPU is the processor chip itself. Originally designed for rendering
+graphics, it is capable of running thousands of calculations at once. In modern
+AI workloads, the GPU is the "brain" that does the heavy computational work.</span></p>
+<h3 id="graphics-card"><span class="book-ko">그래픽 카드</span><span class="book-en" lang="en">Graphics card</span><a aria-label="이 절 링크" class="anchor" href="#graphics-card">#</a></h3>
+<p><span class="book-ko">그래픽 카드는 GPU를 포함하는 전체 하드웨어 패키지입니다. 칩, 메모리(VRAM), 냉각 시스템, 전원 커넥터 및 출력 포트를 포함합니다. "비디오 카드" 또는 "그래픽 어댑터"와 같은 용어도 볼 수 있습니다. GPU는 카드의 한 부분일 뿐이지만, 중앙 구성요소입니다.</span><span class="book-en" lang="en">A graphics card is the full hardware package that contains a GPU. It includes
+the chip, memory (VRAM), cooling system, power connectors, and output ports. You
+might also see terms like “video card” or “graphics adapter.” The GPU is just
+one part of the card, but it’s the central component.</span></p>
+<h3 id="accelerator"><span class="book-ko">가속기</span><span class="book-en" lang="en">Accelerator</span><a aria-label="이 절 링크" class="anchor" href="#accelerator">#</a></h3>
+<p><span class="book-ko">가속기는 특정 유형의 계산 속도를 높이기 위해 만들어진 전문 하드웨어의 광범위한 범주입니다. GPU는 가속기의 한 종류이지만 다음과 같은 다른 종류가 있습니다.</span><span class="book-en" lang="en">Accelerators are a broader category of specialized hardware built to speed up
+certain types of computations. A GPU is one type of accelerator, but there are
+others, such as:</span></p>
+<ul>
+<li><p><span class="book-ko">AI/ML 가속기들(예를 들어, 구글 TPU, 인텔 NPU들)</span><span class="book-en" lang="en">AI/ML accelerators (e.g., Google TPUs, Intel NPUs)</span></p></li>
+<li><p><span class="book-ko">암호화 가속기</span><span class="book-en" lang="en">Cryptographic accelerators</span></p></li>
+<li><p><span class="book-ko">물리 처리 장치(PPU)</span><span class="book-en" lang="en">Physics processing units (PPUs)</span></p></li>
+<li><p><span class="book-ko">특정 태스크를 위해 구성된 필드-프로그래머블 게이트 어레이(FPGA)</span><span class="book-en" lang="en">Field-programmable gate arrays (FPGAs) configured for specific tasks</span></p></li>
+</ul>
+<p><span class="book-ko">주요 차이점: 모든 현대 그래픽 카드에는 GPU가 포함되어 있으며 모든 GPU는 가속기이지만 모든 가속기가 GPU 또는 그래픽에 중점을 둔 것은 아닙니다. 오늘날 많은 GPU는 이미지 렌더링보다는 주로 ML/AI 학습 및 추론과 같은 비그래픽 작업에 사용됩니다.</span><span class="book-en" lang="en">The key difference: all modern graphics cards contain GPUs, and all GPUs are
+accelerators, but not all accelerators are GPUs or graphics-focused. Today, many
+GPUs are used primarily for non-graphics work like ML/AI training and inference,
+rather than image rendering.</span></p>
+<p><span class="book-ko">클라우드 공급업체에서 컴퓨터를 임대하면 일반적으로 <strong>GPU</strong> 아래에 나열된 비용을 볼 수 있습니다. 그러나 마케팅 자료나 블로그 게시물을 읽을 때 설명되는 내용을 정확히 아는 것이 중요합니다.</span><span class="book-en" lang="en">If you rent compute from a cloud vendor, you usually just see the cost listed
+under <strong>GPUs</strong>. But when reading their marketing materials or blog posts, it’s
+important to know exactly what’s being described.</span></p>
+<h2 id="why-gpu-choice-matters-for-inference"><span class="book-ko">추론에서 GPU 선택이 중요한 이유</span><span class="book-en" lang="en">Why GPU choice matters for inference</span><a aria-label="이 절 링크" class="anchor" href="#why-gpu-choice-matters-for-inference">#</a></h2>
+<p><span class="book-ko">현대 AI 애플리케이션은 LLM과 같은 GenAI(Generative AI) 모델에 의해 점점 더 구동되고 있습니다. 기존 ML 모델과 달리 이 모델은 671B 매개변수가 있는 DeepSeek-V3.1과 같이 수백억 개의 매개변수에 도달할 수 있습니다. 이 규모의 모델을 실행하려면 NVIDIA H200이나 AMD MI300X와 같은 매우 강력한 GPU가 필요합니다. 이렇게 하면 최신 최적화 기술로 추론 잠재력을 완전히 잠금 해제할 수 있습니다.</span><span class="book-en" lang="en">Modern AI applications are increasingly powered by Generative AI (GenAI) models
+like LLMs. Unlike traditional ML models, these models can reach hundreds of
+billions of parameters, like DeepSeek-V3.1 with 671B parameters. To run models
+at this scale, you need extremely powerful GPUs such as the NVIDIA H200 or AMD
+MI300X. This way, you can fully unlock their inference potential with the latest
+optimization techniques.</span></p>
+<p><span class="book-ko">하지만 모든 워크로드가 그렇게 많은 마력을 필요로 하는 것은 아닙니다. Llama-3.1-8B와 같은 더 작은 오픈소스 LLM은 NVIDIA L4 또는 AMD MI250과 같은 중거리 GPU에서 효율적으로 실행됩니다. 경량 모델은 엔트리 레벨 카드 또는 상품 클라우드 인스턴스에서도 실행할 수 있습니다.</span><span class="book-en" lang="en">However, not every workload needs that much horsepower. Smaller open-source
+LLMs, such as Llama-3.1-8B, run efficiently on mid-range GPUs like the NVIDIA L4
+or AMD MI250. Lightweight models can even run on entry-level cards or commodity
+cloud instances.</span></p>
+<p><span class="book-ko">가장 좋은 가격-성과 비율을 달성하기 위해 작업에 적합한 GPU를 찾는 것이 핵심입니다. 잘못된 선택은 병목 현상, 처리량 제한, 지연 시간 증가, 비용 상승으로 이어질 수 있습니다.</span><span class="book-en" lang="en">The key is to find the right GPU for the job to achieve the best
+price-performance ratio. The wrong choice can lead to bottlenecks, limiting
+throughput, increasing latency, and driving up cost.</span></p>
+<h2 id="understanding-gpu-types"><span class="book-ko">GPU 종류 살펴보기</span><span class="book-en" lang="en">Understanding GPU types</span><a aria-label="이 절 링크" class="anchor" href="#understanding-gpu-types">#</a></h2>
+<p><span class="book-ko">모든 GPU가 동일한 목적으로 제작된 것은 아닙니다. GPU 벤치마크를 확인하면 데이터 센터 카드, 소비자 그래픽 카드, 심지어 모바일 칩이 섞여 있는 경우가 많습니다. 추론 워크로드에 적합한 범주를 선택하기 전에 주요 범주를 이해하는 것이 중요합니다.</span><span class="book-en" lang="en">Not all GPUs are built for the same purpose. When you check a GPU benchmark,
+you’ll often see a mix of data center cards, consumer graphics cards, and even
+mobile chips. It’s important to understand the major categories before selecting
+the right one for your inference workload.</span></p>
+<h3 id="consumer-gpus"><span class="book-ko">소비자용 GPU</span><span class="book-en" lang="en">Consumer GPUs</span><a aria-label="이 절 링크" class="anchor" href="#consumer-gpus">#</a></h3>
+<p><span class="book-ko">이 GPU는 원래 게임을 위해 만들어졌지만 여전히 더 작은 오픈소스 LLM 및 실험에 널리 사용됩니다. 일반적으로 VRAM은 적지만 비용 효율적입니다. 예로는 NVIDIA RTX 4090 또는 AMD Radeon RX 7900 XTX가 있습니다.</span><span class="book-en" lang="en">These GPUs are originally made for gaming, but still widely used for smaller
+open-source LLMs and experimentation. They usually have less VRAM but are
+cost-effective. Examples include NVIDIA RTX 4090 or AMD Radeon RX 7900 XTX.</span></p>
+<h3 id="workstation-gpus"><span class="book-ko">워크스테이션용 GPU</span><span class="book-en" lang="en">Workstation GPUs</span><a aria-label="이 절 링크" class="anchor" href="#workstation-gpus">#</a></h3>
+<p><span class="book-ko">워크스테이션 카드는 소비자 및 데이터 센터 하드웨어 사이에 있습니다. 종종 3D 디자인, 시각화 또는 모델 프로토타이핑을 위해 단일 기계에서 강력한 컴퓨팅이 필요한 전문가에게 적합합니다. NVIDIA RTX A6000이나 AMD Radeon Pro W6800과 같은 카드가 이 범주에 속합니다.</span><span class="book-en" lang="en">Workstation cards sit between consumer and data center hardware. They’re a good
+fit for professionals who need strong compute on a single machine, often for 3D
+design, visualization, or model prototyping. Cards like NVIDIA RTX A6000 or AMD
+Radeon Pro W6800 fall into this category.</span></p>
+<h3 id="data-center-gpus"><span class="book-ko">데이터센터용 GPU</span><span class="book-en" lang="en">Data center GPUs</span><a aria-label="이 절 링크" class="anchor" href="#data-center-gpus">#</a></h3>
+<p><span class="book-ko">기업은 대규모 AI 추론과 고성능 컴퓨팅(HPC) 워크로드를 위해 데이터 센터 GPU에 의존합니다. 높은 VRAM(40~192GB), 강력한 메모리 대역폭, 클러스터 간 스케일링을 위한 멀티 인스턴스 GPU(MIG) 또는 NVLink과 같은 기능을 제공합니다. 예로는 AMD MI300X 및 MI350X뿐만 아니라 NVIDIA A100, H100 및 B200이 포함됩니다.</span><span class="book-en" lang="en">Enterprises rely on data center GPUs for large-scale AI inference and
+high-performance computing (HPC) workloads. They offer high VRAM (40–192GB),
+strong memory bandwidth, and features like multi-instance GPU (MIG) or NVLink
+for scaling across clusters. Examples include NVIDIA A100, H100, and B200, as
+well as AMD MI300X and MI350X.</span></p>
+<p><span class="book-ko">클라우드 컴퓨팅을 임대하거나 LLM 온프레미스를 배치하는 팀의 경우 일반적으로 데이터 센터 GPU가 가장 실용적인 선택입니다.<a aria-label="deploying LLM on-prem" class="ref" href="on-prem-llms.html" title="deploying LLM on-prem">[1]</a></span><span class="book-en" lang="en">For teams renting cloud compute or
+<a href="on-prem-llms.html">deploying LLM on-prem</a>, data center GPUs are
+usually the most practical choice.</span></p>
+<h2 id="key-considerations-for-choosing-gpus"><span class="book-ko">GPU를 고를 때 고려할 요소</span><span class="book-en" lang="en">Key considerations for choosing GPUs</span><a aria-label="이 절 링크" class="anchor" href="#key-considerations-for-choosing-gpus">#</a></h2>
+<p><span class="book-ko">GPU를 선택할 때 원시 벤치마크 숫자가 전체 이야기를 알려주는 것은 아니라는 것을 기억하세요. 가장 좋은 선택은 하드웨어 사양, 워크로드 크기 및 생태계 지원의 조합에 달려 있습니다.</span><span class="book-en" lang="en">When selecting GPUs, remember that raw benchmark numbers don’t tell the whole
+story. The best choice depends on a combination of hardware specifications,
+workload size, and ecosystem support.</span></p>
+<h3 id="gpu-memory-vram"><span class="book-ko">GPU 메모리(VRAM)</span><span class="book-en" lang="en">GPU memory (VRAM)</span><a aria-label="이 절 링크" class="anchor" href="#gpu-memory-vram">#</a></h3>
+<p><span class="book-ko">추론 시 GPU가 터치하는 모든 것이 메모리(모델 가중치, 활성값, KV 캐시)에 살아야 하기 때문에 VRAM은 모델 크기 및 컨텍스트 길이의 상한선을 설정합니다. 가중치로 기준선 풋프린트를 결정하므로 모형이 맞아야 아예 서빙할 수 있습니다. 예를 들어 DeepSeek V3와 R1은 671B 파라미터가 달리고, 8개의 NVIDIA H200 GPU(각각 141GB)가 구동될 필요가 있습니다. 이와는 대조적으로 Phi-3과 같은 소형 모델은 양자화 시 16-24GB 이내로 들어갈 수 있습니다. 그런 다음 KV 캐시는 남아 있는 VRAM을 모두 소비하므로 컨텍스트를 지원할 수 있는 기간을 제한합니다.</span><span class="book-en" lang="en">VRAM sets the ceiling on model size and context length because everything the
+GPU touches during inference must live in the memory: the model weights, the
+activations, and the KV cache. Weights determine the baseline footprint, so the
+model has to fit before you can serve it at all. For example, DeepSeek V3 and
+R1, with 671B parameters, require 8 NVIDIA H200 GPUs (141 GB each) to run. In
+contrast, smaller models such as Phi-3 can fit within 16–24GB when quantized.
+The KV cache then consumes whatever VRAM is left, which limits how long a
+context you can support.</span></p>
+<p><span class="book-ko">운영 환경에서는 KV 캐시가 주요 과제인 경우가 많습니다. 그 크기는 시퀀스 길이에 따라 선형적으로 성장하는데, 이는 긴 맥락 워크로드가 메모리를 빠르게 소진시킬 수 있음을 의미합니다. 병목 현상을 피하기 위해서는 <a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a>, <a href="kv-cache-offloading.html">KV 캐시 오프로딩</a>과 같은 <a href="distributed-inference.html">분산 추론</a> 기법이 필요합니다.</span><span class="book-en" lang="en">In production, the major challenge is often the KV cache. Its size grows
+linearly with sequence length, meaning long-context workloads can quickly
+exhaust memory. To avoid bottlenecks, you need
+<a href="distributed-inference.html">distributed inference</a>
+techniques like
+<a href="prefill-decode-disaggregation.html">prefill-decode disaggregation</a>
+and <a href="kv-cache-offloading.html">KV cache offloading</a>.</span></p>
+<p><span class="book-ko">자세한 내용은 <a href="gpu-memory.html">GPU 메모리 계층 구조</a>를 참조하세요.</span><span class="book-en" lang="en">For more information, see the
+<a href="gpu-memory.html">GPU memory hierarchy</a>.</span></p>
+<h3 id="memory-bandwidth"><span class="book-ko">메모리 대역폭</span><span class="book-en" lang="en">Memory bandwidth</span><a aria-label="이 절 링크" class="anchor" href="#memory-bandwidth">#</a></h3>
+<p><span class="book-ko">메모리 대역폭은 GPU가 자신의 <a href="gpu-memory.html#hbm-high-bandwidth-memory">HBM</a>과 컴퓨트 코어 사이에서 데이터를 얼마나 빠르게 이동할 수 있는지이며, GB/s 또는 TB/s로 측정됩니다. LLM 추론의 경우 디코딩 단계가 메모리 병목이기 때문에 가장 중요한 사양 중 하나입니다. 각각의 새로운 토큰을 생성하기 위해 GPU는 HBM으로부터 대부분의 또는 모든 모델 가중치(플러스 성장하는 KV 캐시)를 반복적으로 스트리밍하면서 데이터 판독의 바이트당 상대적으로 적은 계산을 수행해야 합니다.</span><span class="book-en" lang="en">Memory bandwidth is how fast the GPU can move data between its
+<a href="gpu-memory.html#hbm-high-bandwidth-memory">HBM</a>
+and the compute cores, measured in GB/s or TB/s. For LLM inference, it is one of
+the most important specifications, because the <strong>decode phase is memory-bound</strong>.
+To generate each new token, the GPU must repeatedly stream most or all model
+weights (plus the growing KV cache) from HBM, while doing relatively little
+computation per byte of data read.</span></p>
+<p><span class="book-ko">결과적으로, 단일-스트림 디코딩 속도에 대한 이론 상한은 대략 다음과 같습니다.</span><span class="book-en" lang="en">As a result, the theoretical upper bound for single-stream decode speed is
+approximately:</span></p>
+<div class="codewrap"><pre><code class="language-bash">maximum decode tokens/sec ≈ memory bandwidth / bytes read per token
+</code></pre></div>
+<p><span class="book-ko">예를 들어, FP16의 70B-파라미터 모델은 약 140GB의 가중치를 포함합니다. 대략 3.35 TB/s의 HBM 대역폭을 갖는 H100 SXM에서, 이는 임의의 다른 오버헤드(예를 들어, KV 캐시)를 설명하기 전에 시퀀스당 약 24 토큰/s의 이론적 상한선을 의미합니다.</span><span class="book-en" lang="en">For example, a 70B-parameter model in FP16 contains about 140 GB of weights. On
+an H100 SXM with roughly 3.35 TB/s of HBM bandwidth, this means a theoretical
+ceiling of about 24 tokens/s per sequence before accounting for any other
+overhead (e.g., KV cache).</span></p>
+<p><span class="book-ko">프리필 단계(프롬프트를 병렬로 처리하는)가 디코딩과 매우 다르게 행동하는 이유입니다. <a href="static-dynamic-continuous-batching.html">배칭</a>이 처리량을 그렇게 효과적으로 개선하는 이유도 설명하는데, 동일한 가중치 판독은 많은 시퀀스에 걸쳐 재사용될 수 있으며, GPU가 추가적인 계산 작업을 위해 메모리-대역폭 압력을 교환할 수 있게 합니다.</span><span class="book-en" lang="en">This is why the prefill phase (which processes the prompt in parallel) behaves
+very differently from decode. It also explains why
+<a href="static-dynamic-continuous-batching.html">batching</a> improves
+throughput so effectively: the same weight reads can be reused across many
+sequences, allowing the GPU to trade memory-bandwidth pressure for additional
+compute work.</span></p>
+<h3 id="compute-throughput"><span class="book-ko">연산 처리량</span><span class="book-en" lang="en">Compute throughput</span><a aria-label="이 절 링크" class="anchor" href="#compute-throughput">#</a></h3>
+<p><span class="book-ko">계산 처리량(Complete 처리량)은 GPU가 초당 수행할 수 있는 수학 연산의 수를 FLOPS(second per second floating-point operations)로 측정하여 연산 병목 프리필 단계인 긴 프롬프트의 인코딩, 대배치의 처리, 그리고 산술 강도가 높은 임의의 워크로드의 한계입니다. 현대 데이터 센터 GPU는 전용 매트릭스 유닛(NVIDIA 텐서 코어, AMD 매트릭스 코어)을 통해 이러한 수에 도달하며, 더 낮은 정밀도는 비율의 대략 두 배입니다.</span><span class="book-en" lang="en">Compute throughput is how many math operations the GPU can perform per second,
+measured in FLOPS (floating-point operations per second), and it is what limits
+the <strong>compute-bound prefill phase</strong>: encoding a long prompt, processing large
+batches, and any workload with high arithmetic intensity. Modern data center
+GPUs reach these numbers through dedicated matrix units (NVIDIA Tensor Cores,
+AMD Matrix Cores), and lower precisions roughly double the rate (e.g., FP16 →
+FP8 → FP4).</span></p>
+<p><span class="book-ko">사양 시트를 읽을 때 몇 가지 주의 사항을 명심하십시오.</span><span class="book-en" lang="en">When reading specification sheets, keep a few caveats in mind:</span></p>
+<ul>
+<li><p><span class="book-ko">별표 봐. 공급자는 종종 희소성이 있거나 지원되는 가장 낮은 정밀도로 피크 플롭을 인용합니다. 동일한 정밀도와 동일한 조밀/희소 가정으로 카드를 비교합니다.</span><span class="book-en" lang="en"><strong>Watch the asterisks</strong>. Vendors often quote peak FLOPS with sparsity or at
+the lowest supported precision. Compare cards at the same precision and the
+same dense/sparse assumption.</span></p></li>
+<li><p><span class="book-ko">FLOPS는 사용자 대면 지표이 아닙니다. 궁극적으로 신경 쓰는 것은 초당 토큰과 지연 시간(TTFT와 ITL)입니다. GPU는 디코딩 시 <a href="#memory-bandwidth">메모리 대역폭</a>에 의해 큰 FLOPS를 가질 수 있지만 병목 현상이 발생할 수 있으므로 두 숫자를 함께 읽어야 합니다.<a aria-label="tokens per second and latency" class="ref" href="llm-inference-metrics.html" title="tokens per second and latency">[1]</a></span><span class="book-en" lang="en"><strong>FLOPS isn't the user-facing metric</strong>. What you ultimately care about is
+<a href="llm-inference-metrics.html">tokens per second and latency</a>
+(TTFT and ITL). A GPU can have huge FLOPS yet be bottlenecked by
+<a href="#memory-bandwidth">memory bandwidth</a> during decode, so the two numbers need
+to be read together.</span></p></li>
+<li><p><span class="book-ko">정밀 지지대는 하드 게이트입니다. 네이티브 FP8은 NVIDIA H 시리즈 또는 최신 제품이 필요합니다. 오래된 카드는 더 높은 정밀도로 다시 떨어지므로 처리량 이점을 잃게 됩니다.</span><span class="book-en" lang="en"><strong>Precision support is a hard gate</strong>. Native FP8 needs NVIDIA H-series or
+newer. Older cards fall back to higher precision, losing the throughput
+advantage.</span></p></li>
+</ul>
+<p><span class="book-ko">효과적인 처리량(처리량)을 더 밀어내기 위해 <a href="speculative-decoding.html">추측 디코딩</a>, <a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a>, <a href="static-dynamic-continuous-batching.html">연속 배칭</a> 등의 기법을 적용합니다.</span><span class="book-en" lang="en">To push effective throughput further, apply techniques like
+<a href="speculative-decoding.html">speculative decoding</a>,
+<a href="prefill-decode-disaggregation.html">prefill-decode disaggregation</a>,
+and
+<a href="static-dynamic-continuous-batching.html">continuous batching</a>.</span></p>
+<h3 id="gpu-interconnect"><span class="book-ko">GPU 간 연결</span><span class="book-en" lang="en">GPU interconnect</span><a aria-label="이 절 링크" class="anchor" href="#gpu-interconnect">#</a></h3>
+<p><span class="book-ko">GPU 상호접속은 워크로드가 단일 노드 내에서 그리고 다수의 노드들 간에 둘 다 하나 이상의 GPU에 걸쳐 있을 때 얼마나 빠르게 데이터를 교환할 수 있는지(예를 들어, KV 캐시)를 결정합니다. 이는 <a href="data-tensor-pipeline-expert-hybrid-parallelism.html">텐서 병렬화, 파이프라인 병렬화</a> 또는 기타 <a href="distributed-inference.html">분산 추론</a> 기법을 사용하는 대형 모델에 특히 중요합니다. 인터커넥트가 느린 경우, 더 많은 GPU를 추가하는 것은 메모리 용량을 증가시킬 수 있지만 예상 처리량 또는 지연 시간 개선들을 전달하지 못할 수 있습니다.</span><span class="book-en" lang="en">GPU interconnect determines how quickly you can exchange data (e.g., KV cache)
+when your workload spans more than one GPU, both within a single node and across
+multiple nodes. This is especially important for large models that use
+<a href="data-tensor-pipeline-expert-hybrid-parallelism.html">tensor parallelism, pipeline parallelism</a>,
+or other
+<a href="distributed-inference.html">distributed inference techniques</a>.
+If the interconnect is slow, adding more GPUs may increase memory capacity but
+fail to deliver the expected throughput or latency improvements.</span></p>
+<ul>
+<li><p><span class="book-ko">노드 내 인터커넥트입니다. 이는 동일한 서버 내부의 GPU 간 통신을 의미합니다. NVIDIA NVLink/NVSwitch 또는 AMD Infinity Fabric과 같은 고대역폭 직물은 종종 밀접하게 결합된 다중 GPU 추론에 대한 PCIe 전용 설정보다 훨씬 빠릅니다. 예를 들어, H100에서 NVLink은 128GB/s에서 단일 PCIe 5.0 링크의 양방향 대역폭보다 약 7배 더 빠른 900GB/s의 양방향 GPU 대 GPU 대역폭을 제공합니다.<a aria-label="about 7 times faster" class="ref" href="https://www.nvidia.com/en-us/data-center/h100/" rel="noopener" title="about 7 times faster">[1]</a></span><span class="book-en" lang="en"><strong>Intra-node interconnect</strong>. This refers to communication between GPUs inside
+the same server. High-bandwidth fabrics such as NVIDIA NVLink/NVSwitch or AMD
+Infinity Fabric are often much faster than PCIe-only setups for tightly
+coupled multi-GPU inference. On an H100, for example, NVLink delivers 900 GB/s
+of bidirectional GPU-to-GPU bandwidth,
+<a href="https://www.nvidia.com/en-us/data-center/h100/" rel="noopener">about 7 times faster</a> than
+the bidirectional bandwidth of a single PCIe 5.0 link at 128 GB/s.</span></p></li>
+<li><p><span class="book-ko">노드간 상호 연결. 이것은 서로 다른 GPU 서버 간의 네트워킹을 의미합니다. 단일 노드는 일반적으로 4 내지 8개의 GPU를 포함하지만, 더 크거나 전문화된 시스템이 존재합니다. 모델이나 워크로드가 전력, 냉각 또는 폼팩터와 같은 한계로 인해 단일 노드가 지원할 수 있는 것을 초과하면 통신은 네트워크를 통해 진행되어야 합니다. 실용적인 솔루션은 인피니밴드(GPUDirect RDMA 포함) 또는 고도로 튜닝된 RoCEv2 이더넷입니다.</span><span class="book-en" lang="en"><strong>Inter-node interconnect</strong>. This refers to networking between different GPU
+servers. A single node typically contains 4 to 8 GPUs, although larger or
+specialized systems exist. Once a model or workload exceeds what a single node
+can support due to limits like power, cooling, or form factor, communication
+must go over the network. A practical solution is InfiniBand (with GPUDirect
+RDMA) or highly tuned RoCEv2 Ethernet.</span></p></li>
+</ul>
+<p><span class="book-ko">경험칙으로, 가능한 한 단일 노드 내에서 가장 통신 집약적인 병렬성을 유지합니다. 노드 간 스케일링이 필요한 경우 GPU 유형만 아닌 전체 클러스터 토폴로지를 평가합니다.</span><span class="book-en" lang="en">As a rule of thumb, keep the most communication-intensive parallelism within a
+single node when possible. If you need to scale across nodes, evaluate the full
+cluster topology, not just the GPU type.</span></p>
+<h3 id="cost-and-availability"><span class="book-ko">비용과 가용성</span><span class="book-en" lang="en">Cost and availability</span><a aria-label="이 절 링크" class="anchor" href="#cost-and-availability">#</a></h3>
+<p><span class="book-ko">소비자 및 워크스테이션 GPU는 접근 가능하고 더 저렴하지만 VRAM에서는 종종 제한됩니다. 데이터 센터 GPU는 프리미엄이 있지만 기업 AI 배포를 위한 규모와 신뢰성을 제공합니다. 특히 NVIDIA H100 및 H200과 같은 고성능 GPU의 경우 더욱 그렇습니다.</span><span class="book-en" lang="en">Consumer and workstation GPUs are accessible and cheaper but often limited in
+VRAM. Data center GPUs provide the scale and reliability for enterprise AI
+deployments, though <strong>at a premium</strong>. This is especially true for
+high-performance GPUs like NVIDIA H100 and H200.</span></p>
+<p><span class="book-ko">기업 AI 팀의 경우 GPU CAP 정리가 더 큰 도전으로 작용하는데, GPU 인프라는 <strong>제어</strong>, 주문형 가용성 및 <strong>가격</strong>을 동시에 보장할 수 없습니다.</span><span class="book-en" lang="en">For enterprise AI teams, a bigger challenge is the <strong>GPU CAP Theorem</strong>: a GPU
+infrastructure cannot guarantee <strong>Control</strong>, on-demand <strong>Availability</strong>, and
+<strong>Price</strong> at the same time.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><span class="book-ko">하이퍼스케일러</span><span class="book-en" lang="en">Hyperscaler</span></th>
+<th><span class="book-ko">네오클라우드(서버리스)</span><span class="book-en" lang="en">NeoCloud (Serverless)</span></th>
+<th><span class="book-ko">네오클라우드(장기 약속)</span><span class="book-en" lang="en">NeoCloud (Long-term Commitment)</span></th>
+<th><span class="book-ko">온프레미스</span><span class="book-en" lang="en">On-prem</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko"><strong>제어</strong></span><span class="book-en" lang="en"><strong>Control</strong></span></td>
+<td><span class="book-ko">높게</span><span class="book-en" lang="en">High</span></td>
+<td><span class="book-ko">낮게</span><span class="book-en" lang="en">Low</span></td>
+<td><span class="book-ko">매체</span><span class="book-en" lang="en">Medium</span></td>
+<td><span class="book-ko">높게</span><span class="book-en" lang="en">High</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">주문형 이용가능성</span><span class="book-en" lang="en">On-demand <strong>Availability</strong></span></td>
+<td><span class="book-ko">매체</span><span class="book-en" lang="en">Medium</span></td>
+<td><span class="book-ko">높게</span><span class="book-en" lang="en">High</span></td>
+<td><span class="book-ko">낮게</span><span class="book-en" lang="en">Low</span></td>
+<td><span class="book-ko">낮게</span><span class="book-en" lang="en">Low</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>가격</strong></span><span class="book-en" lang="en"><strong>Price</strong></span></td>
+<td><span class="book-ko">높게</span><span class="book-en" lang="en">High</span></td>
+<td><span class="book-ko">매체</span><span class="book-en" lang="en">Medium</span></td>
+<td><span class="book-ko">낮게</span><span class="book-en" lang="en">Low</span></td>
+<td><span class="book-ko">매체</span><span class="book-en" lang="en">Medium</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ecosystem-and-framework-support"><span class="book-ko">생태계와 프레임워크 지원</span><span class="book-en" lang="en">Ecosystem and framework support</span><a aria-label="이 절 링크" class="anchor" href="#ecosystem-and-framework-support">#</a></h3>
+<p><span class="book-ko">GPU는 그것을 지원하는 소프트웨어만큼 효과적입니다. NVIDIA는 성숙한 CUDA 툴킷과 텐서RT LLM 생태계에서 혜택을 받습니다. AMD의 ROCm 스택은 PyTorch, vLLM, SGLang, MAX에 걸쳐 지원이 증가하면서 꾸준히 개선되고 있습니다.</span><span class="book-en" lang="en">A GPU is only as effective as the software that supports it. NVIDIA benefits
+from a mature CUDA Toolkit and TensorRT LLM ecosystem. AMD’s ROCm stack is
+improving steadily, with growing support across PyTorch, vLLM, SGLang, and MAX.</span></p>
+<h2 id="matching-gpus-to-open-source-llms"><span class="book-ko">오픈소스 LLM에 맞는 GPU 찾기</span><span class="book-en" lang="en">Matching GPUs to open-source LLMs</span><a aria-label="이 절 링크" class="anchor" href="#matching-gpus-to-open-source-llms">#</a></h2>
+<p><span class="book-ko">다른 모델은 다른 유형의 GPU에서 가장 잘 수행됩니다. 아래 표는 인기 있는 NVIDIA 및 AMD GPU를 적합한 오픈소스 LLM에 매핑합니다. 일부 모델은 VRAM 요구 사항을 충족하기 위해 여러 GPU 또는 노드가 필요하거나 <a href="llm-quantization.html">양자화</a>와 같은 최적화 기술이 필요할 수 있습니다.</span><span class="book-en" lang="en">Different models perform best on different types of GPUs. The table below maps
+popular NVIDIA and AMD GPUs to suitable open-source LLMs. Some models require
+<strong>multiple GPUs or nodes to meet VRAM demands</strong> or you may need optimization
+techniques like <a href="llm-quantization.html">quantization</a>.</span></p>
+<div data-widget="GPUTable" id="tool-GPUTable"></div>
+<aside class="note">
+<p><span class="book-ko">이 표를 참고로만 사용하세요. 운영 환경 배포를 위해 항상 목표 하드웨어에 대해 자체 모델을 벤치마킹합니다.</span><span class="book-en" lang="en">Use this table as a reference only. For production deployments, always benchmark
+your own models against the target hardware.</span></p>
+</aside>
+<p><span class="book-ko">유념할 사항:</span><span class="book-en" lang="en">Things to keep in mind:</span></p>
+<ul>
+<li><p><span class="book-ko">FP8 지원. NVIDIA GPU를 선택하면 네이티브 FP8 가중치에 의존하는 LLM은 NVIDIA H-시리즈(또는 최신형) GPU에서만 실행할 수 있다는 점에 유의합니다. A시리즈 카드에는 FP8 하드웨어 지원이 부족하기 때문입니다.</span><span class="book-en" lang="en"><strong>FP8 support</strong>. If you choose NVIDIA GPUs, note that LLMs that rely on native
+FP8 weights can only run on NVIDIA H-series (or newer) GPUs. This is because
+A-series cards lack FP8 hardware support.</span></p></li>
+<li><p><span class="book-ko">싱글 대 멀티 GPU. 일부 모델은 하나의 카드에서 실행될 수 있지만, 일반적으로 다수의 GPU(예를 들어, 높은 동시화도 시나리오의 경우)로 성능이 향상됩니다.</span><span class="book-en" lang="en"><strong>Single vs. Multi-GPU</strong>. Some models can run on one card, but usually
+performance improves with multiple GPUs (e.g., for high-concurrency
+scenarios).</span></p></li>
+<li><p><span class="book-ko"><strong>하드웨어 유연성</strong>. 대부분의 모델은 다른 하드웨어에서 실행할 수 있습니다. 예를 들어, gpt-oss-20b 및 gpt-oss-120b는 NVIDIA A100, H100, H200, B200 GPU 또는 AMD MI300X, MI325X, MI355X GPU에서 실행할 수 있습니다. 제한 요소는 일반적으로 아키텍처가 아닌 VRAM과 클러스터 크기입니다. 서빙 LLM을 위한 GPU 메모리 계산 방법을 배우세요.<a aria-label="calculate GPU memory for serving LLMs" class="ref" href="calculating-gpu-memory-for-llms.html" title="calculate GPU memory for serving LLMs">[1]</a></span><span class="book-en" lang="en"><strong>Hardware flexibility</strong>. Most models can run on different hardware. For
+instance, gpt-oss-20b and gpt-oss-120b can run on NVIDIA A100, H100, H200,
+B200 GPUs, or AMD MI300X, MI325X, MI355X GPUs. The limiting factor is usually
+VRAM and cluster size, not architecture. Learn how to
+<a href="calculating-gpu-memory-for-llms.html">calculate GPU memory for serving LLMs</a>.</span></p></li>
+</ul>
+<p><span class="book-ko">셀프 호스팅 LLM을 위한 GPU 옵션을 평가하는 경우 단일 코드베이스로 NVIDIA, AMD, Apple Silicon, CPU 등에 걸쳐 오픈 및 커스텀 모델을 모두 실행할 수 있도록 지원합니다. 필요에 따라 모델을 로컬로 실행하거나, 자체 클라우드(BYOC)에 배치하거나, 공유 및 전용 엔드포인트를 사용할 수 있습니다.</span><span class="book-en" lang="en">If you're evaluating GPU options for self-hosting LLMs, we support running both
+open and custom models across NVIDIA, AMD, Apple Silicon, CPUs, and more with a
+single codebase. You can run models locally, deploy in your own cloud (BYOC), or
+use shared and dedicated endpoints depending on your needs.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="when-and-how-are-weights-loaded-into-gpu-memory"><span class="book-ko">가중치는 언제 어떻게 GPU 메모리에 올라갈까?</span><span class="book-en" lang="en">When and how are weights loaded into GPU memory?</span><a aria-label="이 절 링크" class="anchor" href="#when-and-how-are-weights-loaded-into-gpu-memory">#</a></h3>
+<p><span class="book-ko">서비스 시작 시 중량 적재가 발생합니다. 다음은 구체적인 파이프라인입니다.</span><span class="book-en" lang="en">Weight loading happens at service startup. Here is the specific pipeline:</span></p>
+<ol>
+<li><p><span class="book-ko">모델 파일은 디스크(SSD/네트워크 스토리지)에서 읽습니다.</span><span class="book-en" lang="en">Model files are read from disk (SSD / network storage)
+</span></p><ul>
+<li><p><span class="book-ko">모델 체크포인트(<code>.safetensors</code>, <code>.bin</code> 등)</span><span class="book-en" lang="en">Model checkpoint (e.g., <code>.safetensors</code>, <code>.bin</code>)</span></p></li>
+<li><p><span class="book-ko">CPU를 통한 판독</span><span class="book-en" lang="en">Read via CPU</span></p></li>
+<li><p><span class="book-ko">GPU 메모리에 비해 매우 느립니다</span><span class="book-en" lang="en">Very slow compared to GPU memory</span></p></li>
+<li><p><span class="book-ko">대역폭: ~1-10GB/s의 SSD</span><span class="book-en" lang="en">Bandwidth: SSD at ~1–10 GB/s</span></p></li>
+</ul>
+</li>
+<li><p><span class="book-ko">CPU RAM 스테이징</span><span class="book-en" lang="en">CPU RAM staging
+</span></p><ul>
+<li><p><span class="book-ko">가중치은 시스템 메모리에 일시적으로 배치됩니다.</span><span class="book-en" lang="en">Weights are temporarily placed in system memory</span></p></li>
+<li><p><span class="book-ko">종종 역직렬화되거나 메모리-맵핑된</span><span class="book-en" lang="en">Often deserialized or memory-mapped</span></p></li>
+<li><p><span class="book-ko">CPU RAM 대역폭: 전형적인 구성에 대해 ~50-200GB/s</span><span class="book-en" lang="en">CPU RAM bandwidth: ~50–200 GB/s for typical configurations</span></p></li>
+</ul>
+</li>
+<li><p><span class="book-ko"><a href="gpu-memory.html#hbm-high-bandwidth-memory">GPU HBM</a>으로 전송</span><span class="book-en" lang="en">Transferred to
+<a href="gpu-memory.html#hbm-high-bandwidth-memory">GPU HBM</a></span></p></li>
+<li><p><span class="book-ko">서빙 공정의 수명 동안 저장</span><span class="book-en" lang="en">Cached there for the lifetime of the serving process</span></p></li>
+</ol>
+<p><span class="book-ko">일단 복사되면, 가중치는 HBM에 저장되고, 매 포워드 패스 동안 반복 판독을 위해 준비됩니다. 디코딩을 위해 가중치는 디스크나 CPU에서 재장전되지 않으며 HBM에서 직접 재사용됩니다.</span><span class="book-en" lang="en">Once copied, weights are stored in HBM and are ready for repeated reads during
+every forward pass. For decoding, weights are NOT reloaded from disk or CPU;
+they are reused directly from HBM.</span></p>
+<p><span class="book-ko"><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">텐서 병렬화</a> 사용 시 각 GPU는 각 레이어의 가중치 행렬의 한 조각을 담고 있습니다.</span><span class="book-en" lang="en">If you are using
+<a href="data-tensor-pipeline-expert-hybrid-parallelism.html">tensor parallelism</a>,
+each GPU holds a slice of every layer's weight matrices.</span></p>
+<h3 id="what-is-the-best-gpu-comparison-tool-for-ai-workloads"><span class="book-ko">AI 워크로드에 적합한 GPU 비교 도구는?</span><span class="book-en" lang="en">What is the best GPU comparison tool for AI workloads?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-the-best-gpu-comparison-tool-for-ai-workloads">#</a></h3>
+<p><span class="book-ko">대부분의 일반 GPU 비교 도구는 실제 AI 추론 워크로드를 반영하지 않는 게임 또는 그래픽 성능에 중점을 둔다. LLM의 경우 처리량과 지연 시간 지표을 측정하는 도구가 TTFT, ITL 등이 필요합니다.<a aria-label="throughput and latency metrics like TTFT and ITL" class="ref" href="llm-inference-metrics.html" title="throughput and latency metrics like TTFT and ITL">[1]</a></span><span class="book-en" lang="en">Most generic GPU comparison tools focus on gaming or graphics performance, which
+doesn’t reflect real AI inference workloads. For LLMs, you need tools that
+measure
+<a href="llm-inference-metrics.html">throughput and latency metrics like TTFT and ITL</a>.</span></p>
+<p><span class="book-ko">vLLM, SGLang, MAX, TensorRT LLM과 같은 프레임워크에서 벤치마크 결과를 확인하는 것으로 시작할 수 있습니다. 그들은 서로 다른 GPU에 걸쳐 추론 성능을 비교하는 데 도움이 되는 바로 사용할 수 있는 스크립트를 제공합니다.</span><span class="book-en" lang="en">You can start by checking benchmark results from frameworks such as vLLM,
+SGLang, MAX, and TensorRT LLM. They provide ready-to-use scripts that help you
+compare inference performance across different GPUs.</span></p>
+<p><span class="book-ko">그러나 이러한 프레임워크는 일반적으로 수동 구성 및 튜닝이 필요하며 시간이 많이 소요될 수 있습니다.</span><span class="book-en" lang="en">However, these frameworks usually require manual configuration and tuning, which
+can be time-consuming.</span></p>
+<h3 id="where-can-i-buy-or-rent-gpu-servers"><span class="book-ko">GPU 서버는 어디서 구입하거나 빌릴 수 있을까?</span><span class="book-en" lang="en">Where can I buy or rent GPU servers?</span><a aria-label="이 절 링크" class="anchor" href="#where-can-i-buy-or-rent-gpu-servers">#</a></h3>
+<p><span class="book-ko">규모, 제어 요구 사항 및 예산에 따라 온프레미스 GPU 서버를 구입하거나 클라우드 GPU를 임대할 수 있습니다.</span><span class="book-en" lang="en">You can either buy on-premises GPU servers or rent cloud GPUs depending on your
+scale, control needs, and budget.</span></p>
+<p><span class="book-ko">AWS, 구글 클라우드, 애저 등 클라우드 제공업체에서는 H100, H200 또는 MI300X GPU를 주문 시 대여할 수 있습니다.</span><span class="book-en" lang="en">Cloud providers such as AWS, Google Cloud, and Azure let you rent H100, H200, or
+MI300X GPUs on demand.</span></p>
+<p><span class="book-ko">코어웨이브, 네비우스 같은 네오클라우드는 저렴한 비용의 접근과 유연한 청구 기능을 제공합니다. 그러나 일반적으로 규제 또는 기업 환경에 대한 통제가 적고 준수 보증이 적다.</span><span class="book-en" lang="en">NeoClouds like CoreWeave and Nebius provide lower-cost access and flexible
+billing. However, they typically offer less control and fewer compliance
+guarantees for regulated or enterprise environments.</span></p>
+<p><span class="book-ko">전면 소유권을 선호할 경우 엔비디아, AMD와 직접 협력하는 델, 지가바이테, HPE 등 오리지널 장비(OE) 파트너로부터 GPU 서버를 전면 구매할 수 있습니다. 이 경로는 최대 통제력을 제공하지만 더 높은 초기 비용과 더 긴 조달 주기를 의미합니다.</span><span class="book-en" lang="en">If you prefer full ownership, you can purchase GPU servers outright from
+original equipment (OE) partners like Dell, GIGABYTE, or HPE, which work
+directly with NVIDIA and AMD. This route gives you maximum control, but also
+means higher upfront costs and longer procurement cycles.</span></p>
+<h3 id="how-can-i-check-what-gpu-i-have"><span class="book-ko">사용 중인 GPU를 확인하는 방법은?</span><span class="book-en" lang="en">How can I check what GPU I have?</span><a aria-label="이 절 링크" class="anchor" href="#how-can-i-check-what-gpu-i-have">#</a></h3>
+<p><span class="book-ko">대부분의 시스템에서 다음과 같은 명령줄 도구를 사용하여 GPU 유형을 빠르게 확인할 수 있습니다.</span><span class="book-en" lang="en">On most systems, you can quickly verify your GPU type using command-line tools:</span></p>
+<ul>
+<li><p><span class="book-ko">리눅스에서는 NVIDIA GPU에 <code>nvidia-smi</code>를, AMD GPU에 <code>amd-smi</code>를 사용합니다.</span><span class="book-en" lang="en"><strong>Linux</strong>: <code>nvidia-smi</code> (for NVIDIA) or <code>amd-smi</code> (for AMD).</span></p></li>
+<li><p><span class="book-ko"><strong>macOS</strong>에서는 <code>system_profiler SPDisplaysDataType</code>을 실행합니다.</span><span class="book-en" lang="en"><strong>macOS</strong>: <code>system_profiler SPDisplaysDataType</code>.</span></p></li>
+<li><p><span class="book-ko">윈도우: 오픈 디바이스 매니저 → 디스플레이 어댑터.</span><span class="book-en" lang="en"><strong>Windows</strong>: Open <strong>Device Manager</strong> → <strong>Display Adapters</strong>.</span></p></li>
+</ul>
+<h3 id="how-important-are-cuda-and-driver-versions-when-choosing-a-gpu"><span class="book-ko">GPU를 고를 때 CUDA와 드라이버 버전은 얼마나 중요할까?</span><span class="book-en" lang="en">How important are CUDA and driver versions when choosing a GPU?</span><a aria-label="이 절 링크" class="anchor" href="#how-important-are-cuda-and-driver-versions-when-choosing-a-gpu">#</a></h3>
+<p><span class="book-ko">되게 중요해. GPU 성능은 하드웨어에만 있는 것이 아닙니다. NVIDIA 드라이버, CUDA 버전 및 프레임워크 빌드(예: PyTorch, vLLM, SGLang, MAX, TensorRT LLM)가 모두 라인업해야 합니다. 그렇지 않을 때 FP8 또는 <a href="flashattention.html">플래시 어텐션</a>과 같은 오류, 느려짐 또는 누락된 기능을 볼 수 있습니다. 이러한 불일치가 중요한 하위 수준을 원하시면 <a href="gpu-architecture-fundamentals.html">GPU 아키텍처 펀더멘털</a>을 참조하세요.</span><span class="book-en" lang="en">Very important. GPU performance isn’t just about the hardware. Your NVIDIA
+driver, CUDA version, and framework build (e.g., PyTorch, vLLM, SGLang, MAX,
+TensorRT LLM) all need to line up. When they don’t, you’ll see errors,
+slowdowns, or missing features like FP8 or
+<a href="flashattention.html">FlashAttention</a>. If you want the
+lower-level reason these mismatches matter, refer to
+<a href="gpu-architecture-fundamentals.html">GPU architecture fundamentals</a>.</span></p>
+<p><span class="book-ko">NVIDIA GPU용:</span><span class="book-en" lang="en">For NVIDIA GPUs:</span></p>
+<ul>
+<li><p><span class="book-ko">드라이버는 CUDA 드라이버 API를 포함하고 GPU와 직접 대화합니다.<a aria-label="CUDA Driver API" class="ref" href="https://docs.nvidia.com/cuda/cuda-driver-api/index.html" rel="noopener" title="CUDA Driver API">[1]</a></span><span class="book-en" lang="en"><strong>Driver</strong> contains the
+<a href="https://docs.nvidia.com/cuda/cuda-driver-api/index.html" rel="noopener">CUDA Driver API</a> and
+talks directly to the GPU</span></p></li>
+<li><p><span class="book-ko">CUDA 툴킷은 개발 도구, 컴파일러 및 라이브러리를 제공합니다.</span><span class="book-en" lang="en"><strong>CUDA toolkit</strong> provides development tools, compilers and libraries</span></p></li>
+<li><p><span class="book-ko">PyTorch 및 대부분의 추론 엔진들 내부의 cuDNN, cuBLAS 및 NCCL 전력 동작들</span><span class="book-en" lang="en"><strong>cuDNN, cuBLAS and NCCL</strong> power operations inside PyTorch and most inference
+engines</span></p></li>
+<li><p><span class="book-ko">특정 CUDA 툴킷 버전에 대한 프레임워크 빌드 컴파일</span><span class="book-en" lang="en"><strong>Framework builds</strong> are compiled for a specific CUDA toolkit version</span></p></li>
+</ul>
+<p><span class="book-ko">스택의 일부가 구식이라면 다음과 같은 문제가 발생할 수 있습니다.</span><span class="book-en" lang="en">If any part of the stack is outdated, you might hit issues like:</span></p>
+<ul>
+<li><p><span class="book-ko">"CUDA 드라이버 버전이 불충분하다"</span><span class="book-en" lang="en">“CUDA driver version is insufficient”</span></p></li>
+<li><p><span class="book-ko">커널 실패</span><span class="book-en" lang="en">Kernel failures</span></p></li>
+<li><p><span class="book-ko">처리량이 불량</span><span class="book-en" lang="en">Poor throughput</span></p></li>
+<li><p><span class="book-ko">누락된 FP8, FlashAttention, 또는 디바이스-레벨 최적화들</span><span class="book-en" lang="en">Missing FP8, FlashAttention, or device-level optimizations</span></p></li>
+</ul>
+<p><span class="book-ko">간단한 경험칙:</span><span class="book-en" lang="en">A simple rule of thumb:</span></p>
+<ul>
+<li><p><span class="book-ko">드라이버 CUDA 버전은 프레임워크가 구축된 CUDA 툴킷 버전 이상이어야 합니다.</span><span class="book-en" lang="en">Your <strong>driver's CUDA version</strong> must be ≥ the <strong>CUDA toolkit version</strong> your
+framework was built with.</span></p></li>
+<li><p><span class="book-ko">새로운 드라이버는 일반적으로 이전 CUDA 툴킷과 역 호환됩니다.</span><span class="book-en" lang="en">Newer drivers are usually backwards compatible with older CUDA toolkits.</span></p></li>
+<li><p><span class="book-ko">고령 운전자는 새로운 CUDA 런타임을 실행할 수 없습니다.</span><span class="book-en" lang="en">Older drivers can’t run newer CUDA runtimes.</span></p></li>
+</ul>
+<p><span class="book-ko">드라이버와 GPU를 확인할 수 있습니다.</span><span class="book-en" lang="en">You can confirm your driver and GPU with:</span></p>
+<div class="codewrap"><pre><code class="language-bash">nvidia-smi
+
+# Example output:
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.129.03             Driver Version: 535.129.03   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+</code></pre></div>
+<p><span class="book-ko">이는 운전자가 최대 CUDA 12.2 런타임을 지원한다는 것을 의미합니다. 프레임워크는 CUDA 12.2, 12.1, 11.8 등으로 구축할 수 있지만 12.3 이상은 제작할 수 없습니다.</span><span class="book-en" lang="en">This means your driver supports up to CUDA 12.2 runtime. Your framework can be
+built with CUDA 12.2, 12.1, 11.8, etc., but not 12.3 or newer.</span></p>
+<p><span class="book-ko">업그레이드를 하려면 공식 CUDA 툴킷과 드라이버 패키지를 다운로드하세요.<a aria-label="CUDA toolkit" class="ref" href="https://developer.nvidia.com/cuda-downloads" rel="noopener" title="CUDA toolkit">[1]</a><a aria-label="driver" class="ref" href="https://www.nvidia.com/en-us/drivers/" rel="noopener" title="driver">[2]</a></span><span class="book-en" lang="en">To upgrade, download the official
+<a href="https://developer.nvidia.com/cuda-downloads" rel="noopener">CUDA toolkit</a> and
+<a href="https://www.nvidia.com/en-us/drivers/" rel="noopener">driver</a> packages.</span></p>
+</article>
+<div class="pager"><a href="choosing-the-right-model.html"><small>← 이전</small>모델 선택하기</a><a href="calculating-gpu-memory-for-llms.html"><small>다음 →</small>LLM 서빙에 필요한 GPU 메모리 계산</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#gpus-vs-graphics-cards-vs-accelerators">GPU·그래픽 카드·가속기의 차이</a><a href="#why-gpu-choice-matters-for-inference">추론에서 GPU 선택이 중요한 이유</a><a href="#understanding-gpu-types">GPU 종류 살펴보기</a><a href="#key-considerations-for-choosing-gpus">GPU를 고를 때 고려할 요소</a><a href="#matching-gpus-to-open-source-llms">오픈소스 LLM에 맞는 GPU 찾기</a><a href="#faqs">자주 묻는 질문</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

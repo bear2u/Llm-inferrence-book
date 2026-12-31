@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프롬프트 엔지니어링 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 프롬프트 엔지니어링">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details open><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a aria-current="page" href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>04  /  모델과의 상호작용</span><a href="https://handbook.modular.com/model-interaction/prompt-engineering/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">프롬프트 엔지니어링</span><span class="book-en" lang="en">Prompt engineering</span></h1>
+<p><span class="book-ko">프롬프트 엔지니어링은 LLM을 사용할 때 가장 실용적인 기술 중 하나입니다. 모델 자체를 수정하지 않고도 모델 행동을 안내하고 출력 품질을 개선하며 신뢰할 수 있는 애플리케이션을 구축할 수 있습니다.</span><span class="book-en" lang="en">Prompt engineering is one of the most practical techniques when working with
+LLMs. It allows you to guide model behavior, improve output quality, and build
+reliable applications without modifying the model itself.</span></p>
+<h2 id="what-is-prompt-engineering"><span class="book-ko">프롬프트 엔지니어링이란?</span><span class="book-en" lang="en">What is prompt engineering?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-prompt-engineering">#</a></h2>
+<p><span class="book-ko">프롬프트는 단순히 AI 모델에 보내는 입력입니다. 모델은 추론하고 텍스트를 생성할 수 있지만 프롬프트에 의존하여 다음과 같은 내용을 이해할 수 있습니다.</span><span class="book-en" lang="en">A prompt is simply the input you send to an AI model. The model can reason and
+generate text, but it relies on the prompt to understand:</span></p>
+<ul>
+<li><p><span class="book-ko">어떤 작업을 수행해야 합니까?</span><span class="book-en" lang="en">What task it should perform</span></p></li>
+<li><p><span class="book-ko">답은 어떤 형식을 따라야 하는 지</span><span class="book-en" lang="en">What format the answer should follow</span></p></li>
+<li><p><span class="book-ko">그것이 존중해야 하는 제약이 무엇인가</span><span class="book-en" lang="en">What constraints it must respect</span></p></li>
+</ul>
+<p><span class="book-ko">프롬프트 엔지니어링은 모델이 원하는 결과를 향해 안내되는 방식으로 명령어, 예제 및 맥락을 구조화하는 연습입니다. 많은 추론 워크로드에게 더 나은 프롬프트는 더 나은 결과를 얻는 가장 간단한 길입니다.</span><span class="book-en" lang="en">Prompt engineering is the practice of structuring instructions, examples, and
+context in a way that guides a model toward the result you want. For many
+inference workloads, better prompts are the simplest path to better results.</span></p>
+<p><span class="book-ko">예를 들어, 이 두 프롬프트는 매우 다른 결과를 생성합니다.</span><span class="book-en" lang="en">For example, these two prompts produce very different results:</span></p>
+<div class="codewrap"><pre><code class="language-bash"># Basic prompt
+Summarize this article.
+
+# Improved prompt
+Summarize the article in three bullet points.
+Focus on key technical insights.
+Don't include opinions or marketing language.
+</code></pre></div>
+<p><span class="book-ko">두 번째 프롬프트는 모델에 명확한 기대를 제공하여 보다 의미 있는 산출물로 이어집니다.</span><span class="book-en" lang="en">The second prompt gives the model clear expectations, which leads to more
+meaningful outputs.</span></p>
+<h2 id="why-prompt-engineering-matters-for-inference"><span class="book-ko">추론에서 프롬프트 설계가 중요한 이유</span><span class="book-en" lang="en">Why prompt engineering matters for inference</span><a aria-label="이 절 링크" class="anchor" href="#why-prompt-engineering-matters-for-inference">#</a></h2>
+<p><span class="book-ko">LLM을 위한 프롬프트 엔지니어링은 추론이 어떻게 작동하는지와 밀접하게 연관되어 있습니다.</span><span class="book-en" lang="en">Prompt engineering for LLMs is closely tied to how inference works.</span></p>
+<p><span class="book-ko">추론 시에는 모형이 가중치로 바뀌지 않는다. 단순히 수신한 입력에 따라 토큰을 생성합니다. 즉, 프롬프트가 애플리케이션과 모델 간의 주요 인터페이스가 됩니다. 프롬프트 디자인은 런타임에서 모델이 어떻게 행동하는지에 직접적인 영향을 미친다.</span><span class="book-en" lang="en">During inference, the model does not change weights. It simply generates tokens
+based on the input it receives. This means the prompt becomes the main interface
+between your application and the model. Your prompt design directly impacts how
+the model behaves at runtime.</span></p>
+<h3 id="token-usage-and-cost"><span class="book-ko">토큰 사용량과 비용</span><span class="book-en" lang="en">Token usage and cost</span><a aria-label="이 절 링크" class="anchor" href="#token-usage-and-cost">#</a></h3>
+<p><span class="book-ko">모든 요청에는 입력 토큰(프롬프트)과 출력 토큰(생성된 응답)이 포함됩니다. 프롬프트가 길수록 모델이 처리해야 하는 토큰의 수가 증가합니다. 이것은 다음과 같은 영향을 미칩니다.</span><span class="book-en" lang="en">Every request includes input tokens (the prompt) and output tokens (the
+generated response). Longer prompts increase the number of tokens the model must
+process. This impacts:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>지연 시간</strong>: 프리필 단계에서 더 많은 토큰이 더 많은 계산을 필요로 한다</span><span class="book-en" lang="en"><strong>Latency</strong>: More tokens require more computation during the prefill stage</span></p></li>
+<li><p><span class="book-ko"><strong>GPU 활용</strong>: 토큰이 많을수록 더 많은 컴퓨팅과 메모리 대역폭이 필요합니다.</span><span class="book-en" lang="en"><strong>GPU utilization</strong>: More tokens require more compute and memory bandwidth</span></p></li>
+<li><p><span class="book-ko"><strong>추론 비용</strong>: 토큰 사용이 있는 토큰 기반 가격 또는 인프라 비용 척도</span><span class="book-en" lang="en"><strong>Inference cost</strong>: Token-based pricing or infrastructure cost scales with
+token usage</span></p></li>
+</ul>
+<p><span class="book-ko">고처리량 추론 시스템의 경우 프롬프트 길이가 중요한 최적화 요소가 됩니다.</span><span class="book-en" lang="en">For high-throughput inference systems, prompt length becomes an important
+optimization factor.</span></p>
+<h3 id="kv-cache-usage"><span class="book-ko">KV 캐시 사용량</span><span class="book-en" lang="en">KV cache usage</span><a aria-label="이 절 링크" class="anchor" href="#kv-cache-usage">#</a></h3>
+<p><span class="book-ko">LLM 추론은 생성 속도를 높이기 위해 KV 캐시(키·값 캐시)에 크게 의존합니다.<a aria-label="KV cache (Key-Value cache)" class="ref" href="how-does-llm-inference-work.html#prefill" title="KV cache (Key-Value cache)">[1]</a></span><span class="book-en" lang="en">LLM inference relies heavily on the
+<a href="how-does-llm-inference-work.html#prefill">KV cache (Key-Value cache)</a>
+to speed up generation.</span></p>
+<p><span class="book-ko">프리필 단계 동안, 모델은 전체 프롬프트를 프로세싱하고 KV 캐시에 중간 어텐션 상태들을 저장합니다. 디코딩 동안, 모델은 이전 토큰에 대한 어텐션을 재계산하는 대신에 이 캐시를 재사용합니다.</span><span class="book-en" lang="en">During the prefill stage, the model processes the entire prompt and stores
+intermediate attention states in the KV cache. During decoding, the model reuses
+this cache instead of recomputing attention for previous tokens.</span></p>
+<p><span class="book-ko">다만, 프롬프트 내의 토큰 수에 따라 KV 캐시의 크기가 커진다. 이것은 더 긴 프롬프트가 다음으로 이어짐을 의미합니다.</span><span class="book-en" lang="en">However, the size of the KV cache grows with the number of tokens in the prompt.
+This means longer prompts lead to:</span></p>
+<ul>
+<li><p><span class="book-ko">더 큰 KV 캐시 메모리 사용</span><span class="book-en" lang="en">Larger KV cache memory usage</span></p></li>
+<li><p><span class="book-ko">더 높은 GPU VRAM 소비</span><span class="book-en" lang="en">Higher GPU VRAM consumption</span></p></li>
+<li><p><span class="book-ko">GPU당 더 적은 동시 요청</span><span class="book-en" lang="en">Fewer concurrent requests per GPU</span></p></li>
+</ul>
+<p><span class="book-ko">대형 모델이나 롱 컨텍스트 워크로드의 경우 프롬프트 크기가 처리량과 시스템 확장성에 직접적인 영향을 미칠 수 있습니다.</span><span class="book-en" lang="en">For large models or long-context workloads, prompt size can directly affect
+throughput and system scalability.</span></p>
+<h3 id="model-reliability"><span class="book-ko">모델 신뢰성</span><span class="book-en" lang="en">Model reliability</span><a aria-label="이 절 링크" class="anchor" href="#model-reliability">#</a></h3>
+<p><span class="book-ko">운영 환경 추론 시스템에서 모델은 수천 또는 수백만 건의 요청에 걸쳐 일관되게 행동해야 합니다.</span><span class="book-en" lang="en">In production inference systems, the model must behave consistently across
+thousands or millions of requests.</span></p>
+<p><span class="book-ko">구조가 좋지 않은 프롬프트는 다음과 같은 결과를 초래할 수 있습니다.</span><span class="book-en" lang="en">Poorly structured prompts can lead to:</span></p>
+<ul>
+<li><p><span class="book-ko">불일치 출력</span><span class="book-en" lang="en">Inconsistent outputs</span></p></li>
+<li><p><span class="book-ko">잘못된 포맷</span><span class="book-en" lang="en">Incorrect formats</span></p></li>
+<li><p><span class="book-ko">예상치 못한 추론 경로</span><span class="book-en" lang="en">Unexpected reasoning paths</span></p></li>
+</ul>
+<p><span class="book-ko">신중하게 설계된 프롬프트는 이러한 위험을 줄입니다. 과제, 출력 형식, 제약 조건을 명확하게 정의함으로써 추론 시 모델 행동을 보다 예측 가능하게 만듭니다.</span><span class="book-en" lang="en">Carefully designed prompts reduce these risks. By clearly defining the task,
+output format, and constraints, you make the model behavior more predictable
+during inference.</span></p>
+<p><span class="book-ko">이는 LLM이 자동화된 워크플로우, API 또는 에이전트 기반 시스템 내에서 사용될 때 특히 중요합니다.</span><span class="book-en" lang="en">This is particularly important when LLMs are used inside automated workflows,
+APIs, or agentic systems.</span></p>
+<h3 id="runtime-control-layer"><span class="book-ko">런타임 제어 계층</span><span class="book-en" lang="en">Runtime control layer</span><a aria-label="이 절 링크" class="anchor" href="#runtime-control-layer">#</a></h3>
+<p><span class="book-ko">많은 AI 배포에서 프롬프트 엔지니어링은 모델에 대한 제1 제어 계층이 됩니다. 개발자는 모델 자체를 수정하는 대신 프롬프트를 다음과 같이 조정합니다.</span><span class="book-en" lang="en">In many AI deployments, prompt engineering becomes the first layer of control
+over the model. Instead of modifying the model itself, developers adjust prompts
+to:</span></p>
+<ul>
+<li><p><span class="book-ko">출력 구조(JSON, 마크다운 등)를 시행합니다.</span><span class="book-en" lang="en">Enforce output structure (JSON, markdown, etc.)</span></p></li>
+<li><p><span class="book-ko">제어 톤 또는 스타일</span><span class="book-en" lang="en">Control tone or style</span></p></li>
+<li><p><span class="book-ko">제한 행동</span><span class="book-en" lang="en">Restrict behavior</span></p></li>
+<li><p><span class="book-ko">가이드 추론</span><span class="book-en" lang="en">Guide reasoning</span></p></li>
+</ul>
+<p><span class="book-ko">프롬프트는 요청 페이로드의 일부이기 때문에, 모델을 재교육하거나 서빙 인프라스트럭처를 변경하지 않고도 빠르게 업데이트될 수 있습니다. 이는 프롬프트가 운영환경에서 모델 행동을 유연하게 조향하는 방법을 만듭니다.</span><span class="book-en" lang="en">Because prompts are part of the request payload, they can be updated quickly
+without retraining models or changing the serving infrastructure. This makes
+prompts a flexible way to steer model behavior in production.</span></p>
+<p><span class="book-ko">프롬프트와 추론 파라미터를 함께 조정하는 경우가 많습니다. 프롬프트는 과제와 제약 조건을 정의하고 <code>temperature</code>, <code>top_p</code>, <code>max_tokens</code> 등은 샘플링 방식과 응답 길이를 제어합니다.<a aria-label="inference parameters" class="ref" href="inference-parameters.html" title="inference parameters">[1]</a></span><span class="book-en" lang="en">Prompt engineering is often tuned together with
+<a href="inference-parameters.html">inference parameters</a>. The prompt
+defines the task and constraints, while parameters such as <code>temperature</code>,
+<code>top_p</code>, and <code>max_tokens</code> control how the model samples and bounds the response.</span></p>
+<h2 id="prompt-roles"><span class="book-ko">프롬프트의 역할 구분</span><span class="book-en" lang="en">Prompt roles</span><a aria-label="이 절 링크" class="anchor" href="#prompt-roles">#</a></h2>
+<p><span class="book-ko">대부분의 현대 LLM API는 프롬프트를 서로 다른 역할로 분리합니다. 가장 일반적인 유형은 다음과 같습니다.</span><span class="book-en" lang="en">Most modern LLM APIs separate prompts into different roles. The most common
+types are:</span></p>
+<ul>
+<li><p><span class="book-ko">시스템 프롬프트</span><span class="book-en" lang="en">System prompt</span></p></li>
+<li><p><span class="book-ko">사용자 프롬프트</span><span class="book-en" lang="en">User prompt</span></p></li>
+<li><p><span class="book-ko">어시스턴트 메시지</span><span class="book-en" lang="en">Assistant messages</span></p></li>
+</ul>
+<h3 id="system-prompt"><span class="book-ko">시스템 프롬프트</span><span class="book-en" lang="en">System prompt</span><a aria-label="이 절 링크" class="anchor" href="#system-prompt">#</a></h3>
+<p><span class="book-ko">시스템 프롬프트는 모델의 전반적인 거동을 정의합니다. 모델이 어떻게 대응해야 하는지를 안내하는 일련의 작동 명령어처럼 작동합니다.</span><span class="book-en" lang="en">The system prompt defines the overall behavior of the model. It acts like a set
+of operating instructions that guide how the model should respond.</span></p>
+<p><span class="book-ko">예시:</span><span class="book-en" lang="en">Example:</span></p>
+<div class="codewrap"><pre><code class="language-bash">You are a technical assistant that explains LLM inference concepts clearly.
+Use short paragraphs and simple language.
+Avoid unnecessary jargon.
+</code></pre></div>
+<p><span class="book-ko">개발자의 경우, 시스템 프롬프트는 전형적으로 다음을 위해 사용됩니다.</span><span class="book-en" lang="en">For developers, system prompts are typically used to:</span></p>
+<ul>
+<li><p><span class="book-ko">비서의 역할 또는 페르소나를 정의합니다.</span><span class="book-en" lang="en">Define the assistant’s role or persona</span></p></li>
+<li><p><span class="book-ko">응답 포맷(예컨대, JSON)을 실행</span><span class="book-en" lang="en">Enforce response formats (such as JSON)</span></p></li>
+<li><p><span class="book-ko">제한된 주제 또는 행동</span><span class="book-en" lang="en">Restrict topics or behavior</span></p></li>
+<li><p><span class="book-ko">작업별 명령어 제공</span><span class="book-en" lang="en">Provide task-specific instructions</span></p></li>
+</ul>
+<p><span class="book-ko">채팅 인터페이스와 상호 작용하는 개별 사용자에 대해, 시스템 프롬프트는 통상적으로 막후 존재합니다. 애플리케이션 개발자에 의해 구성되며 사용자 간에 일관된 행동을 보장하는 데 도움이 됩니다.</span><span class="book-en" lang="en">For individual users interacting with chat interfaces, the system prompt usually
+exists behind the scenes. It is configured by the application developer and
+helps ensure consistent behavior across users.</span></p>
+<h3 id="user-prompt"><span class="book-ko">사용자 프롬프트</span><span class="book-en" lang="en">User prompt</span><a aria-label="이 절 링크" class="anchor" href="#user-prompt">#</a></h3>
+<p><span class="book-ko">사용자 프롬프트는 사용자 또는 애플리케이션이 전송한 실제 요청을 포함합니다.</span><span class="book-en" lang="en">The user prompt contains the actual request sent by the user or the application.</span></p>
+<p><span class="book-ko">예시:</span><span class="book-en" lang="en">Example:</span></p>
+<div class="codewrap"><pre><code class="language-bash">Explain what a transformer model is in simple terms.
+</code></pre></div>
+<p><span class="book-ko">개별 사용자에 대해 이것은 단순히 채팅 인터페이스에 입력하는 질문 또는 명령어입니다.</span><span class="book-en" lang="en">For individual users, this is simply the question or instruction they type into
+a chat interface.</span></p>
+<p><span class="book-ko">개발자들의 경우, 사용자 프롬프트는 종종 애플리케이션에 의해 동적으로 생성됩니다. 다음을 포함할 수 있습니다.</span><span class="book-en" lang="en">For developers, the user prompt is often generated dynamically by the
+application. It may include:</span></p>
+<ul>
+<li><p><span class="book-ko">사용자 입력</span><span class="book-en" lang="en">User input</span></p></li>
+<li><p><span class="book-ko">데이터베이스에서 검색된 문서</span><span class="book-en" lang="en">Retrieved documents from a database</span></p></li>
+<li><p><span class="book-ko">대화 컨텍스트</span><span class="book-en" lang="en">Conversation context</span></p></li>
+<li><p><span class="book-ko">구조화된 작업 명령어</span><span class="book-en" lang="en">Structured task instructions</span></p></li>
+</ul>
+<p><span class="book-ko">예컨대, 문서 질의 응답 시스템에서 사용자 프롬프트는 다음과 같이 보일 수 있습니다.</span><span class="book-en" lang="en">For example, in a document question-answering system, the user prompt might look
+like this:</span></p>
+<div class="codewrap"><pre><code class="language-bash">Answer the question using the context below.
+
+Context:
+{retrieved_documents}
+
+Question:
+{user_question}
+</code></pre></div>
+<p><span class="book-ko">운영 환경 추론 시스템에서, 사용자 프롬프트는 종종 모델에 보내지기 전에 프로그램적으로 조립됩니다.</span><span class="book-en" lang="en">In production inference systems, user prompts are often assembled
+programmatically before being sent to the model.</span></p>
+<h3 id="prompt-templates"><span class="book-ko">프롬프트 템플릿</span><span class="book-en" lang="en">Prompt templates</span><a aria-label="이 절 링크" class="anchor" href="#prompt-templates">#</a></h3>
+<p><span class="book-ko">운영 환경 시스템에서는 프롬프트가 매번 수동으로 작성되는 경우가 드물다. 대신 개발자는 동적 데이터를 삽입하는 프롬프트 템플릿을 사용합니다.</span><span class="book-en" lang="en">In production systems, prompts are rarely written manually each time. Instead,
+developers use prompt templates that insert dynamic data.</span></p>
+<p><span class="book-ko">예시적인 템플릿:</span><span class="book-en" lang="en">Example template:</span></p>
+<div class="codewrap"><pre><code class="language-bash">You are a helpful assistant.
+
+User question:
+{question}
+
+Provide a concise answer in three bullet points.
+</code></pre></div>
+<p><span class="book-ko">프롬프트 템플릿은 다음을 더 쉽게 수행할 수 있습니다.</span><span class="book-en" lang="en">Prompt templates make it easier to:</span></p>
+<ul>
+<li><p><span class="book-ko">애플리케이션들 전반에 걸쳐 프롬프트 표준화</span><span class="book-en" lang="en">Standardize prompts across applications</span></p></li>
+<li><p><span class="book-ko">일관성 유지</span><span class="book-en" lang="en">Maintain consistency</span></p></li>
+<li><p><span class="book-ko">한 곳에서 행동을 업데이트합니다</span><span class="book-en" lang="en">Update behavior in one place</span></p></li>
+</ul>
+<p><span class="book-ko">LangChain, LlamaIndex 및 많은 추론 플랫폼과 같은 프레임워크는 템플릿 프롬프트를 지원합니다.</span><span class="book-en" lang="en">Frameworks like LangChain, LlamaIndex, and many inference platforms support
+templated prompts.</span></p>
+<h3 id="assistant-messages"><span class="book-ko">어시스턴트 메시지</span><span class="book-en" lang="en">Assistant messages</span><a aria-label="이 절 링크" class="anchor" href="#assistant-messages">#</a></h3>
+<p><span class="book-ko">어시스턴트 메시지들은 대화의 초기 턴들에서 모델에 의해 생성된 응답들을 나타냅니다. 그들은 주로 두 가지 목적을 서빙합니다.</span><span class="book-en" lang="en">Assistant messages represent responses generated by the model in earlier turns
+of a conversation. They mainly serve two purposes:</span></p>
+<ul>
+<li><p><span class="book-ko">이전 모델 출력</span><span class="book-en" lang="en">Previous model outputs</span></p></li>
+<li><p><span class="book-ko">개발자가 미래의 응답을 안내하거나 제한하기 위해 사용하는 방법</span><span class="book-en" lang="en">Used by developers to guide or constrain future responses</span></p></li>
+</ul>
+<h4 id="returned-by-the-api"><span class="book-ko">API가 반환한 메시지</span><span class="book-en" lang="en">Returned by the API</span><a aria-label="이 절 링크" class="anchor" href="#returned-by-the-api">#</a></h4>
+<p><span class="book-ko">대부분의 채팅 API에서 모델은 역할이 <code>assistant</code>인 메시지를 반환합니다. 여러 차례 대화를 이어 가는 앱은 이 이전 메시지들을 다음 요청에 포함합니다.</span><span class="book-en" lang="en">In most chat APIs, the model returns a message with the role <code>assistant</code>. When
+building a multi-turn conversation, applications typically include these earlier
+messages in the next request.</span></p>
+<p><span class="book-ko">예시:</span><span class="book-en" lang="en">Example:</span></p>
+<div class="codewrap"><pre><code class="language-bash">messages = [
+  {"role": "system", "content": "You are a helpful assistant."},
+  {"role": "user", "content": "Who won the world series in 2020?"},
+  {"role": "assistant", "content": "The Los Angeles Dodgers won the World Series in 2020."},
+  {"role": "user", "content": "Where was it played?"}
+]
+</code></pre></div>
+<p><span class="book-ko">이전 메시지들을 포함함으로써, 모델은 일관된 대화를 유지할 수 있습니다.</span><span class="book-en" lang="en">By including earlier messages, the model can maintain a coherent conversation.</span></p>
+<p><span class="book-ko">그러나 모델의 관점에서 이러한 메시지는 특별히 다루어지지 않는다. 추론 동안, 전체 대화 이력은 단순히 토큰의 시퀀스로 변환되고 입력 프롬프트의 일부로서 프로세싱됩니다.</span><span class="book-en" lang="en">From the model’s perspective, however, these messages aren't treated specially.
+During inference, the entire conversation history is simply converted into a
+sequence of tokens and processed as part of the input prompt.</span></p>
+<p><span class="book-ko">대형 추론 시스템의 경우 긴 대화는 처리량을 줄이고 인프라 비용을 증가시킬 수 있습니다. 이를 관리하기 위해 AI팀은 다음과 같은 전략을 실행하는 경우가 많습니다.</span><span class="book-en" lang="en">For large inference systems, long conversations can reduce throughput and
+increase infrastructure cost. To manage this, AI teams often implement
+strategies such as:</span></p>
+<ul>
+<li><p><span class="book-ko">가장 최근 회전만 유지하기 위한 메시지 절단</span><span class="book-en" lang="en">Message truncation to keep only the most recent turns</span></p></li>
+<li><p><span class="book-ko">이전 컨텍스트를 압축하기 위한 대화 요약</span><span class="book-en" lang="en">Conversation summarization to compress older context</span></p></li>
+<li><p><span class="book-ko">공유 프롬프트 세그먼트들을 재사용하기 위한 <a href="prefix-caching.html">프리픽스 캐싱</a></span><span class="book-en" lang="en"><a href="prefix-caching.html">Prefix caching</a> to reuse shared
+prompt segments</span></p></li>
+<li><p><span class="book-ko">필요한 경우 캐시 데이터를 저비용 스토리지로 이동시키기 위한 <a href="kv-cache-offloading.html">KV 캐시 오프로딩</a></span><span class="book-en" lang="en"><a href="kv-cache-offloading.html">KV cache offloading</a> to move
+cache data to low-cost storage when needed</span></p></li>
+</ul>
+<h4 id="injected-by-developers"><span class="book-ko">개발자가 삽입한 메시지</span><span class="book-en" lang="en">Injected by developers</span><a aria-label="이 절 링크" class="anchor" href="#injected-by-developers">#</a></h4>
+<p><span class="book-ko">비서 메시지는 항상 모델 자체에서 나올 필요는 없습니다. 개발자는 모델의 행동을 안내하기 위해 합성 어시스턴트 메시지를 삽입할 수도 있습니다.</span><span class="book-en" lang="en">Assistant messages don't always need to come from the model itself. Developers
+can also insert synthetic assistant messages to guide the behavior of the model.</span></p>
+<p><span class="book-ko">이 기법은 때때로 어시스턴트 프리필링 또는 응답 프리픽싱이라고 불린다.</span><span class="book-en" lang="en">This technique is sometimes called <strong>assistant prefilling</strong> or
+<strong>response prefixing</strong>.</span></p>
+<p><span class="book-ko">LLM은 자기회귀(전기 모든 토큰을 기준으로 다음 토큰을 예측한다)이기 때문에 모델은 "비서" 역할의 단어가 실제로 그로부터 생성되었거나 입력했는지 여부에 상관하지 않는다. 그것은 단순히 그 말들을 확립된 시작으로 보고 거기에서 계속합니다.</span><span class="book-en" lang="en">Since LLMs are autoregressive (they predict the next token based on all previous
+tokens), the model doesn't care if the words in the "Assistant" role were
+actually generated by it or typed in by you. It simply sees those words as the
+established beginning and continues from there.</span></p>
+<p><span class="book-ko">이를 통해 개발자는 응답을 제어하거나 구조를 시행할 수 있습니다. 예를 들어, 모델이 유효한 JSON 출력을 생성하도록 안내할 수 있습니다.</span><span class="book-en" lang="en">This allows developers to steer responses or enforce structure. For example, you
+can guide the model to produce valid JSON output:</span></p>
+<div class="codewrap"><pre><code class="language-bash">messages = [
+  {"role": "user", "content": "Show me a list of popular open-source llms in JSON."},
+  {"role": "assistant", "content": "Here is the JSON list you need:\n{"}, # The model continues from here
+]
+</code></pre></div>
+<aside class="note">
+<p><span class="book-ko">대부분의 현대 채팅 방식의 LLM API는 어시스턴트 프리필을 지원합니다. 그러나, 정확한 API 구조와 이러한 거동의 신뢰성은 제공자와 모델 간에 다를 수 있습니다.</span><span class="book-en" lang="en">Most modern chat-style LLM APIs support assistant prefilling. However, the exact
+API structure and the reliability of this behavior can vary between providers
+and models.</span></p>
+</aside>
+<h2 id="practical-tips-for-better-prompts"><span class="book-ko">더 나은 프롬프트를 위한 팁</span><span class="book-en" lang="en">Practical tips for better prompts</span><a aria-label="이 절 링크" class="anchor" href="#practical-tips-for-better-prompts">#</a></h2>
+<p><span class="book-ko">몇 가지 간단한 연습이 결과를 크게 향상시킬 수 있습니다.</span><span class="book-en" lang="en">A few simple practices can significantly improve results:</span></p>
+<h3 id="be-explicit"><span class="book-ko">명확하게 지시하기</span><span class="book-en" lang="en">Be explicit</span><a aria-label="이 절 링크" class="anchor" href="#be-explicit">#</a></h3>
+<p><span class="book-ko">원하는 것을 모델에게 정확히 말해주세요.</span><span class="book-en" lang="en">Tell the model exactly what you want.</span></p>
+<p><span class="book-ko">나쁜.</span><span class="book-en" lang="en">Bad:</span></p>
+<div class="codewrap"><pre><code class="language-text">Explain this.
+</code></pre></div>
+<p><span class="book-ko">더 좋아:</span><span class="book-en" lang="en">Better:</span></p>
+<div class="codewrap"><pre><code class="language-text">Explain this concept to a beginner using simple language and one example.
+</code></pre></div>
+<h3 id="specify-output-format"><span class="book-ko">출력 형식 지정하기</span><span class="book-en" lang="en">Specify output format</span><a aria-label="이 절 링크" class="anchor" href="#specify-output-format">#</a></h3>
+<p><span class="book-ko">애플리케이션이 구조화된 출력을 기대한다면 그렇게 말해주세요.</span><span class="book-en" lang="en">If your application expects structured output, say so.</span></p>
+<p><span class="book-ko">예시:</span><span class="book-en" lang="en">Example:</span></p>
+<div class="codewrap"><pre><code class="language-bash">Return the answer in JSON format with fields:
+- summary
+- key_points
+- confidence
+</code></pre></div>
+<h3 id="keep-prompts-focused"><span class="book-ko">한 가지 목적에 집중하기</span><span class="book-en" lang="en">Keep prompts focused</span><a aria-label="이 절 링크" class="anchor" href="#keep-prompts-focused">#</a></h3>
+<p><span class="book-ko">관련 없는 명령어가 있는 긴 프롬프트는 모델을 혼란스럽게 할 수 있습니다. 지침을 명확하고 작업에 따라 지정하십시오.</span><span class="book-en" lang="en">Long prompts with unrelated instructions can confuse the model. Keep
+instructions clear and task-specific.</span></p>
+<h3 id="test-variations"><span class="book-ko">여러 표현으로 테스트하기</span><span class="book-en" lang="en">Test variations</span><a aria-label="이 절 링크" class="anchor" href="#test-variations">#</a></h3>
+<p><span class="book-ko">작은 단어의 변화는 때때로 큰 차이를 만들어 낸다. 프롬프트 엔지니어링은 종종 실험을 필요로 합니다.</span><span class="book-en" lang="en">Small wording changes sometimes produce large differences. Prompt engineering
+often requires experimentation.</span></p>
+<hr/>
+<p><span class="book-ko">실제 시스템을 구축할수록 LLM 프롬프트 엔지니어링을 <a href="structured-outputs.html">구조화된 출력</a>, 도구 호출, <a href="llm-fine-tuning.html">미세 조정</a>과 같은 다른 기술과 결합할 수 있습니다. 프롬프트 영향 모델 거동이 어떻게 일어나는지 이해하는 것은 강력한 LLM 애플리케이션을 구축하기 위한 첫 번째 단계입니다.<a aria-label="tool calling" class="ref" href="function-calling.html" title="tool calling">[1]</a></span><span class="book-en" lang="en">As you build real systems, you’ll likely combine LLM prompt engineering with
+other techniques such as
+<a href="structured-outputs.html">structured outputs</a>,
+<a href="function-calling.html">tool calling</a>, and
+<a href="llm-fine-tuning.html">fine-tuning</a>. Understanding how prompts
+impact model behavior is the first step toward building robust LLM applications.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="what-are-zero-shot-one-shot-and-few-shot-prompting"><span class="book-ko">제로샷·원샷·퓨샷 프롬프팅이란?</span><span class="book-en" lang="en">What are zero-shot, one-shot, and few-shot prompting?</span><a aria-label="이 절 링크" class="anchor" href="#what-are-zero-shot-one-shot-and-few-shot-prompting">#</a></h3>
+<p><span class="book-ko">이 용어들은 모델을 안내하기 위해 프롬프트에 포함된 예가 얼마나 많은지를 설명합니다.</span><span class="book-en" lang="en">These terms describe how many examples are included in a prompt to guide the
+model.</span></p>
+<p><span class="book-ko">제로 샷 프롬프팅은 프롬프트가 예시 없이 명령어만을 포함한다는 것을 의미합니다.</span><span class="book-en" lang="en">Zero-shot prompting means the prompt contains only instructions, with no
+examples.</span></p>
+<div class="codewrap"><pre><code class="language-bash">Classify the sentiment of the following sentence as Positive or Negative.
+
+Sentence: I really enjoyed this movie.
+</code></pre></div>
+<p><span class="book-ko">모델은 명령어만을 기반으로 작업을 수행해야 합니다.</span><span class="book-en" lang="en">The model must perform the task based only on the instruction.</span></p>
+<p><span class="book-ko">원샷 프롬프팅은 예상되는 행동을 보여주는 단일 예를 사용합니다.</span><span class="book-en" lang="en">One-shot prompting uses a single example that demonstrates the expected
+behavior.</span></p>
+<div class="codewrap"><pre><code class="language-bash">Classify the sentiment of the following sentences.
+
+Sentence: This restaurant is amazing.
+Sentiment: Positive
+
+Sentence: The service was terrible.
+Sentiment:
+</code></pre></div>
+<p><span class="book-ko">그 예는 모델이 따라야 할 패턴을 이해하는 데 도움이 됩니다.</span><span class="book-en" lang="en">The example helps the model understand the pattern it should follow.</span></p>
+<p><span class="book-ko">소 샷 프롬프팅은 실제 입력 전에 여러 가지 예를 제공합니다. 이를 통해 모델은 패턴을 더 잘 인식하고 보다 신뢰할 수 있는 결과를 생성할 수 있습니다.</span><span class="book-en" lang="en">Few-shot prompting provides multiple examples before the actual input. With
+them, the model can better recognize the pattern and produce more reliable
+results.</span></p>
+<div class="codewrap"><pre><code class="language-bash">Classify the sentiment of the following sentences.
+
+Sentence: This restaurant is amazing.
+Sentiment: Positive
+
+Sentence: The service was terrible.
+Sentiment: Negative
+
+Sentence: I really enjoyed the meal.
+Sentiment:
+</code></pre></div>
+<p><span class="book-ko">다음은 나란히 비교한 것입니다.</span><span class="book-en" lang="en">Here is a side-by-side comparison:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">타입</span><span class="book-en" lang="en">Type</span></th>
+<th><span class="book-ko">무슨 뜻이야</span><span class="book-en" lang="en">What it means</span></th>
+<th><span class="book-ko">예시적인 용도</span><span class="book-en" lang="en">Example use</span></th>
+<th><span class="book-ko">트레이드오프</span><span class="book-en" lang="en">Trade-offs</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko"><strong>제로 샷 프롬프팅</strong></span><span class="book-en" lang="en"><strong>Zero-shot prompting</strong></span></td>
+<td><span class="book-ko">프롬프트에는 설명서만 포함되어 있고 예시는 없습니다.</span><span class="book-en" lang="en">The prompt contains only instructions and no examples.</span></td>
+<td><span class="book-ko">요약이나 번역과 같은 일반적인 작업입니다.</span><span class="book-en" lang="en">General tasks like summarization or translation.</span></td>
+<td><span class="book-ko">짧은 프롬프트와 낮은 토큰 비용이지만 모델이 포맷 또는 기대치를 잘못 이해할 수 있습니다.</span><span class="book-en" lang="en">Short prompts and low token cost, but the model may misunderstand formatting or expectations.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>원샷 프롬프팅</strong></span><span class="book-en" lang="en"><strong>One-shot prompting</strong></span></td>
+<td><span class="book-ko">프롬프트는 원하는 입출력 패턴을 보여주는 하나의 예를 포함합니다.</span><span class="book-en" lang="en">The prompt includes one example showing the desired input-output pattern.</span></td>
+<td><span class="book-ko">모델에 특정 형식이나 스타일을 가르치는 것입니다.</span><span class="book-en" lang="en">Teaching the model a specific format or style.</span></td>
+<td><span class="book-ko">프롬프트는 약간 더 길지만 작업을 명확히 하는 데 도움이 됩니다.</span><span class="book-en" lang="en">Slightly longer prompts but helps clarify the task.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>소발 프롬프팅</strong></span><span class="book-en" lang="en"><strong>Few-shot prompting</strong></span></td>
+<td><span class="book-ko">프롬프트는 실제 입력 전에 다수의 예시를 포함합니다.</span><span class="book-en" lang="en">The prompt includes multiple examples before the actual input.</span></td>
+<td><span class="book-ko">분류, 구조화된 출력 또는 도메인별 포맷팅.</span><span class="book-en" lang="en">Classification, structured outputs, or domain-specific formatting.</span></td>
+<td><span class="book-ko">신뢰성을 향상시키지만 토큰 사용량과 추론 비용을 증가시키는 경우가 많습니다.</span><span class="book-en" lang="en">Often improves reliability but increases token usage and inference cost.</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-are-the-differences-between-prompt-engineering-and-fine-tuning"><span class="book-ko">프롬프트 엔지니어링과 미세 조정의 차이는?</span><span class="book-en" lang="en">What are the differences between prompt engineering and fine-tuning?</span><a aria-label="이 절 링크" class="anchor" href="#what-are-the-differences-between-prompt-engineering-and-fine-tuning">#</a></h3>
+<p><span class="book-ko">프롬프트 엔지니어링과 미세 조정은 모두 모델 출력의 향상을 목표로 하지만 매우 다른 방식으로 작동합니다.</span><span class="book-en" lang="en">Prompt engineering and fine-tuning both aim to improve model outputs, but they
+work in very different ways.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">접근법</span><span class="book-en" lang="en">Approach</span></th>
+<th><span class="book-ko">그게 어떻게 변하는 거야</span><span class="book-en" lang="en">What it changes</span></th>
+<th><span class="book-ko">사용 시점</span><span class="book-en" lang="en">When to use</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">프롬프트 엔지니어링</span><span class="book-en" lang="en">Prompt engineering</span></td>
+<td><span class="book-ko">입력 프롬프트에서 명령어들을 조정하는 방법 및 장치</span><span class="book-en" lang="en">Adjusts instructions in the input prompt</span></td>
+<td><span class="book-ko">고속 반복, 포맷 제어, 태스크 안내</span><span class="book-en" lang="en">Fast iteration, formatting control, task guidance</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">미세 조정</span><span class="book-en" lang="en">Fine-tuning</span></td>
+<td><span class="book-ko">학습 데이터로 모델 가중치 업데이트</span><span class="book-en" lang="en">Updates model weights with training data</span></td>
+<td><span class="book-ko">도메인 지식, 전문 작업</span><span class="book-en" lang="en">Domain knowledge, specialized tasks</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">프롬프트 엔지니어링은 일반적으로 첫 번째 단계입니다. 빠르고 유연하며 학습 인프라가 필요하지 않습니다. 미세 조정은 다음과 같은 경우에 유용하게 됩니다.</span><span class="book-en" lang="en">Prompt engineering is usually the first step. It is quick, flexible, and does
+not require training infrastructure. Fine-tuning becomes useful when:</span></p>
+<ul>
+<li><p><span class="book-ko">프롬프트만으로는 신뢰할 수 있는 출력을 생성할 수 없습니다.</span><span class="book-en" lang="en">Prompts alone cannot produce reliable outputs</span></p></li>
+<li><p><span class="book-ko">작업은 모델에 존재하지 않는 도메인 지식을 필요로 합니다.</span><span class="book-en" lang="en">The task requires domain knowledge not present in the model</span></p></li>
+<li><p><span class="book-ko">프롬프트가 너무 길거나 복잡해집니다.</span><span class="book-en" lang="en">The prompt becomes too long or complex</span></p></li>
+<li><p><span class="book-ko">일관성 요구 사항은 매우 엄격합니다.</span><span class="book-en" lang="en">Consistency requirements are very strict</span></p></li>
+</ul>
+<p><span class="book-ko">많은 운영 환경 시스템은 두 가지 기술을 함께 사용합니다.</span><span class="book-en" lang="en">Many production systems use both techniques together:</span></p>
+<ol>
+<li><p><span class="book-ko">프롬프트 엔지니어링부터 시작하세요.</span><span class="book-en" lang="en">Start with prompt engineering.</span></p></li>
+<li><p><span class="book-ko">필요한 경우 몇 가지 샷 예시를 추가하십시오.</span><span class="book-en" lang="en">Add few-shot examples if needed.</span></p></li>
+<li><p><span class="book-ko">미세 조정 프롬프트 개선이 한계에 도달하면 모델을 조정합니다.</span><span class="book-en" lang="en">Fine-tune the model if prompt improvements reach their limits.</span></p></li>
+</ol>
+<h3 id="what-is-chain-of-thought-cot-prompting"><span class="book-ko">사고의 연쇄(CoT) 프롬프팅이란?</span><span class="book-en" lang="en">What is Chain-of-Thought (CoT) prompting?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-chain-of-thought-cot-prompting">#</a></h3>
+<p><span class="book-ko">사상 연쇄 프롬프팅은 LLM이 최종 답을 산출하기 전에 중간 추론 단계를 생성하도록 장려하는 프롬프트 엔지니어링 기술입니다.</span><span class="book-en" lang="en">Chain-of-Thought prompting is a prompt engineering technique that encourages an
+LLM to generate intermediate reasoning steps before producing the final answer.</span></p>
+<p><span class="book-ko">이 기법은 Jason Wei 등이 발표한 논문 Think Chain-of-Thought 프롬프팅 유도 Large Language Model에서 추론을 이끌어낸다(2022)에서 소개되었습니다. 저자들은 중간추론 단계를 생성하기 위한 프롬프팅 모형이 수학 문제, 추론, 논리 추론 등의 과제에 대한 수행을 유의하게 향상시킨다는 것을 보여주었습니다.<a aria-label="Jason Wei et al. (2022)" class="ref" href="https://arxiv.org/abs/2201.11903" rel="noopener" title="Jason Wei et al. (2022)">[1]</a></span><span class="book-en" lang="en">This technique was introduced in the paper
+<em>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</em> by
+<a href="https://arxiv.org/abs/2201.11903" rel="noopener">Jason Wei et al. (2022)</a>. The authors showed
+that prompting models to generate intermediate reasoning steps significantly
+improves performance on tasks such as math problems, reasoning, and logical
+inference.</span></p>
+<figure>
+<img alt="Figure 1. Standard prompting versus chain-of-thought prompting. Source: Chain-of-Thought Prompting Elicits Reasoning in Large Language Models." loading="lazy" src="images/chain-of-thought-cot-prompting-example.png"/>
+<figcaption><span class="book-ko">그림 1. 표준 프롬프팅 대 사상 연쇄 프롬프팅. 출처: 사상 연쇄 프롬프팅은 큰 언어 모델에서 추론을 이끌어낸다.<a aria-label="Chain-of-Thought Prompting Elicits Reasoning in Large Language Models" class="ref" href="https://arxiv.org/abs/2201.11903" rel="noopener" title="Chain-of-Thought Prompting Elicits Reasoning in Large Language Models">[1]</a></span><span class="book-en" lang="en"><b>Figure 1.</b> Standard prompting versus chain-of-thought
+  prompting. Source: <cite><a href="https://arxiv.org/abs/2201.11903" rel="noopener">Chain-of-Thought Prompting Elicits
+  Reasoning in Large Language Models</a></cite>.</span></figcaption>
+</figure>
+<p><span class="book-ko">그러나 추론 체계에는 몇 가지 절충점이 있습니다.</span><span class="book-en" lang="en">However, there are a few trade-offs for inference systems:</span></p>
+<ul>
+<li><p><span class="book-ko">추론 단계들은 출력 토큰 길이를 증가시킨다</span><span class="book-en" lang="en">Reasoning steps increase output token length</span></p></li>
+<li><p><span class="book-ko">더 긴 출력은 지연 시간과 추론 비용을 증가시킵니다.</span><span class="book-en" lang="en">Longer outputs increase latency and inference cost</span></p></li>
+<li><p><span class="book-ko">최종 답변만 필요한 경우 추론 텍스트를 필터링해야 할 수 있습니다.</span><span class="book-en" lang="en">Reasoning text may need to be filtered if only the final answer is required</span></p></li>
+</ul>
+<p><span class="book-ko">따라서 일부 운영 환경 시스템은 내부적으로 추론을 생성하고 최종 결과만을 사용자에게 반환합니다.</span><span class="book-en" lang="en">Therefore, some production systems generate reasoning internally and only return
+the final result to the user.</span></p>
+<h3 id="when-does-prompt-engineering-fail"><span class="book-ko">프롬프트 설계만으로 해결하기 어려운 경우는?</span><span class="book-en" lang="en">When does prompt engineering fail?</span><a aria-label="이 절 링크" class="anchor" href="#when-does-prompt-engineering-fail">#</a></h3>
+<p><span class="book-ko">프롬프트 엔지니어링은 강력하지만 한계가 있습니다. 어떤 작업이 모델이 가지고 있지 않은 도메인 지식을 요구하거나 수백만 건의 요청에 걸쳐 엄격한 일관성이 필요한 경우 프롬프트 엔지니어링만으로는 충분하지 않을 수 있습니다. 이러한 경우 <a href="llm-fine-tuning.html">미세 조정</a>, RAG 또는 제약 디코딩과 같은 기술이 필요할 수 있습니다.<a aria-label="constrained decoding" class="ref" href="structured-outputs.html#constrained-decoding" title="constrained decoding">[1]</a></span><span class="book-en" lang="en">Prompt engineering is powerful, but it has limits. If a task requires domain
+knowledge that the model does not possess, or you need strict consistency across
+millions of requests, prompt engineering alone may not be sufficient. In these
+cases, techniques such as <a href="llm-fine-tuning.html">fine-tuning</a>,
+RAG, or
+<a href="structured-outputs.html#constrained-decoding">constrained decoding</a>
+may be necessary.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://www.promptingguide.ai/" rel="noopener">프롬프트 엔지니어링 가이드</a></span><span class="book-en" lang="en"><a href="https://www.promptingguide.ai/" rel="noopener">Prompt Engineering Guide</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">프롬프팅 모범 사례</a></span><span class="book-en" lang="en"><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Prompting best practices</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2210.03493" rel="noopener">대형 언어 모델에서의 자동 사상 체인 프롬프팅</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2210.03493" rel="noopener">Automatic Chain of Thought Prompting in Large Language Models</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="model-context-protocol.html"><small>← 이전</small>모델 컨텍스트 프로토콜(MCP)</a><a href="agent-harnesses.html"><small>다음 →</small>에이전트 하네스</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#what-is-prompt-engineering">프롬프트 엔지니어링이란?</a><a href="#why-prompt-engineering-matters-for-inference">추론에서 프롬프트 설계가 중요한 이유</a><a href="#prompt-roles">프롬프트의 역할 구분</a><a href="#practical-tips-for-better-prompts">더 나은 프롬프트를 위한 팁</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

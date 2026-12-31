@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic 호환 API · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · Anthropic 호환 API">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details open><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a aria-current="page" href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>04  /  모델과의 상호작용</span><a href="https://handbook.modular.com/model-interaction/anthropic-compatible-api/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">Anthropic 호환 API</span><span class="book-en" lang="en">Anthropic-compatible API</span></h1>
+<p><span class="book-ko">Anthropic API는 특히 클로드 기반 애플리케이션 및 에이전트 워크플로우에서 LLM과 함께 작업하기 위한 또 다른 주요 인터페이스가 되었습니다.</span><span class="book-en" lang="en">The Anthropic API has become another major interface for working with LLMs,
+especially in Claude-based applications and agent workflows.</span></p>
+<h2 id="what-is-an-anthropic-compatible-api"><span class="book-ko">Anthropic 호환 API란?</span><span class="book-en" lang="en">What is an Anthropic-compatible API?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-an-anthropic-compatible-api">#</a></h2>
+<p><span class="book-ko">Anthropic 호환 API는 Anthropic의 API의 인터페이스, 요청/응답 스키마 및 인증 모델을 복제하는 임의의 API입니다. 클로드 모델이 특히 클로드 코드 및 클로드 에이전트 SDK와 같은 에이전트 기반 도구를 통해 인기를 얻으면서 많은 애플리케이션 및 프레임워크가 Anthropic Messages API 형식을 채택했습니다.<a aria-label="Claude Code" class="ref" href="https://www.anthropic.com/claude-code" rel="noopener" title="Claude Code">[1]</a><a aria-label="Claude Agent SDK" class="ref" href="https://docs.claude.com/en/api/agent-sdk/overview" rel="noopener" title="Claude Agent SDK">[2]</a></span><span class="book-en" lang="en">An Anthropic-compatible API is any API that replicates the interface,
+request/response schema, and authentication model of Anthropic’s API. As Claude
+models gained traction, especially through agentic tools like
+<a href="https://www.anthropic.com/claude-code" rel="noopener">Claude Code</a> and the
+<a href="https://docs.claude.com/en/api/agent-sdk/overview" rel="noopener">Claude Agent SDK</a>, many
+applications and frameworks adopted the Anthropic Messages API format.</span></p>
+<p><span class="book-ko">Anthropic 호환 엔드포인트를 노출시킴으로써, 기존의 Anthropic 기반 클라이언트, SDK 및 에이전트 루프를 크게 변경하지 않은 채 서빙하여 오픈소스 모델(예컨대, Llama, Qwen, DeepSeek) 또는 다른 제공자를 이용할 수 있습니다.</span><span class="book-en" lang="en">By exposing an Anthropic-compatible endpoint, you can serve an open-source model
+(e.g., Llama, Qwen, DeepSeek) or another provider while keeping existing
+Anthropic-based clients, SDKs, and agent loops largely unchanged.</span></p>
+<h2 id="how-to-call-an-anthropic-compatible-api"><span class="book-ko">Anthropic 호환 API 호출 방법</span><span class="book-en" lang="en">How to call an Anthropic-compatible API</span><a aria-label="이 절 링크" class="anchor" href="#how-to-call-an-anthropic-compatible-api">#</a></h2>
+<p><span class="book-ko">공식 인트로픽 SDK와 포인트 <code>base_url</code>을 종점에서 사용하세요:</span><span class="book-en" lang="en">Use the official Anthropic SDK and point <code>base_url</code> at your endpoint:</span></p>
+<div class="codewrap"><pre><code class="language-python">from anthropic import Anthropic
+
+client = Anthropic(
+    base_url="https://your-custom-endpoint.com",
+    api_key="your-api-key"
+)
+
+response = client.messages.create(
+    model="your-model-name",
+    max_tokens=1024,
+    system="You are a helpful assistant.",
+    messages=[
+        {"role": "user", "content": "How can I integrate Anthropic-compatible APIs?"}
+    ]
+)
+
+print(response.content[0].text)
+</code></pre></div>
+<p><span class="book-ko"><code>curl</code>을 이용해 엔드포인트를 직접 호출할 수도 있습니다.</span><span class="book-en" lang="en">You can also call the endpoint directly with <code>curl</code>:</span></p>
+<div class="codewrap"><pre><code class="language-bash">curl https://your-custom-endpoint.com/v1/messages \
+  -H "x-api-key: your-api-key" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "your-model-name",
+    "max_tokens": 1024,
+    "system": "You are a helpful assistant.",
+    "messages": [
+      {"role": "user", "content": "How can I integrate Anthropic-compatible APIs?"}
+    ]
+  }'
+</code></pre></div>
+<h3 id="streaming-responses"><span class="book-ko">응답 스트리밍</span><span class="book-en" lang="en">Streaming responses</span><a aria-label="이 절 링크" class="anchor" href="#streaming-responses">#</a></h3>
+<p><span class="book-ko">Anthropic SDK의 <code>messages.stream()</code>은 모델이 응답을 생성하는 동안 유형이 지정된 이벤트를 차례로 반환합니다.</span><span class="book-en" lang="en">The Anthropic SDK exposes a <code>messages.stream()</code> helper that yields typed events
+while the model generates a response.</span></p>
+<div class="codewrap"><pre><code class="language-python">from anthropic import Anthropic
+
+client = Anthropic(
+    base_url="https://your-custom-endpoint.com",
+    api_key="your-api-key"
+)
+
+with client.messages.stream(
+    model="your-model-name",
+    max_tokens=1024,
+    messages=[
+        {"role": "user", "content": "Write a short poem about streaming."}
+    ],
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="", flush=True)
+</code></pre></div>
+<p><span class="book-ko">정확한 이벤트 스키마는 프레임워크에 따라 달라질 수 있습니다. 항상 공식 문서를 확인하세요.</span><span class="book-en" lang="en">The exact event schema can vary by framework. Always check their official
+documentation.</span></p>
+<h3 id="listing-available-models"><span class="book-ko">사용 가능한 모델 조회</span><span class="book-en" lang="en">Listing available models</span><a aria-label="이 절 링크" class="anchor" href="#listing-available-models">#</a></h3>
+<p><span class="book-ko">Anthropic과 여러 호환 서버는 <code>/v1/models</code> 엔드포인트를 제공합니다. 백엔드에서 어떤 이름을 <code>model</code>에 지정할 수 있는지 조회해 보세요.</span><span class="book-en" lang="en">Anthropic exposes a <code>/v1/models</code> endpoint, and many compatible servers implement
+it too. Use it to discover which <code>model</code> names the backend accepts:</span></p>
+<div class="codewrap"><pre><code class="language-python">from anthropic import Anthropic
+
+client = Anthropic(
+    base_url="https://your-custom-endpoint.com",
+    api_key="your-api-key"
+)
+
+for model in client.models.list().data:
+    print(model.id)
+</code></pre></div>
+<p><span class="book-ko"><code>curl</code>로도 호출할 수 있습니다.</span><span class="book-en" lang="en">Or via <code>curl</code>:</span></p>
+<div class="codewrap"><pre><code class="language-bash">curl https://your-custom-endpoint.com/v1/models \
+  -H "x-api-key: your-api-key" \
+  -H "anthropic-version: 2023-06-01"
+</code></pre></div>
+<p><span class="book-ko">반환된 <code>id</code> 중 하나를 <code>messages.create()</code> 호출의 <code>model</code> 필드에 넣으세요.</span><span class="book-en" lang="en">Use any returned <code>id</code> as the <code>model</code> field in your <code>messages.create()</code> calls.</span></p>
+<h2 id="things-to-keep-in-mind"><span class="book-ko">유의 사항</span><span class="book-en" lang="en">Things to keep in mind</span><a aria-label="이 절 링크" class="anchor" href="#things-to-keep-in-mind">#</a></h2>
+<p><span class="book-ko">호환 가능한 엔드포인트는 Anthropic 스키마를 사용하지만 공식 Anthropic API는 아닙니다. 몇 가지 실용적인 주의 사항:</span><span class="book-en" lang="en">A compatible endpoint speaks the Anthropic schema, but it isn’t the official
+Anthropic API. A few practical caveats:</span></p>
+<ul>
+<li><p><span class="book-ko">API 키는 승인될 수 있지만 검증되지 않을 수 있습니다. 많은 자체 호스팅 추론 프레임워크는 값을 검증하지 않으므로, 어떤 문자열(예를 들어, <code>"EMPTY"</code>)을 넘길 수 있는 경우가 많습니다. 엔드포인트나 게이트웨이가 실제로 확인했을 때 그것을 진짜 비밀로 취급합니다.</span><span class="book-en" lang="en"><strong>The API key may be accepted but not validated</strong>. Many self-hosted inference
+frameworks don’t verify the value, so you can often pass any string (e.g.,
+<code>"EMPTY"</code>). Treat it as a real secret when the endpoint or a gateway actually
+checks it.</span></p></li>
+<li><p><span class="book-ko">구성은 종종 환경 변수를 통해 수행됩니다. 많은 프레임워크의 도큐는 API 키와 기본 URL을 클라이언트 코드로 하드코딩하기보다는 환경 변수를 통해 설정(antropic SDK가 자동으로 픽업)할 것을 권장합니다. 개념은 프레임워크에 걸쳐 동일하지만 특정 변수 이름은 다를 수 있습니다.</span><span class="book-en" lang="en"><strong>Configuration is often done via environment variables</strong>. Many frameworks’
+docs recommend setting the API key and base URL through environment variables
+(so the Anthropic SDK picks them up automatically) rather than hard-coding
+them in client code. The idea is the same across frameworks, but the specific
+variable names can differ.</span></p></li>
+<li><p><span class="book-ko">모든 API 필드가 지원되지는 않습니다. <code>model</code>, <code>messages</code>, <code>max_tokens</code> 등 기본 필드는 대부분 지원하지만 다음과 같은 기능은 호환 범위가 좁습니다.</span><span class="book-en" lang="en"><strong>Not all API fields are supported</strong>. Common fields like <code>model</code>, <code>messages</code>,
+and <code>max_tokens</code> are usually fine, but coverage thins out beyond that. For
+example:
+</span></p><ul>
+<li><p><span class="book-ko">입력 유형을 확인하세요. Anthropic 공식 API는 <code>"image"</code>와 <code>"document"</code> 등을 허용합니다. 많은 오픈소스 LLM은 이 유형들을 지원하지 않으므로 호환성 문서를 먼저 확인하세요.</span><span class="book-en" lang="en"><strong>Modalities</strong>. The official Anthropic API accepts types like <code>"image"</code> and
+<code>"document"</code>. For many open-source LLMs, these are simply not supported.
+Always check the compatibility doc before assuming a content type will go
+through.</span></p></li>
+<li><p><span class="book-ko">고급 기능도 확인해야 합니다. 프롬프트 캐싱(프리픽스를 저장하는 <code>cache_control</code>), 확장 사고, 일부 도구 사용 옵션은 무시되거나 거부될 수 있습니다. 이런 기능이 필요하다면 Anthropic 기반 앱을 이전하기 전에 전체 과정이 작동하는지 검증하세요.<a aria-label="prompt caching" class="ref" href="prefix-caching.html" title="prompt caching">[1]</a><a aria-label="tool-use" class="ref" href="function-calling.html" title="tool-use">[2]</a></span><span class="book-en" lang="en"><strong>Advanced features</strong>. Capabilities like
+<a href="prefix-caching.html">prompt caching</a> (<code>cache_control</code>
+for caching prefixes), extended thinking, and some
+<a href="function-calling.html">tool-use</a> options may be ignored or
+rejected. If you depend on these, verify they work end-to-end before porting
+an Anthropic-based application.</span></p></li>
+</ul>
+</li>
+</ul>
+<h2 id="when-to-use-it"><span class="book-ko">사용하기 좋은 경우</span><span class="book-en" lang="en">When to use it</span><a aria-label="이 절 링크" class="anchor" href="#when-to-use-it">#</a></h2>
+<p><span class="book-ko">다음의 경우, 인체 적합성 종점을 선택합니다.</span><span class="book-en" lang="en">Choose an Anthropic-compatible endpoint when:</span></p>
+<ul>
+<li><p><span class="book-ko">애플리케이션 또는 에이전트 스택은 이미 앤트로픽 API(예컨대, 클로드 코드, 클로드 에이전트 SDK, 또는 앤트로픽 스타일의 툴 사용을 사용하는 맞춤형 에이전트 루프) 상에 구축되어 있습니다.</span><span class="book-en" lang="en">Your application or agent stack is already built on the Anthropic API (e.g.,
+Claude Code, Claude Agent SDK, or custom agent loops using Anthropic-style
+tool use).</span></p></li>
+<li><p><span class="book-ko">다운스트림 툴링(SDK, 프록시, 평가자)은 Anthropic 스키마를 예상하며, 이를 OpenAI 호환으로 재기록하는 것은 호환 가능한 엔드포인트를 실행하는 것보다 더 많은 작업입니다.</span><span class="book-en" lang="en">The downstream tooling (SDKs, proxies, evaluators) expects the Anthropic
+schema, and rewriting it to OpenAI-compatible is more work than running a
+compatible endpoint.</span></p></li>
+</ul>
+<p><span class="book-ko">기존의 통합이 없는 새로운 애플리케이션의 경우 <a href="openai-compatible-api.html">OpenAI 호환 API</a>가 더 광범위하게 지원되는 기본으로 남아 있습니다. 주요 관심사가 예측 가능한 기계 판독 가능 응답이라면 선택한 백엔드에서 <a href="structured-outputs.html">구조화된 출력</a> 지원과 API 인터페이스을 비교하십시오.</span><span class="book-en" lang="en">For new applications without an existing integration, the
+<a href="openai-compatible-api.html">OpenAI-compatible API</a> remains the
+more broadly supported default. If your main concern is predictable
+machine-readable responses, also compare the API surface with
+<a href="structured-outputs.html">structured outputs</a> support in your
+chosen backend.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="should-i-pick-an-openai-compatible-or-anthropic-compatible-api"><span class="book-ko">OpenAI 호환과 Anthropic 호환 중 무엇을 선택할까?</span><span class="book-en" lang="en">Should I pick an OpenAI-compatible or Anthropic-compatible API?</span><a aria-label="이 절 링크" class="anchor" href="#should-i-pick-an-openai-compatible-or-anthropic-compatible-api">#</a></h3>
+<p><span class="book-ko">모델만 아닌 기존 스택을 기반으로 선택하세요. 클라이언트, 에이전트 프레임워크 또는 SDK가 이미 OpenAI 스키마를 사용하는 경우 OpenAI 호환 엔드포인트가 가장 쉬운 경로입니다. 그들이 Anthropic 스키마를 사용하면 Anthropic와 호환되는 엔드포인트는 그 통합을 다시 쓰는 것을 피합니다. 어느 한 종점 뒤에 있는 모델도 동일할 수 있으며 API 인터페이스만 변경됩니다.</span><span class="book-en" lang="en">Choose based on your existing stack, not just the model. If your clients, agent
+frameworks, or SDKs already speak the OpenAI schema, an OpenAI-compatible
+endpoint is the easiest path. If they use the Anthropic schema, an
+Anthropic-compatible endpoint avoids rewriting that integration. The model
+behind either endpoint can be the same; only the API surface changes.</span></p>
+<h3 id="what-is-the-difference-between-the-openai-api-and-the-anthropic-api"><span class="book-ko">OpenAI API와 Anthropic API의 차이는?</span><span class="book-en" lang="en">What is the difference between the OpenAI API and the Anthropic API?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-the-difference-between-the-openai-api-and-the-anthropic-api">#</a></h3>
+<p><span class="book-ko">두 API는 애플리케이션이 프롬프트를 전송하고, 모델 응답을 수신하고, 출력을 스트림하고, 도구를 사용할 수 있도록 하지만, 서로 다른 요청 및 응답 스키마를 사용합니다. 호환 가능한 엔드포인트는 클라이언트가 예상하는 스키마와 일치해야 합니다.</span><span class="book-en" lang="en">Both APIs let applications send prompts, receive model responses, stream output,
+and use tools, but they use different request and response schemas. A compatible
+endpoint needs to match the schema your client expects.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">영역</span><span class="book-en" lang="en">Area</span></th>
+<th>OpenAI API</th>
+<th><span class="book-ko">인체공학적 API</span><span class="book-en" lang="en">Anthropic API</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">메인 채팅 종단점</span><span class="book-en" lang="en">Main chat endpoint</span></td>
+<td><span class="book-ko">주로 <code>/v1/chat/completions</code> 또는 최신 Responses API 엔드포인트</span><span class="book-en" lang="en">Usually <code>/v1/chat/completions</code> or newer Responses API endpoints</span></td>
+<td><code>/v1/messages</code></td>
+</tr>
+<tr>
+<td><span class="book-ko">클라이언트 형상</span><span class="book-en" lang="en">Client shape</span></td>
+<td><span class="book-ko">채팅 완료, 응답, 도구 및 선택에 관한 OpenAI SDK 컨벤션</span><span class="book-en" lang="en">OpenAI SDK conventions around chat completions, responses, tools, and choices</span></td>
+<td><span class="book-ko">메시지, 콘텐츠 블록 및 타이핑된 스트림 이벤트 주변의 인트로픽 SDK 컨벤션</span><span class="book-en" lang="en">Anthropic SDK conventions around messages, content blocks, and typed stream events</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">시스템 프롬프트</span><span class="book-en" lang="en">System prompt</span></td>
+<td><span class="book-ko">주로 <code>system</code> 또는 <code>developer</code> 메시지나 그에 해당하는 지시 필드</span><span class="book-en" lang="en">Usually represented as a <code>system</code> or <code>developer</code> message, or an equivalent instruction field</span></td>
+<td><span class="book-ko">Messages API의 최상위 <code>system</code> 필드로 전달</span><span class="book-en" lang="en">Passed as a top-level <code>system</code> field in the Messages API</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">인증 헤더</span><span class="book-en" lang="en">Authentication header</span></td>
+<td><span class="book-ko">일반적으로 <code>Authorization: Bearer ...</code></span><span class="book-en" lang="en">Usually <code>Authorization: Bearer ...</code></span></td>
+<td><span class="book-ko">일반적으로 <code>x-api-key</code>와 <code>anthropic-version</code> 헤더 사용</span><span class="book-en" lang="en">Usually <code>x-api-key</code> plus an <code>anthropic-version</code> header</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">공구 사용</span><span class="book-en" lang="en">Tool use</span></td>
+<td><span class="book-ko">OpenAI-스타일 도구 정의 및 도구 호출 필드</span><span class="book-en" lang="en">OpenAI-style tool definitions and tool call fields</span></td>
+<td><span class="book-ko">인문학적 스타일의 도구 정의 및 도구 사용 콘텐츠 블록</span><span class="book-en" lang="en">Anthropic-style tool definitions and tool-use content blocks</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://docs.claude.com/en/api/messages" rel="noopener">인트로픽 메시지 API 문서화</a></span><span class="book-en" lang="en"><a href="https://docs.claude.com/en/api/messages" rel="noopener">Anthropic Messages API documentation</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://docs.claude.com/en/api/agent-sdk/overview" rel="noopener">클로드 에이전트 SDK 개요</a></span><span class="book-en" lang="en"><a href="https://docs.claude.com/en/api/agent-sdk/overview" rel="noopener">Claude Agent SDK overview</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="openai-compatible-api.html"><small>← 이전</small>OpenAI 호환 API</a><a href="function-calling.html"><small>다음 →</small>함수 호출</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#what-is-an-anthropic-compatible-api">Anthropic 호환 API란?</a><a href="#how-to-call-an-anthropic-compatible-api">Anthropic 호환 API 호출 방법</a><a href="#things-to-keep-in-mind">유의 사항</a><a href="#when-to-use-it">사용하기 좋은 경우</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 추론의 핵심 지표 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM 추론의 핵심 지표">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details open><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a aria-current="page" href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>01  /  추론의 기초</span><a href="https://handbook.modular.com/llm-inference-basics/llm-inference-metrics/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM 추론의 핵심 지표</span><span class="book-en" lang="en">Key metrics for LLM inference</span></h1>
+<p><span class="book-ko">최적화 기법을 살펴보기 전에 먼저 각 기법이 개선하려는 지표를 이해해야 합니다. LLM 성능을 평가할 때는 도구에 따라 지표를 정의하고 측정하고 계산하는 방식이 다르다는 점에 주의하세요.</span><span class="book-en" lang="en">Before exploring optimization techniques, you need to understand the key metrics
+they target. Evaluating LLM performance involves using various tools that
+define, measure, and calculate these metrics differently.</span></p>
+<h2 id="latency"><span class="book-ko">지연 시간(Latency)</span><span class="book-en" lang="en">Latency</span><a aria-label="이 절 링크" class="anchor" href="#latency">#</a></h2>
+<p><span class="book-ko">지연 시간은 모델이 요청에 얼마나 빨리 응답하는지를 나타냅니다. 특히 실시간으로 상호작용하는 앱의 사용자 경험에 큰 영향을 미칩니다.</span><span class="book-en" lang="en">Latency measures how quickly a model responds to a request. It’s crucial for
+user experience, especially in interactive, real-time applications.</span></p>
+<div data-widget="LatencyMetrics" id="tool-LatencyMetrics"></div>
+<p><span class="book-ko">지연 시간을 측정하는 주요 지표를 살펴보겠습니다.</span><span class="book-en" lang="en">Key metrics to measure latency:</span></p>
+<ul>
+<li>
+<p><span class="book-ko">첫 토큰까지의 시간(TTFT)은 요청을 보낸 뒤 첫 번째 토큰이 생성되기까지 걸린 시간입니다. 모델이 얼마나 빨리 응답을 시작하는지 알려 줍니다.</span><span class="book-en" lang="en"><strong>Time to First Token (TTFT)</strong>: The time it takes to generate the first token
+after sending a request. It reflects how fast the model can start responding.</span></p>
+</li>
+<li>
+<p><span class="book-ko">전체 지연 시간(E2EL)은 사용자가 요청을 보낸 순간부터 마지막 토큰을 받을 때까지 걸린 시간입니다. 첫 토큰이 빨리 나와도 나머지 토큰이 느리게 생성되면 사용자는 응답이 답답하다고 느낍니다.</span><span class="book-en" lang="en"><strong>Total Latency (E2EL)</strong>: The time from sending the request to receiving the
+final token on the user end. Total latency directly affects perceived
+responsiveness. A fast TTFT followed by slow token generation still leads to a
+poor experience.</span></p>
+</li>
+<li>
+<p><span class="book-ko">토큰 생성 시간은 첫 토큰 이후 남은 모든 토큰을 스트리밍하는 데 걸린 시간입니다. 생성이 이어지는 구간만 측정하므로 전체 지연 시간에서 TTFT를 뺍니다.</span><span class="book-en" lang="en"><strong>Token Generation Time</strong>: The time it takes to stream all tokens after the
+first one. TTFT is excluded, since it measures only the steady generation
+phase:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Token Generation Time</mtext><mo>=</mo><mtext>E2EL – TTFT</mtext></mrow><annotation encoding="application/x-tex">\text{Token Generation Time} = {\text{E2EL – TTFT}}</annotation></semantics></math></span></div>
+</li>
+<li>
+<p><span class="book-ko">출력 토큰당 시간(TPOT)은 첫 토큰 이후 토큰을 하나씩 생성하는 데 걸리는 평균 시간입니다. TPOT가 짧을수록 초당 더 많은 토큰을 생성합니다. 보통 아래 식으로 구합니다.</span><span class="book-en" lang="en"><strong>Time per Output Token (TPOT)</strong>: The average time gap between generating each
+subsequent token (excluding TTFT). A lower TPOT means the model can produce
+tokens faster, leading to higher tokens per second. TPOT is usually calculated
+as follows:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>TPOT</mtext><mo>=</mo><mfrac><mtext>E2EL – TTFT</mtext><mrow><mtext>Total Output Tokens</mtext><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{TPOT} = \frac{\text{E2EL – TTFT}}{\text{Total Output Tokens} - 1}</annotation></semantics></math></span></div>
+<p><span class="book-ko">ChatGPT처럼 텍스트가 순서대로 나타나는 화면에서는 TPOT가 사용자가 느끼는 매끄러움을 좌우합니다. 사용자의 읽기 속도와 비슷하거나 그보다 빠르게 토큰이 생성되는 편이 좋습니다.</span><span class="book-en" lang="en">In streaming scenarios where users see text appear word-by-word (like
+ChatGPT's interface), TPOT determines how smooth the experience feels. The
+system should ideally keep up with or exceed human reading speed to ensure a
+smooth experience.</span></p>
+</li>
+<li>
+<p><span class="book-ko">토큰 간 지연 시간(ITL)은 연이어 나오는 두 토큰 사이의 실제 시간 간격입니다.</span><span class="book-en" lang="en"><strong>Inter-Token Latency (ITL)</strong>: The exact pause between two consecutive tokens.</span></p>
+<p><span class="book-ko">요청 하나에서 모든 ITL의 평균은 TPOT와 같습니다. 두 용어가 때때로 혼용되는 이유입니다.</span><span class="book-en" lang="en">For a single request, the mean of all ITLs equals TPOT, which is why
+<strong>the two are sometimes used interchangeably</strong>:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Average ITL</mtext><mo>=</mo><mtext>TPOT</mtext><mo>=</mo><mfrac><mtext>E2EL – TTFT</mtext><mrow><mtext>Total Output Tokens</mtext><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Average ITL} = \text{TPOT} = \frac{\text{E2EL – TTFT}}{\text{Total Output Tokens} - 1}</annotation></semantics></math></span></div>
+<p><span class="book-ko">여러 요청을 합칠 때는 평균을 내는 방식에 따라 값이 달라집니다.</span><span class="book-en" lang="en">Across multiple requests, however, the difference comes down to how you
+average:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Average ITL</mtext><mo>=</mo><mfrac><mtext>Sum of all ITLs across Requests</mtext><mtext>Total Output Tokens across Requests</mtext></mfrac></mrow><annotation encoding="application/x-tex">\text{Average ITL} = \frac{\text{Sum of all ITLs across Requests}} {\text{Total Output Tokens across Requests}}</annotation></semantics></math></span></div>
+<p><span class="book-ko">일반적으로 여러 요청의 TPOT는 다음과 같이 평균을 내므로 앞서 계산한 평균 ITL과 값이 다릅니다.</span><span class="book-en" lang="en">In this case, the average ITL is different from the average TPOT since the
+latter is usually calculated as follows:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Average TPOT</mtext><mo>=</mo><mfrac><mrow><msub><mtext>TPOT</mtext><mn>1</mn></msub><mo>+</mo><msub><mtext>TPOT</mtext><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mtext>TPOT</mtext><mi>N</mi></msub></mrow><mi>N</mi></mfrac></mrow><annotation encoding="application/x-tex">\text{Average TPOT} = \frac{\text{TPOT}_1 + \text{TPOT}_2 + \cdots + \text{TPOT}_N}{N}</annotation></semantics></math></span></div>
+<p><span class="book-ko">벤치마크를 읽을 때는 TPOT와 ITL의 정의를 확인하세요. 프레임워크나 논문마다 계산 방식과 용도가 달라 성능 수치를 다르게 해석해야 할 수 있습니다. 위의 여러 요청에 대한 식을 비교해 보겠습니다.</span><span class="book-en" lang="en">When reading benchmark results, always check how TPOT and ITL are defined.
+Different frameworks and papers may calculate and use the metrics differently,
+and this can change how you should interpret performance numbers. In the above
+equations for multiple requests:</span></p>
+<ul>
+<li><p><span class="book-ko">평균 TPOT는 요청별로 같은 가중치를 줍니다. 생성한 토큰 수에 관계없이 각 요청을 동등하게 취급하므로 시스템이나 설정 간 요청별 지연 시간을 비교할 때 유용합니다.</span><span class="book-en" lang="en"><strong>Average TPOT is request-weighted</strong> and is useful when you want to compare
+per-request latency across systems or configurations. It treats every
+request equally, regardless of how many tokens are generated.</span></p></li>
+<li><p><span class="book-ko">평균 ITL은 토큰별로 같은 가중치를 줍니다. 토큰이 많은 긴 응답일수록 더 많이 반영되므로 전체 시스템의 처리량과 안정적으로 생성이 이어지는 단계의 성능을 살펴보기에 적합합니다.</span><span class="book-en" lang="en"><strong>Average ITL is token-weighted</strong>, so longer responses (which contribute
+more total tokens) carry more weight. It's better for measuring overall
+system throughput and steady-state performance (e.g., aggregate streaming
+speed).</span></p></li>
+</ul>
+</li>
+</ul>
+<figure>
+<img alt="Figure 1. TTFT versus end-to-end latency in the inference pipeline." loading="lazy" src="images/llm-inference-ttft-latency.svg"/>
+<figcaption><span class="book-ko">그림 1. 추론 파이프라인에서 TTFT 대 종단 간 지연 시간.</span><span class="book-en" lang="en"><b>Figure 1.</b> TTFT versus end-to-end latency in the inference
+  pipeline.</span></figcaption>
+</figure>
+<p><span class="book-ko">허용 가능한 지연 시간은 용도에 따라 다릅니다. 챗봇은 500밀리초 안에 첫 토큰이 나와야 빠르게 느껴질 수 있고, 코드 자동 완성은 작업 흐름이 끊기지 않도록 100밀리초 미만의 TTFT가 필요할 수 있습니다. 하루에 한 번 검토하는 긴 보고서는 총 30초가 걸려도 괜찮을 수 있습니다. 작업 속도와 사용자의 기대에 맞게 목표를 정하세요.</span><span class="book-en" lang="en">Acceptable latency depends on the use case. For example, a chatbot might require
+a TTFT under 500 milliseconds to feel responsive, while a code completion tool
+may need TTFT below 100 milliseconds for seamless developer experience. In
+contrast, if you're generating long reports that are reviewed once a day, then
+even a 30-second total latency may be perfectly acceptable. The key is to match
+latency targets to the pace and expectations of the task at hand.</span></p>
+<h3 id="understanding-mean-median-and-p99-latency"><span class="book-ko">평균·중앙값·P99 지연 시간의 차이</span><span class="book-en" lang="en">Understanding mean, median, and P99 latency</span><a aria-label="이 절 링크" class="anchor" href="#understanding-mean-median-and-p99-latency">#</a></h3>
+<p><span class="book-ko">LLM 성과, 특히 지연 시간 분석 시 한 수만 보면 부족하다. 평균, 중앙값 및 P99와 같은 지표는 각각 이야기의 다른 부분을 설명합니다.</span><span class="book-en" lang="en">When analyzing LLM performance, especially latency, it’s not enough to look at
+just one number. Metrics like mean, median, and P99 each tell a different part
+of the story.</span></p>
+<ul>
+<li><p><span class="book-ko">평균(평균)=모든 값을 합한 값의 수로 나눈 값입니다. 평균은 일반적인 평균 성과감을 주지만 극단적인 값(이상치)에 의해 치우칠 수 있습니다. 예를 들어, 한 요청의 TTFT가 비정상적으로 느리면 평균을 부풀려줍니다.</span><span class="book-en" lang="en"><strong>Mean (Average)</strong>: This is the sum of all values divided by the number of
+values. Mean gives a general sense of average performance, but it can be
+skewed by extreme values (outliers). For example, if the TTFT of one request
+is unusually slow, it inflates the mean.</span></p></li>
+<li><p><span class="book-ko">중앙값: 모든 값을 정렬할 때의 중간값. 중앙값은 일반적인 사용자 경험을 보여줍니다. 평균보다 안정적이고 이상치에 강합니다. 중앙값 TTFT가 30초이면 대부분의 사용자가 매우 느린 첫 번째 반응을 보고 있으며, 이는 실시간 사용 사례에서는 허용되지 않을 수 있습니다.</span><span class="book-en" lang="en"><strong>Median</strong>: The middle value when all values are sorted. Median shows the
+typical user experience. It’s more stable and resistant to outliers than the
+mean. If your median TTFT is 30 seconds, most users are seeing very slow first
+responses, which might be unacceptable for real-time use cases.</span></p></li>
+<li><p><span class="book-ko">P99는 전체 요청의 99%가 그 안에 끝나는 지연 시간입니다. 가장 느린 1%의 경계값이므로 일관성이 중요하거나 SLA가 요청의 99%에 빠른 응답을 보장할 때 유용합니다. TTFT의 P99가 100초에 가깝다면 일부 사용자는 첫 토큰을 아주 오래 기다린다는 의미입니다. P99 기준이 너무 엄격하거나 잡음에 민감하다면 90번째와 95번째 백분위수인 P90과 P95로 느린 요청의 성능을 살펴볼 수도 있습니다.</span><span class="book-en" lang="en"><strong>P99 (99th Percentile)</strong>: The value below which 99% of requests fall. P99
+reveals worst-case performance for the slowest 1% of requests. This is
+important when users expect consistency, or when your SLAs guarantee fast
+responses for 99% of cases. If your P99 TTFT is nearly 100 seconds, it
+suggests a small but significant portion of users face very long waits.
+
+You may also see P90 or P95, which show the 90th and 95th percentile
+latencies, respectively. These are useful for understanding near-worst-case
+performance and are often used in cases where P99 may be too strict or
+sensitive to noise.
+</span></p></li>
+</ul>
+<p><span class="book-ko">함께, 이 지표은 사용자에게 완전한 보기를 제공합니다.</span><span class="book-en" lang="en">Together, these metrics give you a complete view:</span></p>
+<ul>
+<li><p><span class="book-ko">평균은 시간이 지남에 따라 추세를 모니터링하는 데 도움이 됩니다.</span><span class="book-en" lang="en"><strong>Mean</strong> helps monitor trends over time.</span></p></li>
+<li><p><span class="book-ko">중위수는 대다수의 사용자의 경험을 반영합니다.</span><span class="book-en" lang="en"><strong>Median</strong> reflects the experience of the majority of users.</span></p></li>
+<li><p><span class="book-ko"><strong>P99</strong>는 운영 환경에서 사용자 경험을 만들거나 끊을 수 있는 꼬리 지연 시간을 캡처합니다.</span><span class="book-en" lang="en"><strong>P99</strong> captures tail latency, which can make or break user experience in
+production.</span></p></li>
+</ul>
+<p><span class="book-ko">지연 시간 및 사용자 경험의 다양한 측면을 포착하기 위해 평균 TTFT, 중앙값 TPOT 및 P99 E2EL과 같은 LLM 성능 벤치마크에서 이러한 지표을 자주 볼 수 있습니다.</span><span class="book-en" lang="en">You’ll often see these metrics in LLM performance benchmarks, such as mean TTFT,
+median TPOT, and P99 E2EL, to capture different aspects of latency and user
+experience.</span></p>
+<h2 id="throughput"><span class="book-ko">처리량(Throughput)</span><span class="book-en" lang="en">Throughput</span><a aria-label="이 절 링크" class="anchor" href="#throughput">#</a></h2>
+<p><span class="book-ko">처리량이란 LLM이 주어진 기간 내에 얼마만큼의 작업을 수행할 수 있는지를 설명하는 것입니다. 많은 사용자를 동시에 서빙하거나 대용량의 데이터를 처리할 때 높은 처리량이 필수적입니다.</span><span class="book-en" lang="en">Throughput describes how much work an LLM can do within a given period. High
+throughput is essential when serving many users simultaneously or processing
+large volumes of data.</span></p>
+<p><span class="book-ko">처리량 측정 방법은 다음과 같이 두 가지로 공통적으로 나타난다.</span><span class="book-en" lang="en">There are two common ways to measure throughput:</span></p>
+<ul>
+<li>
+<p><span class="book-ko">초당 요청(RPS): 이 지표은 LLM이 1초 동안 성공적으로 완료할 수 있는 요청의 수를 캡처합니다. 이렇게 계산이 되는데요.</span><span class="book-en" lang="en"><strong>Requests per Second (RPS)</strong>: This metric captures how many requests the LLM
+can successfully complete in one second. It’s calculated as:</span></p>
+<div class="codewrap"><pre><code class="language-bash">Requests per second = Total completed requests / (T1 - T2)
+</code></pre></div>
+<p><span class="book-ko">여기서 T1과 T2는 측정 구간을 초 단위로 표시합니다. RPS는 동시 요청 처리 능력을 대략 보여 주지만 요청 한 건당 작업량은 반영하지 않습니다. 예컨대 <code>“Hi there!”</code>라는 인사말을 만드는 일은 긴 글을 쓰는 것보다 연산량이 훨씬 적습니다. 입력·출력 길이나 트래픽 패턴이 다른 워크로드의 RPS를 그대로 비교하면 잘못된 결론을 내릴 수 있습니다.</span><span class="book-en" lang="en">
+Here, T1 and T2 mark the time window in seconds.
+
+RPS gives a general sense of how well an LLM handles concurrent requests, but
+it does not capture the amount of work required by each request. For example,
+generating a short greeting like <code>“Hi there!”</code> is far less demanding than
+writing a long essay. As a result, directly comparing RPS across workloads
+with different input and output lengths or traffic patterns can be misleading.</span></p>
+<p><span class="book-ko">RPS에 영향을 미치는 요인:</span><span class="book-en" lang="en">Factors that impact RPS:</span></p>
+<ul>
+<li><p><span class="book-ko">프롬프트 복잡도 및 길이</span><span class="book-en" lang="en">Prompt complexity and length</span></p></li>
+<li><p><span class="book-ko">모델 크기 및 하드웨어 사양</span><span class="book-en" lang="en">Model size and hardware specifications</span></p></li>
+<li><p><span class="book-ko">최적화들(예를 들어, 배칭, 캐싱, 추론 엔진들)</span><span class="book-en" lang="en">Optimizations (e.g., batching, caching, inference engines)</span></p></li>
+<li><p><span class="book-ko">지연 시간 요청</span><span class="book-en" lang="en">Latency per request</span></p></li>
+</ul>
+</li>
+<li>
+<p><span class="book-ko">초당 토큰(TPS): 이 지표은 모든 활성 요청에 걸쳐 매초 얼마나 많은 토큰이 처리되는지를 측정함으로써 처리량에 대한 보다 세밀한 보기를 제공합니다. 두 가지 형태로 제공됩니다.</span><span class="book-en" lang="en"><strong>Tokens per Second (TPS)</strong>: This metric provides a finer-grained view of
+throughput by measuring how many tokens are processed every second across all
+active requests. It comes in two forms:</span></p>
+<ul>
+<li><p><span class="book-ko">입력 TPS: 모델이 초당 처리하는 입력 토큰의 수.</span><span class="book-en" lang="en"><strong>Input TPS</strong>: How many input tokens the model processes per second.</span></p></li>
+<li><p><span class="book-ko">출력 TPS: 모델이 초당 생성하는 출력 토큰의 수.</span><span class="book-en" lang="en"><strong>Output TPS</strong>: How many output tokens the model generates per second.</span></p></li>
+</ul>
+<p><span class="book-ko">두 가지 지표을 모두 이해하면 추론 워크로드의 특성에 따라 성과 병목 현상을 식별하는 데 도움이 됩니다. 예를 들어서.</span><span class="book-en" lang="en">Understanding both metrics helps you identify performance bottlenecks based
+on the nature of your inference workload. For example:</span></p>
+<ul>
+<li><p><span class="book-ko">긴 문서들(예를 들어, 2,000-토큰 입력들)을 포함하는 요약 요청은 입력 TPS에 대해 더 신경 쓴다.</span><span class="book-en" lang="en">A summarization request that includes long documents (e.g., 2,000-token
+inputs) cares more about input TPS.</span></p></li>
+<li><p><span class="book-ko">짧은 질문에 긴 답을 생성하는 챗봇(입력 20토큰, 출력 500토큰 등)은 출력 TPS의 영향을 크게 받습니다.<a aria-label="prompts" class="ref" href="prompt-engineering.html" title="prompts">[1]</a></span><span class="book-en" lang="en">A chatbot that generates long replies from short
+<a href="prompt-engineering.html">prompts</a> (e.g., 20-token prompt →
+500-token response) depends heavily on output TPS.</span></p></li>
+</ul>
+<p><span class="book-ko">벤치마크를 검토하거나 LLM 성능을 평가할 때 항상 TPS 지표이 입력, 출력 또는 결합된 뷰를 의미하는지 확인합니다. 사용 상황에 따라 다른 강점과 한계를 강조합니다.</span><span class="book-en" lang="en">When reviewing benchmarks or evaluating LLM performance, <strong>always check
+whether TPS metrics refer to input, output, or a combined view</strong>. They
+highlight different strengths and limitations depending on the use case.</span></p>
+<p><span class="book-ko">TPS에 영향을 미치는 요인:</span><span class="book-en" lang="en">Factors that impact TPS:</span></p>
+<ul>
+<li><p><span class="book-ko">배치 크기(배치가 클수록 포화까지 TPS를 높일 수 있습니다)</span><span class="book-en" lang="en">Batch size (larger batches can increase TPS until saturation)</span></p></li>
+<li><p><span class="book-ko">KV 캐시 효율 및 메모리 사용</span><span class="book-en" lang="en">KV cache efficiency and memory usage</span></p></li>
+<li><p><span class="book-ko">프롬프트 길이 및 생성 길이</span><span class="book-en" lang="en">Prompt length and generation length</span></p></li>
+<li><p><span class="book-ko">GPU 메모리 대역폭 및 컴퓨팅 활용</span><span class="book-en" lang="en">GPU memory bandwidth and compute utilization</span></p></li>
+</ul>
+<p><span class="book-ko">이러한 요인은 또한 TPS가 게이밍될 수 있기 때문에 오독되기 쉽다는 것을 의미합니다. 예를 들어서.</span><span class="book-en" lang="en">These factors also mean TPS can be easy to misread since it can be gamed.
+For example:</span></p>
+<ul>
+<li>
+<p><span class="book-ko">더 짧은 프롬프트는 TTFT를 낮추며, 이는 각 요청이 요구하는 작업량을 줄입니다. 요청당 작업이 적기 때문에 TPS는 실제보다 높아 보입니다.</span><span class="book-en" lang="en">A shorter prompt lowers TTFT, which cuts the amount of work each request
+requires. With less work per request, TPS looks higher than it really is.</span></p>
+</li>
+<li>
+<p><span class="book-ko">배치가 크고 동시성이 높을수록 GPU를 바쁘게 유지함으로써 총 TPS를 향상시킬 수 있지만, 대기 시간, TTFT 또는 사용자당 TPOT를 증가시킬 수 있습니다.</span><span class="book-en" lang="en">Larger batches and higher concurrency can improve aggregate TPS by keeping
+the GPU busy, but may increase queueing time, TTFT, or per-user TPOT.</span></p>
+<p><span class="book-ko">동시 요청의 수가 증가함에 따라 LLM이 이용 가능한 컴퓨트 자원의 포화점에 도달할 때까지 총 TPS도 증가합니다. 이 시점을 넘어서면 LLM의 용량이 과다하기 때문에 성능이 떨어질 수 있습니다.</span><span class="book-en" lang="en">As the number of concurrent requests increases, the total TPS also grows,
+until the LLM hits the saturation point of available compute resources.
+Beyond this point, performance might decrease because the LLM is over
+capacity.</span></p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="goodput"><span class="book-ko">목표를 충족한 처리량(Goodput)</span><span class="book-en" lang="en">Goodput</span><a aria-label="이 절 링크" class="anchor" href="#goodput">#</a></h2>
+<p><span class="book-ko">굿풋은 처리량이라는 개념을 더욱 정교하게 합니다. 정의된 서비스 수준 목표(SLO)를 충족하면서 LLM이 초당 얼마나 많은 요청을 성공적으로 완료하는지 측정합니다. 이는 서비스 품질을 직접 반영하기 때문에 실제 배포에 훨씬 더 유용한 지표가 됩니다.</span><span class="book-en" lang="en">Goodput refines the idea of throughput. It measures how many requests per second
+the LLM successfully completes while meeting your defined service-level
+objectives (SLOs). This makes it a much more useful metric for real-world
+deployments, as it directly reflects service quality.</span></p>
+<aside class="info">
+<p><span class="book-ko">서비스 수준 목표(SLO)는 특정 지표에 대해 서비스가 충족해야 할 성능 기준을 정합니다. 예를 들어 챗봇 대화의 95%에서 TTFT를 200밀리초 미만으로 유지한다는 목표를 세울 수 있습니다. SLO는 보통 서비스 제공자와 사용자가 맺는 서비스 수준 협약(SLA)의 핵심 요소입니다.</span><span class="book-en" lang="en">A <strong>Service-Level Objective (SLO)</strong> defines the target performance level for a
+particular metric. It sets a standard for what’s considered acceptable service.
+For example, an SLO for TTFT might specify that 95% of chatbot interactions
+should have a TTFT below 200 milliseconds. An SLO is typically a key part of a
+broader service-level agreement (SLA) between a service provider and its users.</span></p>
+</aside>
+<p><span class="book-ko">굿풋이 왜 중요한가요? 처리량이 높다고 해서 항상 좋은 사용자 경험을 의미하지는 않습니다. 지연 시간 목표가 충족되지 않으면 이러한 요청 중 많은 것을 사용할 수 없습니다. 굿풋은 LLM 서빙 시스템이 지연 시간 제약 하에서 성능과 사용자 경험 목표를 모두 얼마나 잘 충족하는지 직접적인 측정입니다. 실제 사용자 경험과 비용 효율성을 희생시키면서 처리량을 극대화하는 함정을 피하는 데 도움이 됩니다.</span><span class="book-en" lang="en">Why does goodput matter? A high throughput doesn’t always mean good user
+experience. If latency targets aren’t met, many of those requests may not be
+usable. Goodput is a direct measure of how well an LLM serving system meets both
+performance and user-experience goals under latency constraints. It helps avoid
+the trap of maximizing throughput at the cost of real user experience and
+cost-efficiency.</span></p>
+<h2 id="latency-vs-throughput-tradeoffs"><span class="book-ko">지연 시간과 처리량의 절충 관계</span><span class="book-en" lang="en">Latency vs. throughput tradeoffs</span><a aria-label="이 절 링크" class="anchor" href="#latency-vs-throughput-tradeoffs">#</a></h2>
+<p><span class="book-ko">LLM 추론을 운영하고 최적화할 때 지연 시간 최소화와 처리량 극대화라는 두 가지 핵심 목표 간에 항상 균형이 있습니다. 그게 무슨 뜻인지 분해해 보겠습니다.</span><span class="book-en" lang="en">When hosting and optimizing LLM inference, there’s always a balance between two
+key goals: minimizing latency and maximizing throughput. Let’s break down what
+that means.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">골</span><span class="book-en" lang="en">Goal</span></th>
+<th><span class="book-ko">함축</span><span class="book-en" lang="en">Implication</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">처리량(TPS/MW)을 최대화</span><span class="book-en" lang="en">Maximize throughput (TPS/MW)</span></td>
+<td><span class="book-ko">워트당 가능한 많은 토큰을 서빙하는 데 집중하세요. 이는 일반적으로 더 큰 배치 크기 및 공유 컴퓨팅 리소스를 사용하는 것을 의미합니다. 그러나 개별 사용자에 대한 응답을 늦출 수 있습니다.</span><span class="book-en" lang="en">Focus on serving as many tokens per watt as possible. This usually means using larger batch sizes and shared compute resources. However, it can slow down responses for individual users.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">지연시간(사용자 1인당 TPS) 최소화</span><span class="book-en" lang="en">Minimize latency (TPS per user)</span></td>
+<td><span class="book-ko">각 사용자에게 빠른 응답(low TTFT)을 제공하는 데 집중하세요. 이는 종종 소규모 배치 및 고립된 컴퓨팅 자원을 포함하지만 GPU를 덜 효율적으로 사용할 수 있음을 의미합니다.</span><span class="book-en" lang="en">Focus on giving each user a fast response (low TTFT). This often involves small batches and isolated compute resources, but it means you’ll use GPUs less efficiently.</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">양자의 균형</span><span class="book-en" lang="en">Balance of both</span></td>
+<td><span class="book-ko">일부 시스템은 동적 균형을 목표로 합니다. 워크로드, 사용자 우선순위 및 앱 요구사항을 기반으로 실시간으로 자원 사용량을 조정합니다. 이는 다양한 SLO를 가진 다양한 응용 프로그램을 서빙하는 데 이상적입니다.</span><span class="book-en" lang="en">Some systems aim for a dynamic balance. They tune resource usage in real time based on workload, user priority, and app requirements. This is ideal for serving diverse applications with different SLOs.</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">올바른 균형은 워크로드에 따라 다릅니다. 애플리케이션마다 지연시간을 다르게 경험하므로 우선순위를 매기는 지표은 사용자 또는 다운스트림 시스템이 응답을 어떻게 소비하는지를 반영해야 합니다. 다음은 몇 가지 제안입니다.</span><span class="book-en" lang="en">The right balance depends on the workload. Different applications experience
+latency differently, so the metric you prioritize should reflect how users or
+downstream systems consume the response. Here are some suggestions:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">사용 케이스</span><span class="book-en" lang="en">Use case</span></th>
+<th><span class="book-ko">1차 지표</span><span class="book-en" lang="en">Primary metric</span></th>
+<th><span class="book-ko">왜 중요한지</span><span class="book-en" lang="en">Why it matters</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">대화형 채팅</span><span class="book-en" lang="en">Interactive chat</span></td>
+<td><span class="book-ko">TTFT, ITL 또는 TPOT가 뒤따르는</span><span class="book-en" lang="en">TTFT, followed by ITL or TPOT</span></td>
+<td><span class="book-ko">응답이 언제 시작되고 원활하게 스트리밍되는지 여부에 대해 사용자는 신경을 쓴다</span><span class="book-en" lang="en">Users care about when the response starts and whether it streams smoothly</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">장형 스트리밍</span><span class="book-en" lang="en">Long-form streaming</span></td>
+<td><span class="book-ko">ITL 또는 TPOT 및 E2EL</span><span class="book-en" lang="en">ITL or TPOT and E2EL</span></td>
+<td><span class="book-ko">생성 속도는 첫 번째 토큰 이후에 지배합니다</span><span class="book-en" lang="en">Generation speed dominates after the first token</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">에이전트 기반 또는 다단계 워크플로우</span><span class="book-en" lang="en">Agentic or multi-step workflow</span></td>
+<td>E2EL</td>
+<td><span class="book-ko">다운스트림 단계는 일반적으로 전체 응답이 가능할 때까지 계속할 수 없습니다</span><span class="book-en" lang="en">Downstream steps usually can't continue until the full response is available</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">대용량 오프라인 처리</span><span class="book-en" lang="en">High-volume offline processing</span></td>
+<td><span class="book-ko">토큰당 TPS 및 비용</span><span class="book-en" lang="en">TPS and cost per token</span></td>
+<td><span class="book-ko">개별 요청 지연 시간보다 집계 효율성이 더 중요합니다</span><span class="book-en" lang="en">Aggregate efficiency matters more than individual request latency</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">지연 시간제약 온라인 서비스</span><span class="book-en" lang="en">Latency-constrained online service</span></td>
+<td><span class="book-ko">목표를 충족한 처리량(Goodput)</span><span class="book-en" lang="en">Goodput</span></td>
+<td><span class="book-ko">완료된 요청은 지연 시간 SLO를 충족할 때만 계산됩니다</span><span class="book-en" lang="en">Completed requests only count when they meet the latency SLO</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">어떤 지표이 가장 중요한지 알고 나면 시스템을 적절한 균형을 위해 조정할 수 있습니다. 중요한 시스템 수준의 "knob"는 데이터 병렬화(DP), 텐서 병렬화(TP), 전문가 병렬화(EP), 배치 크기, 정밀도(예: FP8, FP4), 분해(프리필과 디코딩 분리) 등이 있습니다. 각각은 성능의 한 부분을 향상시킬 수 있지만 다른 부분에서는 비용을 추가할 수 있습니다. 가장 높은 처리량이나 가장 낮은 지연 시간만을 전달하는 것이 아니라 워크로드의 SLO를 충족하는 구성이 가장 우수하다.</span><span class="book-en" lang="en">Once you know which metrics matter most, you can tune the system toward the
+appropriate balance. Important system-level “knobs” include Data Parallelism
+(DP), Tensor Parallelism (TP), Expert Parallelism (EP), batch size, precision
+(e.g., FP8, FP4), and disaggregation (separating prefill and decode). Each can
+improve one part of performance but may add costs elsewhere. The best
+configuration is the one that meets the SLO of your workload rather than simply
+delivering the highest throughput or the lowest latency.</span></p>
+<p><span class="book-ko">서버리스 API를 사용하면 이러한 최적화를 추상화할 수 있으므로 미세 조정에 대한 통제력이 떨어집니다. 반면에 프로그래밍 가능하고 낮은 수준의 자체 스택을 구축하면 이러한 절충점을 탐색하고 시스템 성능을 앱의 특정 SLO와 조정할 수 있습니다.</span><span class="book-en" lang="en">Using a serverless API can abstract away these optimizations, leaving you with
+less control over fine-tuning. On the other hand, building your own programmable
+and low-level stack lets you navigate these tradeoffs and align your system
+performance with your app’s specific SLO.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko">NVIDIA NIM LLM 벤치마킹 - 지표<a aria-label="NVIDIA NIM LLMs Benchmarking - Metrics" class="ref" href="https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html" rel="noopener" title="NVIDIA NIM LLMs Benchmarking - Metrics">[1]</a></span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html" rel="noopener">NVIDIA NIM LLMs Benchmarking - Metrics</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">LLM 기법 마스터링: 추론 최적화</a></span><span class="book-en" lang="en"><a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/" rel="noopener">Mastering LLM Techniques: Inference Optimization</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/pdf/2411.00136" rel="noopener">LLM-추론-벤치: AI 가속기에 대한 대형 언어 모델의 추론 벤치마킹</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/pdf/2411.00136" rel="noopener">LLM-Inference-Bench: Inference Benchmarking of Large Language Models on AI Accelerators</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://hao-ai-lab.github.io/blogs/distserve/" rel="noopener">처리량만 있으면 되지 않습니다</a>.</span><span class="book-en" lang="en"><a href="https://hao-ai-lab.github.io/blogs/distserve/" rel="noopener">Throughput is Not All You Need</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="cpu-vs-gpu-vs-tpu.html"><small>← 이전</small>LLM 추론은 어디서 실행할까?</a><a href="getting-started.html"><small>다음 →</small>배포 계획</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#latency">지연 시간(Latency)</a><a href="#throughput">처리량(Throughput)</a><a href="#goodput">목표를 충족한 처리량(Goodput)</a><a href="#latency-vs-throughput-tradeoffs">지연 시간과 처리량의 절충 관계</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

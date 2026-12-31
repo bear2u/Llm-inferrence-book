@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU 스레드·워프·블록·그리드 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · GPU 스레드·워프·블록·그리드">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details open><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a aria-current="page" href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>06  /  커널 최적화</span><a href="https://handbook.modular.com/kernel-optimization/gpu-architecture-fundamentals/threads-warps-blocks/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">GPU 스레드·워프·블록·그리드</span><span class="book-en" lang="en">GPU threads, warps, blocks, and grids</span></h1>
+<p><span class="book-ko">GPU 커널은 많은 양의 병렬 작업을 노출시킵니다. 실행 모델은 스레드, 워프, 스레드 블록 및 그리드의 계층으로 작업하는 것을 구성합니다. 각 레벨은 하나의 논리적 작업자가 무엇을 하는지, 어떤 작업자가 함께 실행하는지, 어떤 작업자가 협력할 수 있는지, 전체 커널 론칭이 입력을 어떻게 커버하는지라는 다른 질문에 답합니다.</span><span class="book-en" lang="en">A GPU kernel exposes a large amount of parallel work. The execution model
+organizes that work into a hierarchy of threads, warps, thread blocks, and
+grids. Each level answers a different question: what one logical worker does,
+which workers execute together, which workers can cooperate, and how the full
+kernel launch covers the input.</span></p>
+<h2 id="threads"><span class="book-ko">스레드</span><span class="book-en" lang="en">Threads</span><a aria-label="이 절 링크" class="anchor" href="#threads">#</a></h2>
+<p><span class="book-ko">AMD GPU 상의 작업 단위로도 알려진 <strong>스레드</strong>는 커널 함수 내에서 가장 작은 논리적인 실행 단위입니다. 모든 스레드는 동일한 커널 코드를 실행하지만 내장 좌표는 각 스레드가 다른 데이터를 선택할 수 있도록 합니다. 이 모델을 SIMT: 단일 명령, 다중 스레드라고 합니다.</span><span class="book-en" lang="en">A <strong>thread</strong>, also known as a <strong>work unit</strong> on AMD GPUs, is the smallest logical
+unit of execution within a kernel function. Every thread runs the same kernel
+code, but built-in coordinates let each thread select different data. This model
+is called SIMT: Single Instruction, Multiple Threads.</span></p>
+<p><span class="book-ko">각 스레드에 무엇을 할지를 수동으로 할당하지 않는다. 대신에, 각각의 스레드는 전형적으로 블록 내의 위치와 블록 위치를 결합하여 입력의 어느 부분을 처리할지를 계산합니다. 자세한 내용은 아래의 격자 및 색인화를 참조하세요.<a aria-label="grids and indexing" class="ref" href="#grids-and-indexing" title="grids and indexing">[1]</a></span><span class="book-en" lang="en">You don’t manually assign each thread what to do. Instead, each thread typically
+combines the position within a block with the block position to compute which
+part of the input to process. For more information, see
+<a href="#grids-and-indexing">grids and indexing</a> below.</span></p>
+<p><span class="book-ko">동일한 커널 바디는 수천 또는 수백만 개의 요소를 가진 벡터를 처리할 수 있습니다. 스레드는 또한 2차원 또는 3차원 좌표를 사용할 수 있으며, 이는 매트릭스, 이미지 및 타일 계산에 자연스럽게 매핑됩니다.</span><span class="book-en" lang="en">The same kernel body can process a vector with thousands or millions of
+elements. Threads can also use two- or three-dimensional coordinates, which map
+naturally to matrices, images, and tiled computations.</span></p>
+<h2 id="warps"><span class="book-ko">워프</span><span class="book-en" lang="en">Warps</span><a aria-label="이 절 링크" class="anchor" href="#warps">#</a></h2>
+<p><span class="book-ko">AMD GPU에서 파면이라고도 알려진 <strong>워프</strong>는 함께 실행되는 스레드 블록의 스레드의 하위 집합입니다. NVIDIA GPU에서 워프는 32 스레드입니다. AMD 파면은 전통적으로 64이고 RDNA에서 32 또는 64입니다.</span><span class="book-en" lang="en">A <strong>warp</strong>, also known as a <strong>wavefront</strong> on AMD GPUs, is a subset of threads
+from a thread block that execute together. On NVIDIA GPUs a warp is 32 threads.
+AMD wavefronts are traditionally 64, and 32 or 64 on RDNA.</span></p>
+<p><span class="book-ko">워프는 실제 스케줄링 유닛입니다. 워프 스케줄러에게 제시되는 것이고, 워프는 한 번에 하나의 명령어만 발행될 수 있습니다. 워프가 명령어를 수신하면, 그 활성 스레드는 각각 자신의 레지스터 및 데이터 상에서 그 명령을 실행합니다. 상이한 워프들은 독립적이며 동시에 상이한 명령어들을 실행할 수 있습니다.</span><span class="book-en" lang="en">The warp is the actual scheduling unit. It is what gets presented to a warp
+scheduler, and a warp can only be issued one instruction at a time. When a warp
+receives an instruction, the active threads of it each execute that instruction
+on their own registers and data. Different warps are independent and can execute
+different instructions at the same time.</span></p>
+<p><span class="book-ko">워프 내의 스레드는 동일한 결과를 생성할 필요는 없지만, 제어 흐름은 그들이 동일한 경로를 따를 때 가장 효율적입니다. 지점이 어떤 스레드를 한쪽으로 보내고 다른 방향으로 보내는 경우, 워프는 경로를 별도로 실행합니다. 각각은 다른 활성 스레드 마스크를 가지고 있어 현재 경로 상의 스레드만이 활성입니다. 이를 워프 발산이라고 하며, 현재 경로의 스레드가 유휴 상태이기 때문에 발산 경로에 상당한 작업이 포함될 때 효율성을 낮춘다.</span><span class="book-en" lang="en">Threads in a warp don't need to produce the same result, but control flow is
+most efficient when they follow the same path. If a branch sends some threads
+one way and others another way, the warp executes the paths separately. Each
+has a different active-thread mask so that only the threads on the current path
+are active. This is called <strong>warp divergence</strong>, and it lowers efficiency when
+the divergent paths contain substantial work, since threads off the current
+path sit idle.</span></p>
+<div data-widget="WarpDivergenceVisualizer" id="tool-WarpDivergenceVisualizer"></div>
+<h2 id="thread-blocks"><span class="book-ko">스레드 블록</span><span class="book-en" lang="en">Thread blocks</span><a aria-label="이 절 링크" class="anchor" href="#thread-blocks">#</a></h2>
+<p><span class="book-ko">AMD GPU 상의 워크그룹으로도 알려진 스레드 블록(또는 블록)은 그리드 내의 스레드의 하위 집합으로서, 커널 기능을 실행하는 스레드의 최상위 조직 구조입니다. 작업로드 분배를 위한 주요 구성 블록으로서 스레드 블록은 다음과 같은 여러 중요한 목적을 수행합니다.</span><span class="book-en" lang="en">A <strong>thread block (or block)</strong>, also known as a <strong>workgroup</strong> on AMD GPUs, is a
+subset of threads within a grid, which is the top-level organizational structure
+of the threads executing a kernel function. As the primary building block for
+workload distribution, thread blocks serve multiple crucial purposes:</span></p>
+<ol>
+<li><p><span class="book-ko">그들은 커널 함수의 전체 워크로드(그리드에 의해 관리됨)를 독립적으로 처리될 수 있는 더 작고 관리 가능한 부분으로 분해합니다. 이 분할은 GPU 내의 다수의 <a href="streaming-multiprocessors.html">스트리밍 멀티프로세서(SM)</a>들에 걸쳐 더 나은 자원 활용 및 스케줄링 유연성을 허용합니다.</span><span class="book-en" lang="en">They break down the overall workload (managed by the grid) of a kernel
+function into smaller, more manageable portions that can be processed
+independently. This division allows for better resource utilization and
+scheduling flexibility across multiple
+<a href="streaming-multiprocessors.html">streaming multiprocessors (SMs)</a>
+in the GPU.</span></p></li>
+<li><p><span class="book-ko">스레드 블록은 스레드가 공유 메모리 및 동기화 프리미티브를 통해 협업할 수 있는 범위를 제공하여 효율적인 병렬 알고리즘 및 데이터 공유 패턴을 가능하게 합니다.<a aria-label="shared memory" class="ref" href="gpu-memory.html#shared-memory-smem-and-l1-cache" title="shared memory">[1]</a></span><span class="book-en" lang="en">Thread blocks provide a scope for threads to collaborate through
+<a href="gpu-memory.html#shared-memory-smem-and-l1-cache">shared memory</a>
+and synchronization primitives, enabling efficient parallel algorithms and
+data sharing patterns.</span></p></li>
+<li><p><span class="book-ko">스레드 블록은 하드웨어가 가용 자원을 기반으로 블록을 자동으로 분배할 수 있기 때문에 동일한 프로그램이 서로 다른 GPU 아키텍처에서 효율적으로 실행되도록 함으로써 확장성을 돕는다.</span><span class="book-en" lang="en">Thread blocks help with scalability by allowing the same program to
+run efficiently across different GPU architectures, as the hardware can
+automatically distribute blocks based on available resources.</span></p></li>
+</ol>
+<p><span class="book-ko">그리드에서 스레드 블록의 수와 1차원, 2차원 또는 3차원에 걸쳐 배열되는 방식을 지정할 수 있습니다. 그리드 내의 각각의 블록에는 그리드 내의 위치를 결정하는 고유한 블록 인덱스가 할당됩니다. 마찬가지로, 또한 스레드 블록당 스레드의 수와 그들이 1차원, 2차원 또는 3차원에 걸쳐 어떻게 배열되는지를 지정합니다. 현재 NVIDIA 및 AMD GPU는 일반적으로 장치별 치수, 레지스터 및 공유 메모리 한계에 따라 블록당 최대 1024개의 스레드를 허용합니다.</span><span class="book-en" lang="en">You can specify the number of thread blocks in a grid and how they are arranged
+across one, two, or three dimensions. Each block within the grid is assigned a
+unique block index that determines the position within the grid. Similarly, you
+also specify the number of threads per thread block and how they are arranged
+across one, two, or three dimensions. Current NVIDIA and AMD GPUs commonly allow
+up to 1024 threads per block, subject to device-specific dimension, register,
+and shared-memory limits.</span></p>
+<p><span class="book-ko">GPU는 그리드 내의 각 스레드 블록을 스트리밍 멀티프로세서(SM)에 할당하며, 여기서 블록은 일반적으로 완료될 때까지 상주하게 유지되며, 블록은 SM 간에 마이그레이션되지 않는다. 레지스터, 공유 메모리 및 스케줄러 슬롯이 허용할 때 여러 블록이 동시에 하나의 SM에 상주할 수 있습니다.</span><span class="book-en" lang="en">The GPU assigns each thread block within the grid to a streaming multiprocessor
+(SM), where the block generally remains resident until it completes; blocks are
+not migrated between SMs. Several blocks can reside on one SM at the same time
+when registers, shared memory, and scheduler slots allow.</span></p>
+<p><span class="book-ko">블록 내의 스레드는 공유 메모리를 통해 데이터를 공유하고 내장 메커니즘을 사용하여 동기화할 수 있지만 다른 블록의 스레드와 직접 통신할 수는 없습니다.</span><span class="book-en" lang="en">Threads within a block can share data through shared memory and synchronize
+using built-in mechanisms, but they cannot directly communicate with threads in
+other blocks.</span></p>
+<h2 id="grids-and-indexing"><span class="book-ko">그리드와 인덱싱</span><span class="book-en" lang="en">Grids and indexing</span><a aria-label="이 절 링크" class="anchor" href="#grids-and-indexing">#</a></h2>
+<p><span class="book-ko">그리드는 커널 론칭을 정의하는 최상위 조직 구조이며, 모든 실행 스레드를 포함하는 모든 스레드 블록을 포함합니다.</span><span class="book-en" lang="en">A <strong>grid</strong> is the top-level organizational structure that defines a kernel
+launch—it contains all the thread blocks, which contain all the execution
+threads.</span></p>
+<p><span class="book-ko">GPU 커널을 쓰려면 그리드를 만들어 수행할 작업을 지정해야 합니다. NVIDIA GPU에서 CUDA 프로그래밍 모델은 커널의 런치 차원과 좌표를 다음과 같은 값으로 정의할 수 있습니다.</span><span class="book-en" lang="en">To write a GPU kernel, you must specify the work to perform by creating a grid.
+On an NVIDIA GPU, the CUDA programming model allows you to define the kernel’s
+launch dimensions and coordinates with these values:</span></p>
+<ul>
+<li><p><span class="book-ko"><code>gridDim</code>은 각 차원의 블록 수, 즉 그리드의 크기입니다.</span><span class="book-en" lang="en"><code>gridDim</code>: Grid dimensions, namely the number of blocks in each dimension.</span></p></li>
+<li><p><span class="book-ko"><code>blockDim</code>은 블록의 각 차원에 포함된 스레드 수입니다.</span><span class="book-en" lang="en"><code>blockDim</code>: Block dimensions, namely the number of threads in each dimension
+of a block.</span></p></li>
+<li><p><span class="book-ko"><code>blockIdx</code>: 그리드 내의 현재 블록 위치.</span><span class="book-en" lang="en"><code>blockIdx</code>: The current block position within the grid.</span></p></li>
+<li><p><span class="book-ko"><code>threadIdx</code>는 블록 안에서 현재 스레드의 위치를 나타냅니다.</span><span class="book-en" lang="en"><code>threadIdx</code>: The current thread position within the block.</span></p></li>
+</ul>
+<p><span class="book-ko">커널은 이들 값을 조합하여, 전형적으로 글로벌 스레드 ID를 계산함으로써, 각각의 스레드가 처리해야 하는 데이터의 어느 요소 또는 부분을 결정합니다.</span><span class="book-en" lang="en">A kernel combines these values, typically by computing a global thread ID, to
+determine which element or portion of data each thread should process.</span></p>
+<h2 id="writing-a-kernel-function"><span class="book-ko">커널 함수 작성하기</span><span class="book-en" lang="en">Writing a kernel function</span><a aria-label="이 절 링크" class="anchor" href="#writing-a-kernel-function">#</a></h2>
+<p><span class="book-ko">이제 GPU의 업무가 스레드, 워프, 스레드 블록, 그리드로 어떻게 구성되는지 이해하게 되니 커널 코드를 더 잘 이해할 수 있습니다.</span><span class="book-en" lang="en">Now that you understand how GPU work is organized into threads, warps,
+thread blocks, and grids, you can better understand kernel code.</span></p>
+<p><span class="book-ko">벡터 덧셈을 수행하는 간단한 CUDA 커널은 다음과 같으며, 여기서 모든 스레드는 하나의 요소를 다룬다.</span><span class="book-en" lang="en">Here’s a simple CUDA kernel that performs a vector addition, where every
+thread handles one element:</span></p>
+<div class="codewrap"><pre><code class="language-cpp">__global__ void vecAdd(float* A, float* B, float* C, int vectorLength)
+{
+    int workIndex = threadIdx.x + blockDim.x * blockIdx.x;
+    if (workIndex &lt; vectorLength)
+    {
+        C[workIndex] = A[workIndex] + B[workIndex];
+    }
+}
+</code></pre></div>
+<p><span class="book-ko">그리드가 입력물을 고르게 나누는 경우는 거의 없기 때문에 여기서 경계 검사가 중요합니다. 론칭 자체는 트리플 앵글 브라켓들 사이의 실행 구성을 사용하며, 여기서 제1 값은 그리드 내의 블록들의 수를 설정하고, 제2 값은 각 블록 내의 스레드의 수를 설정한다:</span><span class="book-en" lang="en">The bounds check here is important because the grid rarely divides the input
+evenly. The launch itself uses an <strong>execution configuration</strong> between triple
+angle brackets, where the first value sets the number of blocks in the grid and
+the second sets the number of threads in each block:</span></p>
+<div class="codewrap"><pre><code class="language-cpp">int threads = 256;
+int blocks = (vectorLength + threads - 1) / threads;
+
+vecAdd&lt;&lt;&lt;blocks, threads&gt;&gt;&gt;(devA, devB, devC, vectorLength);
+</code></pre></div>
+<p><span class="book-ko">그리드는 일반적으로 GPU가 한 번에 실행할 수 있는 것보다 더 많은 블록을 포함합니다. 블록이 끝나면 GPU는 새로운 블록을 자유 SM 용량에 할당합니다. 이 스케줄링 모델은 커널을 변경하지 않고도 다른 SM 카운트를 갖는 GPU에 걸쳐 하나의 론칭 스케일을 허용합니다.</span><span class="book-en" lang="en">The grid usually contains more blocks than the GPU can run at once. As blocks
+finish, the GPU assigns new blocks to free SM capacity. This scheduling model
+lets one launch scale across GPUs with different SM counts without changing the
+kernel.</span></p>
+<p><span class="book-ko">다만, 상기 CUDA 코드는 NVIDIA GPU에서만 작동합니다. AMD GPU를 프로그래밍하려면 대신 AMD의 기본 ROCm 소프트웨어를 사용할 수 있습니다. 두 프레임워크 모두 C/C++를 핵심 프로그래밍 언어로 사용하고 있으며 일부 추가 키워드 및 구문 확장을 사용합니다.</span><span class="book-en" lang="en">However, the CUDA code above only works for NVIDIA GPUs. If you want to
+program an AMD GPU, you might instead use AMD’s native ROCm software. Both
+frameworks use C/C++ as the core programming language, with some extra
+keyword and syntax extensions.</span></p>
+<p><span class="book-ko">대안적으로, <a href="https://www.modular.com/open-source/max" rel="noopener">MAX</a>는 모조 프로그래밍 언어를 사용하여 GPU 및 기타 가속기들에 대한 하드웨어-비인지적 프로그래밍 모델을 제공합니다. 이 프레임워크는 코드가 NVIDIA GPU, AMD GPU, Apple 실리콘 등을 타겟으로 할 수 있다는 점을 제외하고는 위에서 설명한 것과 동일한 그리드- 및 블록 프로그래밍 모델을 제공합니다. 예를 들어 모조로 쓰인 벡터 덧셈 함수와 같은 것을 여기 제시합니다.<a aria-label="Mojo programming language" class="ref" href="https://mojolang.org/" rel="noopener" title="Mojo programming language">[1]</a></span><span class="book-en" lang="en">Alternatively, <a href="https://www.modular.com/open-source/max" rel="noopener">MAX</a> provides
+a hardware-agnostic programming model for GPUs and other accelerators,
+using the <a href="https://mojolang.org/" rel="noopener">Mojo programming language</a>. This
+framework provides the same grid-and-block programming model described
+above, except the code can target NVIDIA GPUs, AMD GPUs, Apple silicon,
+and more. For example, here’s the same vector addition function written
+in Mojo:</span></p>
+<div class="codewrap"><pre><code class="language-mojo">from std.gpu import block_dim, block_idx, thread_idx
+from max.gpu.host import DeviceContext
+
+def kernel():
+    var i = block_idx.x * block_dim.x + thread_idx.x
+    # Process element i.
+
+def main() raises:
+    var ctx = DeviceContext()
+    # Same geometry as the CUDA launch above.
+    ctx.enqueue_function[kernel](grid_dim=4096, block_dim=256)
+    ctx.synchronize()
+</code></pre></div>
+<p><span class="book-ko"><code>grid_dim</code>과 <code>block_dim</code>은 두 개의 CUDA launch 값에 해당하며, 인덱스 산술은 동일합니다. 모조는 또한 사용자를 위해 <code>block_idx.x * block_dim.x + thread_idx.x</code>를 계산하는 약자인 <code>global_idx</code>를 노출하므로 동일한 선을 <code>var i = global_idx.x</code>로 쓸 수 있습니다.</span><span class="book-en" lang="en"><code>grid_dim</code> and <code>block_dim</code> correspond to the two CUDA launch values, and the
+index arithmetic is identical. Mojo also exposes <code>global_idx</code>, a shorthand that
+computes <code>block_idx.x * block_dim.x + thread_idx.x</code> for you, so the same line
+could be written as <code>var i = global_idx.x</code>.</span></p>
+<aside class="note">
+<p><span class="book-ko">추론 프레임워크 내에서 커널을 사용자 정의할 때 프로그래밍 모델의 선택이 나타난다. vLLM과 SGLang은 모두 공급업체 툴체인을 기반으로 합니다. 그들의 커널은 NVIDIA용 CUDA C++ 및 AMD용 ROCm/HIP이며, 일부 연산에는 트리톤 및 기타 커널 라이브러리와 함께 사용됩니다. 한 공급업체를 위해 작성하는 커널은 일반적으로 다른 공급업체를 위해 별도의 변형과 별도의 튜닝이 필요합니다. MAX는 다른 접근법을 취하는데, 동일한 모조 커널 구현은 NVIDIA와 AMD GPU를 모두 대상으로 할 수 있습니다.<a aria-label="Triton" class="ref" href="kernel-optimization-tools.html#triton-and-python-kernel-dsls" title="Triton">[1]</a></span><span class="book-en" lang="en">The choice of programming model shows up when you customize kernels inside an
+inference framework. vLLM and SGLang both build on the vendor toolchains. Their
+kernels are CUDA C++ for NVIDIA and ROCm/HIP for AMD, alongside
+<a href="kernel-optimization-tools.html#triton-and-python-kernel-dsls">Triton</a>
+and other kernel libraries for some operations. A kernel you write for one
+vendor generally needs a separate variant, and separate tuning, for the other.
+MAX takes a different approach: the same Mojo kernel implementation can target
+both NVIDIA and AMD GPUs.</span></p>
+</aside>
+<p><span class="book-ko">NVIDIA GPU 프로그래밍에 대해 알아보려면 <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html" rel="noopener">CUDA 프로그래밍 가이드</a>를 참조하세요.</span><span class="book-en" lang="en">To learn about programming NVIDIA GPUs, see the
+<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html" rel="noopener">CUDA Programming Guide</a>.</span></p>
+<p><span class="book-ko">어떤 GPU 프로그래밍에 대해 배우려면 모조 GPU 프로그래밍 가이드를 참조하세요.<a aria-label="Mojo GPU programming guide" class="ref" href="https://max.modular.com/gpu/intro-tutorial/" rel="noopener" title="Mojo GPU programming guide">[1]</a></span><span class="book-en" lang="en">To learn about programming any GPU, see the
+<a href="https://max.modular.com/gpu/intro-tutorial/" rel="noopener">Mojo GPU programming guide</a>.</span></p>
+<h2 id="how-the-hierarchy-affects-kernel-performance"><span class="book-ko">계층 구조가 커널 성능에 미치는 영향</span><span class="book-en" lang="en">How the hierarchy affects kernel performance</span><a aria-label="이 절 링크" class="anchor" href="#how-the-hierarchy-affects-kernel-performance">#</a></h2>
+<p><span class="book-ko">런치 기하학은 커널이 하드웨어를 사용하는 방식을 변경합니다.</span><span class="book-en" lang="en">Launch geometry changes how a kernel uses the hardware:</span></p>
+<ul>
+<li><p><span class="book-ko">블록은 종종 여러 워프들을 제공하기에 충분한 스레드가 필요하지만, 초대형 블록은 너무 많은 레지스터들 또는 너무 많은 공유 메모리를 소비할 수 있습니다.</span><span class="book-en" lang="en">A block often needs enough threads to provide several warps, but an oversized
+block can consume too many registers or too much shared memory.</span></p></li>
+<li><p><span class="book-ko">인접 스레드는 가능한 경우 인접한 글로벌 메모리 주소에 액세스해야 합니다. 이를 통해 GPU는 메모리 요청을 효율적인 거래로 결합할 수 있습니다.</span><span class="book-en" lang="en">Adjacent threads should access adjacent global memory addresses when possible.
+This lets the GPU combine memory requests into efficient transactions.</span></p></li>
+<li><p><span class="book-ko">분기들은 알고리즘이 허용할 때 동일한 경로 상의 워프 내에서 스레드를 유지해야 합니다.</span><span class="book-en" lang="en">Branches should keep threads within a warp on the same path when the
+algorithm allows.</span></p></li>
+<li><p><span class="book-ko">그리드는 모든 SM을 바쁘게 유지하기에 충분한 독립적인 블록을 노출해야 합니다.</span><span class="book-en" lang="en">A grid should expose enough independent blocks to keep all SMs busy.</span></p></li>
+</ul>
+<p><span class="book-ko">최고의 기하학은 스레드당 작업과 각 블록이 필요로 하는 자원에 따라 달라진다. 자원 사용은 점유에도 영향을 미칩니다. " 256 스레드를 항상 사용하라"와 같은 고정된 규칙은 보편적인 답이 아닌 출발점입니다.<a aria-label="occupancy" class="ref" href="streaming-multiprocessors.html#occupancy" title="occupancy">[1]</a></span><span class="book-en" lang="en">The best geometry depends on the work per thread and the resources required by
+each block. Resource use also affects
+<a href="streaming-multiprocessors.html#occupancy">occupancy</a>.
+Fixed rules such as “always use 256 threads” are starting points, not universal
+answers.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/index.html" rel="noopener">CUDA C++ 프로그래밍 가이드</a></span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/index.html" rel="noopener">CUDA C++ Programming Guide</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://rocm.docs.amd.com/projects/HIP/en/latest/understand/programming_model.html" rel="noopener">AMD ROCM HIP 프로그래밍 모델</a></span><span class="book-en" lang="en"><a href="https://rocm.docs.amd.com/projects/HIP/en/latest/understand/programming_model.html" rel="noopener">AMD ROCm HIP programming model</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://max.modular.com/gpu/fundamentals/" rel="noopener">모조 GPU 프로그래밍 펀더멘털</a></span><span class="book-en" lang="en"><a href="https://max.modular.com/gpu/fundamentals/" rel="noopener">Mojo GPU programming fundamentals</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="gpu-architecture-fundamentals.html"><small>← 이전</small>GPU 아키텍처</a><a href="streaming-multiprocessors.html"><small>다음 →</small>스트리밍 멀티프로세서(SM)</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#threads">스레드</a><a href="#warps">워프</a><a href="#thread-blocks">스레드 블록</a><a href="#grids-and-indexing">그리드와 인덱싱</a><a href="#writing-a-kernel-function">커널 함수 작성하기</a><a href="#how-the-hierarchy-affects-kernel-performance">계층 구조가 커널 성능에 미치는 영향</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

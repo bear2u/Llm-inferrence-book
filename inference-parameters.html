@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 추론 파라미터 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM 추론 파라미터">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details open><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a aria-current="page" href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>04  /  모델과의 상호작용</span><a href="https://handbook.modular.com/model-interaction/inference-parameters/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM 추론 파라미터</span><span class="book-en" lang="en">LLM inference parameters</span></h1>
+<p><span class="book-ko">추론 파라미터는 모델이 응답을 생성하는 방식을 제어하기 위해 LLM 요청과 함께 통과하는 설정입니다. 모델 가중치도 바꾸지 않아요. 대신, 그들은 다음과 같은 디코딩 프로세스에 영향을 미친다.<a aria-label="decoding process" class="ref" href="how-does-llm-inference-work.html" title="decoding process">[1]</a></span><span class="book-en" lang="en">Inference parameters are the settings you pass with an LLM request to control
+how the model generates responses. They don't change the model weights.
+Instead, they impact the
+<a href="how-does-llm-inference-work.html">decoding process</a>, such as:</span></p>
+<ul>
+<li><p><span class="book-ko">다음 토큰을 선택하는 방법</span><span class="book-en" lang="en">How the next token is selected</span></p></li>
+<li><p><span class="book-ko">모델이 생성하는 기간은 얼마나 됩니까?</span><span class="book-en" lang="en">How long the model can keep generating</span></p></li>
+<li><p><span class="book-ko">언제 멈춰야 하는 거야.</span><span class="book-en" lang="en">When it should stop</span></p></li>
+<li><p><span class="book-ko">몇 번 반복이 가능한지.</span><span class="book-en" lang="en">How much repetition is allowed.</span></p></li>
+</ul>
+<p><span class="book-ko">일부 매개변수는 주로 출력 품질과 스타일에 영향을 미치는 반면, 다른 매개변수는 스케줄링, <a href="llm-inference-metrics.html">처리량</a>, 메모리 사용량 및 운영 환경 비용에 직접적인 서빙 영향을 미친다.</span><span class="book-en" lang="en">Some parameters mainly affect output quality and style, while others have direct
+serving implications for scheduling,
+<a href="llm-inference-metrics.html">throughput</a>, memory usage, and
+production cost.</span></p>
+<h2 id="common-inference-parameters"><span class="book-ko">자주 쓰는 추론 파라미터</span><span class="book-en" lang="en">Common inference parameters</span><a aria-label="이 절 링크" class="anchor" href="#common-inference-parameters">#</a></h2>
+<p><span class="book-ko">이러한 매개변수는 호스팅된 API, OpenAI 호환 서버, vLLM, SGLang, MAX와 같은 추론 프레임워크 및 에이전트 기반 프레임워크에서 볼 수 있습니다. 다음은 일반적인 요약입니다.<a aria-label="OpenAI-compatible servers" class="ref" href="openai-compatible-api.html" title="OpenAI-compatible servers">[1]</a><a aria-label="inference frameworks" class="ref" href="choosing-the-right-inference-framework.html" title="inference frameworks">[2]</a></span><span class="book-en" lang="en">You will see these parameters in hosted APIs,
+<a href="openai-compatible-api.html">OpenAI-compatible servers</a>,
+<a href="choosing-the-right-inference-framework.html">inference frameworks</a>
+like vLLM, SGLang, and MAX, and agentic frameworks. Here is a quick summary of
+the common ones:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">파라미터</span><span class="book-en" lang="en">Parameter</span></th>
+<th><span class="book-ko">그것이 제어하는</span><span class="book-en" lang="en">What it controls</span></th>
+<th><span class="book-ko">통용</span><span class="book-en" lang="en">Common use</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>temperature</code></td>
+<td><span class="book-ko">토큰 선택의 랜덤성</span><span class="book-en" lang="en">Randomness in token selection</span></td>
+<td><span class="book-ko">안정적인 답변을 위해 더 낮고 창의적인 글쓰기를 위해 더 높습니다</span><span class="book-en" lang="en">Lower for stable answers, higher for creative writing</span></td>
+</tr>
+<tr>
+<td><code>top_p</code></td>
+<td><span class="book-ko">샘플링을 위해 고려된 누적 확률 질량</span><span class="book-en" lang="en">Cumulative probability mass considered for sampling</span></td>
+<td><span class="book-ko">가능한 토큰 세트로의 샘플링을 제한</span><span class="book-en" lang="en">Limit sampling to a likely set of tokens</span></td>
+</tr>
+<tr>
+<td><code>top_k</code></td>
+<td><span class="book-ko">고려되는 후보 토큰의 최대 개수</span><span class="book-en" lang="en">Maximum number of candidate tokens considered</span></td>
+<td><span class="book-ko">매우 낮은 순위의 토큰을 제거합니다</span><span class="book-en" lang="en">Remove very low-ranked tokens</span></td>
+</tr>
+<tr>
+<td><code>max_tokens</code></td>
+<td><span class="book-ko">출력 토큰의 최대 개수</span><span class="book-en" lang="en">Maximum number of output tokens</span></td>
+<td><span class="book-ko">바운드 지연 시간 및 비용</span><span class="book-en" lang="en">Bound latency and cost</span></td>
+</tr>
+<tr>
+<td><code>min_tokens</code></td>
+<td><span class="book-ko">출력 토큰의 최소 개수</span><span class="book-en" lang="en">Minimum number of output tokens</span></td>
+<td><span class="book-ko">너무 일찍 멈춘 응답을 피한다</span><span class="book-en" lang="en">Avoid responses that stop too early</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><code>stop</code> / <code>stop_token_ids</code></span><span class="book-en" lang="en"><code>stop</code> / <code>stop_token_ids</code></span></td>
+<td><span class="book-ko">생성 종료 텍스트 또는 토큰 패턴</span><span class="book-en" lang="en">Text or token patterns that end generation</span></td>
+<td><span class="book-ko">경계, 섹션 또는 도구 경계 이전에 정지</span><span class="book-en" lang="en">Stop before delimiters, sections, or tool boundaries</span></td>
+</tr>
+<tr>
+<td><code>presence_penalty</code></td>
+<td><span class="book-ko">이미 나타난 토큰을 처벌합니다</span><span class="book-en" lang="en">Penalizes tokens that already appeared</span></td>
+<td><span class="book-ko">새로운 주제나 단어를 장려합니다</span><span class="book-en" lang="en">Encourage new topics or wording</span></td>
+</tr>
+<tr>
+<td><code>frequency_penalty</code></td>
+<td><span class="book-ko">반복 빈도에 기초하여 토큰을 페널라이즈한다</span><span class="book-en" lang="en">Penalizes tokens based on repeat frequency</span></td>
+<td><span class="book-ko">반복되는 단어 또는 구를 줄입니다</span><span class="book-en" lang="en">Reduce repeated words or phrases</span></td>
+</tr>
+<tr>
+<td><code>repetition_penalty</code></td>
+<td><span class="book-ko">반복 프롬프트 또는 출력 토큰을 페널라이즈하는 방법</span><span class="book-en" lang="en">Penalizes repeated prompt or output tokens</span></td>
+<td><span class="book-ko">오픈소스 서빙 스택에서 공통</span><span class="book-en" lang="en">Common in open-source serving stacks</span></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td><span class="book-ko">샘플링을 위한 랜덤 시드</span><span class="book-en" lang="en">Random seed for sampling</span></td>
+<td><span class="book-ko">테스트 동안 재현성을 개선</span><span class="book-en" lang="en">Improve reproducibility during testing</span></td>
+</tr>
+<tr>
+<td><code>logprobs</code></td>
+<td><span class="book-ko">토큰 확률 세부 정보</span><span class="book-en" lang="en">Token probability details</span></td>
+<td><span class="book-ko">디버그, 스코어링 또는 검사 출력</span><span class="book-en" lang="en">Debug, score, or inspect outputs</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><code>n</code> / <code>best_of</code></span><span class="book-en" lang="en"><code>n</code> / <code>best_of</code></span></td>
+<td><span class="book-ko">후보 출력들의 개수</span><span class="book-en" lang="en">Number of candidate outputs</span></td>
+<td><span class="book-ko">더 높은 비용으로 대안을 생성합니다</span><span class="book-en" lang="en">Generate alternatives, at higher cost</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">모든 공급자가 모든 분야를 지원하는 것은 아니며 정확한 이름은 다를 수 있습니다. 필드명이 동일한 경우에도 모델과 프레임워크에 따라 행동이 다를 수 있습니다. 이러한 구성은 휴대용 보증이 아닌 평가 표면의 일부로 처리합니다.</span><span class="book-en" lang="en">Not every provider supports every field and the exact names may vary. Even when
+the field name is the same, behavior can differ across models and frameworks.
+Treat these configurations as part of your evaluation surface, not as portable
+guarantees.</span></p>
+<h2 id="temperature"><span class="book-ko">온도(Temperature)</span><span class="book-en" lang="en">Temperature</span><a aria-label="이 절 링크" class="anchor" href="#temperature">#</a></h2>
+<p><span class="book-ko"><code>temperature</code>는 샘플링 전에 확률이 높은 토큰과 낮은 토큰 사이의 확률 차이를 얼마나 크게 둘지 조절합니다.</span><span class="book-en" lang="en"><code>temperature</code> controls how much the model spreads probability across likely and
+unlikely tokens before sampling.</span></p>
+<p><span class="book-ko">온도가 낮을수록 확률 분포가 더 선명해진다. 즉, 모형은 가장 높은 확률의 토큰을 선택할 가능성이 높아져 출력이 보다 안정적이고 예측 가능해진다.</span><span class="book-en" lang="en">Lower temperature makes the probability distribution sharper. In other words,
+the model is more likely to choose the highest-probability token, so outputs
+become more stable and predictable.</span></p>
+<p><span class="book-ko">온도가 높을수록 분포가 평평해집니다. 가능성이 낮은 토큰은 출현할 기회가 많아져, 출력이 더 다양하거나, 놀랍거나, 창의적으로 만들어질 수 있습니다.</span><span class="book-en" lang="en">Higher temperature flattens the distribution. Less likely tokens get more chance
+to appear, which can make outputs more varied, surprising, or creative.</span></p>
+<p><span class="book-ko">공통 패턴:</span><span class="book-en" lang="en">Common patterns:</span></p>
+<ul>
+<li><p><span class="book-ko">사실적 질문 응답, 추출, 분류 및 구조화된 워크플로우에 낮은 온도를 사용합니다.<a aria-label="structured workflows" class="ref" href="structured-outputs.html" title="structured workflows">[1]</a></span><span class="book-en" lang="en">Use low temperature for factual question answering, extraction,
+classification, and
+<a href="structured-outputs.html">structured workflows</a>.</span></p></li>
+<li><p><span class="book-ko">약간의 변형을 받아들일 수 있는 경우 채팅, 요약 및 제품 사본을 위해 적당한 온도를 사용하십시오.</span><span class="book-en" lang="en">Use moderate temperature for chat, summarization, and product copy if you can
+accept some variation.</span></p></li>
+<li><p><span class="book-ko">브레인스토밍, 소설, 명명 및 기타 창의적인 작업에 더 높은 온도를 사용합니다.</span><span class="book-en" lang="en">Use higher temperature for brainstorming, fiction, naming, and other creative
+tasks.</span></p></li>
+<li><p><span class="book-ko">그리디 디코딩이나 거의 결정론적인 출력을 원하면 <code>temperature: 0</code> 또는 0에 가까운 값을 사용하세요.</span><span class="book-en" lang="en">Use <code>temperature: 0</code> or near-zero values when you want greedy or
+near-deterministic decoding.</span></p></li>
+</ul>
+<p><span class="book-ko">낮은 온도는 사실상의 정확성을 보장하지 않는다. 디코딩 단계에서 무작위성을 줄일 뿐입니다. <a href="prompt-engineering.html">프롬프트</a>가 근거가 부족하거나, 모델에 지식이 부족하거나, 애플리케이션이 출력을 검증하지 않는 경우에도 여전히 자신 있는 오답을 줄 수 있습니다.</span><span class="book-en" lang="en">Low temperature does not guarantee factual accuracy. It only reduces randomness
+in the decode step. A model can still give a confident wrong answer if the
+<a href="prompt-engineering.html">prompt</a> lacks grounding, the model
+lacks knowledge, or the application does not verify outputs.</span></p>
+<h2 id="top-p-and-top-k-sampling"><span class="book-ko">Top-p와 Top-k 샘플링</span><span class="book-en" lang="en">Top-p and top-k sampling</span><a aria-label="이 절 링크" class="anchor" href="#top-p-and-top-k-sampling">#</a></h2>
+<p><span class="book-ko"><code>top_p</code> 및 <code>top_k</code>는 샘플링 전에 어떤 토큰이 적격인지 제한합니다.</span><span class="book-en" lang="en"><code>top_p</code> and <code>top_k</code> limit which tokens are eligible before sampling.</span></p>
+<h3 id="top-p">Top-p<a aria-label="이 절 링크" class="anchor" href="#top-p">#</a></h3>
+<p><span class="book-ko">핵 샘플링이라고도 불리는 <code>top_p</code>는 누적 확률이 임계값에 도달하는 토큰의 가장 작은 집합을 유지합니다. 예를 들어, <code>top_p: 0.9</code>는 샘플러가 확률 질량의 약 90%를 함께 커버하는 가장 가능성 있는 토큰을 고려한다는 것을 의미합니다.</span><span class="book-en" lang="en"><code>top_p</code>, also called nucleus sampling, keeps the smallest set of tokens whose
+cumulative probability reaches a threshold. For example, <code>top_p: 0.9</code> means the
+sampler considers the most likely tokens that together cover about 90% of the
+probability mass.</span></p>
+<p><span class="book-ko">이는 모델의 불확실성에 적응합니다. 다음 토큰이 명백한 경우, 후보 세트는 작을 수 있습니다. 많은 토큰이 그럴듯하면 집합은 커진다.</span><span class="book-en" lang="en">This adapts to the model's uncertainty. If the next token is obvious, the
+candidate set may be small. If many tokens are plausible, the set grows.</span></p>
+<h3 id="top-k">Top-k<a aria-label="이 절 링크" class="anchor" href="#top-k">#</a></h3>
+<p><span class="book-ko"><code>top_k</code>는 <code>k</code>개의 가장 가능성 있는 토큰만을 유지합니다. 예를 들어, <code>top_k: 50</code>은 상위 50개 후보로부터의 모델 샘플을 의미하며 그 아래의 모든 것을 무시합니다.</span><span class="book-en" lang="en"><code>top_k</code> keeps only the <code>k</code> most likely tokens. For example, <code>top_k: 50</code> means
+the model samples from the top 50 candidates and ignores everything below them.</span></p>
+<p><span class="book-ko">이는 단순하고 예측 가능하지만 확률 분포의 형태에 맞지 않는다. 때때로 상위 50개 토큰에는 너무 많은 약 옵션이 포함되어 있습니다. 때로는 50가지 이상의 합리적인 옵션이 있을 수 있습니다.</span><span class="book-en" lang="en">This is simple and predictable, but it does not adapt to the shape of the
+probability distribution. Sometimes the top 50 tokens contain too many weak
+options. Sometimes there may be more than 50 reasonable options.</span></p>
+<p><span class="book-ko">아래의 시각화기는 두 필터 아래에서 동일한 분포를 보여줍니다. 피키, 혼합 및 평평한 분포 사이에서 전환하고, 하나의 답이 지배할 때 더 적은 토큰을, 많은 것이 그럴듯할 때 더 많은 토큰을 유지하는 것을 주목합니다. 톱-k는 모양에 상관없이 항상 같은 수를 유지합니다.</span><span class="book-en" lang="en">The visualizer below shows the same distribution under both filters. Switch
+between a peaky, mixed, and flat distribution, and notice how top-p keeps fewer
+tokens when one answer dominates and more when many are plausible. Top-k always
+keeps the same number, regardless of shape.</span></p>
+<div data-widget="TopPvsTopK" id="tool-TopPvsTopK"></div>
+<h3 id="which-one-should-you-tune"><span class="book-ko">어떤 값을 조절해야 할까?</span><span class="book-en" lang="en">Which one should you tune</span><a aria-label="이 절 링크" class="anchor" href="#which-one-should-you-tune">#</a></h3>
+<p><span class="book-ko">여러 시스템에서 <code>temperature</code>, <code>top_p</code>, <code>top_k</code>를 함께 쓸 수 있습니다. 유용한 조합이지만 각 설정이 결과에 미치는 영향을 구별하기 어려워집니다.</span><span class="book-en" lang="en">Many systems let you use <code>temperature</code>, <code>top_p</code>, and <code>top_k</code> together. This can
+be useful, but it also makes behavior harder to reason about.</span></p>
+<p><span class="book-ko">실용적인 출발점:</span><span class="book-en" lang="en">A practical starting point:</span></p>
+<ul>
+<li><p><span class="book-ko">먼저 <code>temperature</code>부터 조절하세요.</span><span class="book-en" lang="en">Tune <code>temperature</code> first.</span></p></li>
+<li><p><span class="book-ko">각 단계에서 모델이 가장 높은 확률 토큰을 선택하기를 원한다면 그리디 디코딩을 사용합니다. 반복되기 쉬울 수 있고, 반복되는 요청은 배칭이 변경될 때 상이한 출력을 생성할 수 있습니다. 자세한 내용은 결정론 추론을 참조합니다.<a aria-label="greedy decoding" class="ref" href="how-does-llm-inference-work.html#how-are-tokens-selected-via-sampling" title="greedy decoding">[1]</a><a aria-label="deterministic inference" class="ref" href="deterministic-inference.html" title="deterministic inference">[2]</a></span><span class="book-en" lang="en">Use
+<a href="how-does-llm-inference-work.html#how-are-tokens-selected-via-sampling">greedy decoding</a>
+if you want the model to select the highest probability token at each step. It
+can be prone to repetition, and repeated requests may produce different
+outputs when batching changes. For more information, see
+<a href="deterministic-inference.html">deterministic inference</a>.</span></p></li>
+<li><p><span class="book-ko">긴 꼬리를 묶고 샘플링을 적응적으로 유지하려면 <code>top_p</code>를 사용합니다.</span><span class="book-en" lang="en">Use <code>top_p</code> when you want to bound the long tail and keep sampling adaptive.</span></p></li>
+<li><p><span class="book-ko">추론 프레임워크나 모델 패밀리가 추천할 때, 또는 후보 토큰에 대한 하드 캡이 필요할 때 <code>top_k</code>를 사용합니다.</span><span class="book-en" lang="en">Use <code>top_k</code> when your inference framework or model family recommends it, or
+when you need a hard cap on candidate tokens.</span></p></li>
+<li><p><span class="book-ko"><code>top_k</code>와 <code>top_p</code>를 결합한다: 많은 샘플러에서, top-k는 먼저 낮은 순위의 꼬리를 제거한 다음, top-p는 후보 세트를 더 정제합니다.</span><span class="book-en" lang="en">Combine <code>top_k</code> and <code>top_p</code>: In many samplers, top-k removes the low-ranked
+tail first, then top-p refines the candidate set further.</span></p></li>
+<li><p><span class="book-ko">평가 시 한 번에 모두 변경하는 것은 피합니다.</span><span class="book-en" lang="en">Avoid changing all of them at once during evaluation.</span></p></li>
+</ul>
+<h2 id="output-length"><span class="book-ko">출력 길이</span><span class="book-en" lang="en">Output length</span><a aria-label="이 절 링크" class="anchor" href="#output-length">#</a></h2>
+<p><span class="book-ko">길이 파라미터는 디코딩 시 LLM이 한 번에 하나의 토큰을 생성하기 때문에 <a href="llm-inference-metrics.html">지연 시간</a>과 비용에 직접적인 영향을 미친다.</span><span class="book-en" lang="en">Length parameters directly affect
+<a href="llm-inference-metrics.html">latency</a> and cost because LLMs
+generate one token at a time during decode.</span></p>
+<p><span class="book-ko"><code>max_tokens</code>는 모델이 생산할 수 있는 토큰의 최대 수를 설정합니다. 이는 가장 중요한 운영 환경 통제 중 하나입니다. 너무 낮으면 응답이 끊어집니다. 너무 높으면 프롬프트나 엣지 케이스가 좋지 않으면 GPU 시간을 낭비하고 꼬리 지연 시간도 증가할 수 있습니다.</span><span class="book-en" lang="en"><code>max_tokens</code> sets the maximum number of tokens the model can produce. This is
+one of the most important production controls. If it is too low, responses get
+cut off. If it is too high, bad prompts or edge cases can waste GPU time and
+increase tail latency.</span></p>
+<p><span class="book-ko"><code>min_tokens</code>는 모델이 정지하기 전에 적어도 일정 수의 토큰을 생성하도록 요청합니다. 조심해서 써. 빈 답이나 지나치게 짧은 답이 생기지 않도록 도울 수 있지만, 자연스러운 답이 끝난 후에도 모델이 글을 계속 쓰도록 강제할 수도 있습니다.</span><span class="book-en" lang="en"><code>min_tokens</code> asks the model to generate at least a certain number of tokens
+before it can stop. Use it carefully. It can help avoid empty or overly short
+responses, but it can also force the model to keep writing after the natural
+answer is done.</span></p>
+<p><span class="book-ko">좋은 기본은 응용 프로그램에 따라 다릅니다.</span><span class="book-en" lang="en">Good defaults depend on the application:</span></p>
+<ul>
+<li><p><span class="book-ko">짧은 분류 또는 추출: 작은 <code>max_tokens</code>, 종종 100 미만입니다.</span><span class="book-en" lang="en"><strong>Short classification or extraction</strong>: Small <code>max_tokens</code>, often below 100.</span></p></li>
+<li><p><span class="book-ko">고객 지원 답변:완전한 답변을 할 수 있는 충분한 여유는 있지만, 난립을 피하기 위해 제한됩니다.</span><span class="book-en" lang="en"><strong>Customer support answer</strong>: Enough room for a complete answer, but bounded to
+avoid rambling.</span></p></li>
+<li><p><span class="book-ko">코드 생성 또는 긴 서식 작성: 지연 시간 및 비용에 대한 모니터링이 강화된 더 큰 한계.</span><span class="book-en" lang="en"><strong>Code generation or long-form writing</strong>: Larger limits, with stronger
+monitoring for latency and cost.</span></p></li>
+<li><p><span class="book-ko">배치 작업: 명시적인 길이 제한을 통해 하나의 잘못된 입력이 실행을 지배하지 않습니다.</span><span class="book-en" lang="en"><strong>Batch jobs</strong>: Explicit length limits so one bad input does not dominate the
+run.</span></p></li>
+</ul>
+<p><span class="book-ko">추론 시스템의 경우 출력 길이도 스케줄링에 영향을 미친다. 롱 세대는 활성 요청 상태를 더 오래 유지하고, KV 캐시를 더 오래 소비하며, 지연 시간 민감 트래픽을 방해할 수 있습니다.<a aria-label="KV cache" class="ref" href="how-does-llm-inference-work.html#prefill" title="KV cache">[1]</a></span><span class="book-en" lang="en">For inference systems, output length also affects scheduling. Long generations
+hold active request state longer, consume
+<a href="how-does-llm-inference-work.html#prefill">KV cache</a> longer,
+and can interfere with latency-sensitive traffic.</span></p>
+<h2 id="stop-sequences"><span class="book-ko">생성 중단 문자열</span><span class="book-en" lang="en">Stop sequences</span><a aria-label="이 절 링크" class="anchor" href="#stop-sequences">#</a></h2>
+<p><span class="book-ko">정지 시퀀스는 특정 텍스트가 나타날 때 서버에 생성을 종료하도록 알려줍니다. 일부 API는 정지(<code>stop</code>)와 같은 스트링 정지를 사용하는 반면, 하위 레벨 엔진은 <code>stop_token_ids</code>와 같은 토큰 ID도 지원할 수 있습니다.</span><span class="book-en" lang="en">Stop sequences tell the server to end generation when specific text appears.
+Some APIs use string stops such as <code>stop</code>, while lower-level engines may also
+support token IDs such as <code>stop_token_ids</code>.</span></p>
+<p><span class="book-ko">그들은 출력이 명확한 경계를 가질 때 유용합니다.</span><span class="book-en" lang="en">They are useful when the output has a clear boundary:</span></p>
+<ul>
+<li><p><span class="book-ko">채팅 녹취록 형식의 <code>"\n\nUser:"</code>로 정지합니다.</span><span class="book-en" lang="en">Stop at <code>"\n\nUser:"</code> in a chat transcript format.</span></p></li>
+<li><p><span class="book-ko">구조화된 프롬프트에서 <code>"&lt;/json&gt;"</code> 또는 다른 구분자에서 멈춰라.</span><span class="book-en" lang="en">Stop at <code>"&lt;/json&gt;"</code> or another delimiter in a structured prompt.</span></p></li>
+<li><p><span class="book-ko">하나의 리스트 항목, 하나의 SQL 문장 또는 하나의 도구 호출 후에 멈춥니다.<a aria-label="tool call" class="ref" href="function-calling.html" title="tool call">[1]</a></span><span class="book-en" lang="en">Stop after one list item, one SQL statement, or one
+<a href="function-calling.html">tool call</a>.</span></p></li>
+</ul>
+<p><span class="book-ko">정지 시퀀스는 스키마 집행을 대체할 수 있는 것이 아닙니다. 그들은 시퀀스가 나타날 때만 생성을 종료합니다. 보장된 JSON이 필요한 경우 제공자가 지원할 때 <a href="structured-outputs.html">구조화된 출력</a> 또는 제한된 디코딩을 사용합니다.</span><span class="book-en" lang="en">Stop sequences aren't a replacement for schema enforcement. They only end
+generation when a sequence appears. If you need guaranteed JSON, use
+<a href="structured-outputs.html">structured outputs</a> or constrained
+decoding when your provider supports it.</span></p>
+<p><span class="book-ko">일반적인 하위 스트링을 주의하세요. 정상 내용 내부에 나타나는 정지 시퀀스는 유효한 답변을 끊어낼 수 있습니다.</span><span class="book-en" lang="en">Be careful with common substrings. A stop sequence that appears inside normal
+content can cut off valid answers.</span></p>
+<h2 id="repetition-penalties"><span class="book-ko">반복 페널티</span><span class="book-en" lang="en">Repetition penalties</span><a aria-label="이 절 링크" class="anchor" href="#repetition-penalties">#</a></h2>
+<p><span class="book-ko">페널티 파라미터는 이미 나타난 것을 기반으로 토큰 점수를 수정합니다. 그들은 고리와 반복적인 프레이징을 줄이기 위한 실용적인 도구입니다.</span><span class="book-en" lang="en">Penalty parameters modify token scores based on what has already appeared. They
+are a practical tool for reducing loops and repetitive phrasing.</span></p>
+<ul>
+<li><p><span class="book-ko"><code>presence_penalty</code>는 토큰이 전혀 나타나지 않았다면 페널티를 부과합니다. 값이 높을수록 모델이 새로운 토큰이나 토픽을 도입하도록 유도합니다.</span><span class="book-en" lang="en"><code>presence_penalty</code> penalizes a token if it has appeared at all. Higher values
+encourage the model to introduce new tokens or topics.</span></p></li>
+<li><p><span class="book-ko"><code>frequency_penalty</code>는 토큰이 자주 등장할수록 더 많은 페널티를 줍니다. 이는 모델이 동일한 단어 또는 구문을 너무 많이 반복할 때 유용합니다.</span><span class="book-en" lang="en"><code>frequency_penalty</code> penalizes tokens more as they appear more often. This is
+useful when the model repeats the same word or phrase too many times.</span></p></li>
+<li><p><span class="book-ko"><code>repetition_penalty</code>는 프롬프트 또는 생성된 텍스트에 나타난 토큰을 페널티화합니다. <code>1</code>보다 높은 값은 보통 반복을 억제하는 반면, <code>1</code>보다 낮은 값은 반복을 장려합니다.</span><span class="book-en" lang="en"><code>repetition_penalty</code> penalizes tokens that appeared in the prompt or generated
+text. Values above <code>1</code> usually discourage repetition, while values below <code>1</code>
+encourage it.</span></p></li>
+</ul>
+<p><span class="book-ko">이 매개변수는 도움이 될 수 있지만 둔기한 기구입니다. 프롬프트가 모호하거나, 컨텍스트가 시끄럽거나, 태스크가 반복적인 출력을 요청하기 때문에 모델이 스스로 반복되면 벌칙은 증상을 숨길 수 있을 뿐입니다. 모형이 정당한 반복항을 피하기 때문에 지나치게 많은 벌칙도 쓰기가 어색하게 만들 수 있습니다.</span><span class="book-en" lang="en">These parameters can help, but they are blunt instruments. If the model repeats
+itself because the prompt is ambiguous, the context is noisy, or the task asks
+for repetitive output, penalties may only hide the symptom. Too much penalty can
+also make writing awkward because the model avoids legitimate repeated terms.</span></p>
+<h2 id="multiple-candidates"><span class="book-ko">여러 후보 생성</span><span class="book-en" lang="en">Multiple candidates</span><a aria-label="이 절 링크" class="anchor" href="#multiple-candidates">#</a></h2>
+<p><span class="book-ko">일부 API는 하나의 프롬프트에 대해 다수의 완료를 반환할 수 있습니다.</span><span class="book-en" lang="en">Some APIs can return multiple completions for one prompt.</span></p>
+<p><span class="book-ko"><code>n</code>은 일반적으로 반환된 출력의 수를 의미합니다. <code>best_of</code>는 일반적으로 최상의 <code>n</code>을 반환하기 전에 내부적으로 생성된 후보의 수를 의미합니다.</span><span class="book-en" lang="en"><code>n</code> usually means the number of outputs returned. <code>best_of</code> usually means the
+number of candidates generated internally before returning the best <code>n</code>.</span></p>
+<p><span class="book-ko">이것은 여러 가지 창의적인 옵션을 원하거나 다른 시스템이 후보를 채점할 때 도움이 될 수 있습니다. 상충관계는 비용입니다. 만약 5명의 후보를 요청한다면, 시스템은 5배에 가까운 세대의 일을 할 수 있습니다. <code>best_of</code>는 결코 반환되지 않는 후보들을 생성할 수 있기 때문에 훨씬 더 비쌀 수 있습니다.</span><span class="book-en" lang="en">This can help when you want several creative options or when another system will
+score candidates. The trade-off is cost. If you ask for five candidates, the
+system may do close to five times the generation work. <code>best_of</code> can be even
+more expensive because it may generate candidates that are never returned.</span></p>
+<p><span class="book-ko">의도적으로 사용하세요.</span><span class="book-en" lang="en">Use them deliberately:</span></p>
+<ul>
+<li><p><span class="book-ko">Brainstorming, 재순위화, 테스트 시간 선택, 평가 데이터 생성 등 적합합니다.</span><span class="book-en" lang="en"><strong>Good fit</strong>: Brainstorming, reranking, test-time selection, evaluation data
+generation.</span></p></li>
+<li><p><span class="book-ko">부적합: 모든 추가 토큰이 중요하기 때문에 대용량 운영 환경 요청이 있습니다.</span><span class="book-en" lang="en"><strong>Poor fit</strong>: High-volume production requests since every extra token matters.</span></p></li>
+<li><p><span class="book-ko">위험 적합: 지연 시간 민감 채팅, 후보 생성으로 인해 꼬리 지연 시간이 증가할 수 있기 때문입니다.</span><span class="book-en" lang="en"><strong>Risky fit</strong>: Latency-sensitive chat, because candidate generation can
+increase tail latency.</span></p></li>
+</ul>
+<h2 id="reproducibility-and-log-probabilities"><span class="book-ko">재현성과 로그 확률</span><span class="book-en" lang="en">Reproducibility and log probabilities</span><a aria-label="이 절 링크" class="anchor" href="#reproducibility-and-log-probabilities">#</a></h2>
+<p><span class="book-ko">LLM 샘플링에는 무작위성이 있습니다. 매 단계에서 모델은 <code>temperature</code>와 <code>top_p</code> 같은 설정에 따라 확률적으로 다음 토큰을 고릅니다. <code>seed</code>는 이때 쓰는 난수 생성기를 초기화합니다. 입력과 파라미터, <code>seed</code>가 같고 서빙 환경이 안정적이면 같거나 거의 같은 출력을 얻을 때가 많습니다. 프롬프트 테스트, 모델 버전 비교, 예상 밖의 결과 분석에 유용합니다.</span><span class="book-en" lang="en">LLM sampling involves randomness. As mentioned above, at each step the model
+picks the next token probabilistically based on parameters like <code>temperature</code>
+and <code>top_p</code>. <code>seed</code> initializes the random number generator that drives this
+sampling. With the same <code>seed</code>, identical inputs, identical parameters, and a
+stable serving setup, you can often get the same or near-identical output. This
+is useful for testing prompts, comparing model versions, or debugging an
+unexpected output.</span></p>
+<p><span class="book-ko">하지만 씨앗을 완벽한 운영 환경 보장으로 취급하지 마세요. 모델 버전, 토크나이저, 서빙 프레임워크, 하드웨어 커널, 배칭 거동 또는 부동 소수점 구현이 변경될 때에도 재생성은 여전히 변경될 수 있습니다. 서버 부하에 관계없이 동일한 출력이 필요한 경우 결정론 추론을 참조합니다.<a aria-label="deterministic inference" class="ref" href="deterministic-inference.html" title="deterministic inference">[1]</a></span><span class="book-en" lang="en">However, don't treat seeds as a perfect production guarantee. Reproducibility
+can still change when the model version, tokenizer, serving framework, hardware
+kernels, batching behavior, or floating-point implementation changes. If you
+need identical outputs regardless of server load, see
+<a href="deterministic-inference.html">deterministic inference</a>.</span></p>
+<p><span class="book-ko"><code>logprobs</code>는 생성된 토큰의 확률 정보를 반환합니다. 일부 시스템은 입력 토큰의 확률 정보를 제공하는 <code>prompt_logprobs</code>도 지원합니다.</span><span class="book-en" lang="en"><code>logprobs</code> returns probability information for generated tokens. Some systems
+also support <code>prompt_logprobs</code>, which reports probability information for prompt
+tokens.</span></p>
+<p><span class="book-ko">이 분야는 다음과 같은 데 유용합니다.</span><span class="book-en" lang="en">These fields are useful for:</span></p>
+<ul>
+<li><p><span class="book-ko">모델이 왜 토큰을 선택했는지 검사합니다.</span><span class="book-en" lang="en">Inspecting why a model chose a token.</span></p></li>
+<li><p><span class="book-ko">자신감 휴리스틱을 구축합니다.</span><span class="book-en" lang="en">Building confidence heuristics.</span></p></li>
+<li><p><span class="book-ko">후보 완료 비교.</span><span class="book-en" lang="en">Comparing candidate completions.</span></p></li>
+<li><p><span class="book-ko">분류 해제 프롬프트.</span><span class="book-en" lang="en">Debugging classification prompts.</span></p></li>
+<li><p><span class="book-ko">모델이 얼마나 강하게 제한된 라벨을 선호하는지를 측정합니다.</span><span class="book-en" lang="en">Measuring how strongly the model prefers a constrained label.</span></p></li>
+</ul>
+<p><span class="book-ko">응답 크기를 늘릴 수 있으며 채팅 API가 항상 지원되는 것은 아닙니다. 모든 운영 환경 요청에 대해 기본이 아닌 신호가 필요할 때 활성화합니다.</span><span class="book-en" lang="en">They can increase response size and aren't always supported by chat APIs.
+Enable them when you need the signal, not by default for every production
+request.</span></p>
+<h2 id="advanced-controls"><span class="book-ko">고급 설정</span><span class="book-en" lang="en">Advanced controls</span><a aria-label="이 절 링크" class="anchor" href="#advanced-controls">#</a></h2>
+<p><span class="book-ko">보다 진보된 추론 파라미터는 토큰 선택을 직접적으로 제한하거나 변경할 수 있습니다. 몇 가지 일반적인 것은 다음과 같습니다.</span><span class="book-en" lang="en">More advanced inference parameters can restrict or alter token selection
+directly. Some common ones include:</span></p>
+<ul>
+<li><p><span class="book-ko"><code>logit_bias</code>는 특정 토큰의 점수를 증가시키거나 감소시킵니다. 이것은 모델을 특정 단어, 라벨 또는 포맷팅 마커를 향해 또는 그로부터 멀어지게 눌러줄 수 있습니다.</span><span class="book-en" lang="en"><code>logit_bias</code> increases or decreases the score of specific tokens. This can
+nudge the model toward or away from specific words, labels, or formatting
+markers.</span></p></li>
+<li><p><span class="book-ko"><code>bad_words</code>는 특정 단어 시퀀스를 차단합니다.</span><span class="book-en" lang="en"><code>bad_words</code> blocks certain word sequences.</span></p></li>
+<li><p><span class="book-ko"><code>allowed_token_ids</code>는 특정 토큰 세트로 생성을 제한합니다. 이것들은 강력하지만 오용하기 쉽는데, 왜냐하면 토큰화가 인간이 볼 수 있는 단어와 항상 일치하는 것은 아니기 때문입니다.</span><span class="book-en" lang="en"><code>allowed_token_ids</code> restricts generation to a specific token set. These are
+powerful but easy to misuse because tokenization does not always match
+human-visible words.</span></p></li>
+</ul>
+<p><span class="book-ko">출력이 소프트웨어로 소모될 때 고급 제어를 사용하세요. 예를 들어, 추출 파이프라인, <a href="function-calling.html">함수 호출</a> 및 구조화된 데이터 생성은 보통 프롬프트 명령어만 제공할 수 있는 것보다 더 강력한 보증이 필요합니다.<a aria-label="structured data generation" class="ref" href="structured-outputs.html" title="structured data generation">[1]</a></span><span class="book-en" lang="en">Use advanced controls when the output is consumed by software. For example,
+extraction pipelines, <a href="function-calling.html">function calling</a>,
+and <a href="structured-outputs.html">structured data generation</a> usually
+need stronger guarantees than prompt instructions alone can provide.</span></p>
+<h2 id="recommended-starting-points"><span class="book-ko">권장 초기 설정</span><span class="book-en" lang="en">Recommended starting points</span><a aria-label="이 절 링크" class="anchor" href="#recommended-starting-points">#</a></h2>
+<p><span class="book-ko">보편적인 최적 파라미터 구성은 없습니다. 좋은 디폴트는 작업, 모델 패밀리 및 서빙 스택에 따라 달라진다. 서로 다른 모델은 동일한 설정에서도 매우 다르게 행동할 수 있습니다.</span><span class="book-en" lang="en">There is no universal best parameter configuration. Good defaults depend on the
+task, the model family, and the serving stack. Different models can behave very
+differently even with the same settings.</span></p>
+<p><span class="book-ko">여전히 다음과 같은 범위는 평가에 유용한 출발점입니다.</span><span class="book-en" lang="en">Still, the following ranges are useful starting points for evaluation:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">사용 케이스</span><span class="book-en" lang="en">Use case</span></th>
+<th><span class="book-ko">온도(Temperature)</span><span class="book-en" lang="en">Temperature</span></th>
+<th>Top-p</th>
+<th>max_tokens</th>
+<th><span class="book-ko">노트</span><span class="book-en" lang="en">Notes</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">분류</span><span class="book-en" lang="en">Classification</span></td>
+<td><code>0.0–0.2</code></td>
+<td><code>1.0</code></td>
+<td><span class="book-ko">작고 종종 <code>&lt; 20</code></span><span class="book-en" lang="en">Small, often <code>&lt; 20</code></span></td>
+<td><span class="book-ko">결정론적 출력을 선호한다</span><span class="book-en" lang="en">Prefer deterministic output</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">추출/구조화된 파싱</span><span class="book-en" lang="en">Extraction / structured parsing</span></td>
+<td><code>0.0–0.2</code></td>
+<td><code>1.0</code></td>
+<td><span class="book-ko">작습니다</span><span class="book-en" lang="en">Small</span></td>
+<td><span class="book-ko">편차 및 포맷트립트를 최소화</span><span class="book-en" lang="en">Minimize variation and formatting drift</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">RAG / 사실적 QA</span><span class="book-en" lang="en">RAG / factual QA</span></td>
+<td><code>0.1–0.5</code></td>
+<td><code>0.9–1.0</code></td>
+<td><span class="book-ko">적당량</span><span class="book-en" lang="en">Moderate</span></td>
+<td><span class="book-ko">낮은 무작위성은 환각을 감소시킬 수 있다</span><span class="book-en" lang="en">Lower randomness may reduce hallucinations</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">일반 채팅 비서</span><span class="book-en" lang="en">General chat assistant</span></td>
+<td><code>0.5–0.8</code></td>
+<td><code>0.9–1.0</code></td>
+<td><span class="book-ko">적당량</span><span class="book-en" lang="en">Moderate</span></td>
+<td><span class="book-ko">균형 잡힌 안정성 및 변동</span><span class="book-en" lang="en">Balanced stability and variation</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">요약</span><span class="book-en" lang="en">Summarization</span></td>
+<td><code>0.2–0.7</code></td>
+<td><code>0.9–1.0</code></td>
+<td><span class="book-ko">적당량</span><span class="book-en" lang="en">Moderate</span></td>
+<td><span class="book-ko">요약이 얼마나 추출적 대 창의적일지에 따라 달라집니다</span><span class="book-en" lang="en">Depends on how extractive vs. creative you want the summary to be</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">코드 생성</span><span class="book-en" lang="en">Code generation</span></td>
+<td><code>0.0–0.3</code></td>
+<td><code>1.0</code></td>
+<td><span class="book-ko">중간에서 대형</span><span class="book-en" lang="en">Moderate to large</span></td>
+<td><span class="book-ko">낮은 온도는 일반적으로 구문 안정성을 향상시킨다</span><span class="book-en" lang="en">Lower temperature usually improves syntax stability</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">브레인스토밍 / 아이디어화</span><span class="book-en" lang="en">Brainstorming / ideation</span></td>
+<td><code>0.7–1.2</code></td>
+<td><code>0.9–0.95</code></td>
+<td><span class="book-ko">중간에서 대형</span><span class="book-en" lang="en">Moderate to large</span></td>
+<td><span class="book-ko">보다 다양한 출력을 장려합니다</span><span class="book-en" lang="en">Encourage more diverse outputs</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">창의적 글쓰기</span><span class="book-en" lang="en">Creative writing</span></td>
+<td><code>0.8–1.3</code></td>
+<td><code>0.9–0.95</code></td>
+<td><span class="book-ko">대형</span><span class="book-en" lang="en">Large</span></td>
+<td><span class="book-ko">더 높은 다양성, 그러나 또한 더 높은 불안정성</span><span class="book-en" lang="en">Higher diversity, but also higher instability</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">이것들은 규칙이 아닌 출발점입니다. 항상 실제 프롬프트, 모델 버전 및 워크로드로 매개변수를 평가합니다.</span><span class="book-en" lang="en">These are starting points, not rules. Always evaluate parameters with your
+actual prompts, model versions, and workloads.</span></p>
+<p><span class="book-ko">운영 환경 시스템의 경우 파라미터 튜닝도 인프라 문제입니다. 예를 들어, 더 높은 출력 길이와 더 탐색적인 샘플링은 <a href="llm-inference-metrics.html">지연 시간</a>, GPU 활용도, KV 캐시 압력 및 하중 하에서 꼬리 지연 시간을 증가시킬 수 있습니다.</span><span class="book-en" lang="en">For production systems, parameter tuning is also an infrastructure concern. For
+example, higher output lengths and more exploratory sampling can increase
+<a href="llm-inference-metrics.html">latency</a>, GPU utilization, KV
+cache pressure, and tail latency under load.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="are-inference-parameters-the-same-as-model-hyperparameters"><span class="book-ko">추론 파라미터와 모델 하이퍼파라미터는 같을까?</span><span class="book-en" lang="en">Are inference parameters the same as model hyperparameters?</span><a aria-label="이 절 링크" class="anchor" href="#are-inference-parameters-the-same-as-model-hyperparameters">#</a></h3>
+<p><span class="book-ko">아니. 하이퍼파라미터는 보통 학습 속도나 배치 크기 등 학습 중에 사용되는 설정을 의미합니다. 추론 파라미터은 이미 학습된 모델로부터 출력들을 생성할 때 사용되는 요청-시간 설정들입니다.</span><span class="book-en" lang="en">No. Hyperparameters usually refer to settings used during training, such as
+learning rate or batch size. Inference parameters are request-time settings used
+when generating outputs from an already trained model.</span></p>
+<h3 id="why-did-my-output-stop-early"><span class="book-ko">출력이 일찍 멈추는 이유는?</span><span class="book-en" lang="en">Why did my output stop early?</span><a aria-label="이 절 링크" class="anchor" href="#why-did-my-output-stop-early">#</a></h3>
+<p><span class="book-ko">일반적인 원인은 낮은 <code>max_tokens</code>, 정상 텍스트에서 나타나는 정지 시퀀스, 시퀀스 종료 토큰을 생성하는 모델 또는 제공자 측 안전성 또는 길이 제한을 포함합니다.</span><span class="book-en" lang="en">Common causes include a low <code>max_tokens</code>, a stop sequence appearing in normal
+text, the model producing an end-of-sequence token, or a provider-side safety or
+length limit.</span></p>
+<h3 id="do-all-models-support-the-same-parameters"><span class="book-ko">모든 모델이 같은 파라미터를 지원할까?</span><span class="book-en" lang="en">Do all models support the same parameters?</span><a aria-label="이 절 링크" class="anchor" href="#do-all-models-support-the-same-parameters">#</a></h3>
+<p><span class="book-ko">아니. 호스팅된 제공자, OpenAI 호환 서버 및 오픈소스 엔진은 서로 다른 서브 세트를 노출합니다. 서빙 스택에 따라 일부 파라미터를 무시하거나 거부하거나 다르게 구현할 수 있습니다.</span><span class="book-en" lang="en">No. Hosted providers, OpenAI-compatible servers, and open-source engines expose
+different subsets. Some parameters may be ignored, rejected, or implemented
+differently depending on the serving stack.</span></p>
+</article>
+<div class="pager"><a href="agent-harnesses.html"><small>← 이전</small>에이전트 하네스</a><a href="deterministic-inference.html"><small>다음 →</small>결정론적 추론</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#common-inference-parameters">자주 쓰는 추론 파라미터</a><a href="#temperature">온도(Temperature)</a><a href="#top-p-and-top-k-sampling">Top-p와 Top-k 샘플링</a><a href="#output-length">출력 길이</a><a href="#stop-sequences">생성 중단 문자열</a><a href="#repetition-penalties">반복 페널티</a><a href="#multiple-candidates">여러 후보 생성</a><a href="#reproducibility-and-log-probabilities">재현성과 로그 확률</a><a href="#advanced-controls">고급 설정</a><a href="#recommended-starting-points">권장 초기 설정</a><a href="#faqs">자주 묻는 질문</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

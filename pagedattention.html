@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PagedAttention의 작동 원리 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · PagedAttention의 작동 원리">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details open><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a aria-current="page" href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>05  /  추론 최적화</span><a href="https://handbook.modular.com/inference-optimization/pagedattention/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">PagedAttention의 작동 원리</span><span class="book-en" lang="en">PagedAttention</span></h1>
+<p><span class="book-ko">PagedAttention은 LLM 추론에서 KV 캐시를 관리하기 위한 메모리 효율적인 접근법입니다. 1차 서빙 혜택은 더 빠른 어텐션 커널에서 오는 것이 아닙니다. 서빙 엔진이 KV 캐시 메모리를 할당하고 관리하는 방식에서 비롯됩니다. 어텐션 커널은 메커니즘의 일부를 구현하지만(찾아보기 테이블을 통해 KV 블록을 읽는다), 승리는 서빙 계층에 있으므로 이 페이지가 추론 최적화 챕터에 위치합니다. 커널 수준에서의 어텐션 효율은 <a href="flashattention.html">FlashAttention</a>을 참조합니다.</span><span class="book-en" lang="en">PagedAttention is a memory-efficient approach to managing the KV cache in LLM
+inference. The primary serving benefit does not come from a faster attention
+kernel. It comes from how the serving engine allocates and manages KV cache
+memory. Attention kernels implement part of the mechanism (they read KV blocks
+through a lookup table), but the win is at the serving layer, which is why this
+page sits in the Inference Optimization chapter. For attention efficiency at the
+kernel level, see
+<a href="flashattention.html">FlashAttention</a>.</span></p>
+<h2 id="attention-and-the-kv-cache"><span class="book-ko">어텐션과 KV 캐시</span><span class="book-en" lang="en">Attention and the KV cache</span><a aria-label="이 절 링크" class="anchor" href="#attention-and-the-kv-cache">#</a></h2>
+<p><span class="book-ko">어텐션은 트랜스포머가 토큰이 서로 얼마나 강하게 관련되는지를 평가할 수 있게 해주는 메커니즘입니다. 각 토큰에 대해 모델은 다음과 같은 세 가지 벡터를 계산합니다.</span><span class="book-en" lang="en">Attention is the mechanism that lets a Transformer evaluate how strongly tokens
+relate to one another. For each token, the model computes three vectors:</span></p>
+<ul>
+<li><p><span class="book-ko">쿼리 (Q): 현재 토큰이 찾고 있는 것이 무엇입니까?</span><span class="book-en" lang="en"><strong>Query (Q)</strong>: what the current token is looking for</span></p></li>
+<li><p><span class="book-ko">키(K): 각 토큰이 매칭을 위해 제공하는 것</span><span class="book-en" lang="en"><strong>Key (K)</strong>: what each token offers for matching</span></p></li>
+<li><p><span class="book-ko">값(V): 각 토큰이 기여하는 콘텐츠</span><span class="book-en" lang="en"><strong>Value (V)</strong>: the content each token contributes</span></p></li>
+</ul>
+<p><span class="book-ko">이 모델은 어텐션 점수를 생성하기 위해 키에 대한 질의를 비교하고 소프트맥스로 정규화하고 결과 가중치를 사용하여 값의 가중 합을 취합니다.</span><span class="book-en" lang="en">The model compares queries against keys to produce attention scores, normalizes
+them with softmax, and uses the resulting weights to take a weighted sum of the
+values.</span></p>
+<p><span class="book-ko">자기회귀 생성 동안, 각각의 새로운 토큰은 이전의 모든 토큰의 키들 및 값들을 필요로 합니다. 서빙 엔진은 매 단계마다 그것들을 다시 계산하는 대신 KV 캐시에 저장합니다. 그 캐시는 시퀀스 길이에 따라 성장하고 동시 요청에 걸쳐 상당한 양의 GPU 메모리를 소비할 수 있습니다. 엔진이 그 메모리를 어떻게 할당하는지는 PagedAttention이 해결하는 문제입니다.<a aria-label="stores them in the KV cache" class="ref" href="how-does-llm-inference-work.html#what-is-kv-cache" title="stores them in the KV cache">[1]</a></span><span class="book-en" lang="en">During autoregressive generation, each new token needs the keys and values of
+all previous tokens. Instead of recomputing them at every step, the serving
+engine
+<a href="how-does-llm-inference-work.html#what-is-kv-cache">stores them in the KV cache</a>.
+That cache grows with sequence length and can consume a substantial amount of
+GPU memory across concurrent requests. How the engine allocates that memory is
+the problem PagedAttention solves.</span></p>
+<p><span class="book-ko">자세한 내용은 어텐션 메커니즘을 참조하세요.<a aria-label="the attention mechanism" class="ref" href="how-does-llm-inference-work.html#the-attention-mechanism" title="the attention mechanism">[1]</a></span><span class="book-en" lang="en">For more information, see
+<a href="how-does-llm-inference-work.html#the-attention-mechanism">the attention mechanism</a>.</span></p>
+<h2 id="why-contiguous-kv-cache-allocation-wastes-memory"><span class="book-ko">연속 할당에서 메모리가 낭비되는 이유</span><span class="book-en" lang="en">Why contiguous KV cache allocation wastes memory</span><a aria-label="이 절 링크" class="anchor" href="#why-contiguous-kv-cache-allocation-wastes-memory">#</a></h2>
+<p><span class="book-ko">일반적으로 KV 캐시는 하나의 거대한 연속 블록으로 저장되기 때문에 메모리의 큰 부분을 차지합니다. 이를 통해 메모리 파편화나 공간 낭비가 발생할 수 있는데, 이는 충분히 채우지 않아도 큰 블록을 예약해야 하기 때문입니다.</span><span class="book-en" lang="en">Normally, the KV cache takes up a big chunk of memory because it’s stored as
+one giant contiguous block. This can lead to memory fragmentation or wasted
+space because you need to reserve a big block even if you don’t fill it fully.</span></p>
+<p><span class="book-ko">구체적으로, 초기 서빙 엔진들은 종종 최악의 경우를 위해 크기가 정해진 연속 텐서로서 KV 캐시를 할당했습니다. 단순화된 모양은 다음과 같습니다.<a aria-label="A simplified shape" class="ref" href="kv-cache-offloading.html#how-to-calculate-the-kv-cache-size" title="A simplified shape">[1]</a></span><span class="book-en" lang="en">Specifically, early serving engines often allocated KV cache as a contiguous
+tensor sized for the worst case.
+<a href="kv-cache-offloading.html#how-to-calculate-the-kv-cache-size">A simplified shape</a>
+is:</span></p>
+<div class="codewrap"><pre><code class="language-bash">2 × num_layers × num_heads × head_dim × max_seq_len
+</code></pre></div>
+<p><span class="book-ko">배치 크기 및 요소당 바이트 수를 고려하기 전에 활성 요청마다 할당이 이루어집니다. 간단하지만 모든 요청이 최대 시퀀스 길이를 사용할 것이라고 가정합니다. 실제 트래픽은 가변적(variable)이며, 하나의 요청은 짧은 답변을 생성할 수 있고, 다른 요청은 긴 대화를 계속 유지할 수 있으며, 다른 요청은 조기에 멈출 수 있습니다. 각 요청이 <code>max_seq_len</code>에 대한 메모리를 예약하면, 예약된 GPU 메모리의 많은 부분이 사용되지 않은 채로 있을 수 있습니다.</span><span class="book-en" lang="en">That allocation happens per active request, before accounting for batch size and
+the number of bytes per element. It is simple, but it assumes every request will
+use the maximum sequence length. Real traffic is variable: one request may
+generate a short answer, another may keep a long conversation alive, and another
+may stop early. If each request reserves memory for <code>max_seq_len</code>, much of the
+reserved GPU memory can sit unused.</span></p>
+<p><span class="book-ko">그 결과, 더 낮은 유효 배치 크기, 더 많은 메모리 단편화, 및 더 적은 동시 요청이 발생합니다.</span><span class="book-en" lang="en">The result is lower effective batch size, more memory fragmentation, and fewer
+concurrent requests.</span></p>
+<p><span class="book-ko">자세한 내용은 PagedAttention 블로그 게시물을 참조하세요.<a aria-label="PagedAttention blog post" class="ref" href="https://blog.vllm.ai/2023/06/20/vllm.html" rel="noopener" title="PagedAttention blog post">[1]</a></span><span class="book-en" lang="en">For more information, see the
+<a href="https://blog.vllm.ai/2023/06/20/vllm.html" rel="noopener">PagedAttention blog post</a>.</span></p>
+<h2 id="how-does-pagedattention-work"><span class="book-ko">PagedAttention은 어떻게 작동할까?</span><span class="book-en" lang="en">How does PagedAttention work?</span><a aria-label="이 절 링크" class="anchor" href="#how-does-pagedattention-work">#</a></h2>
+<p><span class="book-ko">페이지드 어텐션은 이 큰 조각을 책에서 페이지와 같은 작은 블록으로 분해합니다. 즉, KV 캐시는 연속되지 않은 블록들에 저장됩니다. 그런 다음 룩업 테이블을 사용하여 이러한 블록을 추적합니다. LLM은 모든 것을 한 번에 로딩하는 대신 필요한 블록만 로딩합니다.</span><span class="book-en" lang="en">PagedAttention breaks this big chunk into smaller blocks, kind of like pages in
+a book. In other words, the KV cache is stored in non-contiguous blocks. It then
+uses a lookup table to keep track of these blocks. The LLM only loads the blocks
+it needs, instead of loading everything at once.</span></p>
+<p><span class="book-ko">이를 통해 메모리를 절약하고 전체 프로세스를 보다 효율적으로 만듭니다. 필요한 경우 동일한 블록을 다른 출력에서 공유할 수도 있습니다.</span><span class="book-en" lang="en">This saves memory and makes the whole process more efficient. It even allows the
+same blocks to be shared across different outputs if needed.</span></p>
+<p><span class="book-ko">원래의 PagedAttention 논문은 PagedAttention이 없으면 할당된 KV 캐시 메모리의 20.4%-38.2%만이 실제 토큰 상태를 저장하는 데 사용되고 나머지는 단편화로 인해 낭비된다는 것을 보고합니다. 대조적으로, 페이징 어텐션은 KV 캐시 메모리 폐기물을 거의 0으로 감소시킵니다.</span><span class="book-en" lang="en">The original PagedAttention paper reports that, without PagedAttention, only
+20.4%-38.2% of allocated KV cache memory is used to store actual token states,
+with the remainder wasted due to fragmentation. By contrast, PagedAttention
+reduces KV cache memory waste to nearly zero.</span></p>
+<p><span class="book-ko">이것이 PagedAttention이 단일 어텐션 커널을 넘어 중요한 이유입니다. 서빙 엔진에 KV 캐시에 대한 더 나은 메모리 할당기를 제공하며, 이어서 <a href="static-dynamic-continuous-batching.html">연속 배칭</a>, <a href="prefix-caching.html">프리픽스 캐싱</a> 및 <a href="kv-cache-offloading.html">KV 캐시 오프로딩</a>과 같은 기술을 결합하기 쉽게 합니다.</span><span class="book-en" lang="en">This is why PagedAttention matters beyond a single attention kernel. It gives
+the serving engine a better memory allocator for KV cache, which then makes
+techniques like
+<a href="static-dynamic-continuous-batching.html">continuous batching</a>,
+<a href="prefix-caching.html">prefix caching</a>, and
+<a href="kv-cache-offloading.html">KV cache offloading</a> easier to
+combine.</span></p>
+<p><span class="book-ko">페이지드 어텐션은 vLLM에 의해 처음 구현되었습니다. 이후 MAX와 같은 다른 프로젝트들도 이를 채택하여 시행하고 있습니다. 그들은 블록 크기를 서빙 플래그로 노출하지만 이름은 다를 수 있습니다.</span><span class="book-en" lang="en">PagedAttention was first implemented by vLLM. Since then, other projects like
+MAX have also adopted and implemented it. They expose the block size as a
+serving flag, though the name may be different:</span></p>
+<div class="tab">MAX</div>
+<div class="codewrap"><pre><code class="language-bash">max serve --model meta-llama/Llama-3.1-8B-Instruct \
+  --kv-cache-page-size 256
+</code></pre></div>
+<div class="tab">vLLM</div>
+<div class="codewrap"><pre><code class="language-bash">vllm serve --model meta-llama/Llama-3.1-8B-Instruct \
+  --block-size 16
+</code></pre></div>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2309.06180" rel="noopener">페이지드 어텐션으로 대형 언어 모델 서빙을 위한 효율적인 메모리 관리</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2309.06180" rel="noopener">Efficient Memory Management for Large Language Model Serving with PagedAttention</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="static-dynamic-continuous-batching.html"><small>← 이전</small>정적·동적·연속 배칭</a><a href="speculative-decoding.html"><small>다음 →</small>추측 디코딩</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#attention-and-the-kv-cache">어텐션과 KV 캐시</a><a href="#why-contiguous-kv-cache-allocation-wastes-memory">연속 할당에서 메모리가 낭비되는 이유</a><a href="#how-does-pagedattention-work">PagedAttention은 어떻게 작동할까?</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>텐서 코어 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 텐서 코어">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details open><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a aria-current="page" href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>06  /  커널 최적화</span><a href="https://handbook.modular.com/kernel-optimization/gpu-architecture-fundamentals/tensor-cores/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">텐서 코어</span><span class="book-en" lang="en">Tensor Cores</span></h1>
+<p><span class="book-ko"><strong>텐서 코어</strong>는 NVIDIA 하드웨어에서 행렬 다중 누적 연산을 위한 특수 실행 단위입니다. NVIDIA는 볼타 아키텍처를 도입했습니다. 스칼라 곱셈 및 추가 명령어의 긴 시퀀스를 발행하는 것보다, 워프 또는 워프의 그룹은 작은 출력 타일을 업데이트하는 매트릭스 명령어를 사용할 수 있습니다.</span><span class="book-en" lang="en"><strong>Tensor Cores</strong> are specialized execution units for matrix multiply-accumulate
+operations in NVIDIA hardware. NVIDIA introduced them with the Volta
+architecture. Rather than issuing a long sequence of scalar multiply and add
+instructions, a warp or group of warps can use a matrix instruction that updates
+a small output tile.</span></p>
+<p><span class="book-ko">트랜스포머는 어텐션 프로젝션과 피드 포워드 레이어를 포함하여 매트릭스 곱셈에 많은 시간을 보낸다. 따라서 텐서 코어는 커널이 필요한 정밀도, 타일 및 레이아웃 제약을 충족할 때 범용 산술 장치보다 훨씬 더 높은 처리량을 제공할 수 있습니다.</span><span class="book-en" lang="en">Transformers spend much of their time in matrix multiplication, including
+attention projections and feed-forward layers. Tensor Cores can therefore
+provide much higher throughput than general-purpose arithmetic units when a
+kernel satisfies the required precision, tile, and layout constraints.</span></p>
+<h2 id="matrix-instructions-and-tiles"><span class="book-ko">행렬 명령어와 타일</span><span class="book-en" lang="en">Matrix instructions and tiles</span><a aria-label="이 절 링크" class="anchor" href="#matrix-instructions-and-tiles">#</a></h2>
+<p><span class="book-ko">개념적 수준에서 텐서 코어 명령어는 다음과 같은 형태의 타일링된 동작을 수행합니다.</span><span class="book-en" lang="en">At a conceptual level, a Tensor Core instruction performs a tiled operation of
+the form:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mi>A</mi><mo>×</mo><mi>B</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">D = A \times B + C</annotation></semantics></math></span></div>
+<p><span class="book-ko">네 글자는 하나의 행렬의 연산자 곱셈 누적입니다. 각각은 작은 타일 크기의 매트릭스입니다.</span><span class="book-en" lang="en">The four letters are the operands of a single matrix multiply-accumulate. Each
+is a small tile-sized matrix:</span></p>
+<ul>
+<li><p><span class="book-ko"><code>A</code>와 <code>B</code>는 곱해지는 두 개의 입력 행렬입니다. <code>A × B</code>는 행렬의 곱입니다.</span><span class="book-en" lang="en"><code>A</code> and <code>B</code> are the two input matrices being multiplied. <code>A × B</code> is the matrix
+product.</span></p></li>
+<li><p><span class="book-ko"><code>C</code>는 누산기 입력, 즉 이미 누적된 값입니다.</span><span class="book-en" lang="en"><code>C</code> is the accumulator input, namely the value already accumulated.</span></p></li>
+<li><p><span class="book-ko"><code>D</code>는 출력입니다.</span><span class="book-en" lang="en"><code>D</code> is the output.</span></p></li>
+</ul>
+<p><span class="book-ko">애플리케이션에 의해 노출되는 행렬은 하드웨어 명령어 타일보다 훨씬 클 수 있습니다. 커널은 이들을 타일로 분할하고, 스레드에 걸쳐 타일 조각을 분배하고, 행렬 곱셈-누적 명령어를 발행하고, 부분 결과를 결합합니다.</span><span class="book-en" lang="en">The matrices exposed by an application can be much larger than the hardware
+instruction tile. A kernel partitions them into tiles, distributes tile
+fragments across threads, issues matrix multiply-accumulate instructions, and
+combines the partial results.</span></p>
+<p><span class="book-ko">프로그래밍 인터페이스는 추상화 수준에 따라 다릅니다. 예를 들어서.</span><span class="book-en" lang="en">The programming interface depends on the abstraction level. For example:</span></p>
+<ul>
+<li><p><span class="book-ko">텐서 코어 커널을 내부적으로 선택하는 큐블라스 및 큐블라스와 같은 라이브러리</span><span class="book-en" lang="en">Libraries such as cuBLAS and cuBLASLt choose Tensor Core kernels internally</span></p></li>
+<li><p><span class="book-ko">트리톤과 같은 컴파일러는 차단된 텐서 코어 프로그램으로부터 텐서 코어 명령어를 생성할 수 있습니다.</span><span class="book-en" lang="en">Compilers such as Triton can generate Tensor Core instructions from blocked
+tensor programs</span></p></li>
+</ul>
+<p><span class="book-ko">더 높은 수준의 인터페이스는 구현 작업을 줄입니다. 하위 레벨 인터페이스는 데이터 이동 및 스케줄링에 대한 더 많은 제어를 잠금 해제할 수 있지만 커널을 하나의 아키텍처에 더 밀접하게 묶기도 합니다.</span><span class="book-en" lang="en">Higher-level interfaces reduce implementation work. Lower-level interfaces can
+unlock more control over data movement and scheduling, but they also tie the
+kernel more closely to one architecture.</span></p>
+<h2 id="supported-precision"><span class="book-ko">지원하는 정밀도</span><span class="book-en" lang="en">Supported precision</span><a aria-label="이 절 링크" class="anchor" href="#supported-precision">#</a></h2>
+<p><span class="book-ko">텐서 코어는 모든 GPU 세대에서 모든 유형을 받아들이지 않습니다. 시간이 지남에 따라 지원이 확대되었습니다.</span><span class="book-en" lang="en">Tensor Cores don’t accept every type on every GPU generation. Support has
+expanded over time:</span></p>
+<ul>
+<li><p><span class="book-ko">볼타는 고정밀 축적과 함께 FP16 매트릭스 입력을 도입했습니다.</span><span class="book-en" lang="en">Volta introduced FP16 matrix inputs with higher-precision accumulation.</span></p></li>
+<li><p><span class="book-ko">암페어는 BF16, TF32 및 더 넓은 정수 지원과 같은 형식과 모드를 추가했습니다.</span><span class="book-en" lang="en">Ampere added formats and modes such as BF16, TF32, and broader integer
+support.</span></p></li>
+<li><p><span class="book-ko">호퍼는 FP8 텐서 코어 경로와 새로운 매트릭스 명령어를 추가했습니다.</span><span class="book-en" lang="en">Hopper added FP8 Tensor Core paths and new matrix instructions.</span></p></li>
+<li><p><span class="book-ko">블랙웰은 FP4 및 FP6 형식과 2세대 트랜스포머 엔진으로 텐서 코어를 추가로 확장했습니다.</span><span class="book-en" lang="en">Blackwell extended Tensor Cores further with FP4 and FP6 formats and a
+second-generation Transformer Engine.</span></p></li>
+</ul>
+<p><span class="book-ko">입력 정밀도와 어큐뮬레이터 정밀도는 다를 수 있습니다. 예를 들어, 커널은 수치 오차를 줄이기 위해 FP32로 누적되는 동안 FP16 또는 BF16 입력들을 곱할 수 있다(합계 단계는 수치 오차가 쌓이는 경향이 있는 곳이다). 16비트 실행합은 제한된 범위를 넘칠 수 있거나, 훨씬 더 큰 합에 더할 때 작은 값들을 잃을 수 있습니다.</span><span class="book-en" lang="en">Note that input precision and accumulator precision can differ. For example, a
+kernel might multiply FP16 or BF16 inputs while accumulating into FP32 to reduce
+numerical error (the sum step is where numerical error tends to pile up). A
+16-bit running sum can overflow the limited range, or lose small values when
+they're added to a much larger total.</span></p>
+<p><span class="book-ko">입력형, 누산기형, 타일 형상, 처리량 등의 정확한 조합은 컴퓨팅 능력에 따라 달라진다. 하나의 텐서 코어 모드가 모든 곳에서 작동한다고 가정하기보다는 하드웨어를 대상으로 코드를 작성합니다.</span><span class="book-en" lang="en">The exact combination of input type, accumulator type, tile shape, and
+throughput depends on the compute capability. Write your code to target
+the hardware rather than assume that one Tensor Core mode works everywhere.</span></p>
+<h2 id="tile-and-layout-requirements"><span class="book-ko">타일과 데이터 배치 요건</span><span class="book-en" lang="en">Tile and layout requirements</span><a aria-label="이 절 링크" class="anchor" href="#tile-and-layout-requirements">#</a></h2>
+<p><span class="book-ko">텐서 코어는 주변 커널이 효율적으로 먹이를 주어야 높은 처리량을 전달합니다. 중요한 요소에는 다음이 포함됩니다.</span><span class="book-en" lang="en">Tensor Cores deliver high throughput only when the surrounding kernel feeds
+them efficiently. Important factors include:</span></p>
+<ul>
+<li><p><span class="book-ko">모양: 행렬 치수는 충분한 전체 명령어 타일이 필요합니다. 에지 타일에는 패딩, 마스킹 또는 폴백 경로가 필요할 수 있습니다.</span><span class="book-en" lang="en"><strong>Shape</strong>: Matrix dimensions need enough full instruction tiles. Edge tiles
+may require padding, masking, or a fallback path.</span></p></li>
+<li><p><span class="book-ko">정렬: 포인터 및 리딩 치수는 종종 효율적인 벡터화된 로드 및 행렬 명령어에 대한 적절한 정렬을 필요로 합니다.</span><span class="book-en" lang="en"><strong>Alignment</strong>: Pointers and leading dimensions often need suitable alignment
+for efficient vectorized loads and matrix instructions.</span></p></li>
+<li><p><span class="book-ko">레이아웃: 스레드는 아키텍처별 레지스터 레이아웃에서 행렬 단편을 예상합니다. 공유 메모리 레이아웃은 뱅크 충돌을 피하기 위해 스위즐링 또는 패딩이 필요할 수 있습니다.<a aria-label="bank conflicts" class="ref" href="gpu-memory.html#shared-memory-smem-and-l1-cache" title="bank conflicts">[1]</a></span><span class="book-en" lang="en"><strong>Layout</strong>: Threads expect matrix fragments in architecture-specific register
+layouts. Shared-memory layouts may need swizzling or padding to avoid
+<a href="gpu-memory.html#shared-memory-smem-and-l1-cache">bank conflicts</a>.</span></p></li>
+<li><p><span class="book-ko">정밀도: 입력은 지원되는 유형과 누적 모드를 사용해야 합니다.</span><span class="book-en" lang="en"><strong>Precision</strong>: Inputs must use a supported type and accumulation mode.</span></p></li>
+<li><p><span class="book-ko">데이터 공급: HBM 및 공유 메모리 전송은 텐서 코어 파이프라인과 함께 해야 합니다.</span><span class="book-en" lang="en"><strong>Data supply</strong>: HBM and shared-memory transfers must keep pace with the
+Tensor Core pipeline.</span></p></li>
+</ul>
+<p><span class="book-ko">커널은 텐서 코어 명령어를 발행할 수 있지만 여전히 제대로 실행되지 않는다. 타일 로딩이 실행을 지배하거나 행렬 치수가 너무 작으면 이론적인 텐서 처리량으로 변환되지 않는다.</span><span class="book-en" lang="en">A kernel can issue Tensor Core instructions and still run poorly. If tile
+loading dominates execution or if matrix dimensions are too small, theoretical
+tensor throughput won’t translate into application throughput.</span></p>
+<h2 id="why-tensor-cores-are-important-for-llm-inference"><span class="book-ko">LLM 추론에서 텐서 코어가 중요한 이유</span><span class="book-en" lang="en">Why Tensor Cores are important for LLM inference</span><a aria-label="이 절 링크" class="anchor" href="#why-tensor-cores-are-important-for-llm-inference">#</a></h2>
+<p><span class="book-ko">LLM 추론은 크게 큰 매트릭스 곱셈(매트멀스)의 시퀀스이며, QKV 및 출력 투영, 피드포워드(MLP) 레이어 및 어텐션 자체 내부의 매트멀스입니다. 텐서 코어가 가속화되도록 구성된 형태인데, 텐서 코어 처리량(TFLOPS 또는 TOPS로 측정)은 추론의 계산 중량이 얼마나 빠른 부분을 실행하는지 크게 설정합니다.</span><span class="book-en" lang="en">LLM inference is largely a sequence of large matrix multiplications (matmuls):
+the QKV and output projections, the feed-forward (MLP) layers, and the matmuls
+inside attention itself. They are exactly the shape Tensor Cores are built to
+accelerate, which is why Tensor Core throughput (measured in TFLOPS or TOPS)
+largely sets how fast the compute-heavy parts of inference run.</span></p>
+<p><span class="book-ko">위에서 언급한 바와 같이 텐서 코어도 FP16, BF16, TF32, INT8, FP8 및 FP4와 같은 저정밀 입력에서 작동합니다. 이것은 <a href="llm-quantization.html">양자화</a>와 직접적으로 연결됩니다. 가중치와 활성값을 저정밀 형식에 적용하면 둘 다 메모리 풋프린트가 줄어들고 더 빠른 텐서-코어 경로에 놓이게 되므로 두 최적화는 서로를 강화합니다.</span><span class="book-en" lang="en">As mentioned above, Tensor Cores also operate on reduced-precision inputs: FP16,
+BF16, TF32, INT8, FP8 and FP4. This ties them directly to
+<a href="llm-quantization.html">quantization</a>. Applying weights and
+activations to a lower-precision format both shrinks their memory footprint and
+puts them on a faster tensor-core path, so the two optimizations reinforce each
+other.</span></p>
+<p><span class="book-ko">구체적으로 LLM 추론의 두 단계에 대해 다음과 같습니다.</span><span class="book-en" lang="en">Specifically, for the two stages of LLM inference:</span></p>
+<ul>
+<li><p><span class="book-ko"><a href="how-does-llm-inference-work.html#prefill">프리필</a> 시에는 많은 토큰이 한 번에 처리되고, 매트멀이 크고, 산술 강도가 높습니다. 텐서 코어는 잘 먹이고 이 국면은 보통 연산 병목이므로 텐서 코어 처리량으로 중요합니다.</span><span class="book-en" lang="en">During
+<a href="how-does-llm-inference-work.html#prefill">prefill</a>,
+many tokens are processed at once, the matmuls are large, and arithmetic
+intensity is high. The Tensor Cores are well fed and this phase is usually
+compute-bound, so Tensor Core throughput is the thing that matters.</span></p></li>
+<li><p><span class="book-ko"><a href="how-does-llm-inference-work.html#decode">디코딩</a> 시 병목 현상은 메모리 대역폭(스트리밍 가중치 및 KV 캐시)으로 이동하므로 raw 텐서 코어 FLOPS가 한계로 중단되고 코어가 부분적으로 유휴 상태가 됩니다. 배칭 다중 시퀀스는 더 큰 매트릭스 차원을 복원하고 텐서 코어 활용을 백업하는 주요 이유 추론 서버가 공격적으로 배치됩니다.<a aria-label="Batching multiple sequences" class="ref" href="static-dynamic-continuous-batching.html" title="Batching multiple sequences">[1]</a></span><span class="book-en" lang="en">During
+<a href="how-does-llm-inference-work.html#decode">decode</a>, the
+bottleneck shifts to memory bandwidth (streaming weights and the KV cache), so
+raw Tensor Core FLOPS stop being the limitation and the cores sit partly idle.
+<a href="static-dynamic-continuous-batching.html">Batching multiple sequences</a>
+restores a larger matrix dimension and brings Tensor Core utilization back up,
+which is a major reason inference servers batch aggressively.</span></p></li>
+</ul>
+<p><span class="book-ko">따라서 텐서 코어는 추론 수행에 필수적이지만, 획일적으로 이루어지는 것은 아닙니다. 그들은 종종 계산이 어려운 프리필과 대량 디코딩의 한계를 설정합니다. 소배치 디코딩은 일반적으로 대역폭 제한을 유지하므로 추가 텐서 코어 처리량만으로는 도움이 되지 않을 수 있습니다. 입주와 마찬가지로 계산 천장이 어디에 있는지 알려줍니다.<a aria-label="occupancy" class="ref" href="streaming-multiprocessors.html#occupancy" title="occupancy">[1]</a></span><span class="book-en" lang="en">Therefore, Tensor Cores are essential to inference performance, but not
+uniformly. They often set the ceiling for compute-heavy prefill and large-batch
+decode. Small-batch decode commonly remains bandwidth-bound, so additional
+Tensor Core throughput alone may not help. As with
+<a href="streaming-multiprocessors.html#occupancy">occupancy</a>,
+they tell you where the compute ceiling is.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="what-is-the-difference-between-cuda-cores-and-tensor-cores"><span class="book-ko">CUDA 코어와 텐서 코어의 차이는?</span><span class="book-en" lang="en">What is the difference between CUDA cores and Tensor Cores?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-the-difference-between-cuda-cores-and-tensor-cores">#</a></h3>
+<p><span class="book-ko">CUDA 코어는 표준 부동 소수점 및 정수 연산을 위한 범용 실행 유닛입니다. 텐서 코어(텐서 코어)는 작은 타일(예: 아키텍처 및 데이터 유형에 따라 4×4 또는 16×16)에 매트릭스 곱셈-누적하도록 설계된 특수 단위입니다. 트랜스포머 레이어과 같은 매트릭스 중량 워크로드의 경우 텐서 코어가 CUDA 코어보다 훨씬 더 높은 처리량을 제공합니다.</span><span class="book-en" lang="en">CUDA cores are general-purpose execution units for standard floating-point and
+integer operations. Tensor Cores are specialized units designed for matrix
+multiply-accumulate on small tiles (e.g., 4×4 or 16×16, depending on
+architecture and data type). For matrix-heavy workloads like transformer layers,
+Tensor Cores deliver significantly higher throughput than CUDA cores.</span></p>
+<h3 id="does-using-fp16-or-fp8-automatically-activate-tensor-cores"><span class="book-ko">FP16이나 FP8을 쓰면 자동으로 텐서 코어가 활성화될까?</span><span class="book-en" lang="en">Does using FP16 or FP8 automatically activate Tensor Cores?</span><a aria-label="이 절 링크" class="anchor" href="#does-using-fp16-or-fp8-automatically-activate-tensor-cores">#</a></h3>
+<p><span class="book-ko">아니. 동작, 치수, 레이아웃, 정렬 및 생성된 명령어는 모두 지원되는 텐서 코어 경로와 일치해야 합니다. 커널이 실제로 행렬 명령어를 발행하는지 여부와 해당 파이프라인이 얼마나 잘 활용되는지 확인하기 위해 항상 코드를 테스트하십시오.</span><span class="book-en" lang="en">No. The operation, dimensions, layout, alignment, and generated instructions
+must all match a supported Tensor Core path. Always test your code to confirm
+whether the kernel actually issues matrix instructions and how well those
+pipelines are utilized.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html#wmma" rel="noopener">CUDA 프로그래밍 가이드: WMMA</a></span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html#wmma" rel="noopener">CUDA Programming Guide: WMMA</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html" rel="noopener">HPC용 NVIDIA 텐서 코어</a></span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html" rel="noopener">NVIDIA Tensor Cores for HPC</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://docs.nvidia.com/cuda/parallel-thread-execution/#warp-level-matrix-instructions" rel="noopener">PTX ISA: 행렬 곱 및 누적 명령어</a></span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/cuda/parallel-thread-execution/#warp-level-matrix-instructions" rel="noopener">PTX ISA: Matrix Multiply and Accumulate Instructions</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="gpu-memory.html"><small>← 이전</small>GPU 메모리 계층</a><a href="kernel-optimization-tools.html"><small>다음 →</small>커널 최적화 도구 선택하기</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#matrix-instructions-and-tiles">행렬 명령어와 타일</a><a href="#supported-precision">지원하는 정밀도</a><a href="#tile-and-layout-requirements">타일과 데이터 배치 요건</a><a href="#why-tensor-cores-are-important-for-llm-inference">LLM 추론에서 텐서 코어가 중요한 이유</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

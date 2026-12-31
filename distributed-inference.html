@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분산 추론 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 분산 추론">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details open><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a aria-current="page" href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>07  /  인프라와 운영</span><a href="https://handbook.modular.com/infrastructure-and-operations/distributed-inference/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">분산 추론</span><span class="book-en" lang="en">Distributed inference</span></h1>
+<p><span class="book-ko">분산 추론은 여러 개의 연결된 기계에 추론 연산을 확산시켜 AI 시스템이 운영 환경 워크로드를 처리하는 방식을 개선합니다. 시스템은 모든 요청을 단일 서버를 통해 푸시하기보다는 많은 작업자를 조정하여 단일 장치가 병목 현상이 되지 않도록 합니다.</span><span class="book-en" lang="en">Distributed inference improves how AI systems handle production workloads by
+spreading inference computation across multiple connected machines. Rather than
+pushing all requests through a single server, the system coordinates many
+workers so no single device becomes a bottleneck.</span></p>
+<p><span class="book-ko">이러한 접근 방식을 통해 추론 시스템은 트래픽이 증가함에 따라 원활하게 확장되고, 개별 구성 요소가 실패할 때 탄력성을 유지하며, 지연 시간, 처리량 및 자원 사용에 대한 명확한 가시성을 노출할 수 있습니다.</span><span class="book-en" lang="en">This approach allows inference systems to scale smoothly as traffic grows, stay
+resilient when individual components fail, and expose clear visibility into
+latency, throughput, and resource usage.</span></p>
+<h2 id="understanding-distributed-inference"><span class="book-ko">분산 추론 이해하기</span><span class="book-en" lang="en">Understanding distributed inference</span><a aria-label="이 절 링크" class="anchor" href="#understanding-distributed-inference">#</a></h2>
+<p><span class="book-ko">관점에 따라 분산 추론은 계의 여러 층위를 설명할 수 있습니다.</span><span class="book-en" lang="en">Depending on the perspective, distributed inference can describe different
+layers of the system.</span></p>
+<h3 id="global-distributed-inference-architecture"><span class="book-ko">전 세계에 분산된 추론 아키텍처</span><span class="book-en" lang="en">Global distributed inference architecture</span><a aria-label="이 절 링크" class="anchor" href="#global-distributed-inference-architecture">#</a></h3>
+<p><span class="book-ko">거시적 차원에서 분산 추론은 고차원 배포와 위상 결정들을 지칭합니다.</span><span class="book-en" lang="en">On the macro level, distributed inference refers to high-level deployment and
+topology decisions:</span></p>
+<ul>
+<li><p><span class="book-ko">다수의 지리적 영역에 걸쳐 모델을 실행하는 것, 또는 그것의 복제본</span><span class="book-en" lang="en">Running a model, or multiple replicas of it, across multiple geographic
+regions</span></p></li>
+<li><p><span class="book-ko">상이한 하드웨어 프로파일을 갖는 이종 GPU 클러스터 상의 서빙 트래픽</span><span class="book-en" lang="en">Serving traffic on heterogeneous GPU clusters with different hardware profiles</span></p></li>
+<li><p><span class="book-ko">다수의 클라우드(또는 네오클라우드) 제공자 및 온프레미스 데이터 센터에 걸쳐 추론을 오케스트레이팅하는 방법<a aria-label="multiple cloud (or NeoCloud) providers" class="ref" href="multi-cloud-and-cross-region-inference.html" title="multiple cloud (or NeoCloud) providers">[1]</a><a aria-label="on-prem data centers" class="ref" href="on-prem-llms.html" title="on-prem data centers">[2]</a></span><span class="book-en" lang="en">Orchestrating inference across
+<a href="multi-cloud-and-cross-region-inference.html">multiple cloud (or NeoCloud) providers</a>,
+and <a href="on-prem-llms.html">on-prem data centers</a></span></p></li>
+</ul>
+<p><span class="book-ko">이 수준에서 팀은 지연 시간을 줄이거나 데이터 거주 요건을 충족하거나 고장 내성을 개선하거나 특정 지역에서 더 저렴하거나 더 많은 사용 가능한 GPU 용량을 활용하기 위해 추론을 지리적으로 분산합니다.</span><span class="book-en" lang="en">At this level, teams distribute inference geographically to reduce latency, meet
+data residency requirements, improve fault tolerance, or take advantage of
+cheaper or more available GPU capacity in specific regions.</span></p>
+<p><span class="book-ko">이상적으로는 분산 추론 시스템이 이러한 모든 컴퓨트 자원을 하나의 논리적 서빙 계층으로 취급합니다. 유입되는 트래픽은 지연 시간, 현재 부하, 비용 또는 GPU 가용성과 같은 요인을 기반으로 최상의 사용 가능한 위치로 라우팅됩니다. 이는 또한 사용자 경험을 방해하지 않고 다중 영역 라우팅, 심리스 페일오버 및 탄력적인 스케일링을 구현할 수 있음을 의미합니다.</span><span class="book-en" lang="en">Ideally, a distributed inference system treats all of these compute resources as
+one logical serving layer. Incoming traffic is routed to the best available
+location based on factors like latency, current load, cost, or GPU availability.
+This also means it is able to implement multi-region routing, seamless failover,
+and elastic scaling without disrupting user experience.</span></p>
+<p><span class="book-ko">거시적 수준의 분산 추론은 주로 추론이 실행되는 위치, GPU 소싱, 대규모 실패 도메인 등에 관한 것입니다.</span><span class="book-en" lang="en">Macro-level distributed inference is primarily about where inference runs:
+location, GPU sourcing, and large-scale failure domains.</span></p>
+<h3 id="inference-parallelism-and-runtime-optimizations"><span class="book-ko">추론 병렬화와 런타임 최적화</span><span class="book-en" lang="en">Inference parallelism and runtime optimizations</span><a aria-label="이 절 링크" class="anchor" href="#inference-parallelism-and-runtime-optimizations">#</a></h3>
+<p><span class="book-ko">마이크로 수준에서 분산 추론은 단일 추론 요청 또는 요청 배치의 작업을 작업자, 노드 또는 GPU에 걸쳐 분할하는 저수준 최적화 기술을 의미합니다.</span><span class="book-en" lang="en">On the micro level, distributed inference refers to the low-level optimization
+techniques that split the work of a single inference request, or a batch of
+requests, across workers, nodes, or GPUs.</span></p>
+<p><span class="book-ko">이러한 기술은 추론 자체의 내부 역학을 병렬화하는 데 중점을 두고 있으며 대규모 LLM 서빙에서 최근 효율성 향상의 대부분을 주도했습니다.</span><span class="book-en" lang="en">These techniques focus on parallelizing the internal mechanics of inference
+itself and have driven most of the recent efficiency gains in large-scale LLM
+serving.</span></p>
+<p><span class="book-ko">일반적인 예로는 다음과 같은 것들이 있습니다.</span><span class="book-en" lang="en">Common examples include:</span></p>
+<ul>
+<li><p><span class="book-ko">프리필-디코딩 분해. 프리필과 디코딩을 분리하여 각 스테이지를 전문 하드웨어에서 실행할 수 있도록 합니다.<a aria-label="Prefill–decode disaggregation" class="ref" href="prefill-decode-disaggregation.html" title="Prefill–decode disaggregation">[1]</a></span><span class="book-en" lang="en"><a href="prefill-decode-disaggregation.html">Prefill–decode disaggregation</a>.
+Separating prefill and decode work so each stage can run on specialized
+hardware.</span></p></li>
+<li><p><span class="book-ko"><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a>. GPU 메모리 압력을 줄이고 비용을 계산하기 위해 KV 캐시 데이터를 CPU 메모리 또는 원격 저장소로 이동합니다.</span><span class="book-en" lang="en"><a href="kv-cache-offloading.html">KV cache offloading</a>. Moving KV
+cache data to CPU memory or remote storage to reduce GPU memory pressure and
+compute costs.</span></p></li>
+<li><p><span class="book-ko"><a href="inference-routing.html">추론 라우팅</a>. 유용한 캐시를 보유하거나 충분한 용량을 갖는 작업자에게 요청을 라우팅하여, 재계산을 감소시키고 처리량( 처리량)을 개선합니다.</span><span class="book-en" lang="en"><a href="inference-routing.html">Inference routing</a>. Routing a
+request to the worker that holds useful cache or has enough capacity, reducing
+recomputation and improving throughput.</span></p></li>
+<li><p><span class="book-ko">평행. 단일 장치에 맞출 수 없을 때 여러 GPU에 걸쳐 대형 모델을 분할합니다. 이는 단일 노드 멀티-GPU 및 멀티 노드 멀티- GPU와 같은 여러 형태를 취할 수 있습니다.<a aria-label="Parallelism" class="ref" href="data-tensor-pipeline-expert-hybrid-parallelism.html" title="Parallelism">[1]</a></span><span class="book-en" lang="en"><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">Parallelism</a>.
+Splitting a large model across multiple GPUs when it cannot fit on a single
+device. This can take several forms, such as single-node multi-GPU and
+multi-node multi-GPU.</span></p></li>
+</ul>
+<p><span class="book-ko">마이크로레벨 분산 추론은 인프라가 어디에 배치되어 있는지와 무관하게 추론이 어떻게 효율적으로 운영되는지에 관한 것이 주를 이룬다.</span><span class="book-en" lang="en">Micro-level distributed inference is mainly about how inference runs
+efficiently, independent of where the infrastructure is deployed.</span></p>
+<h2 id="why-should-you-run-distributed-inference"><span class="book-ko">분산 추론이 필요한 이유</span><span class="book-en" lang="en">Why should you run distributed inference?</span><a aria-label="이 절 링크" class="anchor" href="#why-should-you-run-distributed-inference">#</a></h2>
+<p><span class="book-ko">모델이 커지고 트래픽의 예측 가능성이 낮아짐에 따라 추론을 분산하는 것은 최적화보다는 실용적인 필요성이 됩니다.</span><span class="book-en" lang="en">As models grow larger and traffic becomes less predictable, distributing
+inference becomes a practical necessity rather than an optimization.</span></p>
+<p><span class="book-ko">다음은 운영 환경 시스템에서 그룹이 분산 추론을 채택하는 주요 이유입니다.</span><span class="book-en" lang="en">Below are the key reasons teams adopt distributed inference in production
+systems.</span></p>
+<h3 id="scale-beyond-a-single-gpu-or-machine"><span class="book-ko">단일 GPU나 장비의 한계를 넘어 확장하기</span><span class="book-en" lang="en">Scale beyond a single GPU or machine</span><a aria-label="이 절 링크" class="anchor" href="#scale-beyond-a-single-gpu-or-machine">#</a></h3>
+<p><span class="book-ko">단일 GPU는 처리량, 메모리 및 동시성에 대한 엄격한 제한을 가지고 있습니다. 분산 추론은 모든 트래픽을 하나의 장치를 통해 강제하기보다는 더 많은 작업자를 추가하여 시스템을 수평적으로 확장할 수 있도록 합니다.</span><span class="book-en" lang="en">A single GPU has hard limits on throughput, memory, and concurrency. Distributed
+inference allows systems to scale horizontally by adding more workers, rather
+than forcing all traffic through one device.</span></p>
+<p><span class="book-ko">이것은 특히 다음의 경우에 중요합니다.</span><span class="book-en" lang="en">This is especially important for:</span></p>
+<ul>
+<li><p><span class="book-ko">동시 채팅 또는 에이전트 워크로드</span><span class="book-en" lang="en">Concurrent chat or agent workloads</span></p></li>
+<li><p><span class="book-ko">고처리량 배치 추론 파이프라인</span><span class="book-en" lang="en">High-throughput batch inference pipelines</span></p></li>
+<li><p><span class="book-ko">긴 컨텍스트 창 및 큰 KV 캐시를 갖는 모델</span><span class="book-en" lang="en">Models with long context windows and large KV caches</span></p></li>
+</ul>
+<p><span class="book-ko">고정 천장을 치는 대신 인프라와 함께 용량이 증가합니다.</span><span class="book-en" lang="en">Instead of hitting fixed ceilings, capacity grows with your infrastructure.</span></p>
+<h3 id="serve-larger-models-that-dont-fit-on-one-gpu"><span class="book-ko">GPU 하나에 담기지 않는 대형 모델 서빙</span><span class="book-en" lang="en">Serve larger models that don’t fit on one GPU</span><a aria-label="이 절 링크" class="anchor" href="#serve-larger-models-that-dont-fit-on-one-gpu">#</a></h3>
+<p><span class="book-ko">양자화라고 하더라도, 특히 KV 캐시 성장을 고려하면 많은 현대 LLM이 단일 GPU의 메모리 용량을 초과합니다. 모델 파라미터 수가 증가함에 따라 추론에 대한 메모리 및 계산 요구 사항도 증가합니다.</span><span class="book-en" lang="en">Many modern LLMs exceed the memory capacity of a single GPU, even with
+quantization, particularly once KV cache growth is taken into account. As model
+parameter counts increase, so do memory and compute requirements for inference.</span></p>
+<p><span class="book-ko">분산 추론은 이러한 모델을 여러 GPU 또는 여러 노드에 걸쳐 분할하여 서빙하는 것을 가능하게 합니다. 이를 통해 팀은 더 큰 모델을 실행하고 더 긴 컨텍스트를 지원하며 운영 환경 배포가 불가능하게 만드는 메모리 외 장애를 피할 수 있습니다.</span><span class="book-en" lang="en">Distributed inference makes it possible to serve these models by splitting them
+across multiple GPUs or even multiple nodes. This enables teams to run larger
+models, support longer contexts, and avoid out-of-memory failures that would
+otherwise make production deployment impossible.</span></p>
+<h3 id="increase-reliability-and-fault-tolerance"><span class="book-ko">신뢰성과 내결함성 향상</span><span class="book-en" lang="en">Increase reliability and fault tolerance</span><a aria-label="이 절 링크" class="anchor" href="#increase-reliability-and-fault-tolerance">#</a></h3>
+<p><span class="book-ko">운영 환경 추론 시스템은 실패를 감내해야 합니다. GPU가 충돌하고 노드가 오프라인으로 이동하며 전체 영역을 사용할 수 없게 될 수 있습니다. 추론을 분산해서.</span><span class="book-en" lang="en">Production inference systems must tolerate failures. GPUs crash, nodes go
+offline, and entire regions can become unavailable. With distributed inference:</span></p>
+<ul>
+<li><p><span class="book-ko">작업자가 실패하면 교통이 자동으로 방향을 변경할 수 있습니다.</span><span class="book-en" lang="en">Traffic can be rerouted automatically when a worker fails</span></p></li>
+<li><p><span class="book-ko">지역 정전이 전체 서비스를 하락시키는 것은 아닙니다.</span><span class="book-en" lang="en">Regional outages don't bring down the entire service</span></p></li>
+<li><p><span class="book-ko">사고 시 역동적으로 용량을 재조정할 수 있습니다</span><span class="book-en" lang="en">Capacity can be rebalanced dynamically during incidents</span></p></li>
+</ul>
+<p><span class="book-ko">이는 추론을 취약한 단일 실패 지점에서 회복력 있는 운영 환경 등급 서비스로 전환합니다.</span><span class="book-en" lang="en">This transforms inference from a fragile single point of failure into a
+resilient, production-grade service.</span></p>
+<h3 id="reduce-costs-through-smarter-resource-usage"><span class="book-ko">효율적인 자원 활용으로 비용 절감</span><span class="book-en" lang="en">Reduce costs through smarter resource usage</span><a aria-label="이 절 링크" class="anchor" href="#reduce-costs-through-smarter-resource-usage">#</a></h3>
+<p><span class="book-ko">분산 추론은 성능을 희생하지 않고 비용 최적화를 가능하게 합니다. 단일 강력한 기계를 과다하게 공급하는 대신, 팀은 자원을 더 정확하게 할당할 수 있습니다.</span><span class="book-en" lang="en">Distributed inference makes it possible to optimize cost without sacrificing
+performance. Instead of over-provisioning a single powerful machine, teams can
+allocate resources more precisely.</span></p>
+<p><span class="book-ko">일반적인 비용 절감 전략에는 다음이 포함됩니다.</span><span class="book-en" lang="en">Common cost-saving strategies include:</span></p>
+<ul>
+<li><p><span class="book-ko">상이한 추론 워크로드에 대한 상이한 GPU 타입의 혼합</span><span class="book-en" lang="en">Mixing different GPU types for different inference workloads</span></p></li>
+<li><p><span class="book-ko">비피크 시간 동안 스케일링 용량을 감소시키는 방법 및 장치</span><span class="book-en" lang="en">Scaling capacity down during off-peak hours</span></p></li>
+<li><p><span class="book-ko">더 낮은 비용 지역 또는 제공자로의 트래픽 라우팅</span><span class="book-en" lang="en">Routing traffic to lower-cost regions or providers</span></p></li>
+<li><p><span class="book-ko">KV 캐시와 같은 메모리-중량 컴포넌트들의 오프로딩</span><span class="book-en" lang="en">Offloading memory-heavy components such as KV cache</span></p></li>
+</ul>
+<p><span class="book-ko">그 결과 GPU 활용도가 높고 요청당 비용이 낮아집니다.</span><span class="book-en" lang="en">The result is higher GPU utilization and a lower cost per request.</span></p>
+<hr/>
+<p><span class="book-ko">일반적으로 다음과 같은 경우 분산 추론이 필요합니다.</span><span class="book-en" lang="en">Generally speaking, you need distributed inference when:</span></p>
+<ul>
+<li><p><span class="book-ko">트래픽을 예측하기 어렵거나 순간적으로 급증할 때</span><span class="book-en" lang="en">Traffic is unpredictable or spiky</span></p></li>
+<li><p><span class="book-ko">모델은 크거나 메모리 집약적입니다.</span><span class="book-en" lang="en">Models are large or memory-intensive</span></p></li>
+<li><p><span class="book-ko">업타임 및 지연 시간 문제</span><span class="book-en" lang="en">Uptime and latency matter</span></p></li>
+<li><p><span class="book-ko">GPU 비용 및 활용은 능동적인 최적화가 필요하다</span><span class="book-en" lang="en">GPU cost and utilization need active optimization</span></p></li>
+</ul>
+<p><span class="book-ko">그 시점에서 단일 서버를 확장하는 것만으로는 더 이상 충분하지 않습니다. 분산 추론은 서빙 아키텍처의 토대가 됩니다.</span><span class="book-en" lang="en">At that point, scaling up a single server is no longer enough. Distributed
+inference becomes the foundation of your serving architecture.</span></p>
+<h2 id="challenges-of-distributed-inference"><span class="book-ko">분산 추론의 과제</span><span class="book-en" lang="en">Challenges of distributed inference</span><a aria-label="이 절 링크" class="anchor" href="#challenges-of-distributed-inference">#</a></h2>
+<p><span class="book-ko">단일 노드 배포를 넘어서기 전에 다음의 절충점을 이해하는 것이 중요합니다.</span><span class="book-en" lang="en">Before moving beyond single-node deployments, it’s important to understand the
+following trade-offs.</span></p>
+<h3 id="network-communication-overhead"><span class="book-ko">네트워크 통신 부담</span><span class="book-en" lang="en">Network communication overhead</span><a aria-label="이 절 링크" class="anchor" href="#network-communication-overhead">#</a></h3>
+<p><span class="book-ko">분산 추론은 작업자, GPU, 노드 간의 빈번한 통신에 의존합니다. 모델 샤딩, 프리필-디코딩 분해, KV 캐시 이동 및 교차 노드 조정 모두 네트워크 오버헤드를 도입합니다.</span><span class="book-en" lang="en">Distributed inference relies on frequent communication between workers, GPUs,
+and nodes. Model sharding, prefill–decode disaggregation, KV cache movement, and
+cross-node coordination all introduce network overhead.</span></p>
+<p><span class="book-ko">이것은 다음과 같은 결과를 초래할 수 있습니다.</span><span class="book-en" lang="en">This can lead to:</span></p>
+<ul>
+<li><p><span class="book-ko">GPU 간 또는 노드 간 통신으로 인한 엔드 투 엔드 지연 시간 증가</span><span class="book-en" lang="en">Increased end-to-end latency due to inter-GPU or inter-node communication</span></p></li>
+<li><p><span class="book-ko">네트워크 대역폭 및 지터에 대한 민감도</span><span class="book-en" lang="en">Sensitivity to network bandwidth and jitter</span></p></li>
+<li><p><span class="book-ko">인터커넥트가 느리거나 신뢰할 수 없는 경우 성능 저하</span><span class="book-en" lang="en">Performance degradation if interconnects are slow or unreliable</span></p></li>
+</ul>
+<p><span class="book-ko">추론이 분산화되면서 네트워킹은 원시 컴퓨팅이 아닌 병목 현상이 되는 경우가 많습니다.</span><span class="book-en" lang="en">As inference becomes more distributed, networking often becomes a bottleneck
+rather than raw compute.</span></p>
+<h3 id="build-and-operational-complexity"><span class="book-ko">구축과 운영의 복잡성</span><span class="book-en" lang="en">Build and operational complexity</span><a aria-label="이 절 링크" class="anchor" href="#build-and-operational-complexity">#</a></h3>
+<p><span class="book-ko">분산 시스템은 단일 노드 셋업보다 구축 및 동작이 본질적으로 더 복잡하다. 팀은 오케스트레이션, 오토스케일링, 라우팅, 상태 점검, 관측 가능성 등 여러 이동 부분을 관리해야 합니다.</span><span class="book-en" lang="en">Distributed systems are inherently more complex to build and operate than
+single-node setups. Teams must manage multiple moving parts, including
+orchestration, autoscaling, routing, health checks, and observability.</span></p>
+<p><span class="book-ko">일반적인 과제에는 다음이 포함됩니다.</span><span class="book-en" lang="en">Common challenges include:</span></p>
+<ul>
+<li><p><span class="book-ko">클러스터 또는 영역에 걸친 배포 조정</span><span class="book-en" lang="en">Coordinating deployments across clusters or regions</span></p></li>
+<li><p><span class="book-ko">환경들 간의 구성 드리프트 관리</span><span class="book-en" lang="en">Managing configuration drift between environments</span></p></li>
+<li><p><span class="book-ko">스케일링 이벤트들 동안 일관된 거동을 보장하는 방법 및 장치</span><span class="book-en" lang="en">Ensuring consistent behavior during scaling events</span></p></li>
+</ul>
+<p><span class="book-ko">강력한 툴링과 전문화된 전문 지식이 없으면 운영 복잡성이 성능 이득을 빠르게 능가할 수 있습니다.</span><span class="book-en" lang="en">Without strong tooling and specialized expertise, operational complexity can
+quickly outweigh performance gains.</span></p>
+<h3 id="unified-observability-and-cost-visibility"><span class="book-ko">통합 모니터링과 비용 파악</span><span class="book-en" lang="en">Unified observability and cost visibility</span><a aria-label="이 절 링크" class="anchor" href="#unified-observability-and-cost-visibility">#</a></h3>
+<p><span class="book-ko">추론이 여러 작업자, GPU, 클러스터, 지역에 걸쳐 확산됨에 따라 시스템 행동에 대한 통일된 관점을 유지하는 것이 상당히 어려워진다.</span><span class="book-en" lang="en">As inference spreads across multiple workers, GPUs, clusters, and regions,
+maintaining a unified view of system behavior becomes significantly harder.</span></p>
+<p><span class="book-ko">팀은 종종 다음과 같이 어려움을 겪습니다.</span><span class="book-en" lang="en">Teams often struggle with:</span></p>
+<ul>
+<li><p><span class="book-ko">분산된 컴포넌트들에 걸쳐 지연 시간, 처리량 및 에러들의 상관</span><span class="book-en" lang="en">Correlating latency, throughput, and errors across distributed components</span></p></li>
+<li><p><span class="book-ko">글로벌 레벨에서 GPU 활용 및 메모리 압력을 이해하는 방법</span><span class="book-en" lang="en">Understanding GPU utilization and memory pressure at a global level</span></p></li>
+<li><p><span class="book-ko">특정 모델, 작업로드 또는 임차인에게 비용을 귀속시키는 방법</span><span class="book-en" lang="en">Attributing cost to specific models, workloads, or tenants</span></p></li>
+<li><p><span class="book-ko">유휴 GPU 또는 불균형 트래픽과 같은 비효율성 검출</span><span class="book-en" lang="en">Detecting inefficiencies such as idle GPUs or imbalanced traffic</span></p></li>
+</ul>
+<p><span class="book-ko">중앙 집중식 관측 가능성 및 비용 가시성이 없으면 분산 추론 시스템이 불투명해질 수 있습니다. 이는 성능 최적화 및 문제 해결을 어렵게 만듭니다.<a aria-label="centralized observability" class="ref" href="comprehensive-observability.html" title="centralized observability">[1]</a></span><span class="book-en" lang="en">Without
+<a href="comprehensive-observability.html">centralized observability</a>
+and cost visibility, distributed inference systems can become opaque. This makes
+it difficult to optimize performance and troubleshoot issues.</span></p>
+<h3 id="state-management-and-consistency"><span class="book-ko">상태 관리와 일관성</span><span class="book-en" lang="en">State management and consistency</span><a aria-label="이 절 링크" class="anchor" href="#state-management-and-consistency">#</a></h3>
+<p><span class="book-ko">많은 추론 워크로드가 상태적입니다. 채팅 세션, 에이전트 워크플로우, 스트리밍 응답 및 KV 캐시 재사용은 모두 요청에 걸쳐 상태를 보존하는 것에 의존합니다.</span><span class="book-en" lang="en">Many inference workloads are stateful. Chat sessions, agent workflows, streaming
+responses, and KV cache reuse all rely on preserving state across requests.</span></p>
+<p><span class="book-ko">분산 환경에서, 이것은 다음과 같은 질문을 제기합니다.</span><span class="book-en" lang="en">In distributed environments, this raises questions such as:</span></p>
+<ul>
+<li><p><span class="book-ko">세션 상태 또는 KV 캐시가 있어야 하는 곳</span><span class="book-en" lang="en">Where session state or KV cache should live</span></p></li>
+<li><p><span class="book-ko">상태가 근로자 간에 어떻게 공유, 복제 또는 이동되는지</span><span class="book-en" lang="en">How state is shared, replicated, or migrated between workers</span></p></li>
+<li><p><span class="book-ko">위중한 상태를 유지하는 작업자가 실패하면 어떻게 됩니까?</span><span class="book-en" lang="en">What happens when a worker holding critical state fails</span></p></li>
+</ul>
+<p><span class="book-ko">상태 관리가 불량하면 재계산, 캐시 미스 또는 지연 시간 저하가 발생할 수 있습니다.</span><span class="book-en" lang="en">Poor state management can lead to recomputation, cache misses, or degraded
+latency.</span></p>
+<h2 id="designing-and-running-a-distributed-inference-system"><span class="book-ko">분산 추론 시스템 설계와 운영</span><span class="book-en" lang="en">Designing and running a distributed inference system</span><a aria-label="이 절 링크" class="anchor" href="#designing-and-running-a-distributed-inference-system">#</a></h2>
+<p><span class="book-ko">분산 추론 시스템을 구축하는 것은 단순히 GPU를 더 추가하는 것에 그치지 않는다. 컴퓨팅을 조정하고, 작업을 지능적으로 스케줄링하며, 상태를 관리하고, 이종 리소스 플래트 전체에 걸쳐 트래픽을 효율적으로 경로화해야 합니다.</span><span class="book-en" lang="en">Building a distributed inference system is not just about adding more GPUs. It
+requires you to coordinate compute, schedule work intelligently, manage state,
+and route traffic efficiently across a fleet of heterogeneous resources.</span></p>
+<p><span class="book-ko">높은 수준에서 운영 환경 등급 분산 추론 시스템은 다음과 같은 구성 요소가 필요합니다.</span><span class="book-en" lang="en">At a high level, a production-grade distributed inference system needs the
+following components.</span></p>
+<h3 id="intelligent-scheduling-and-request-routing"><span class="book-ko">지능형 스케줄링과 요청 라우팅</span><span class="book-en" lang="en">Intelligent scheduling and request routing</span><a aria-label="이 절 링크" class="anchor" href="#intelligent-scheduling-and-request-routing">#</a></h3>
+<p><span class="book-ko">분산 추론의 핵심에는 각 요청이 실행되어야 하는 위치를 결정하는 스케줄러가 있습니다. 이 결정은 다음과 같은 여러 요인에 따라 달라집니다.</span><span class="book-en" lang="en">At the heart of distributed inference is a scheduler that decides where each
+request should run. This decision depends on multiple factors:</span></p>
+<ul>
+<li><p><span class="book-ko">GPU 가용성 및 메모리 압력</span><span class="book-en" lang="en">GPU availability and memory pressure</span></p></li>
+<li><p><span class="book-ko">현재 부하 및 큐 깊이</span><span class="book-en" lang="en">Current load and queue depth</span></p></li>
+<li><p><span class="book-ko">프롬프트 길이, 배치 크기 및 스트리밍 거동과 같은 요청 특성</span><span class="book-en" lang="en">Request characteristics such as prompt length, batch size, and streaming
+behavior</span></p></li>
+<li><p><span class="book-ko">KV 캐시 크기 및 로컬리티와 같은 캐시 상태</span><span class="book-en" lang="en">Cached state such as KV cache size and locality</span></p></li>
+<li><p><span class="book-ko">지연 시간 또는 비용 제약</span><span class="book-en" lang="en">Latency or cost constraints</span></p></li>
+</ul>
+<p><span class="book-ko">순진한 라운드 로빈 스케줄러는 규모에서 빠르게 분해됩니다. 현대 추론 시스템은 처리량과 예측 가능한 지연 시간을 유지하기 위해 동적 상태 인식 스케줄링에 의존합니다.</span><span class="book-en" lang="en">A naive round-robin scheduler quickly breaks down at scale. Modern inference
+systems rely on dynamic, state-aware scheduling to maintain throughput and
+predictable latency.</span></p>
+<h3 id="distributed-inference-runtimes"><span class="book-ko">분산 추론 런타임</span><span class="book-en" lang="en">Distributed inference runtimes</span><a aria-label="이 절 링크" class="anchor" href="#distributed-inference-runtimes">#</a></h3>
+<p><span class="book-ko">대부분의 팀들은 분산 추론을 처음부터 구축하지 않는다. 대신, 그들은 병렬 및 프리픽스 인식 라우팅과 같은 핵심 추론 기술을 구현하는 전문화된 런타임에 의존합니다.<a aria-label="inference techniques" class="ref" href="inference-optimization.html" title="inference techniques">[1]</a></span><span class="book-en" lang="en">Most teams don't build distributed inference from scratch. Instead, they rely
+on specialized runtimes that implement core
+<a href="inference-optimization.html">inference techniques</a> such as parallelism and
+prefix-aware routing.</span></p>
+<p><span class="book-ko">실전에서 팀은 쿠버네티스에서 vLLM, SGLang, llm-d와 같은 추론 런타임을 실행하는 경우가 많습니다. 미시적 차원에서 추론이 어떻게 실행되는지 어느 정도 다루는데 도움을 주지만, 다중 영역 라우팅, 오토스케일링, 운영 가시성 등 LLM 워크로드에 대한 거시적 차원의 고민을 완전히 해결하지는 못합니다.</span><span class="book-en" lang="en">In practice, teams often run inference runtimes such as vLLM, SGLang, and llm-d
+on Kubernetes. To some extent, they do help handle how inference runs at the
+micro level, but they don't fully solve macro-level concerns for LLM workloads
+such as multi-region routing, autoscaling, or operational visibility.</span></p>
+<h3 id="orchestration-scaling-and-observability"><span class="book-ko">오케스트레이션·확장·관측</span><span class="book-en" lang="en">Orchestration, scaling, and observability</span><a aria-label="이 절 링크" class="anchor" href="#orchestration-scaling-and-observability">#</a></h3>
+<p><span class="book-ko">운영 환경에서의 분산 추론을 운영하기 위해서는 팀들이 다음과 같은 요소를 통합해야 합니다.</span><span class="book-en" lang="en">To run distributed inference in production, teams must also integrate:</span></p>
+<ul>
+<li><p><span class="book-ko">GPU 풀들에 걸친 오토스케일링 정책들</span><span class="book-en" lang="en">Autoscaling policies across GPU pools</span></p></li>
+<li><p><span class="book-ko">상태 검사 및 고장 복구</span><span class="book-en" lang="en">Health checks and failure recovery</span></p></li>
+<li><p><span class="book-ko">지연 시간(예: TTFT 및 ITL), 처리량, GPU 활용도 및 오류에 대한 통합 관측 가능성<a aria-label="latency (e.g., TTFT and ITL)" class="ref" href="llm-inference-metrics.html" title="latency (e.g., TTFT and ITL)">[1]</a></span><span class="book-en" lang="en">Unified observability for
+<a href="llm-inference-metrics.html">latency (e.g., TTFT and ITL)</a>,
+throughput, GPU utilization, and errors</span></p></li>
+<li><p><span class="book-ko">모델, 지역 및 워크로드에 걸친 비용 귀속</span><span class="book-en" lang="en">Cost attribution across models, regions, and workloads</span></p></li>
+</ul>
+<p><span class="book-ko">이 오케스트레이션 계층은 특히 여러 클러스터 또는 클라우드에서 작동할 때 대부분의 엔지니어링 노력이 가는 곳입니다.</span><span class="book-en" lang="en">This orchestration layer is often where most engineering effort goes, especially
+when operating across multiple clusters or clouds.</span></p>
+<h2 id="using-a-platform-instead-of-building-everything-yourself"><span class="book-ko">기존 플랫폼 활용하기</span><span class="book-en" lang="en">Using a platform instead of building everything yourself</span><a aria-label="이 절 링크" class="anchor" href="#using-a-platform-instead-of-building-everything-yourself">#</a></h2>
+<p><span class="book-ko">많은 팀에게 이러한 모든 층을 내부적으로 구축하고 유지하는 것은 장기적인 운영 부담이 됩니다. 운영 환경 추론 플랫폼이 복잡성을 크게 줄일 수 있는 부분입니다.</span><span class="book-en" lang="en">For many teams, building and maintaining all of these layers internally becomes
+a long-term operational burden. This is where a production inference platform
+can significantly reduce complexity.</span></p>
+<p><span class="book-ko">우리의 추론 플랫폼은 다음과 같이 통합하여 분산 추론을 위한 운영 환경 준비가 된 기반을 제공합니다.</span><span class="book-en" lang="en">Our Inference Platform provides a production-ready foundation for distributed
+inference, integrating:</span></p>
+<ul>
+<li><p><span class="book-ko">지능형 요청 라우팅 및 스케줄링</span><span class="book-en" lang="en">Intelligent request routing and scheduling</span></p></li>
+<li><p><span class="book-ko">프리필 및 디코딩 분리와 같은 고급 추론 최적화 기술<a aria-label="prefill-decode disaggregation" class="ref" href="prefill-decode-disaggregation.html" title="prefill-decode disaggregation">[1]</a></span><span class="book-en" lang="en">Advanced inference optimization techniques like
+<a href="prefill-decode-disaggregation.html">prefill-decode disaggregation</a></span></p></li>
+<li><p><span class="book-ko">멀티-GPU, 크로스-영역 및 멀티-클라우드 배포</span><span class="book-en" lang="en">Multi-GPU, cross-region, and multi-cloud deployment</span></p></li>
+<li><p><span class="book-ko">오토스케일링, 고장 내성 및 통합 관측 가능성</span><span class="book-en" lang="en">Autoscaling, fault tolerance, and unified observability</span></p></li>
+</ul>
+<p><span class="book-ko">모든 것을 직접 꿰매는 것이 아니라 플랫폼 기반 접근법을 통해 팀이 모델과 응용 프로그램에 집중할 수 있도록 하는 동시에 분산 추론 시스템은 응집력 있는 레이어로 관리됩니다.</span><span class="book-en" lang="en">Rather than stitching together everything yourself, a platform-based approach
+allows your team to focus on models and applications, while the distributed
+inference system is managed as a cohesive layer.</span></p>
+</article>
+<div class="pager"><a href="build-and-maintenance-cost.html"><small>← 이전</small>추론 비용</a><a href="comprehensive-observability.html"><small>다음 →</small>LLM 관측 가능성</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#understanding-distributed-inference">분산 추론 이해하기</a><a href="#why-should-you-run-distributed-inference">분산 추론이 필요한 이유</a><a href="#challenges-of-distributed-inference">분산 추론의 과제</a><a href="#designing-and-running-a-distributed-inference-system">분산 추론 시스템 설계와 운영</a><a href="#using-a-platform-instead-of-building-everything-yourself">기존 플랫폼 활용하기</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

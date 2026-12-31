@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모델 컨텍스트 프로토콜(MCP) · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 모델 컨텍스트 프로토콜(MCP)">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details open><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a aria-current="page" href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>04  /  모델과의 상호작용</span><a href="https://handbook.modular.com/model-interaction/model-context-protocol/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">모델 컨텍스트 프로토콜(MCP)</span><span class="book-en" lang="en">Model Context Protocol</span></h1>
+<p><span class="book-ko">모델 컨텍스트 프로토콜(MCP)은 AI 비서가 다양한 외부 서비스와 데이터 소스를 연결하고 사용할 수 있는 오픈소스 통신 표준입니다.<a aria-label="Model Context Protocol (MCP)" class="ref" href="https://modelcontextprotocol.io/introduction" rel="noopener" title="Model Context Protocol (MCP)">[1]</a></span><span class="book-en" lang="en"><a href="https://modelcontextprotocol.io/introduction" rel="noopener">Model Context Protocol (MCP)</a> is
+an open-source communication standard that allows AI assistants to connect with
+and use various external services and data sources.</span></p>
+<p><span class="book-ko">MCP는 다음과 같은 구성 요소를 가진 클라이언트-서버 아키텍처를 사용합니다.</span><span class="book-en" lang="en">MCP uses a client-server architecture with the following components:</span></p>
+<ul>
+<li><p><span class="book-ko">MCP 호스트: AI 비서가 사는 곳입니다. 클로드 데스크탑, IDE 코드 어시스턴트 또는 기타 AI 기반 애플리케이션과 같은 채팅 애플리케이션이 될 수 있습니다. 호스트는 하나 또는 다수의 MCP 클라이언트를 포함할 수 있습니다.</span><span class="book-en" lang="en"><strong>MCP host</strong>: This is where the AI assistant lives. It could be a chat
+application like Claude Desktop, an IDE code assistant, or any other
+AI-powered application. The host can contain one or multiple MCP clients.</span></p></li>
+<li><p><span class="book-ko">MCP 클라이언트: 클라이언트는 MCP 서버와의 일대일 링크를 유지하는 호스트 내부의 로우 레벨 구현입니다.</span><span class="book-en" lang="en"><strong>MCP clients</strong>: A client is the low-level implementation inside the host that
+maintains one-to-one links with MCP servers.</span></p></li>
+<li><p><span class="book-ko">MCP 서버: 서로 다른 기능과 데이터 소스를 노출하는 커넥터. 각 서버는 데이터베이스, 타사 API, GitHub 저장소, 로컬 파일 또는 기타 데이터 소스와 같은 다양한 백엔드에 연결할 수 있습니다. 여러 서버가 로컬 머신에서 동시에 실행되거나 원격 서비스에 연결될 수 있습니다.</span><span class="book-en" lang="en"><strong>MCP servers</strong>: The connectors that expose different capabilities and data
+sources. Each server can connect to various backends like databases,
+third-party APIs, GitHub repositories, local files, or any other data source.
+Multiple servers can run simultaneously on your local machine or connect to
+remote services.</span></p></li>
+<li><p><span class="book-ko">MCP 프로토콜: 서버가 몇 개 연결되었는지에 관계없이 호스트와 서버 간의 통신이 가능한 전송 계층입니다.</span><span class="book-en" lang="en"><strong>MCP protocol</strong>: This is the transport layer that enables communication
+between the host and servers, regardless of how many servers are connected.</span></p></li>
+</ul>
+<figure>
+<img alt="Figure 1. MCP host, clients, servers, and backends." loading="lazy" src="images/mcp-architecture.svg"/>
+<figcaption><span class="book-ko">그림 1. MCP 호스트, 클라이언트, 서버 및 백엔드.</span><span class="book-en" lang="en"><b>Figure 1.</b> MCP host, clients, servers, and backends.</span></figcaption>
+</figure>
+<p><span class="book-ko">AI 비서가 외부 데이터 또는 도구에 액세스해야 하는 경우 고수준에서 어떻게 되는지 다음과 같습니다.</span><span class="book-en" lang="en">When your AI assistant needs to access external data or tools, here's what
+happens at a high level:</span></p>
+<ol>
+<li><p><span class="book-ko">MCP 호스트는 MCP 프로토콜을 통해 요청을 수행합니다.</span><span class="book-en" lang="en">The MCP host makes a request through the MCP protocol</span></p></li>
+<li><p><span class="book-ko">적절한 MCP 서버는 요청을 수신합니다.</span><span class="book-en" lang="en">The appropriate MCP server receives the request</span></p></li>
+<li><p><span class="book-ko">서버는 실제 데이터 소스(데이터베이스, API, 파일 시스템 등)에 접속합니다.</span><span class="book-en" lang="en">The server connects to the actual data source (database, API, file system,
+etc.)</span></p></li>
+<li><p><span class="book-ko">서버는 요청을 처리하고 프로토콜을 통해 데이터를 다시 반환합니다.</span><span class="book-en" lang="en">The server processes the request and returns the data back through the
+protocol</span></p></li>
+<li><p><span class="book-ko">AI 비서는 정보를 수신하고 응답에 사용할 수 있습니다.</span><span class="book-en" lang="en">The AI assistant receives the information and can use it in its response</span></p></li>
+</ol>
+</article>
+<div class="pager"><a href="structured-outputs.html"><small>← 이전</small>구조화된 출력</a><a href="prompt-engineering.html"><small>다음 →</small>프롬프트 엔지니어링</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

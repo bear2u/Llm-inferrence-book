@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 추론이란? · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM 추론이란?">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details open><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a aria-current="page" href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>01  /  추론의 기초</span><a href="https://handbook.modular.com/llm-inference-basics/what-is-llm-inference/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM 추론이란?</span><span class="book-en" lang="en">What is LLM inference?</span></h1>
+<p><span class="book-ko">LLM 추론이란 GPT-5, GLM-5, DeepSeek-V3.2처럼 학습을 마친 대규모 언어 모델이 사용자의 입력을 받아 의미 있는 결과를 생성하는 과정입니다. 사용자가 자연어로 <a href="prompt-engineering.html">프롬프트</a>를 보내면 모델은 학습한 수많은 파라미터를 이용해 입력을 처리하고 글, 코드 조각, 요약문, 번역문 등을 만듭니다.</span><span class="book-en" lang="en">LLM inference refers to using trained LLMs, such as GPT-5, GLM-5, and
+DeepSeek-V3.2, to generate meaningful outputs from user inputs, typically
+provided as natural language <a href="prompt-engineering.html">prompts</a>.
+During inference, the model processes the prompt through its vast set of
+parameters to generate responses like text, code snippets, summaries, and
+translations.</span></p>
+<p><span class="book-ko">모델이 실제로 일을 하는 순간입니다. 일상에서 다음과 같은 사례를 볼 수 있습니다.</span><span class="book-en" lang="en">Essentially, this is the moment the LLM is actively "in action." Here are some
+real-world examples:</span></p>
+<ul>
+<li><p><span class="book-ko">고객 지원 챗봇은 고객의 상황과 문의 맥락에 맞춰 실시간으로 답변합니다.</span><span class="book-en" lang="en"><strong>Customer support chatbots</strong>: Generating personalized, contextually relevant
+replies to customer queries in real-time.</span></p></li>
+<li><p><span class="book-ko">글쓰기 도우미는 문장을 완성하고 문법을 교정하거나 긴 문서를 요약합니다.</span><span class="book-en" lang="en"><strong>Writing assistants</strong>: Completing sentences, correcting grammar, or
+summarizing long documents.</span></p></li>
+<li><p><span class="book-ko">개발 도구는 자연어로 설명한 내용을 실행 가능한 코드로 바꿉니다.</span><span class="book-en" lang="en"><strong>Developer tools</strong>: Converting natural language descriptions into executable
+code.</span></p></li>
+<li><p><span class="book-ko">AI 에이전트는 여러 단계의 복잡한 추론과 의사 결정을 스스로 수행합니다.</span><span class="book-en" lang="en"><strong>AI agents</strong>: Performing complex, multi-step reasoning and decision-making
+processes autonomously.</span></p></li>
+</ul>
+<p><span class="book-ko">아래 시각화에서 요청이 어떤 경로를 거치는지 살펴보세요. 각 단계는 ‘<a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a>’에서 자세히 설명합니다.</span><span class="book-en" lang="en">Use the visualizer below to see how a request flows during LLM inference. For
+details, learn
+<a href="how-does-llm-inference-work.html">how LLM inference works</a>.</span></p>
+<div data-widget="RequestLifecycle" id="tool-RequestLifecycle"></div>
+<h2 id="what-is-an-inference-server"><span class="book-ko">추론 서버란?</span><span class="book-en" lang="en">What is an inference server?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-an-inference-server">#</a></h2>
+<p><span class="book-ko">추론 서버는 모델을 불러오고 GPU 같은 하드웨어에 연결해 애플리케이션의 요청을 처리합니다. 프롬프트가 도착하면 자원을 할당하고 모델을 실행한 뒤 결과를 돌려줍니다.</span><span class="book-en" lang="en">An <strong>inference server</strong> is the component that manages how LLM inference runs. It
+loads the models, connects to the required hardware (such as GPUs), and
+processes application requests. When a prompt arrives, the server allocates
+resources, executes the model, and returns the output.</span></p>
+<p><span class="book-ko">추론 서버는 요청을 받고 응답하는 일 외에도 대규모 모델 운영에 필요한 여러 기능을 제공합니다.</span><span class="book-en" lang="en">LLM inference servers do much more than simple request-response. They provide
+features essential for running LLMs at scale, such as:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>배칭</strong>은 여러 요청을 한데 모아 GPU 활용률을 높입니다.</span><span class="book-en" lang="en"><strong>Batching</strong>: Combining multiple requests to improve GPU efficiency</span></p></li>
+<li><p><span class="book-ko">스트리밍은 토큰을 생성하는 대로 보내 사용자가 먼저 결과를 볼 수 있게 합니다.</span><span class="book-en" lang="en"><strong>Streaming</strong>: Sending tokens as they are generated for lower latency</span></p></li>
+<li><p><span class="book-ko">스케일링은 수요에 따라 모델 복제본 수를 늘리거나 줄입니다.</span><span class="book-en" lang="en"><strong>Scaling</strong>: Spinning up or down replicas based on demand</span></p></li>
+<li><p><span class="book-ko">모니터링은 성능을 확인하고 오류를 추적하는 데 필요한 지표를 제공합니다.</span><span class="book-en" lang="en"><strong>Monitoring</strong>: Exposing metrics for performance and debugging</span></p></li>
+</ul>
+<p><span class="book-ko">LLM 분야에서는 ‘추론 서버’와 ‘추론 프레임워크’를 혼용하는 경우가 많습니다.</span><span class="book-en" lang="en">In the LLM space, people often use <strong>inference server</strong> or
+<strong>inference framework</strong> somewhat interchangeably.</span></p>
+<ul>
+<li><p><span class="book-ko">추론 서버는 요청을 받고 모델을 실행한 다음 결과를 반환하는 런타임에 초점을 둔 표현입니다.</span><span class="book-en" lang="en"><strong>An inference server</strong> usually emphasizes the runtime component that receives
+requests, runs models, and returns results.</span></p></li>
+<li><p><span class="book-ko">추론 프레임워크는 효율적인 모델 서빙에 필요한 API와 최적화 기능, 외부 시스템 연동을 제공하는 도구나 라이브러리 전반을 가리킵니다.</span><span class="book-en" lang="en"><strong>An inference framework</strong> often highlights the broader toolkit or library
+that provides APIs, optimizations, and integrations for serving models
+efficiently.</span></p></li>
+</ul>
+<p><span class="book-ko">대표적인 추론 프레임워크로 vLLM, SGLang, MAX, TensorRT LLM이 있습니다. 모두 GPU를 효율적으로 사용하면서 모델을 대규모로 배포하기 쉽게 설계됐습니다.<a aria-label="inference frameworks" class="ref" href="choosing-the-right-inference-framework.html" title="inference frameworks">[1]</a></span><span class="book-en" lang="en">Popular
+<a href="choosing-the-right-inference-framework.html">inference frameworks</a>
+include vLLM, SGLang, MAX, and TensorRT LLM. They’re designed to maximize GPU
+efficiency while making LLMs easier to deploy at scale.</span></p>
+<h2 id="whats-the-difference-between-serving-and-inference"><span class="book-ko">서빙과 추론은 어떻게 다를까?</span><span class="book-en" lang="en">What's the difference between serving and inference?</span><a aria-label="이 절 링크" class="anchor" href="#whats-the-difference-between-serving-and-inference">#</a></h2>
+<p><span class="book-ko">추론은 모델이 수행하는 계산입니다. 서빙은 사용자와 애플리케이션이 그 계산을 이용할 수 있도록 서비스를 운영하는 과정입니다.</span><span class="book-en" lang="en">Inference is the computation. Serving is the production process that makes that
+computation available to users and applications.</span></p>
+<p><span class="book-ko">요즘 프레임워크는 두 역할을 모두 맡기 때문에 일상에서는 두 용어를 섞어 씁니다. vLLM, SGLang, MAX, TensorRT LLM은 추론을 효율적으로 실행하면서 요청을 관리하고 API도 제공합니다. 그래서 ‘추론 프레임워크’와 ‘서빙 프레임워크’가 같은 시스템을 가리킬 때가 많습니다.</span><span class="book-en" lang="en">In everyday conversations, people often use the terms interchangeably because
+modern frameworks handle both. Tools like vLLM, SGLang, MAX, and TensorRT LLM
+not only run inference efficiently but also manage requests and expose APIs. As
+a result, "inference framework" and "serving framework" often refer to the same
+systems.</span></p>
+<p><span class="book-ko">인프라를 설계할 때는 두 개념을 구분해야 합니다.</span><span class="book-en" lang="en">Strictly speaking, however, they're not the same thing, and the distinction
+matters the moment you start designing infrastructure.</span></p>
+<ul>
+<li><p><span class="book-ko">추론의 핵심은 순전파입니다. 토큰을 입력받아 다음 토큰의 확률 분포를 계산하고, 프리필과 디코딩 과정에서 이 연산을 반복합니다. 서버 없이 주피터 노트북이나 파이썬 스크립트에서 모델을 실행해도 추론은 일어납니다. 이 경우 다른 사용자에게 서비스를 제공하는 일은 없습니다.</span><span class="book-en" lang="en">Inference is the forward pass: tokens in, next-token distribution out,
+repeated through prefill and the decode loop. This is a computational
+operation. You can run inference in a Jupyter notebook or a Python script with
+no server in sight. That's still inference, but you aren't serving anything.</span></p></li>
+<li><p><span class="book-ko">서빙은 이 기능을 안정적인 서비스로 만드는 데 필요한 모든 일을 포함합니다. HTTP나 gRPC API 제공, 요청 대기열과 실행 순서 관리, 동시 요청 배칭, 복제본 간 부하 분산, 자동 확장, 모델 로딩과 버전 관리, 상태 점검, 관측 가능성 확보, 자원 할당이 여기에 속합니다.</span><span class="book-en" lang="en">Serving is everything required to turn that capability into a reliable
+production service: an API surface (HTTP/gRPC), request queuing and
+scheduling, batching across concurrent requests, load balancing across
+replicas, autoscaling, model loading and version management, health checks,
+observability, and resource allocation.</span></p></li>
+</ul>
+<p><span class="book-ko">두 용어를 혼용하는 이유는 대개 추론 엔진이 서버 역할까지 겸하기 때문입니다. 흔히 볼 수 있는 구성입니다.</span><span class="book-en" lang="en">So when someone uses them interchangeably, they're usually being loose about the
+fact that their inference engine happens to also be their server, which is
+perfectly common.</span></p>
+<h2 id="what-is-inference-optimization"><span class="book-ko">추론 최적화란?</span><span class="book-en" lang="en">What is inference optimization?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-inference-optimization">#</a></h2>
+<p><span class="book-ko"><strong>추론 최적화</strong>는 모델의 품질을 유지하면서 지연 시간을 줄이고 처리량을 높이며 하드웨어 비용을 낮추는 여러 기법을 뜻합니다.</span><span class="book-en" lang="en"><strong>Inference optimization</strong> is a set of techniques to make LLM inference faster,
+cheaper, and more efficient. It’s about reducing latency, improving throughput,
+and lowering hardware costs without hurting model quality.</span></p>
+<p><span class="book-ko">대표적인 방법은 다음과 같습니다.</span><span class="book-en" lang="en">Some common strategies include:</span></p>
+<ul>
+<li><p><span class="book-ko"><a href="static-dynamic-continuous-batching.html">연속 배칭</a>은 처리 중인 요청 묶음을 동적으로 바꿔 GPU 활용률을 높입니다.</span><span class="book-en" lang="en"><a href="static-dynamic-continuous-batching.html">Continuous batching</a>:
+Dynamically grouping requests for better GPU utilization</span></p></li>
+<li><p><span class="book-ko">KV 캐시 관리는 어텐션 캐시를 재사용하거나 다른 메모리로 옮겨 긴 프롬프트를 효율적으로 처리합니다.<a aria-label="KV cache management" class="ref" href="kv-cache-offloading.html" title="KV cache management">[1]</a></span><span class="book-en" lang="en"><a href="kv-cache-offloading.html">KV cache management</a>: Reusing
+or offloading attention caches to handle long prompts efficiently</span></p></li>
+<li><p><span class="book-ko"><a href="speculative-decoding.html">추측 디코딩</a>은 작은 초안 모델을 활용해 토큰 생성 속도를 높입니다.</span><span class="book-en" lang="en"><a href="speculative-decoding.html">Speculative decoding</a>: Using a
+smaller draft model to speed up token generation</span></p></li>
+<li><p><span class="book-ko"><a href="llm-quantization.html">양자화</a>는 INT8이나 FP8처럼 낮은 정밀도로 모델을 실행해 메모리와 연산량을 줄입니다.</span><span class="book-en" lang="en"><a href="llm-quantization.html">Quantization</a>: Running models in lower
+precision (e.g., INT8, FP8) to save memory and compute</span></p></li>
+<li><p><span class="book-ko"><a href="prefix-caching.html">프리픽스 캐싱</a>은 여러 요청이 공유하는 입력 앞부분의 계산 결과를 저장해 재사용합니다.</span><span class="book-en" lang="en"><a href="prefix-caching.html">Prefix caching</a>: Caching common
+prompt segments to reduce redundant computation</span></p></li>
+<li><p><span class="book-ko">다중 GPU 분산과 병렬화는 모델을 여러 GPU에 나누어 더 긴 컨텍스트를 처리할 수 있게 합니다.<a aria-label="Multi-GPU distribution/Parallelism" class="ref" href="data-tensor-pipeline-expert-hybrid-parallelism.html" title="Multi-GPU distribution/Parallelism">[1]</a></span><span class="book-en" lang="en"><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">Multi-GPU distribution/Parallelism</a>:
+Splitting LLMs across multiple GPUs for larger context windows</span></p></li>
+</ul>
+<p><span class="book-ko">같은 모델이라도 최적화 방식에 따라 앱이 느리고 비싸게 느껴질 수도, 적은 비용으로 빠르게 응답할 수도 있습니다.</span><span class="book-en" lang="en">In practice, inference optimization can make the difference between an
+application that feels sluggish and expensive, and one that delivers snappy,
+cost-efficient user experiences.</span></p>
+<p><span class="book-ko">자세한 내용은 <a href="inference-optimization.html">추론 최적화</a> 장을 참조하세요.</span><span class="book-en" lang="en">Learn more in the <a href="inference-optimization.html">inference optimization</a> chapter.</span></p>
+<h2 id="why-should-i-care-about-llm-inference"><span class="book-ko">LLM 추론을 알아야 하는 이유</span><span class="book-en" lang="en">Why should I care about LLM inference?</span><a aria-label="이 절 링크" class="anchor" href="#why-should-i-care-about-llm-inference">#</a></h2>
+<p><span class="book-ko">“OpenAI API를 호출하기만 하는데 추론까지 이해해야 할까?”라는 생각이 들 수 있습니다.</span><span class="book-en" lang="en">You might think:
+<em>I’m just using OpenAI’s API. Do I really need to understand inference?</em></span></p>
+<p><span class="book-ko">OpenAI나 Anthropic의 서버리스 API는 사용법이 간단합니다. 프롬프트를 보내고 응답을 받은 뒤 사용한 토큰만큼 비용을 냅니다. 인프라 관리와 모델 최적화, 확장 과정은 밖으로 드러나지 않습니다.</span><span class="book-en" lang="en">Serverless APIs like OpenAI, Anthropic, and others make inference look simple.
+You send a prompt, get a response, and pay by the token. The infrastructure,
+model optimization, and scaling are all hidden from view.</span></p>
+<p><span class="book-ko">하지만 서비스가 성장할수록 추론이 중요해집니다.</span><span class="book-en" lang="en">But here’s the thing: <strong>the further you go, the more inference matters.</strong></span></p>
+<p><span class="book-ko">앱이 커지면 비용, 지연 시간, 맞춤화, 규제 준수 등에서 서버리스 API만으로 해결하기 어려운 문제가 생깁니다. 이때 많은 팀이 혼합 방식이나 자체 호스팅을 검토합니다.</span><span class="book-en" lang="en">As your application grows, you'll eventually run into limits (e.g., cost,
+latency, customization, or compliance) that serverless APIs can’t fully address.
+That’s when teams start exploring hybrid or self-hosted solutions.</span></p>
+<p><span class="book-ko"><a href="static-dynamic-continuous-batching.html">배칭</a>, 캐싱, <a href="llm-quantization.html">양자화</a>, 라우팅 같은 개념을 미리 익혀 두면 모델 제공업체와 추론 프레임워크의 기능을 비교하기 쉽습니다. 예상치 못한 문제를 줄이고 확장하기 좋은 시스템을 설계하는 데도 도움이 됩니다.<a aria-label="caching" class="ref" href="prefix-caching.html" title="caching">[1]</a><a aria-label="routing" class="ref" href="inference-routing.html" title="routing">[2]</a><a aria-label="inference frameworks" class="ref" href="choosing-the-right-inference-framework.html" title="inference frameworks">[3]</a></span><span class="book-en" lang="en">Understanding LLM inference (e.g.,
+<a href="static-dynamic-continuous-batching.html">batching</a>,
+<a href="prefix-caching.html">caching</a>,
+<a href="llm-quantization.html">quantization</a> and
+<a href="inference-routing.html">routing</a>) early gives you a clear
+edge. It helps you evaluate the features of different model service providers
+and
+<a href="choosing-the-right-inference-framework.html">inference frameworks</a>,
+so you can make smarter choices, avoid surprises, and build more scalable
+systems.</span></p>
+<ul>
+<li><p><span class="book-ko">개발자와 엔지니어에게 추론은 데이터베이스나 API만큼 중요한 기초 지식이 되고 있습니다. 구현 방식에 따라 응답 시간, 연산 비용, 신뢰성과 사용자 경험이 달라집니다.</span><span class="book-en" lang="en"><strong>If you're a developer or engineer</strong>: Inference is becoming as fundamental as
+databases or APIs in modern AI application development. Knowing how it works
+helps you design faster, cheaper, and more reliable systems. Poor inference
+implementation can lead to slow response time, high compute costs, and a poor
+user experience.</span></p></li>
+<li><p><span class="book-ko">기술 책임자에게 추론 효율은 수익성과 직결됩니다. 최적화가 미흡하면 GPU 사용 비용이 10배나 들면서도 성능은 더 낮을 수 있습니다. 추론을 이해하면 공급업체를 평가하고 자체 개발과 외부 도입 중 하나를 선택하며 현실적인 성능 목표를 세울 수 있습니다.</span><span class="book-en" lang="en"><strong>If you're a technical leader</strong>: Inference efficiency directly affects your
+bottom line. A poorly optimized setup can cost 10× more in GPU hours while
+delivering worse performance. Understanding inference helps you evaluate
+vendors, make build-vs-buy decisions, and set realistic performance goals for
+your team.</span></p></li>
+<li><p><span class="book-ko">AI가 궁금한 분이라면 추론을 통해 실제로 어떤 일이 일어나는지 알 수 있습니다. 과장된 주장과 실제 성능을 구별하고 AI에 관한 논의에도 더 깊이 참여할 수 있습니다.</span><span class="book-en" lang="en"><strong>If you're just curious about AI</strong>: Inference is where the magic happens.
+Knowing how it works helps you separate AI hype from reality and makes you a
+more informed consumer and contributor to AI discussions.</span></p></li>
+</ul>
+<p><span class="book-ko">더 알아보려면 <a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a>를 읽어 보세요.</span><span class="book-en" lang="en">For more information, see
+<a href="serverless-vs-self-hosted-llm-inference.html">serverless vs. self-hosted LLM inference</a>.</span></p>
+</article>
+<div class="pager"><a href="llm-inference-basics.html"><small>← 이전</small>추론의 기초</a><a href="training-inference-differences.html"><small>다음 →</small>학습과 추론의 차이</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#what-is-an-inference-server">추론 서버란?</a><a href="#whats-the-difference-between-serving-and-inference">서빙과 추론은 어떻게 다를까?</a><a href="#what-is-inference-optimization">추론 최적화란?</a><a href="#why-should-i-care-about-llm-inference">LLM 추론을 알아야 하는 이유</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

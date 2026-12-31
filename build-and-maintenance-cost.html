@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>추론 비용 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 추론 비용">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details open><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a aria-current="page" href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>07  /  인프라와 운영</span><a href="https://handbook.modular.com/infrastructure-and-operations/build-and-maintenance-cost/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">추론 비용</span><span class="book-en" lang="en">Inference cost</span></h1>
+<p><span class="book-ko">추론비용은 학습된 LLM을 운영하기 위해 지불하는 비용으로 운영환경에서 서빙 요청이 있습니다. OpenAI나 Anthropic 같은 서버리스 추론 서비스를 이용할 경우 대부분 토큰당 가격입니다. 자체 호스팅 추론으로 인프라를 소유하거나 임대하고 모델을 직접 운영하는 데 드는 전액 비용입니다.</span><span class="book-en" lang="en">Inference cost is what you pay to run a trained LLM and serve requests in
+production. When using a serverless inference service such as OpenAI or
+Anthropic, that’s mostly a per-token price. With self-hosted inference, it’s the
+full cost of owning or renting the infrastructure and operating the model
+yourself.</span></p>
+<p><span class="book-ko">GPU 청구서는 일반적으로 가장 눈에 띄는 부분입니다. 예를 들어, 2026년 10월 현재 AWS는 8×H100 <code>p5.48xlarge</code> 인스턴스를 미국 동부에서 시간당 약 $47.76의 Capacity Block로 나열하거나, 24시간 작동하는 하나의 노드에 대해 한 달에 약 $34,900입니다. 그 노드 주변의 엔지니어링, 인력 및 유지 관리 비용은 보기 어렵고 종종 셀프 호스팅이 성과를 낼지 여부를 결정합니다.</span><span class="book-en" lang="en">The GPU bill is usually the most visible part. For example, as of October 2026,
+AWS lists an 8×H100 <code>p5.48xlarge</code> instance at about
+$47.76 per hour as a Capacity Block in US East, or roughly $34,900 per month
+for one node running around the clock. The engineering, staffing, and
+maintenance costs around that node are harder to see, and they often decide
+whether self-hosting pays off.</span></p>
+<h2 id="how-to-measure-inference-cost"><span class="book-ko">추론 비용 측정 방법</span><span class="book-en" lang="en">How to measure inference cost</span><a aria-label="이 절 링크" class="anchor" href="#how-to-measure-inference-cost">#</a></h2>
+<p><span class="book-ko">팀은 일반적으로 다음 세 가지 단위 중 하나를 사용하여 비용을 비교합니다.</span><span class="book-en" lang="en">Teams usually compare cost using one of three units:</span></p>
+<ul>
+<li><p><span class="book-ko">백만 토큰당 비용: API 가격 책정을 위한 표준 단위입니다. 자체 호스팅 모델의 경우 시간당 GPU 비용을 시간당 배포 프로세스의 수백만 토큰으로 나눈다.</span><span class="book-en" lang="en"><strong>Cost per million tokens</strong>: The standard unit for API pricing. For
+self-hosted models, divide the GPU cost per hour by the millions of tokens the
+deployment processes per hour.</span></p></li>
+<li><p><span class="book-ko">요청당 비용: 단일 사용자 요청이 에이전트 또는 다중 모델 파이프라인과 같은 다수의 모델 호출을 트리거할 때 유용합니다.<a aria-label="multi-model pipelines" class="ref" href="multi-model-inference-pipelines.html" title="multi-model pipelines">[1]</a></span><span class="book-en" lang="en"><strong>Cost per request</strong>: Useful when a single user request triggers multiple
+model calls, such as in agents or
+<a href="multi-model-inference-pipelines.html">multi-model pipelines</a>.</span></p></li>
+<li><p><span class="book-ko">GPU 시간당 비용: 원시 인프라율. GPU를 실제로 얼마나 잘 사용하는지를 무시하고 있어 API 가격과 직접 비교할 수 없습니다.</span><span class="book-en" lang="en"><strong>Cost per GPU-hour</strong>: The raw infrastructure rate. It ignores how well you
+actually use the GPUs, so you can’t compare it directly with API pricing.</span></p></li>
+</ul>
+<p><span class="book-ko">간단한 출발점은 백만 토큰당 GPU 전용 비용입니다.</span><span class="book-en" lang="en">A simple starting point is the GPU-only cost per million tokens:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Cost per million tokens</mtext><mo>=</mo><mfrac><mrow><mtext>GPU cost per hour</mtext><mo>×</mo><mn>1,000,000</mn></mrow><mrow><mtext>Tokens per second</mtext><mo>×</mo><mn>3,600</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Cost per million tokens} = \frac{\text{GPU cost per hour} \times 1{,}000{,}000} {\text{Tokens per second} \times 3{,}600}</annotation></semantics></math></span></div>
+<p><span class="book-ko">위의 AWS 8×H100 노드가 실제 트래픽 하에서 초당 10,000개의 토큰을 유지한다고 가정하자. 시간당 3600만 토큰을 처리하므로 비용은 토큰 100만 개당 약 1330달러입니다. 그 비율로 30%의 시간 동안만 요청을 서비스한다면(모든 시간에 걸쳐 평균적으로 초당 약 3,000개의 토큰), 동일한 노드는 토큰 백만 개당 약 $442의 비용이 듭니다.</span><span class="book-en" lang="en">Suppose the AWS 8×H100 node above sustains 10,000 tokens per second under real
+traffic. It processes 36 million tokens per hour, so the cost is about $1.33
+per million tokens. If it serves requests at that rate for only 30% of the time
+(about 3,000 tokens per second averaged over all hours), the same node costs
+about $4.42 per million tokens.</span></p>
+<p><span class="book-ko">가장 정확한 추론 비용을 계산하기 위해서는 피크 벤치마크 수가 아닌 운영 환경 트래픽 하에서 지속 <a href="llm-inference-metrics.html#throughput">처리량</a>에 기초하여 초당 토큰을 측정해야 합니다. 처리량에 따라 모델, 하드웨어, 배칭 전략, 지연 시간 목표 등에 따라 달라지므로 나만의 워크로드로 측정합니다. 이를 위한 방법은 <a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a>를 참조합니다. 입력 및 출력 토큰을 비교하는 API 가격과 일관되게 계산합니다.</span><span class="book-en" lang="en">To calculate the most accurate inference cost, you should measure your
+tokens per second based on sustained
+<a href="llm-inference-metrics.html#throughput">throughput</a> under
+production traffic, not peak benchmark numbers. Throughput depends on the model,
+hardware, batching strategy, and latency targets, so measure it with your own
+workload. See
+<a href="llm-performance-benchmarks.html">LLM performance benchmarks</a>
+for how to do that. Count input and output tokens consistently with the API
+prices you compare against.</span></p>
+<h2 id="hidden-costs-of-self-hosted-inference"><span class="book-ko">자체 호스팅의 숨은 비용</span><span class="book-en" lang="en">Hidden costs of self-hosted inference</span><a aria-label="이 절 링크" class="anchor" href="#hidden-costs-of-self-hosted-inference">#</a></h2>
+<p><span class="book-ko">위의 공식은 GPU 계산 비용, 즉 GPU에 대해 지불하는 시간당 가격만을 설명합니다. 아래 표는 자체 호스팅 LLM 추론의 주요 비용 범주를 나열합니다. GPU 계산을 넘어서는 모든 것은 간과하기 쉬우며, 서버리스 추론 서비스로 이러한 행의 대부분은 토큰당 하나의 가격으로 붕괴됩니다.</span><span class="book-en" lang="en">The formula above only accounts for GPU compute cost, the hourly price you pay
+for the GPUs. The table below lists the main cost categories for self-hosted LLM
+inference. Everything beyond GPU compute is easy to overlook, and with a
+serverless inference service, most of these rows collapse into one per-token
+price.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">비용 카테고리</span><span class="book-en" lang="en">Cost category</span></th>
+<th><span class="book-ko">포함된 내용</span><span class="book-en" lang="en">What it includes</span></th>
+<th><span class="book-ko">무엇이 그것을 구동합니까?</span><span class="book-en" lang="en">What drives it</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko"><strong>GPU 컴퓨팅</strong></span><span class="book-en" lang="en"><strong>GPU compute</strong></span></td>
+<td><span class="book-ko">온디맨드·예약·스팟 GPU 인스턴스</span><span class="book-en" lang="en">On-demand, reserved, or spot GPU instances</span></td>
+<td><span class="book-ko">GPU 유형, GPU 카운트, 가격 결정 모델, 지역</span><span class="book-en" lang="en">GPU type, GPU count, pricing model, region</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>유휴 용량</strong></span><span class="book-en" lang="en"><strong>Idle capacity</strong></span></td>
+<td><span class="book-ko">GPU 컴퓨팅에 이미 포함된, 요청을 기다리는 데 소비되는 유료 GPU 시간</span><span class="book-en" lang="en">Paid GPU time spent waiting for requests, already included in GPU compute</span></td>
+<td><span class="book-ko">트래픽 가변성, 스케일링 속도, 스케일-투-제로 지원</span><span class="book-en" lang="en">Traffic variability, scaling speed, scale-to-zero support</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>저장 및 네트워크</strong></span><span class="book-en" lang="en"><strong>Storage and network</strong></span></td>
+<td><span class="book-ko">모델 중량 저장, 컨테이너 레지스트리, 크로스-영역 데이터 전송</span><span class="book-en" lang="en">Model weight storage, container registries, cross-region data transfer</span></td>
+<td><span class="book-ko">모델 크기, 복제본 수 및 지역</span><span class="book-en" lang="en">Model size, number of replicas and regions</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>엔지니어링 빌드</strong></span><span class="book-en" lang="en"><strong>Engineering build</strong></span></td>
+<td><span class="book-ko">서빙 런타임, 오토스케일링, 라우팅 및 관측 가능성 설정</span><span class="book-en" lang="en">Serving runtime, autoscaling, routing, and observability setup</span></td>
+<td><span class="book-ko">스택을 얼마나 직접 쌓아</span><span class="book-en" lang="en">How much of the stack you build yourself</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>유지보수</strong></span><span class="book-en" lang="en"><strong>Maintenance</strong></span></td>
+<td><span class="book-ko">프레임워크 업그레이드, 신규 모델 지원, CUDA 및 드라이버 업데이트, 보안 패치</span><span class="book-en" lang="en">Framework upgrades, new model support, CUDA and driver updates, security patches</span></td>
+<td><span class="book-ko">모델 및 프레임워크의 릴리스 속도</span><span class="book-en" lang="en">Release pace of models and frameworks</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>동작</strong></span><span class="book-en" lang="en"><strong>Operations</strong></span></td>
+<td><span class="book-ko">온콜, 사고 대응, 용량 계획</span><span class="book-en" lang="en">On-call, incident response, capacity planning</span></td>
+<td><span class="book-ko">업타임 타겟, 배포 횟수</span><span class="book-en" lang="en">Uptime targets, number of deployments</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>인재</strong></span><span class="book-en" lang="en"><strong>Talent</strong></span></td>
+<td><span class="book-ko">전문 엔지니어 채용, 학습 및 유지</span><span class="book-en" lang="en">Hiring, training, and retaining specialized engineers</span></td>
+<td><span class="book-ko">시장 요금, 팀 크기</span><span class="book-en" lang="en">Market rates, team size</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">추론 비용을 보다 정확하게 추정하기 위해 배포를 실행하는 총 비용에서 시작하여 다음과 같습니다.</span><span class="book-en" lang="en">To estimate inference cost more accurately, start from the total cost of
+running the deployment:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Total cost</mtext><mo>=</mo><mtext>GPU cost</mtext><mo>+</mo><mtext>Infra cost</mtext><mo>+</mo><mtext>Ops cost</mtext><mo>+</mo><mtext>Eng and talent cost</mtext><mo>+</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">\text{Total cost} = \text{GPU cost} + \text{Infra cost} + \text{Ops cost} + \text{Eng and talent cost} + \cdots</annotation></semantics></math></span></div>
+<p><span class="book-ko">그런 다음 한 달과 같은 동일한 기간 동안 제공된 토큰으로 나눈다.</span><span class="book-en" lang="en">Then divide by the tokens served over the same period, such as a month:</span></p>
+<div class="math block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Cost per million tokens</mtext><mo>=</mo><mfrac><mrow><mtext>Total cost</mtext><mo>×</mo><mn>1,000,000</mn></mrow><mtext>Tokens served</mtext></mfrac></mrow><annotation encoding="application/x-tex">\text{Cost per million tokens} = \frac{\text{Total cost} \times 1{,}000{,}000}{\text{Tokens served}}</annotation></semantics></math></span></div>
+<p><span class="book-ko">아래의 계산기는 시간당 $2로 GPU 1개와 풀로드 시 초당 2,500개의 토큰의 지속 처리량으로 시작합니다. 배포에 맞게 입력을 변경하세요.</span><span class="book-en" lang="en">The calculator below starts with one GPU at $2 per hour and a sustained
+throughput of 2,500 tokens per second at full load. Change the inputs to match
+your deployment.</span></p>
+<div data-widget="InferenceCostCalculator" id="tool-InferenceCostCalculator"></div>
+<p><span class="book-ko">동일한 GPU는 평균 처리량에 따라 매우 다른 경제성을 가질 수 있습니다. 낮은 처리량에서 유휴 용량을 지불합니다. 높은 처리량에서 GPU 청구서 및 기타 고정 비용은 훨씬 더 많은 토큰에 퍼진다.</span><span class="book-en" lang="en">The same GPU can have very different economics depending on average throughput.
+At low throughput, you pay for idle capacity. At high throughput, the GPU bill
+and other fixed costs spread across many more tokens.</span></p>
+<p><span class="book-ko">추론 비용을 구성하는 요소에 대해 다음 절에서 자세히 살펴본다.</span><span class="book-en" lang="en">The following sections take a closer look at what makes up inference cost.</span></p>
+<h2 id="gpu-compute-cost"><span class="book-ko">GPU 연산 비용</span><span class="book-en" lang="en">GPU compute cost</span><a aria-label="이 절 링크" class="anchor" href="#gpu-compute-cost">#</a></h2>
+<p><span class="book-ko">GPU 컴퓨팅은 자체 호스팅 추론 비용에서 가장 큰 라인 항목인 경우가 많습니다. 시간당 가격은 GPU 유형, 클라우드 제공업체, 지역 및 몰입 수준(주문, 예약 또는 현장)에 따라 다릅니다.</span><span class="book-en" lang="en">GPU compute is often the largest line item in self-hosted inference cost. The
+hourly price depends on GPU type, cloud provider, region, and commitment level
+(on-demand, reserved, or spot).</span></p>
+<p><span class="book-ko">미국 동부 AWS Capacity Block 가격에 따르면 GPU 세대별로 요금이 얼마나 변하는지 알 수 있습니다.</span><span class="book-en" lang="en">The following AWS Capacity Block prices for US East show how much the rate
+changes across GPU generations:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">인스턴스</span><span class="book-en" lang="en">Instance</span></th>
+<th><span class="book-ko">GPU</span><span class="book-en" lang="en">GPUs</span></th>
+<th><span class="book-ko">시간당 가격</span><span class="book-en" lang="en">Price per instance-hour</span></th>
+<th><span class="book-ko">GPU-시간당 가격</span><span class="book-en" lang="en">Price per GPU-hour</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p5.48xlarge</code></td>
+<td>8×H100</td>
+<td>$47.76</td>
+<td>$5.97</td>
+</tr>
+<tr>
+<td><code>p5en.48xlarge</code></td>
+<td>8×H200</td>
+<td>$63.16</td>
+<td>$7.90</td>
+</tr>
+<tr>
+<td><code>p6-b200.48xlarge</code></td>
+<td>8×B200</td>
+<td>$113.67</td>
+<td>$14.21</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">출처: AWS EC2 Capacity 블록 가격 책정, 2026년 10월. 가격은 변경될 수 있으므로 예산을 계획하기 전에 제공자를 확인하십시오.<a aria-label="AWS EC2 Capacity Blocks pricing" class="ref" href="https://aws.amazon.com/ec2/capacityblocks/pricing/" rel="noopener" title="AWS EC2 Capacity Blocks pricing">[1]</a></span><span class="book-en" lang="en"><em>Source: <a href="https://aws.amazon.com/ec2/capacityblocks/pricing/" rel="noopener">AWS EC2 Capacity Blocks
+pricing</a>, October 2026.
+Prices can change, so check the provider before you plan a budget.</em></span></p>
+<p><span class="book-ko">새로운 GPU는 시간당 비용이 더 많이 들지만, 충분한 여분의 처리량을 전달한다면 토큰당 비용이 더 적게 들 수 있습니다. 모델에 대한 하드웨어 크기를 조정하려면 올바른 GPU를 선택하고 LLM을 위한 GPU 메모리를 계산하는 것을 참조하세요.<a aria-label="choosing the right GPU" class="ref" href="choosing-the-right-gpu.html" title="choosing the right GPU">[1]</a><a aria-label="calculating GPU memory for LLMs" class="ref" href="calculating-gpu-memory-for-llms.html" title="calculating GPU memory for LLMs">[2]</a></span><span class="book-en" lang="en">A newer GPU costs more per hour but may cost less per token if it delivers
+enough extra throughput. To size hardware for your model, see
+<a href="choosing-the-right-gpu.html">choosing the right GPU</a> and
+<a href="calculating-gpu-memory-for-llms.html">calculating GPU memory for LLMs</a>.</span></p>
+<h3 id="why-gpu-capacity-use-matters"><span class="book-ko">GPU 활용률이 중요한 이유</span><span class="book-en" lang="en">Why GPU capacity use matters</span><a aria-label="이 절 링크" class="anchor" href="#why-gpu-capacity-use-matters">#</a></h3>
+<p><span class="book-ko">서빙 요청이든 휴식 중이든 GPU 비용을 지불합니다. 이 간단한 예에서 용량 사용은 가정된 완전 부하 처리량에서 서빙에 소요된 유료 시간의 몫을 의미합니다. 위의 5.97 H100 요금을 사용하여:</span><span class="book-en" lang="en">You pay for a GPU whether it’s serving requests or sitting idle. In this simple
+example, capacity use means the share of paid hours spent serving at the assumed
+full-load throughput. Using the $5.97 H100 rate above:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">유급 시간 서빙의 몫</span><span class="book-en" lang="en">Share of paid hours serving</span></th>
+<th><span class="book-ko">GPU-시간 바지당 효과적인 비용</span><span class="book-en" lang="en">Effective cost per busy GPU-hour</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100%</td>
+<td>$5.97</td>
+</tr>
+<tr>
+<td>70%</td>
+<td>$8.53</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>$19.90</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>$119.40</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">대부분의 팀은 최고 트래픽을 제공하기 때문에 GPU는 조용한 시간에 유휴 상태입니다. 빠른 스케일링과 스케일-to-zero는 그 낭비를 줄이고, <a href="static-dynamic-continuous-batching.html">연속 배칭</a>과 같은 일부 추론 최적화 기법은 GPU가 실행되는 동안 각 GPU에서 더 많은 작업을 얻는다.<a aria-label="Fast scaling" class="ref" href="fast-scaling.html" title="Fast scaling">[1]</a></span><span class="book-en" lang="en">Most teams provision for peak traffic, so GPUs sit idle during quieter hours.
+<a href="fast-scaling.html">Fast scaling</a> and scale-to-zero
+reduce that waste, and some inference optimization techniques like
+<a href="static-dynamic-continuous-batching.html">continuous batching</a>
+get more work out of each GPU while it’s running.</span></p>
+<h2 id="storage-and-network-cost"><span class="book-ko">스토리지와 네트워크 비용</span><span class="book-en" lang="en">Storage and network cost</span><a aria-label="이 절 링크" class="anchor" href="#storage-and-network-cost">#</a></h2>
+<p><span class="book-ko">저장 및 네트워크 비용은 보통 GPU 청구서보다 작지만 모델 크기와 서빙 장소 수에 따라 증가합니다.</span><span class="book-en" lang="en">Storage and network costs are usually smaller than the GPU bill, but they grow
+with model size and the number of places you serve from.</span></p>
+<p><span class="book-ko">이러한 비용은 일반적으로 다음의 요인으로 인해 발생합니다.</span><span class="book-en" lang="en">These costs typically come from:</span></p>
+<ul>
+<li><p><span class="book-ko">모델 저장: 가중치, 미세 조정된 변형 및 이전 버전을 객체 저장 또는 모델 레지스트리에 보관합니다.</span><span class="book-en" lang="en"><strong>Model storage</strong>: Keeping weights, fine-tuned variants, and older versions in
+object storage or a model registry.</span></p></li>
+<li><p><span class="book-ko">컨테이너 레지스트리: CUDA 라이브러리와 서빙 런타임을 포함하는 대형 이미지를 저장하고 당기기기.</span><span class="book-en" lang="en"><strong>Container registries</strong>: Storing and pulling large images that include CUDA
+libraries and the serving runtime.</span></p></li>
+<li><p><span class="book-ko">데이터 전송: 모든 새로운 복제본에 가중치를 복사하고 지역 또는 클라우드 간에 데이터를 이동합니다. 클라우드 제공자는 일반적으로 지역 간 및 인터넷 출구 트래픽에 대해 비용을 청구합니다.</span><span class="book-en" lang="en"><strong>Data transfer</strong>: Copying weights to every new replica, and moving data
+between regions or clouds. Cloud providers usually charge for cross-region and
+internet egress traffic.</span></p></li>
+<li><p><span class="book-ko">빠른 로컬 스토리지: 높은 처리량 디스크 또는 캐시를 제공하여 새로운 복제본을 빠르게 로드합니다.</span><span class="book-en" lang="en"><strong>Fast local storage</strong>: Provisioning high-throughput disks or caches so new
+replicas load weights quickly.</span></p></li>
+</ul>
+<p><span class="book-ko">스토리지 및 네트워크 성능도 GPU 비용에 영향을 미칩니다. 새로운 복제본이 가중치 다운로드에 몇 분 걸리는 경우 <a href="fast-scaling.html#the-cold-start-problem">콜드 스타트</a>를 통해 기다리거나 추가 GPU를 버퍼로 계속 실행합니다. 멀티 클라우드 또는 크로스-영역 설정에서 추가하는 각 지역은 가중치의 다른 사본과 더 많은 데이터 전송이 필요합니다. <a href="llm-quantization.html">양자화</a> 가중치의 축소로 양자를 모두 줄입니다.<a aria-label="multi-cloud or cross-region setup" class="ref" href="multi-cloud-and-cross-region-inference.html#what-data-transfer-costs-come-with-multi-cloud-inference" title="multi-cloud or cross-region setup">[1]</a></span><span class="book-en" lang="en">Storage and network performance also affect GPU cost. If a new replica takes
+minutes to download weights, you either wait through a
+<a href="fast-scaling.html#the-cold-start-problem">cold start</a>
+or keep extra GPUs running as a buffer. Each region you add in a
+<a href="multi-cloud-and-cross-region-inference.html#what-data-transfer-costs-come-with-multi-cloud-inference">multi-cloud or cross-region setup</a>
+needs another copy of the weights and more data transfer.
+<a href="llm-quantization.html">Quantization</a> reduces both by shrinking
+the weights.</span></p>
+<h2 id="engineering-cost"><span class="book-ko">엔지니어링 비용</span><span class="book-en" lang="en">Engineering cost</span><a aria-label="이 절 링크" class="anchor" href="#engineering-cost">#</a></h2>
+<p><span class="book-ko">자체 호스팅 LLM 추론 인프라 구축은 첫 운영 환경 요청 전에 상당한 공학 작업이 필요하며, 대부분 모델 자체와는 무관하다. 운영 환경 설정은 일반적으로 다음을 포함합니다.</span><span class="book-en" lang="en">Building self-hosted LLM inference infrastructure takes significant engineering
+work before the first production request, and most of it has nothing to do with
+the model itself. A production setup typically involves:</span></p>
+<ul>
+<li><p><span class="book-ko">종종 희소하고 특정 영역으로 제한되는 고성능 GPU를 제공하는 방법</span><span class="book-en" lang="en">Provisioning high-performance GPUs, which are often scarce and limited to
+certain regions</span></p></li>
+<li><p><span class="book-ko">CUDA 버전 호환성 및 드라이버 의존성 관리</span><span class="book-en" lang="en">Managing CUDA version compatibility and driver dependencies</span></p></li>
+<li><p><span class="book-ko"><a href="fast-scaling.html">오토스케일링</a>, 동시성 제어 및 스케일-투-제로 거동의 구성</span><span class="book-en" lang="en">Configuring <a href="fast-scaling.html">autoscaling</a>,
+concurrency control, and scale-to-zero behavior</span></p></li>
+<li><p><span class="book-ko"><a href="prefix-caching.html">프리픽스 캐싱</a> 및 <a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a>와 같은 추론 최적화 기법의 적용</span><span class="book-en" lang="en">Applying inference optimization techniques such as
+<a href="prefix-caching.html">prefix caching</a> and
+<a href="prefill-decode-disaggregation.html">prefill-decode disaggregation</a></span></p></li>
+<li><p><span class="book-ko">전처리, 후처리 및 맞춤형 API와 같은 복잡한 AI 시스템에 LLM을 통합합니다</span><span class="book-en" lang="en">Integrating LLMs into complex AI systems, such as pre-processing,
+post-processing, and custom APIs</span></p></li>
+<li><p><span class="book-ko">GPU 모니터링, 요청 추적 및 고장 감지를 위한 <a href="comprehensive-observability.html">관측 가능성</a> 설정</span><span class="book-en" lang="en">Setting up
+<a href="comprehensive-observability.html">observability</a>
+for GPU monitoring, request tracing, and failure detection</span></p></li>
+<li><p><span class="book-ko">스트리밍, 캐싱 및 라우팅과 같은 모델별 행동 처리<a aria-label="routing" class="ref" href="inference-routing.html" title="routing">[1]</a></span><span class="book-en" lang="en">Handling model-specific behaviors like streaming, caching, and
+<a href="inference-routing.html">routing</a></span></p></li>
+<li><p><span class="book-ko">단일 GPU에 대한 모델이 너무 클 때 <a href="distributed-inference.html">분산 추론</a>을 실행하는 방법</span><span class="book-en" lang="en">Running
+<a href="distributed-inference.html">distributed inference</a>
+when a model is too large for a single GPU</span></p></li>
+</ul>
+<p><span class="book-ko">범용 클라우드 네이티브 스택은 이러한 요구 사항에 맞게 설계되지 않았습니다. LLM 워크로드를 강제적으로 적용하면 성능이 낮아지고 리드 타임이 길어지는 경우가 많습니다.<a aria-label="General-purpose cloud-native stacks" class="ref" href="what-is-llm-inference-infrastructure.html#why-general-purpose-cloud-stacks-fall-short" title="General-purpose cloud-native stacks">[1]</a></span><span class="book-en" lang="en"><a href="what-is-llm-inference-infrastructure.html#why-general-purpose-cloud-stacks-fall-short">General-purpose cloud-native stacks</a>
+weren’t designed for these needs. Force-fitting LLM workloads onto them often
+leads to lower performance and longer lead times.</span></p>
+<p><span class="book-ko">팀이 해내더라도 기회비용이 발생합니다. 인프라 구축에 소요되는 매주 모델 개선이나 제품 기능 배송에 소요되지 않는 주입니다. AI 팀의 경우 이 비용은 GPU 청구서만큼이나 현실적입니다.</span><span class="book-en" lang="en">Even when a team pulls it off, there’s an opportunity cost. Every week spent
+setting up infrastructure is a week not spent improving models or shipping
+product features. For AI teams, this cost is just as real as the GPU bill.</span></p>
+<h2 id="maintenance-cost"><span class="book-ko">유지 보수 비용</span><span class="book-en" lang="en">Maintenance cost</span><a aria-label="이 절 링크" class="anchor" href="#maintenance-cost">#</a></h2>
+<p><span class="book-ko">유지비용은 모델과 프레임워크의 출시 속도에 따라 증가하며 LLM 추론에서는 그 속도가 매우 빠릅니다. 새로운 모델 아키텍처와 런타임 버전은 몇 달에 한 번씩, 그리고 새로운 GPU 세대는 대략 매년 도착합니다.</span><span class="book-en" lang="en">Maintenance cost grows with the release pace of models and frameworks, and in
+LLM inference that pace is very fast. New model architectures and runtime
+versions arrive every few months, and new GPU generations roughly every year.</span></p>
+<p><span class="book-ko">많은 AI는 PyTorch, vLLM 또는 트랜스포머와 같은 모델 런타임을 고정 버전에 핀 스택합니다. 이것은 배포를 재현 가능하게 만들고 실행 시간을 다른 인프라 구성 요소와 호환되도록 유지하도록 돕습니다. 배포를 단순화하지만 지속적인 비용을 발생시킵니다.</span><span class="book-en" lang="en">Many AI stacks pin model runtimes such as PyTorch, vLLM, or Transformers to
+fixed versions. This helps make deployments reproducible and keeps the runtime
+compatible with other infrastructure components. It simplifies deployment, but
+creates ongoing costs:</span></p>
+<ul>
+<li><p><span class="book-ko">더 느린 모델 채택: 지원 목록 외부의 새로운 모델 또는 프레임워크 버전은 테스트, 이미지 재구성 및 호환성 검사가 필요하여 배포할 수 있습니다.</span><span class="book-en" lang="en"><strong>Slower model adoption</strong>: New models or framework versions outside the
+supported list need testing, image rebuilds, and compatibility checks before
+you can deploy them.</span></p></li>
+<li><p><span class="book-ko">기술 부채 증가: 매번 건너뛰는 업그레이드는 스택과 커뮤니티 또는 공급업체 업데이트 사이의 격차를 넓혀 다음 업그레이드를 더 어렵게 만듭니다.</span><span class="book-en" lang="en"><strong>Growing tech debt</strong>: Each skipped upgrade widens the gap between your stack
+and community or vendor updates, which makes the next upgrade harder.</span></p></li>
+<li><p><span class="book-ko">경쟁 시차: LLM 배포가 느린다는 것은 팀이 최신 모델을 바로 시도할 수 있는 팀보다 뒤처진다는 것을 의미합니다.</span><span class="book-en" lang="en"><strong>Competitive lag</strong>: Slower LLM deployment means your team falls behind teams
+that can try the latest models right away.</span></p></li>
+</ul>
+<p><span class="book-ko">프레임워크 업그레이드 외에도 팀은 CUDA 및 드라이버 업데이트, 보안 패치 및 새로운 GPU 유형으로의 마이그레이션도 처리합니다. 일관된 인퍼런스옵스 관행은 이 작업을 줄이지만 누군가가 여전히 소유해야 합니다.<a aria-label="InferenceOps practices" class="ref" href="inferenceops-and-management.html" title="InferenceOps practices">[1]</a></span><span class="book-en" lang="en">On top of framework upgrades, teams also handle CUDA and driver updates,
+security patches, and migrations to new GPU types. Consistent
+<a href="inferenceops-and-management.html">InferenceOps practices</a>
+reduce this work, but someone still has to own it.</span></p>
+<h2 id="talent-cost"><span class="book-ko">인력 비용</span><span class="book-en" lang="en">Talent cost</span><a aria-label="이 절 링크" class="anchor" href="#talent-cost">#</a></h2>
+<p><span class="book-ko">추론 비용에서 가장 과소평가되는 부분은 전문 인재일 때가 많습니다. LLM 인프라를 실행하려면 GPU, Kubernetes, ML 프레임워크 및 분산 시스템을 이해하는 엔지니어가 필요합니다. 이러한 기술은 한 사람에서 거의 모이지 않으며 수요가 많습니다.</span><span class="book-en" lang="en">Specialized talent is often the most underestimated part of inference cost.
+Running LLM infrastructure requires engineers who understand GPUs, Kubernetes,
+ML frameworks, and distributed systems. These skills rarely come together in
+one person, and they’re in high demand.</span></p>
+<p><span class="book-ko">고용은 시작일 뿐입니다. 연중무휴 24시간 가동 목표가 있는 운영 환경 서비스는 온콜 로테이션이 필요하며, 이는 한 명 이상의 엔지니어가 전체 스택을 이해해야 함을 의미합니다. 그것들을 학습하고 스택이 변경됨에 따라 해당 지식을 최신 상태로 유지하는 것은 지속적인 투자입니다.</span><span class="book-en" lang="en">Hiring is only the start. A production service with 24/7 uptime targets needs an
+on-call rotation, which means more than one engineer must understand the full
+stack. Training them and keeping that knowledge current as the stack changes is
+an ongoing investment.</span></p>
+<h2 id="how-to-reduce-inference-cost"><span class="book-ko">추론 비용 절감 방법</span><span class="book-en" lang="en">How to reduce inference cost</span><a aria-label="이 절 링크" class="anchor" href="#how-to-reduce-inference-cost">#</a></h2>
+<p><span class="book-ko">대부분의 추론 비용 절감은 GPU를 보다 효율적으로 사용하고 필요한 용량만 지불하면 발생합니다. 일반적인 레버에는 다음과 같은 것들이 포함됩니다.</span><span class="book-en" lang="en">Most inference cost savings come from using GPUs more efficiently and paying
+only for the capacity you need. Common levers include:</span></p>
+<ul>
+<li><p><span class="book-ko">적당한 크기 하드웨어: GPU 유형을 매칭하고 모델과 트래픽에 카운트합니다. 올바른 GPU를 선택하는 것을 확인하세요.<a aria-label="choosing the right GPU" class="ref" href="choosing-the-right-gpu.html" title="choosing the right GPU">[1]</a></span><span class="book-en" lang="en"><strong>Right-size hardware</strong>: Match GPU type and count to the model and traffic.
+See <a href="choosing-the-right-gpu.html">choosing the right GPU</a>.</span></p></li>
+<li><p><span class="book-ko">모델을 양자화: <a href="llm-quantization.html">LLM 양자화</a>로 메모리 사용이 줄어들며, 이는 더 적은 GPU 또는 더 작은 GPU에서 모델을 서빙할 수 있습니다.</span><span class="book-en" lang="en"><strong>Quantize the model</strong>:
+<a href="llm-quantization.html">LLM quantization</a> reduces memory use,
+which may let you serve a model on fewer or smaller GPUs.</span></p></li>
+<li><p><span class="book-ko">배치 요청: <a href="static-dynamic-continuous-batching.html">연속 배칭</a>은 GPU당 처리량을 높일 수 있습니다.</span><span class="book-en" lang="en"><strong>Batch requests</strong>:
+<a href="static-dynamic-continuous-batching.html">Continuous batching</a>
+can raise throughput per GPU.</span></p></li>
+<li><p><span class="book-ko">재사용 계산: <a href="prefix-caching.html">프리픽스 캐싱</a>은 공유된 컨텍스트를 재계산하는 것을 방지합니다. <a href="kv-cache-offloading.html">KV 캐시 오프로딩</a>은 GPU 메모리 외부에서 재사용 가능한 캐시 블록을 유지할 수 있습니다.</span><span class="book-en" lang="en"><strong>Reuse computation</strong>:
+<a href="prefix-caching.html">Prefix caching</a> avoids recomputing
+shared context.
+<a href="kv-cache-offloading.html">KV cache offloading</a> can retain
+reusable cache blocks outside GPU memory.</span></p></li>
+<li><p><span class="book-ko">디코딩 속도를 높여: <a href="speculative-decoding.html">추측 디코딩</a>은 하나의 패스에서 여러 드래프트 토큰을 검증함으로써 타겟 모델 디코딩 단계를 줄일 수 있습니다.</span><span class="book-en" lang="en"><strong>Speed up decoding</strong>:
+<a href="speculative-decoding.html">Speculative decoding</a>
+can reduce target-model decoding steps by verifying multiple draft tokens in
+one pass.</span></p></li>
+<li><p><span class="book-ko">수요에 따른 스케일링: 빠른 스케일링 및 0으로의 스케일링으로 유휴 GPU 시간을 절단합니다.<a aria-label="Fast scaling" class="ref" href="fast-scaling.html" title="Fast scaling">[1]</a></span><span class="book-en" lang="en"><strong>Scale with demand</strong>:
+<a href="fast-scaling.html">Fast scaling</a> and scale-to-zero
+cut idle GPU time.</span></p></li>
+<li><p><span class="book-ko">더 저렴한 용량을 사용하세요: 멀티 클라우드와 크로스-영역 추론을 사용하면 GPU가 이용 가능한 곳 어디에서나 워크로드를 실행할 수 있고 비용 효율적입니다.<a aria-label="Multi-cloud and cross-region inference" class="ref" href="multi-cloud-and-cross-region-inference.html" title="Multi-cloud and cross-region inference">[1]</a></span><span class="book-en" lang="en"><strong>Use cheaper capacity</strong>:
+<a href="multi-cloud-and-cross-region-inference.html">Multi-cloud and cross-region inference</a>
+lets you run workloads wherever GPUs are available and cost-effective.</span></p></li>
+<li><p><span class="book-ko">비급박한 작업을 오프라인으로 이동: <a href="offline-batch-inference.html">오프라인 배치 추론</a>은 더 저렴하거나 유휴된 용량으로 큰 작업을 실행합니다.</span><span class="book-en" lang="en"><strong>Move non-urgent work offline</strong>:
+<a href="offline-batch-inference.html">Offline batch inference</a>
+runs large jobs on cheaper or idle capacity.</span></p></li>
+<li><p><span class="book-ko">특징별 트랙 비용: <a href="comprehensive-observability.html">관측 가능성</a>으로 어떤 모델, 임차인 또는 기능이 드라이브 비용을 지출하는지 보여줍니다.</span><span class="book-en" lang="en"><strong>Track cost per feature</strong>:
+<a href="comprehensive-observability.html">Observability</a>
+shows which models, tenants, or features drive spend.</span></p></li>
+</ul>
+<p><span class="book-ko">모든 층을 직접 구축하고 직원으로 구성하지 않으려면 배포 작업을 통해 기꺼이 이야기해 드리겠습니다. 스케일링, 최적화, 관측 가능성 등을 처리하는 추론 플랫폼을 구축해 자체 GPU에서 오픈 모델을 실행하고 추론 비용을 통제할 수 있습니다.</span><span class="book-en" lang="en">If you’d rather not build and staff every layer yourself, we’re happy to talk
+through your deployment. We’ve built an inference platform that handles
+scaling, optimization, and observability, so you can run open models on your
+own GPUs and keep inference cost under control.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="is-self-hosting-an-llm-cheaper-than-using-an-api"><span class="book-ko">자체 호스팅이 API보다 저렴할까?</span><span class="book-en" lang="en">Is self-hosting an LLM cheaper than using an API?</span><a aria-label="이 절 링크" class="anchor" href="#is-self-hosting-an-llm-cheaper-than-using-an-api">#</a></h3>
+<p><span class="book-ko">고정 GPU 비용이 많은 토큰에 걸쳐 퍼지기 때문에 LLM을 자체 호스팅하는 것은 API보다 높고 안정적인 볼륨으로 저렴할 수 있습니다. 저용량 또는 스피키한 볼륨에서 유휴 GPU 및 엔지니어링 오버헤드는 보통 API를 더 저렴하게 만듭니다. 현실적인 활용 시 토큰 백만 개당 비용을 계산하고 엔지니어링 및 인재 비용을 추가한 다음 해당 합계를 API 가격과 비교합니다. 전체 비교를 위해 서버리스 대 자체 호스팅 LLM 추론을 참조하세요. 동일한 입력 및 출력 토큰 믹스로 유사한 모델 품질과 지연 시간을 사용합니다.<a aria-label="serverless vs. self-hosted LLM inference" class="ref" href="serverless-vs-self-hosted-llm-inference.html" title="serverless vs. self-hosted LLM inference">[1]</a></span><span class="book-en" lang="en">Self-hosting an LLM can be cheaper than an API at high, steady volume, because
+the fixed GPU cost spreads across many tokens. At low or spiky volume, idle GPUs
+and engineering overhead usually make APIs cheaper. Calculate your cost per
+million tokens at realistic utilization, add engineering and talent costs, and
+compare that total against API pricing. For a full comparison, see
+<a href="serverless-vs-self-hosted-llm-inference.html">serverless vs. self-hosted LLM inference</a>.
+Use similar model quality and latency, with the same input and output token mix.</span></p>
+<h3 id="are-llm-inference-costs-falling-and-why"><span class="book-ko">LLM 추론 비용은 왜 낮아지고 있을까?</span><span class="book-en" lang="en">Are LLM inference costs falling and why?</span><a aria-label="이 절 링크" class="anchor" href="#are-llm-inference-costs-falling-and-why">#</a></h3>
+<p><span class="book-ko">네. <a href="https://epoch.ai/publications/the-plunging-price-of-thought" rel="noopener">Epoch AI</a>는 2026년 9월 자신이 연구한 벤치마크에 대해 고정된 수준의 AI 성능에 도달하는 비용이 2023년 이후 연간 약 13배 감소했다고 추정했습니다. 맥락을 같이 하면, 모델 전체에 걸쳐 토큰 백만 개당 사용량 가중 지출을 추적하는 실리콘 데이터 LLM 토큰 지출 지수는 2026년 10월 20일 $0.96이었습니다. 공급자 가격과 모델 믹스의 변화는 모두 지수를 움직일 수 있습니다.<a aria-label="the Silicon Data LLM Token Expenditure Index" class="ref" href="https://www.silicondata.com/products/silicon-index/llm-token-expenditure-index" rel="noopener" title="the Silicon Data LLM Token Expenditure Index">[1]</a></span><span class="book-en" lang="en">Yes. In September 2026,
+<a href="https://epoch.ai/publications/the-plunging-price-of-thought" rel="noopener">Epoch AI</a>
+estimated that the cost of reaching a fixed level of AI performance on the
+benchmarks they studied has fallen about 13x per year since 2023. For context,
+<a href="https://www.silicondata.com/products/silicon-index/llm-token-expenditure-index" rel="noopener">the Silicon Data LLM Token Expenditure Index</a>,
+which tracks usage-weighted spending per million tokens across models, was
+$0.96 on October 20, 2026. Changes in provider prices and model mix can both
+move the index.</span></p>
+<p><span class="book-ko">더 저렴하고 효율적인 하드웨어, 더 나은 서빙 런타임, 더 저렴한 오픈 모델과의 경쟁, 더 오래된 대형 모델의 품질과 일치하는 소형 모델이 주요 동인입니다.</span><span class="book-en" lang="en">The main drivers are cheaper and more efficient hardware, better serving
+runtimes, competition from lower-cost open models, and smaller models that
+match the quality of older, larger ones.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://epoch.ai/publications/the-plunging-price-of-thought" rel="noopener">AI 시대: 사고의 급락 가격</a></span><span class="book-en" lang="en"><a href="https://epoch.ai/publications/the-plunging-price-of-thought" rel="noopener">Epoch AI: The plunging price of thought</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://www.silicondata.com/products/silicon-index/llm-token-expenditure-index" rel="noopener">실리콘 데이터: LLM 토큰 지출 지수</a></span><span class="book-en" lang="en"><a href="https://www.silicondata.com/products/silicon-index/llm-token-expenditure-index" rel="noopener">Silicon Data: LLM Token Expenditure Index</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="what-is-llm-inference-infrastructure.html"><small>← 이전</small>LLM 추론 인프라란?</a><a href="distributed-inference.html"><small>다음 →</small>분산 추론</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#how-to-measure-inference-cost">추론 비용 측정 방법</a><a href="#hidden-costs-of-self-hosted-inference">자체 호스팅의 숨은 비용</a><a href="#gpu-compute-cost">GPU 연산 비용</a><a href="#storage-and-network-cost">스토리지와 네트워크 비용</a><a href="#engineering-cost">엔지니어링 비용</a><a href="#maintenance-cost">유지 보수 비용</a><a href="#talent-cost">인력 비용</a><a href="#how-to-reduce-inference-cost">추론 비용 절감 방법</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

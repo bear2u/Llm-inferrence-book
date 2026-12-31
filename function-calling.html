@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>함수 호출 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 함수 호출">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details open><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a aria-current="page" href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>04  /  모델과의 상호작용</span><a href="https://handbook.modular.com/model-interaction/function-calling/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">함수 호출</span><span class="book-en" lang="en">Function calling</span></h1>
+<p><span class="book-ko">함수 호출은 어떤 과제가 외부 데이터나 모델 자체 외부의 액션을 필요로 할 때 LLM이 특정 도구를 요청할 수 있게 합니다. 모델에게 이러한 도구들 중 하나를 요구하는 일을 하도록 요청하면, 그 도구는 그 도구를 호출하고 그 결과에 응답할 수 있습니다.</span><span class="book-en" lang="en">Function calling lets an LLM request specific tools when a task needs external
+data or an action outside the model itself. When you ask the model to do
+something that requires one of these tools, it can call that tool and use the
+result in its response.</span></p>
+<figure>
+<img alt="Figure 1. The LLM emits function calls routed to external APIs." loading="lazy" src="images/function-calling-diagram.svg"/>
+<figcaption><span class="book-ko">그림 1. LLM은 외부 API로 라우팅된 함수 호출을 방출합니다.</span><span class="book-en" lang="en"><b>Figure 1.</b> The LLM emits function calls routed to external
+  APIs.</span></figcaption>
+</figure>
+<p><span class="book-ko">구체적인 예를 들어서 말씀드리겠습니다.</span><span class="book-en" lang="en">Here is a specific example:</span></p>
+<ul>
+<li><p><span class="book-ko">"지금 애플 주가는 얼마입니까?"라고 묻습니다.</span><span class="book-en" lang="en"><strong>You ask</strong>: "What's the current price of Apple stock?"</span></p></li>
+<li><p><span class="book-ko">LLM은 "현재 주식 데이터가 필요해서 제 주가 함수를 사용하겠다"고 생각합니다.</span><span class="book-en" lang="en"><strong>LLM thinks</strong>: "I need current stock data, so I'll use my stock price
+function"</span></p></li>
+<li><p><span class="book-ko">LLM 호출: <code>get_stock_price("AAPL")</code></span><span class="book-en" lang="en"><strong>LLM calls</strong>: <code>get_stock_price("AAPL")</code></span></p></li>
+<li><p><span class="book-ko">기능 반환 : "195.25달러"</span><span class="book-en" lang="en"><strong>Function returns</strong>: "$195.25"</span></p></li>
+<li><p><span class="book-ko">LLM은 "애플 주식의 현재 가격은 195.25달러"라고 답변합니다.</span><span class="book-en" lang="en"><strong>LLM responds</strong>: "The current price of Apple stock is $195.25"</span></p></li>
+</ul>
+<p><span class="book-ko">기술적인 수준에서 LLM은 다른 어떤 트랜스포머 기반 모델과 마찬가지로 여전히 다음 토큰을 예측합니다. 프롬프트는 잘 정의된 함수 서명 및 설명을 포함하고, 모델이 그 포맷들과 일치하는 출력들을 생성하도록 안내합니다. 이를 통해 다음과 같은 워크플로를 구축할 수 있습니다.</span><span class="book-en" lang="en">At a technical level, the LLM still predicts the next token, just like any other
+transformer-based models. The prompt includes well-defined function signatures
+and descriptions, guiding the model to produce outputs that match those formats.
+This allows you to build workflows like:</span></p>
+<ul>
+<li><p><span class="book-ko">사용자의 입력으로부터 API 호출</span><span class="book-en" lang="en">Calling APIs from a user’s input</span></p></li>
+<li><p><span class="book-ko">트리거링 동작들(예컨대, 이메일을 전송하고, 날씨를 검색함)</span><span class="book-en" lang="en">Triggering actions (e.g., send email, retrieve weather)</span></p></li>
+<li><p><span class="book-ko">다중-턴 대화를 위해 출력들을 다시 모델로 전달하는 방법</span><span class="book-en" lang="en">Passing outputs back into the model for multi-turn conversations</span></p></li>
+</ul>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="what-is-the-difference-between-function-calling-and-structured-outputs"><span class="book-ko">함수 호출과 구조화된 출력의 차이는?</span><span class="book-en" lang="en">What is the difference between function calling and structured outputs?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-the-difference-between-function-calling-and-structured-outputs">#</a></h3>
+<p><span class="book-ko">이 두 가지 아이디어는 많이 섞여요. 간단한 차이점은 다음과 같습니다.</span><span class="book-en" lang="en">These two ideas get mixed up a lot. Here’s the simple difference:</span></p>
+<ul>
+<li><p><span class="book-ko"><a href="structured-outputs.html">구조화된 출력</a>: 모델이 응답에 사용하는 형식을 결정합니다. 예를 들어, 모델에 JSON, 목록 또는 특정 객체를 출력하도록 강제할 수 있습니다.</span><span class="book-en" lang="en">Structured outputs: You decide the
+<a href="structured-outputs.html">format that the model uses in its responses</a>.
+For example, you can force the model to output JSON, a list, or a specific
+object.</span></p></li>
+<li><p><span class="book-ko">함수 호출: 모델에게 언제 행동을 취할지를 알려줍니다. 함수 호출 도구는 종종 구조화된 방식(예컨대, JSON)으로 정의됩니다.</span><span class="book-en" lang="en">Function calling: You tell the model when to take an action. Function calling
+tools are often defined in a structured way (e.g., JSON).</span></p></li>
+</ul>
+<p><span class="book-ko">둘 다 함께 사용할 수 있습니다.</span><span class="book-en" lang="en">Both can be used together.</span></p>
+<h3 id="do-all-llms-support-function-calling"><span class="book-ko">모든 LLM이 함수 호출을 지원할까?</span><span class="book-en" lang="en">Do all LLMs support function calling?</span><a aria-label="이 절 링크" class="anchor" href="#do-all-llms-support-function-calling">#</a></h3>
+<p><span class="book-ko">전부는 아니지만, 많은 현대 모델이 그렇습니다. 래마, 큐웬, DeepSeek와 같은 오픈소스 모델은 일반적으로 vLLM, SGLang 또는 MAX를 통해 제공될 때 잘 작동합니다.</span><span class="book-en" lang="en">Not all, but many modern models do. Open-source models like Llama, Qwen, and
+DeepSeek usually work well when served through vLLM, SGLang, or MAX.</span></p>
+<h3 id="is-function-calling-the-same-as-tools-or-agents"><span class="book-ko">함수 호출과 도구·에이전트의 관계는?</span><span class="book-en" lang="en">Is function calling the same as tools or agents?</span><a aria-label="이 절 링크" class="anchor" href="#is-function-calling-the-same-as-tools-or-agents">#</a></h3>
+<p><span class="book-ko">도구는 행동입니다. 함수 호출은 모델이 그 동작들을 요청하는 방식입니다. 에이전트는 추론과 함께 함수 호출을 루프에서 사용할 수 있는 시스템이며, 그들은 계획하고 여러 도구를 순서대로 호출하고 결과를 평가하고 학습한 내용을 기반으로 접근 방식을 조정할 수 있습니다.</span><span class="book-en" lang="en">Tools are the actions. Function calling is how the model requests those actions.
+Agents are systems that can use function calling in a loop with reasoning; they
+can plan, call multiple tools in sequence, evaluate results, and adjust their
+approach based on what they learn.</span></p>
+</article>
+<div class="pager"><a href="anthropic-compatible-api.html"><small>← 이전</small>Anthropic 호환 API</a><a href="structured-outputs.html"><small>다음 →</small>구조화된 출력</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#faqs">자주 묻는 질문</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

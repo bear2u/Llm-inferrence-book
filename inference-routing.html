@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>추론 요청 라우팅 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 추론 요청 라우팅">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details open><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a aria-current="page" href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>05  /  추론 최적화</span><a href="https://handbook.modular.com/inference-optimization/inference-routing/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">추론 요청 라우팅</span><span class="book-en" lang="en">Inference routing</span></h1>
+<p><span class="book-ko">추론 라우팅은 LLM 요청별로 어떤 작업자가 처리해야 하는지를 결정하는 과정을 의미합니다. 소규모로 이 결정은 모델 서버나 간단한 게이트웨이 내부에 숨겨져 있을 수 있습니다. 많은 복제본과 GPU에 걸쳐 배포가 커지면서 추론 최적화의 중요한 부분이 됩니다.</span><span class="book-en" lang="en">Inference routing refers to the process of deciding which worker should handle
+each LLM request. At small scale, this decision may be hidden inside a model
+server or a simple gateway. As deployments grow across many replicas and GPUs,
+it becomes an important part of inference optimization.</span></p>
+<p><span class="book-ko">라우팅 결정은 다음과 같은 사항에 영향을 미칩니다.</span><span class="book-en" lang="en">A routing decision affects things like:</span></p>
+<ul>
+<li><p><span class="book-ko">요청이 기존 KV 캐시를 재사용할 수 있는지 여부</span><span class="book-en" lang="en">Whether a request can reuse existing KV cache</span></p></li>
+<li><p><span class="book-ko">장기간에 걸리는 세대 뒤에 갇히는지 여부</span><span class="book-en" lang="en">Whether it gets stuck behind long-running generations</span></p></li>
+<li><p><span class="book-ko">대상 작업자가 충분한 메모리 헤드룸을 가지고 있는지 여부</span><span class="book-en" lang="en">Whether the target worker has enough memory headroom</span></p></li>
+<li><p><span class="book-ko">프리필이나 디코딩 작업이 이미 작업자를 포화시키고 있는지 여부</span><span class="book-en" lang="en">Whether prefill or decode work is already saturating the worker</span></p></li>
+<li><p><span class="book-ko">전체 GPU 풀이 불균일한 트래픽 패턴에 걸쳐 비지하게 유지되는지 여부</span><span class="book-en" lang="en">Whether the overall GPU pool stays busy across uneven traffic patterns</span></p></li>
+</ul>
+<p><span class="book-ko">따라서 추론 라우팅은 <a href="prefix-caching.html">프리픽스 캐싱</a>, <a href="kv-cache-offloading.html">KV 캐시 오프로딩</a>, <a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a> 등의 개념과 밀접하게 연관되어 있습니다.</span><span class="book-en" lang="en">Therefore, inference routing is closely tied to concepts like
+<a href="prefix-caching.html">prefix caching</a>,
+<a href="kv-cache-offloading.html">KV cache offloading</a>, and
+<a href="prefill-decode-disaggregation.html">prefill-decode disaggregation</a>.</span></p>
+<p><span class="book-ko">플랫폼 규모에서 라우팅은 경제적인 도구이기도 합니다. 더 나은 배치는 GPU를 한 번의 요청에 대해 더 빠르기만 하는 것이 아니라 이질적인 테넌트와 폭발적인 워크로드에 걸쳐 유용하게 유지합니다.</span><span class="book-en" lang="en">At platform scale, routing is also an economic tool. Better placement keeps GPUs
+useful across heterogeneous tenants and bursty workloads, not just faster for
+one request.</span></p>
+<aside class="note">
+<p><span class="book-ko">이 페이지에서, 작업자는 추론을 독립적으로 실행할 수 있고 일부 런타임 상태, 특히 KV 캐시를 소유할 수 있는 라우터블 유닛을 지칭합니다. 배포에 따라 다음과 같은 다양한 항목에 매핑할 수 있습니다.</span><span class="book-en" lang="en">On this page, a worker refers to a routable unit that can independently run
+inference and own some runtime state, especially KV cache. Depending on the
+deployment, it can map to different things:</span></p>
+<ul>
+<li><p><span class="book-ko">단일 공정 또는 복제본. vLLM, SGLang, MAX 또는 이와 유사한 모델 서버 프로세스.</span><span class="book-en" lang="en"><strong>Single process or replica</strong>. A vLLM, SGLang, MAX, or similar model server
+process.</span></p></li>
+<li><p><span class="book-ko">쿠베르네테스 포드. 많은 Kubernetes 배포에서, 하나의 모델-서빙 Pod는 라우터의 관점에서 작업자입니다.</span><span class="book-en" lang="en"><strong>Kubernetes Pod</strong>. In many Kubernetes deployments, one model-serving Pod is
+the worker from the router’s point of view.</span></p></li>
+<li><p><span class="book-ko">노드. 통상 노드 전체를 하나의 서빙 복제본으로 취급하지 않는 한 근로자와 같은 것은 아닙니다. 노드는 다수의 포드 또는 작업자를 호스팅할 수 있습니다.</span><span class="book-en" lang="en"><strong>Node</strong>. Usually not the same thing as a worker unless the whole node is
+treated as one serving replica. A node may host multiple Pods or workers.</span></p></li>
+<li><p><span class="book-ko">GPU 그룹. 작업자는 하나의 GPU, 텐서 병렬화와 함께 다수의 GPU 또는 전체 멀티-GPU 복제본을 사용할 수 있습니다.</span><span class="book-en" lang="en"><strong>GPU group</strong>. A worker may use one GPU, multiple GPUs with tensor
+parallelism, or an entire multi-GPU replica.</span></p></li>
+</ul>
+</aside>
+<h2 id="why-routing-is-different-for-inference"><span class="book-ko">추론 요청 라우팅의 특성</span><span class="book-en" lang="en">Why routing is different for inference</span><a aria-label="이 절 링크" class="anchor" href="#why-routing-is-different-for-inference">#</a></h2>
+<p><span class="book-ko">전통적인 로드 밸런서는 백엔드를 동일한 블랙박스로 취급합니다. 요청이 들어오고, 어떤 백엔드든 서빙할 수 있으며, 응답은 거의 유용한 상태를 남기지 않는다. 이 패턴은 요청이 짧거나 무국적이며 비용이 비슷할 때 잘 작동합니다.</span><span class="book-en" lang="en">Traditional load balancers treat backends as identical black boxes. A request
+comes in, any backend can serve it, and the response leaves little useful state
+behind. This pattern works well when requests are short, stateless, and similar
+in cost.</span></p>
+<p><span class="book-ko">LLM 추론은 다음과 같은 몇 가지 방법으로 이러한 가정을 깨뜨린다.</span><span class="book-en" lang="en">LLM inference breaks those assumptions in several ways:</span></p>
+<ul>
+<li><p><span class="book-ko">요청이 같지 않아요. 100 토큰 프롬프트와 100k 토큰 프롬프트는 완전히 다른 메모리를 가지고 있으며 풋프린트를 계산합니다. 일부 요청은 밀리초 단위로 종료되는 반면, 다른 요청은 분 동안 토큰을 생성할 수 있습니다.</span><span class="book-en" lang="en"><strong>Requests aren't equal</strong>. A 100-token prompt and a 100k-token prompt have
+completely different memory and compute footprints. Some requests finish in
+milliseconds, while others may generate tokens for minutes.</span></p></li>
+<li><p><span class="book-ko">노동자는 상태를 지탱합니다. 프리필 동안, 모델은 이후의 요청에 의해 재사용될 수 있는 KV 캐시를 구축합니다. 그러나, 그 재사용은 다음 요청이 이미 올바른 캐시를 소유한 작업자에게 도달하는 경우에만 발생합니다. 이는 프롬프트가 종종 큰 프리픽스를 공유하는 멀티 턴 채팅 및 에이전트 워크플로우에 특히 중요합니다.</span><span class="book-en" lang="en"><strong>Workers carry state</strong>. During prefill, the model builds KV cache that can be
+reused by later requests. However, that reuse only happens if the next request
+reaches a worker that already owns the right cache. This is especially
+important for multi-turn chats and agent workflows where prompts often share
+large prefixes.</span></p></li>
+<li><p><span class="book-ko">프리필과 디코딩은 서로 다른 자원을 강조합니다. 프리필은 대부분 연산 병목이고 디코딩은 대개 메모리 대역폭에 제한됩니다. 긴 출력을 디코딩하느라 바쁜 작업자는 여전히 새로운 프리필 작업을 받아들일 수 있고 그 반대의 경우도 마찬가지입니다. GPU 사이클과 메모리 대역폭의 낭비를 피하기 위해 많은 분산 시스템이 이들을 완전히 분리합니다. 자세한 내용은 <a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a> 참조하세요.</span><span class="book-en" lang="en"><strong>Prefill and decode stress different resources</strong>. Prefill is mostly
+compute-bound, while decode is usually memory-bandwidth-bound. A worker busy
+decoding a long output can still accept new prefill work, and vice versa. Many
+distributed systems separate them entirely to avoid wasted GPU cycles and
+memory bandwidth. See
+<a href="prefill-decode-disaggregation.html">prefill-decode disaggregation</a>
+to learn more.</span></p></li>
+<li><p><span class="book-ko">지연 시간 목표는 작업로드에 따라 다릅니다. 코드 완성, 채팅 애플리케이션, 에이전트, 배치 추론 작업은 모두 지연 시간 요구 사항이 다릅니다. 일부 워크로드는 낮은 TTFT를 우선시하는 반면, 다른 워크로드는 처리량 또는 총 비용을 더 신경 쓴다. 모든 근로자를 동일하게 대우한다면, 고가의 장기적인 요청이 시간 민감한 요청에 방해가 될 수 있습니다. 예컨대, 코드 완료 요청은 사용자가 즉각적인 응답을 기대함에도 불구하고 긴 에이전트 세대 뒤에 대기하는 것으로 끝날 수 있습니다.</span><span class="book-en" lang="en"><strong>Latency goals differ across workloads</strong>. Code completion, chat applications,
+agents, and batch inference jobs all have different latency requirements. Some
+workloads prioritize low TTFT, while others care more about throughput or
+total cost. If every worker is treated identically, expensive long-running
+requests can interfere with latency-sensitive ones. For example, a code
+completion request may end up waiting behind long agent generations even
+though the user expects an instant response.</span></p></li>
+</ul>
+<p><span class="book-ko">라우터가 이러한 세부 사항을 볼 수 없을 때 잘못된 결정을 내리기 시작하여 다음과 같은 결과를 초래합니다.</span><span class="book-en" lang="en">When the router can't see these details, it starts making bad decisions, leading
+to:</span></p>
+<ul>
+<li><p><span class="book-ko">누락된 캐시 재사용. 후속 요청은 이전 KV 캐시 없이 작업자에게 도착할 수 있습니다. 이것은 시스템이 전체 프리픽스를 재컴퓨팅하도록 강제하여 TTFT를 증가시킵니다.</span><span class="book-en" lang="en"><strong>Missed cache reuse</strong>. A follow-up request may land on a worker without the
+previous KV cache. This forces the system to recompute the entire prefix,
+increasing TTFT.</span></p></li>
+<li><p><span class="book-ko">지연시간이 증가했습니다. 요청은 긴 디코딩-헤비 세대들에 뒤처지거나 캐시 로컬리티(고가의 재계산을 의미함)를 잃을 수 있습니다.</span><span class="book-en" lang="en"><strong>Increased latency</strong>. Requests may sit behind long decode-heavy generations
+or lose cache locality (meaning expensive re-computation).</span></p></li>
+<li><p><span class="book-ko">처리량 낮아요. 새로운 작업을 서빙하는 대신 프리픽스를 재계산하는 데 GPU 시간이 낭비됩니다.</span><span class="book-en" lang="en"><strong>Lower throughput</strong>. GPU time gets wasted recomputing prefixes instead of
+serving new work.</span></p></li>
+<li><p><span class="book-ko">부하 불균형. 일부 노동자는 장기간에 걸친 세대와 과부하가 되는 반면 다른 노동자들은 대부분 유휴 상태로 남아 있습니다.</span><span class="book-en" lang="en"><strong>Load imbalance</strong>. Some workers become overloaded with long-running
+generations while others remain mostly idle.</span></p></li>
+</ul>
+<p><span class="book-ko">LLM 추론의 경우 단순히 트래픽을 고르게 확산시키는 것만으로는 부족하다. 더 중요한 것은 라우터가 서빙 비용을 최소화하고 전체 작업자 풀을 효율적이고 반응성 있게 유지해야 한다는 것입니다.</span><span class="book-en" lang="en">For LLM inference, it is not enough to just spread traffic evenly. More
+importantly, the router should minimize the serving cost and keep the entire
+worker pool efficient and responsive.</span></p>
+<h2 id="routing-strategies"><span class="book-ko">라우팅 전략</span><span class="book-en" lang="en">Routing strategies</span><a aria-label="이 절 링크" class="anchor" href="#routing-strategies">#</a></h2>
+<p><span class="book-ko">LLM 추론 라우터는 요청을 어디로 보낼지를 결정하기 위해 많은 신호를 사용할 수 있습니다. 정확한 신호는 서빙 스택에 의존하지만, 가장 유용한 신호는 일반적으로 캐시 로컬리티, 작업자 부하, 메모리 압력 및 요청 우선 순위에서 나옵니다.</span><span class="book-en" lang="en">An LLM inference router can use many signals to decide where to send a request.
+The exact signals depend on the serving stack, but the most useful ones usually
+come from cache locality, worker load, memory pressure, and request priority.</span></p>
+<h3 id="round-robin-routing"><span class="book-ko">라운드 로빈 방식</span><span class="book-en" lang="en">Round-robin routing</span><a aria-label="이 절 링크" class="anchor" href="#round-robin-routing">#</a></h3>
+<p><span class="book-ko">라운드 로빈 라우팅 주기는 사용 가능한 작업자를 순서대로 통과하고 풀 전체에 요청 사항을 고르게 분배합니다. 간단하고 예측 가능하며 기준선으로 유용합니다.</span><span class="book-en" lang="en">Round-robin routing cycles through available workers in order and distributes
+requests evenly across the pool. It is simple, predictable, and useful as a
+baseline.</span></p>
+<p><span class="book-ko">요청이 짧고 프롬프트가 거의 반복되지 않으며 각 작업자가 거의 동일한 비용으로 모든 요청을 서빙할 수 있을 때 가장 잘 작동합니다.</span><span class="book-en" lang="en">It works best when requests are short, prompts rarely repeat, and each worker
+can serve any request at roughly the same cost.</span></p>
+<p><span class="book-ko">라운드 로빈은 캐시 상태를 고려하지 않습니다. 동일한 워커가 <code>N</code>개 있고 요청을 같은 워커에 연결하는 장치가 없다면 후속 요청이 이전과 같은 워커에 도착할 확률은 약 <code>1 / N</code>입니다.</span><span class="book-en" lang="en">The downside is that round-robin routing is completely cache-blind. With <code>N</code>
+identical workers, a follow-up request has only about a <code>1 / N</code> chance of
+landing on the same worker if no affinity mechanism exists.</span></p>
+<p><span class="book-ko">긴 프롬프트, 멀티 턴 채팅, 에이전트 워크로드의 경우, 이는 종종 반복 프리필 계산 및 더 높은 TTFT로 이어집니다.</span><span class="book-en" lang="en">For long prompts, multi-turn chats, and agent workloads, this often leads to
+repeated prefill computation and higher TTFT.</span></p>
+<h3 id="random-routing"><span class="book-ko">무작위 배정</span><span class="book-en" lang="en">Random routing</span><a aria-label="이 절 링크" class="anchor" href="#random-routing">#</a></h3>
+<p><span class="book-ko">랜덤 라우팅은 각 요청에 대해 작업자를 무작위로 선택합니다.</span><span class="book-en" lang="en">Random routing selects a worker randomly for each request.</span></p>
+<p><span class="book-ko">라운드 로빈과 마찬가지로 구현이 쉽고 때로는 라우팅 편향을 거의 도입하지 않기 때문에 테스트 또는 벤치마킹에 유용합니다. 그러나 프리픽스 중첩, 능동 디코딩 부하 및 큐 깊이를 포함한 거의 모든 추론별 런타임 정보를 무시합니다.</span><span class="book-en" lang="en">Like round-robin, it is easy to implement and sometimes useful for testing or
+benchmarking because it introduces little routing bias. However, it ignores
+almost all inference-specific runtime information, including prefix overlap,
+active decode load, and queue depth.</span></p>
+<h3 id="least-loaded-routing"><span class="book-ko">부하가 가장 적은 서버로 배정</span><span class="book-en" lang="en">Least-loaded routing</span><a aria-label="이 절 링크" class="anchor" href="#least-loaded-routing">#</a></h3>
+<p><span class="book-ko">최소 로딩 라우팅은 가장 적은 수의 활성 요청 또는 연결을 가진 작업자에게 새로운 요청을 전송합니다.</span><span class="book-en" lang="en">Least-loaded routing sends new requests to the worker with the fewest active
+requests or connections.</span></p>
+<p><span class="book-ko">요청 기간이 크게 다를 때 라운드 로빈보다 더 잘 작동합니다. 여러 오랜 세대를 다루는 노동자는 대부분 유휴 노동자보다 자연스럽게 새로운 트래픽을 덜 받게 될 것입니다. 이는 라우터가 신뢰할 수 있는 캐시 메타데이터를 가지고 있지 않을 때 합리적인 폴백입니다.</span><span class="book-en" lang="en">This works better than round-robin when request durations vary significantly. A
+worker handling several long generations will naturally receive less new traffic
+than a mostly idle worker. This is a reasonable fallback when the router does
+not have reliable cache metadata.</span></p>
+<p><span class="book-ko">그러나 최소 로딩 라우팅은 여전히 캐시 블라인드입니다. 프리필의 대부분을 건너뛸 수 있는 적당히 로딩된 워커보다 유용한 프리픽스 캐시가 없는 가볍게 로딩된 워커를 선택할 수 있습니다.</span><span class="book-en" lang="en">However, least-loaded routing is still cache-blind. It may choose a lightly
+loaded worker that has no useful prefix cache over a moderately loaded worker
+that could skip most of prefill.</span></p>
+<h3 id="direct-routing"><span class="book-ko">직접 라우팅</span><span class="book-en" lang="en">Direct routing</span><a aria-label="이 절 링크" class="anchor" href="#direct-routing">#</a></h3>
+<p><span class="book-ko">직접 라우팅은 명시적으로 특정 작업자를 대상으로 합니다. 예컨대, 게이트웨이, 엔드포인트 피커 또는 커스텀 스케줄러는 대화의 KV 캐시를 어느 작업자가 소유하고 있는지 이미 알 수 있습니다. 서빙 계층이 또 다른 라우팅 결정을 하도록 하는 대신, 그것은 그 작업자에게 요청을 직접 전달합니다.</span><span class="book-en" lang="en">Direct routing explicitly targets a specific worker. For example, a gateway,
+endpoint picker, or custom scheduler may already know which worker owns the KV
+cache of a conversation. Instead of letting the serving layer make another
+routing decision, it directly forwards the request to that worker.</span></p>
+<p><span class="book-ko">엔비디아 다이너모는 대상 작업자를 특정하는 라우팅 힌트를 통해 이 모델을 지원합니다.</span><span class="book-en" lang="en">NVIDIA Dynamo supports this model through routing hints that specify the target
+worker.</span></p>
+<p><span class="book-ko">엄밀히 말하면, 그것은 그 자체로 정책이 아닙니다. 다른 곳에서 내린 결정을 실행하는 방식입니다.</span><span class="book-en" lang="en">Strictly speaking, it is not a policy by itself. It is a way to execute a
+decision made somewhere else.</span></p>
+<h3 id="kv-cache-utilization-aware-routing"><span class="book-ko">KV 캐시 사용률에 따른 라우팅</span><span class="book-en" lang="en">KV cache utilization-aware routing</span><a aria-label="이 절 링크" class="anchor" href="#kv-cache-utilization-aware-routing">#</a></h3>
+<p><span class="book-ko">이 전략은 각 작업자의 메모리가 KV 캐시에 의해 얼마나 이미 점유되어 있는지를 고려합니다.</span><span class="book-en" lang="en">This strategy considers how much of each worker's memory is already occupied by
+KV cache.</span></p>
+<p><span class="book-ko">이는 긴 컨텍스트 워크로드가 원시 GPU 계산 활용도가 적당해 보이는 경우에도 메모리 압력에 부딪힐 수 있기 때문에 중요합니다. 높은 KV 캐시 점유를 갖는 작업자는 유용한 캐시 블록들을 퇴거하거나, 새로운 긴 프롬프트(fromft)를 거부하거나 배칭 효율을 잃어야 할 수 있습니다. 그 작업자에게 더 많은 요청을 라우팅하면 지연 시간 및 처리량이 더 나빠질 수 있습니다.</span><span class="book-en" lang="en">This matters because long-context workloads can run into memory pressure even
+when raw GPU compute utilization looks moderate. A worker with high KV cache
+occupancy may need to evict useful cache blocks, reject new long prompts, or
+lose batching efficiency. Routing more requests to that worker can make latency
+and throughput worse.</span></p>
+<p><span class="book-ko">KV 캐시 활용 인식 라우터는 충분한 메모리 헤드룸을 가진 작업자를 향해 새로운 요청을 향하게 할 수 있습니다.</span><span class="book-en" lang="en">A KV cache utilization-aware router can steer new requests toward workers with
+enough memory headroom.</span></p>
+<figure>
+<img alt="Figure 1. Routing requests to the worker with the most headroom." loading="lazy" src="images/kv-cache-util-lb.svg"/>
+<figcaption><span class="book-ko">그림 1. 가장 많은 헤드룸을 가진 작업자에게 라우팅 요청을 합니다.</span><span class="book-en" lang="en"><b>Figure 1.</b> Routing requests to the worker with the most
+  headroom.</span></figcaption>
+</figure>
+<p><span class="book-ko">핵심은 좋은 라우터가 프리픽스가 맞다고 해서 일꾼을 선택하지 않는다는 점입니다. 포화 노동자의 캐시 적중은 여전히 충분한 헤드스룸을 가진 노동자의 작은 캐시 적중보다 느릴 수 있습니다.</span><span class="book-en" lang="en">The key point is that a good router does not choose a worker only because it has
+the right prefix. A cache hit on a saturated worker can still be slower than a
+smaller cache hit on a worker with enough headroom.</span></p>
+<p><span class="book-ko">오픈소스 커뮤니티는 이미 솔루션 작업을 진행하고 있습니다. 게이트웨이 API 추론 익스텐션 프로젝트는 종점 선택기(EPP)를 이용하여 작업자별 KV 캐시 활용도, 대기열 길이, LoRA 어댑터 정보를 수집하고 최적 복제본으로 요청 경로를 안내합니다.<a aria-label="Gateway API Inference Extension" class="ref" href="https://github.com/kubernetes-sigs/gateway-api-inference-extension" rel="noopener" title="Gateway API Inference Extension">[1]</a></span><span class="book-en" lang="en">The open-source community is already working on solutions. The
+<a href="https://github.com/kubernetes-sigs/gateway-api-inference-extension" rel="noopener">Gateway API Inference Extension</a>
+project uses an endpoint picker (EPP) to collect information on KV cache
+utilization, queue length, and LoRA adapters on each worker, and routes requests
+to the optimal replica.</span></p>
+<h3 id="prefix-aware-routing"><span class="book-ko">프리픽스에 따른 라우팅</span><span class="book-en" lang="en">Prefix-aware routing</span><a aria-label="이 절 링크" class="anchor" href="#prefix-aware-routing">#</a></h3>
+<p><span class="book-ko">프리픽스 인식 라우팅은 이미 매칭 프리픽스가 캐싱된 작업자에게 요청을 전송하려고 시도합니다.</span><span class="book-en" lang="en">Prefix-aware routing tries to send a request to a worker that already has the
+matching prefix cached.</span></p>
+<p><span class="book-ko">이는 프리픽스 캐싱이 요청이 캐시된 상태를 재사용할 수 있는 작업자에게 도달하는 경우에만 도움이 되기 때문에 관련이 있습니다. 단일 모델 서버에서 캐시는 로컬이며 찾기 쉽습니다. 분산 배포에서, 각각의 작업자는 자신의 캐시를 가지므로, 라우터는 요청에 걸쳐 캐시 로컬리티를 보존하는 어떤 방법이 필요합니다.</span><span class="book-en" lang="en">This is relevant because prefix caching only helps if the request reaches a
+worker that can reuse the cached state. In a single model server, the cache is
+local and easy to find. In a distributed deployment, each worker has its own
+cache, so the router needs some way to preserve cache locality across requests.</span></p>
+<figure>
+<img alt="Figure 2. Routing requests to workers that already cache their prefix." loading="lazy" src="images/prefix-caching-aware-routing.svg"/>
+<figcaption><span class="book-ko">그림 2. 이미 프리픽스를 캐싱한 작업자에게 라우팅 요청을 수행합니다.</span><span class="book-en" lang="en"><b>Figure 2.</b> Routing requests to workers that already cache
+  their prefix.</span></figcaption>
+</figure>
+<p><span class="book-ko">상이한 시스템은 캐시 로컬리티를 추정하거나 추적하기 위해 상이한 접근법들을 사용한다:</span><span class="book-en" lang="en">Different systems use different approaches to estimating or tracking cache
+locality:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>프리픽스 친화도</strong>. 유사한 프리픽스를 갖는 요청은 친화성 메커니즘을 사용하여 동일한 작업자에게 라우팅됩니다. 간단한 구현은 동일한 클라이언트 IP로부터 동일한 백엔드로의 요청을 라우팅하는 것과 같은 클라이언트-레벨 세션 친화도에 의존할 수 있습니다. 이는 구현이 용이하지만, 하나의 클라이언트나 프리픽스가 뜨거워지면 작업자에게 과부하가 발생할 수 있습니다. 또한 다른 클라이언트에서 캐시 재사용 기회를 놓칩니다.</span><span class="book-en" lang="en"><strong>Prefix affinity.</strong> Requests with similar prefixes are routed to the same
+worker using an affinity mechanism. A simple implementation may rely on
+client-level session affinity, such as routing requests from the same client
+IP to the same backend. This is easy to implement, but it can overload workers
+when one client or prefix becomes hot. It also misses cache reuse
+opportunities across different clients.</span></p></li>
+<li><p><span class="book-ko">프리픽스 인식 일관된 해싱입니다. 라우터는 요청 프리픽스의 일부를 해시하여 동일하거나 가까운 작업자에 유사한 프롬프트 랜드를 랜딩합니다. 예컨대, 간단한 전략은 프롬프트의 제1 N개의 토큰 또는 문자들만을 해싱할 수 있습니다. 이 솔루션은 라우팅 메타데이터가 거의 필요하지 않지만, 효과는 해싱 전략의 품질과 프롬프트 길이 분포에 크게 좌우됩니다.</span><span class="book-en" lang="en"><strong>Prefix-aware consistent hashing</strong>. The router hashes part of the request
+prefix so similar prompts land on the same or nearby workers. For example, a
+simple strategy may hash only the first N tokens or characters of the prompt.
+This solution requires little routing metadata, but the effectiveness depends
+heavily on the quality of the hashing strategy and the prompt length
+distribution.</span></p></li>
+<li><p><span class="book-ko"><strong>라우터에 프리픽스 캐시를 대략적으로 설정합니다</strong>. 라우터가 모든 백엔드 서버에서 프리픽스 캐시의 대략적인 룩업 캐시를 유지하게 합니다. 이는 상세한 캐시 보고를 피하지만, 퇴거 또는 재시작 후에 라우터의 시야가 낡아질 수 있습니다.</span><span class="book-en" lang="en"><strong>Approximate prefix cache on the router.</strong> Let the router maintain an
+approximate lookup cache of the prefix caches on all the backend servers. This
+avoids detailed cache reporting, but the router's view can become stale after
+evictions or restarts.</span></p></li>
+<li><p><span class="book-ko"><strong>정확한 캐시 인식 라우팅입니다</strong>. 작업자들은 KV 캐시 이벤트들 또는 상세한 캐시 메타데이터를 방출하여 라우터가 캐시 배치의 정확한 전역 뷰를 유지할 수 있습니다. 예를 들어, <a href="https://llm-d.ai/docs/well-lit-paths/foundations/precise-prefix-cache-routing" rel="noopener">llm-d</a>는 vLLM 및 SGLang의 KV 캐시 이벤트를 사용하여 서빙 포드에서 캐시 블록이 어디에 살고 있는지 추적합니다. 스케줄러는 그 다음, 인입 요청의 프리픽스 중 얼마나 많은 프리픽스가 이미 거기에서 이용가능한지에 기초하여 작업자들을 점수화합니다. 또한 캐시 로컬리티와 부하 인식 신호를 결합하여 핫 복제본 과부하를 방지합니다.</span><span class="book-en" lang="en"><strong>Precise cache-aware routing.</strong> Workers emit KV cache events or detailed
+cache metadata so the router can maintain an accurate global view of cache
+placement. For example,
+<a href="https://llm-d.ai/docs/well-lit-paths/foundations/precise-prefix-cache-routing" rel="noopener">llm-d</a>
+uses KV cache events from vLLM and SGLang to track where cache blocks live
+across serving Pods. The scheduler then scores workers based on how much of
+the incoming request’s prefix is already available there. It also combines
+cache locality with load-aware signals to avoid overloading hot replicas.</span></p></li>
+</ul>
+<p><span class="book-ko">일반적으로, 보다 정확한 캐시 신호는 캐시 재사용을 개선하고 반복되는 프리필 작업을 감소시킵니다. 트레이드 오프는 더 높은 조정 비용, 더 많은 메타데이터 교환, 및 라우팅 계층에서 더 많은 작업입니다.</span><span class="book-en" lang="en">In general, more accurate cache signals improve cache reuse and reduce repeated
+prefill work. The trade-off is higher coordination cost, more metadata exchange,
+and more work in the routing layer.</span></p>
+<h3 id="prefilldecode-aware-routing"><span class="book-ko">프리필과 디코딩을 고려한 라우팅</span><span class="book-en" lang="en">Prefill/decode-aware routing</span><a aria-label="이 절 링크" class="anchor" href="#prefilldecode-aware-routing">#</a></h3>
+<p><span class="book-ko">라우팅은 프리필과 디코딩이 다른 작업자에 걸쳐 분할될 때 더 흥미로워진다. 세분화된 설정에서, 라우터는 다음을 결정해야 할 수 있습니다.</span><span class="book-en" lang="en">Routing becomes more interesting when prefill and decode are split across
+different workers. In a disaggregated setup, the router may need to decide:</span></p>
+<ul>
+<li><p><span class="book-ko">요청이 지역 프리필을 사용해야 하는지 아니면 별도의 프리필 작업자를 사용해야 하는지 여부</span><span class="book-en" lang="en">Whether the request should use local prefill or a separate prefill worker</span></p></li>
+<li><p><span class="book-ko">어떤 디코딩 작업자가 능동 세대를 소유해야 하는지</span><span class="book-en" lang="en">Which decode worker should own the active generation</span></p></li>
+<li><p><span class="book-ko">프리필과 디코딩 작업자 사이에서 KV 캐시가 어떻게 이동해야 하는 지</span><span class="book-en" lang="en">How KV cache should move between prefill and decode workers</span></p></li>
+<li><p><span class="book-ko">캐시 로컬리티가 전송 비용의 가치가 있는지 여부</span><span class="book-en" lang="en">Whether cache locality is worth the transfer cost</span></p></li>
+</ul>
+<p><span class="book-ko">짧은 프롬프트의 경우 로컬 프리필은 작업자 간 KV 캐시를 이동하는 것을 피하기 때문에 더 빠를 수 있습니다. 캐시 중첩이 높은 긴 프롬프트의 경우, 기존 캐시를 재사용할 수 있는 작업자에게 라우팅하는 것이 더 중요할 수 있습니다. 라우팅 정책은 컴퓨팅 비용과 데이터 이동을 모두 고려해야 합니다.</span><span class="book-en" lang="en">For short prompts, local prefill may be faster because it avoids moving KV cache
+between workers. For long prompts with high cache overlap, routing to a worker
+that can reuse existing cache may matter more. The routing policy has to account
+for both compute cost and data movement.</span></p>
+<p><span class="book-ko">추론 라우팅이 단지 네트워크 계층의 문제가 아닌 이유입니다. 모델 런타임, 스케줄러 및 캐시 관리자의 정보가 필요합니다.</span><span class="book-en" lang="en">This is why inference routing is not just a network-layer concern. It needs
+information from the model runtime, scheduler, and cache manager.</span></p>
+<h2 id="hybrid-scoring"><span class="book-ko">여러 점수를 조합하는 방식</span><span class="book-en" lang="en">Hybrid scoring</span><a aria-label="이 절 링크" class="anchor" href="#hybrid-scoring">#</a></h2>
+<p><span class="book-ko">일부 추론 라우터는 다중 신호 채점 시스템이 됩니다. 이들은 여러 요인을 결합하여 각 근로자의 서빙 비용을 추정합니다.</span><span class="book-en" lang="en">Some inference routers become multi-signal scoring systems. They combine several
+factors to estimate the serving cost on each worker.</span></p>
+<ul>
+<li><p><span class="book-ko">프리픽스 및 KV 캐시 적중 확률. 작업자는 이미 요청 프리픽스의 일부에 대한 KV 캐시를 포함하고 있는가?</span><span class="book-en" lang="en"><strong>Prefix and KV cache hit probability</strong>. Does the worker already contain KV
+cache for part of the request prefix?</span></p></li>
+<li><p><span class="book-ko">KV 캐시 메모리 활용. 활성 또는 캐시된 KV 상태에서 GPU 메모리가 이미 얼마나 많이 점유되어 있는가? 근로자가 퇴거 압력에 가깝나요?</span><span class="book-en" lang="en"><strong>KV cache memory utilization</strong>. How much GPU memory is already occupied by
+active or cached KV state? Is the worker close to eviction pressure?</span></p></li>
+<li><p><span class="book-ko">줄 길이. 몇 개의 요청이 기다리고 있습니까?</span><span class="book-en" lang="en"><strong>Queue length</strong>. How many requests are waiting?</span></p></li>
+<li><p><span class="book-ko">활성 토큰 및 디코딩 로드입니다. 현재 몇 개의 토큰이 생성되고 있습니까? 이것은 종종 디코딩-시간 메모리-대역폭 압력에 대한 좋은 프록시입니다.</span><span class="book-en" lang="en"><strong>Active tokens and decode load</strong>. How many tokens are currently being
+generated? This is often a good proxy for decode-time memory-bandwidth
+pressure.</span></p></li>
+<li><p><span class="book-ko">LoRA 어댑터 가용성. 작업자가 이미 올바른 어댑터를 장착했습니까? 비행 중에도 어댑터를 교환하는 것은 비용이 많이 듭니다.</span><span class="book-en" lang="en"><strong>LoRA adapter availability</strong>. Does the worker already have the right adapter
+loaded? Swapping adapters mid-flight is expensive.</span></p></li>
+<li><p><span class="book-ko">프리필 대 디코딩 역할. 세분화된 설정에서 이 작업자는 프리필 또는 디코딩에 전념합니까?</span><span class="book-en" lang="en"><strong>Prefill vs. decode role</strong>. In disaggregated setups, is this worker dedicated
+to prefill or decode?</span></p></li>
+<li><p><span class="book-ko">SLA 또는 우선 순위 클래스. 요청에 엄격한 지연 시간 요구 사항이 있거나 더 높은 스케줄링 우선 순위가 있습니까?</span><span class="book-en" lang="en"><strong>SLA or priority class</strong>. Does the request have strict latency requirements
+or higher scheduling priority?</span></p></li>
+</ul>
+<p><span class="book-ko">이미 여러 오픈소스 프로젝트가 이러한 방향을 따르고 있습니다.</span><span class="book-en" lang="en">Several open-source projects already follow this direction:</span></p>
+<ul>
+<li><p><span class="book-ko">SGLang 라우터는 부하 균형 폴백과 함께 캐시 인식 라우팅 휴리스틱을 사용합니다. 라딕스 트리와 큐 카운트를 사용하여 대략적인 프리픽스 로컬리티를 추적한 다음 시스템 불균형에 따라 캐시 인식 라우팅과 최단 큐 라우팅 사이에서 전환합니다.<a aria-label="The SGLang router" class="ref" href="https://github.com/sgl-project/sglang/blob/4d2a88bdffe91168dfc73ef7e3bc9100ba96686b/sgl-router/src/router.rs#L61" rel="noopener" title="The SGLang router">[1]</a></span><span class="book-en" lang="en"><a href="https://github.com/sgl-project/sglang/blob/4d2a88bdffe91168dfc73ef7e3bc9100ba96686b/sgl-router/src/router.rs#L61" rel="noopener">The SGLang router</a>
+uses a cache-aware routing heuristic with load-balancing fallback. It tracks
+approximate prefix locality using radix trees and queue counts, then switches
+between cache-aware routing and shortest-queue routing depending on system
+imbalance.</span></p></li>
+<li><p><span class="book-ko"><a href="https://docs.nvidia.com/dynamo/components/router" rel="noopener">Dynamo</a>는 프리필과 디코딩 비용을 모두 근로자 간에 추정하여 요청을 경로화합니다. 중복 계산을 줄이고 서빙 효율을 향상시키기 위해 KV 캐시 중첩, 활성 디코딩 블록 및 워크로드 배치를 고려합니다.</span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/dynamo/components/router" rel="noopener">Dynamo</a> routes
+requests by estimating both prefill and decode costs across workers. It
+considers KV cache overlap, active decode blocks, and workload placement to
+reduce redundant computation and improve serving efficiency.</span></p></li>
+<li><p><span class="book-ko"><a href="https://llm-d.ai/docs/architecture/router" rel="noopener">llm-d</a>는 Gateway API 추론 확장 프로젝트 위에 추론 스케줄링을 구축합니다. 캐시 로컬리티, 워커 로드 및 기타 런타임 신호를 결합하여 쿠버네티스에서 지능형 요청 라우팅 및 스케줄링을 제공합니다.<a aria-label="Gateway API Inference Extension" class="ref" href="https://github.com/kubernetes-sigs/gateway-api-inference-extension" rel="noopener" title="Gateway API Inference Extension">[1]</a></span><span class="book-en" lang="en"><a href="https://llm-d.ai/docs/architecture/router" rel="noopener">llm-d</a> builds inference
+scheduling on top of the
+<a href="https://github.com/kubernetes-sigs/gateway-api-inference-extension" rel="noopener">Gateway API Inference Extension</a>
+project. It combines cache locality, worker load, and other runtime signals to
+provide intelligent request routing and scheduling on Kubernetes.</span></p></li>
+</ul>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="is-inference-routing-the-same-as-load-balancing"><span class="book-ko">추론 라우팅과 부하 분산은 같은 개념일까?</span><span class="book-en" lang="en">Is inference routing the same as load balancing?</span><a aria-label="이 절 링크" class="anchor" href="#is-inference-routing-the-same-as-load-balancing">#</a></h3>
+<p><span class="book-ko">추론 라우팅에는 부하 분산이 포함되어 있지만, 더 넓다. 일반적인 로드 밸런서는 주로 백엔드에 걸쳐 트래픽을 분산시킵니다. 추론 라우터는 또한 캐시 로컬리티, KV 캐시 메모리 압력, 어댑터 상태, 프리필 비용, 디코딩 부하, 및 요청 우선순위 및 SLA를 고려합니다.</span><span class="book-en" lang="en">Inference routing includes load balancing, but it is broader. A normal load
+balancer mainly spreads traffic across backends. An inference router also
+considers cache locality, KV cache memory pressure, adapter state, prefill cost,
+decode load, and request priority and SLA.</span></p>
+<h3 id="does-cache-aware-routing-always-reduce-latency"><span class="book-ko">캐시를 고려하면 지연 시간이 항상 줄어들까?</span><span class="book-en" lang="en">Does cache-aware routing always reduce latency?</span><a aria-label="이 절 링크" class="anchor" href="#does-cache-aware-routing-always-reduce-latency">#</a></h3>
+<p><span class="book-ko">달라요. 과부하 작업자의 캐시 적중은 가벼운 작업자의 더 작은 캐시 적중보다 느릴 수 있습니다. 좋은 라우터는 캐시 적중만을 위해 최적화하는 대신 캐시 중첩을 큐 및 용량 신호와 결합합니다.</span><span class="book-en" lang="en">It depends. A cache hit on an overloaded worker can be slower than a smaller
+cache hit on a lightly loaded worker. Good routers combine cache overlap with
+queue and capacity signals instead of optimizing for cache hits alone.</span></p>
+<h3 id="should-every-self-hosted-llm-deployment-use-cache-aware-routing"><span class="book-ko">모든 자체 호스팅 환경에서 캐시를 고려해야 할까?</span><span class="book-en" lang="en">Should every self-hosted LLM deployment use cache-aware routing?</span><a aria-label="이 절 링크" class="anchor" href="#should-every-self-hosted-llm-deployment-use-cache-aware-routing">#</a></h3>
+<p><span class="book-ko">꼭 그렇지는 않아요. 트래픽이 적거나 프롬프트가 짧거나 캐시 재사용이 드물면 간단한 라우팅으로 시작하세요. 반복되는 컨텍스트와 분산된 작업자가 재계산을 비용이 많이 드는 경우 캐시 인식 라우팅을 추가합니다.</span><span class="book-en" lang="en">Not necessarily. Start with simple routing if traffic is low, prompts are short,
+or cache reuse is rare. Add cache-aware routing when repeated context and
+distributed workers make recomputation expensive.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://gateway-api-inference-extension.sigs.k8s.io/" rel="noopener">쿠버네티스 게이트웨이 API 추론 확장</a></span><span class="book-en" lang="en"><a href="https://gateway-api-inference-extension.sigs.k8s.io/" rel="noopener">Kubernetes Gateway API Inference Extension</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://docs.nvidia.com/dynamo/components/router" rel="noopener">다이너모 라우터 가이드</a></span><span class="book-en" lang="en"><a href="https://docs.nvidia.com/dynamo/components/router" rel="noopener">Dynamo Router Guide</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://llm-d.ai/blog/intelligent-inference-scheduling-with-llm-d" rel="noopener">llm-d를 이용한 지능형 추론 스케줄링</a></span><span class="book-en" lang="en"><a href="https://llm-d.ai/blog/intelligent-inference-scheduling-with-llm-d" rel="noopener">Intelligent Inference Scheduling with llm-d</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://llm-d.ai/blog/kvcache-wins-you-can-see" rel="noopener">KV-캐시 당첨을 볼 수 있습니다</a></span><span class="book-en" lang="en"><a href="https://llm-d.ai/blog/kvcache-wins-you-can-see" rel="noopener">KV-Cache Wins You Can See</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="prefix-caching.html"><small>← 이전</small>프리픽스 캐싱</a><a href="kv-cache-offloading.html"><small>다음 →</small>KV 캐시 오프로딩</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#why-routing-is-different-for-inference">추론 요청 라우팅의 특성</a><a href="#routing-strategies">라우팅 전략</a><a href="#hybrid-scoring">여러 점수를 조합하는 방식</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

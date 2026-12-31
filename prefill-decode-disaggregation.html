@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프리필과 디코딩 분리 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 프리필과 디코딩 분리">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details open><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a aria-current="page" href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>05  /  추론 최적화</span><a href="https://handbook.modular.com/inference-optimization/prefill-decode-disaggregation/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">프리필과 디코딩 분리</span><span class="book-en" lang="en">Prefill-decode disaggregation</span></h1>
+<p><span class="book-ko">프리필-디코딩(PD) 디스aggregation, 또는 디스aggregated 추론이라고도 불리는 것은 LLM 추론의 두 가지 주요 단계인 프리필과 디코딩을 별도의 하드웨어 리소스에서 실행하는 서빙 아키텍처입니다. "분해 프리필"과 "분해 서빙"이라는 용어는 종종 동일한 핵심 아이디어를 지칭하는데, 각 단계에 상이한 컴퓨팅 및 메모리 요구에 대한 전용 자원을 제공합니다.</span><span class="book-en" lang="en">Prefill-decode (PD) disaggregation, also called disaggregated inference, is a
+serving architecture that runs the two main phases of LLM inference, prefill and
+decode, on separate hardware resources. The terms "disaggregated prefill" and
+"disaggregated serving" often refer to the same core idea: giving each phase
+dedicated resources for different compute and memory demands.</span></p>
+<h2 id="the-problems-with-collocating-prefill-and-decode"><span class="book-ko">프리필과 디코딩을 한곳에서 실행할 때의 문제</span><span class="book-en" lang="en">The problems with collocating prefill and decode</span><a aria-label="이 절 링크" class="anchor" href="#the-problems-with-collocating-prefill-and-decode">#</a></h2>
+<p><span class="book-ko">연어가 왜 문제를 일으키는지를 알기 위해 LLM 추론이 어떻게 작동하는지에 대해 두 단계로 간략히 검토해 보자.<a aria-label="LLM inference works" class="ref" href="how-does-llm-inference-work.html" title="LLM inference works">[1]</a></span><span class="book-en" lang="en">To see why collocation causes problems, let’s briefly review how
+<a href="how-does-llm-inference-work.html">LLM inference works</a> in two
+steps:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>프리필</strong>: 전체 시퀀스를 병렬로 처리하고 어텐션 레이어로부터의 키 및 값 벡터를 KV 캐시에 저장합니다. 큰 행렬 연산으로 모든 토큰을 한 번에 처리하기 때문에 프리필은 연산 병목이지만 GPU 메모리에 너무 까다롭지 않다.</span><span class="book-en" lang="en"><strong>Prefill</strong>: Processes the entire sequence in parallel and store key and value
+vectors from the attention layers in a KV cache. Because it’s handling all the
+tokens at once with large matrix operations, prefill is compute-bound, but not
+too demanding on GPU memory.</span></p></li>
+<li><p><span class="book-ko"><strong>디코딩</strong>: 이전에 구축된 KV 캐시를 재사용하여 출력 토큰을 한 번에 하나씩 생성합니다. 생성된 토큰마다 모델 가중치를 반복적으로 로딩하고, 지속적으로 증가하는 KV 캐시에 접근해야 합니다. 따라서 디코딩은 빠른 메모리 액세스를 요구하지만 더 낮은 계산을 필요로 합니다.</span><span class="book-en" lang="en"><strong>Decode</strong>: Generates the output tokens, one at a time, by reusing the KV
+cache built earlier. Each generated token requires repeatedly loading model
+weights and accessing an ever-growing KV cache. Therefore, decode requires
+fast memory access but lower compute.</span></p></li>
+</ul>
+<figure>
+<img alt="Figure 1. End-to-end LLM inference flow from prompt to output." loading="lazy" src="images/llm-inference-flow.svg"/>
+<figcaption><span class="book-ko">그림 1. 엔드 투 엔드 LLM 추론은 프롬프트에서 출력으로 흐른다.</span><span class="book-en" lang="en"><b>Figure 1.</b> End-to-end LLM inference flow from prompt to
+  output.</span></figcaption>
+</figure>
+<p><span class="book-ko">오랫동안 추론을 하는 표준적인 방법은 이 두 단계를 함께 달리는 것이었습니다. 겉으로 보기에 간단해 보일 수 있습니다.</span><span class="book-en" lang="en">For a long time, the standard way of doing inference was to run these two steps
+together. On the surface, this might seem straightforward.</span></p>
+<p><span class="book-ko">실제로 여러 요청이 한 번에 도착하는 경우가 많습니다. 각각 고유한 프리필과 디코딩 요구 사항이 있지만 한 번에 한 단계만 실행할 수 있습니다. GPU가 컴퓨팅이 많은 프리필 작업으로 점유될 때 디코딩 작업은 기다려야 하며, 이는 ITL을 증가시키며, 그 반대의 경우도 마찬가지입니다.</span><span class="book-en" lang="en">In practice, you’ll often have multiple requests arriving at once. Each one has
+its own prefill and decode needs, but only one phase can run at a time. When the
+GPU is occupied with compute-heavy prefill tasks, decode tasks must wait, which
+increases ITL, and vice versa.</span></p>
+<p><span class="book-ko">프리필은 주로 TTFT를 결정하고 디코딩은 ITL에 영향을 미치므로 이를 합치하면 두 지표을 동시에 최적화하기 어렵다.</span><span class="book-en" lang="en">Since prefill primarily determines the TTFT and decode impacts ITL, collocating
+them makes it difficult to optimize both metrics simultaneously.</span></p>
+<figure>
+<img alt="Figure 2. Latency increase from co-locating prefill and decode. Source: DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving." loading="lazy" src="images/pd-disaggregation-results.png"/>
+<figcaption><span class="book-ko">그림 2. 지연 시간은 프리필과 디코딩을 공동 위치화하여 증가합니다. 소스: <a href="https://arxiv.org/abs/2401.09670" rel="noopener">DistServe: 굿풋 최적화된 큰 언어 모델 서빙을 위한 프리필 및 디코딩 분해</a>.</span><span class="book-en" lang="en"><b>Figure 2.</b> Latency increase from co-locating prefill and
+  decode. Source: <cite><a href="https://arxiv.org/abs/2401.09670" rel="noopener">DistServe:
+  Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model
+  Serving</a></cite>.</span></figcaption>
+</figure>
+<h2 id="why-disaggregation-makes-sense"><span class="book-ko">두 단계를 분리하는 이유</span><span class="book-en" lang="en">Why disaggregation makes sense</span><a aria-label="이 절 링크" class="anchor" href="#why-disaggregation-makes-sense">#</a></h2>
+<p><span class="book-ko">PD 분해의 개념은 간단하며, 이 두 가지 매우 다른 작업을 분리하여 서로 방해받지 않도록 합니다. 그림 3은 예를 들어 아키텍처를 보여줍니다.</span><span class="book-en" lang="en">The idea of PD disaggregation is simple: separate these two very different tasks
+so they don’t get in each other’s way. Figure 3 shows an example architecture.</span></p>
+<figure>
+<img alt="Figure 3. An example prefill-decode disaggregation architecture." loading="lazy" src="images/pd-disaggregation.svg"/>
+<figcaption><span class="book-ko">그림 3. 프리필과 디코딩 분리 아키텍처의 예시입니다.</span><span class="book-en" lang="en"><b>Figure 3.</b> An example prefill-decode disaggregation
+  architecture.</span></figcaption>
+</figure>
+<p><span class="book-ko">주요 혜택에는 다음과 같은 것들이 있습니다.</span><span class="book-en" lang="en">Key benefits include:</span></p>
+<ul>
+<li><p><span class="book-ko">전용 자원 할당: 프리필과 디코딩은 서로 다른 하드웨어에서 독립적으로 스케줄링 및 스케일링할 수 있습니다. 예를 들어, 워크로드에 프롬프트 중복이 많이 발생하면(다중 회귀 대화나 에이전트 기반 워크플로우와 같이), 이는 KV 캐시의 많은 부분이 재사용될 수 있음을 의미합니다. 결과적으로 프리필에 대한 컴퓨팅 요구가 적고 디코딩에 더 많은 자원을 투입할 수 있습니다.</span><span class="book-en" lang="en"><strong>Dedicated resource allocation</strong>: Prefill and decode can be scheduled and
+scaled independently on different hardware. For example, if your workload has
+lots of prompt overlap (like multi-turn conversations or agentic workflows),
+it means much of your KV cache can be reused. As a result, there’s less
+compute demand on prefill and you can put more resources on decode.</span></p></li>
+<li><p><span class="book-ko">병렬 실행: 프리필과 디코딩 단계는 더 이상 서로 간섭하지 않습니다. 병렬로 더 효율적으로 실행할 수 있어 동시성과 처리량이 더 우수하다는 의미다. 분리도 꼬리 지연 시간 향상시킬 수 있습니다. 연어를 사용하면 긴 프리필 한 개가 기내 디코딩 요청 후면 모두를 지연시킬 수 있어 P95와 P99 지연 시간을 높일 수 있습니다.<a aria-label="tail latency" class="ref" href="llm-inference-metrics.html" title="tail latency">[1]</a></span><span class="book-en" lang="en"><strong>Parallel execution</strong>: Prefill and decode phases don’t interfere with each
+other anymore. You can run them more efficiently in parallel, which means
+better concurrency and throughput. The separation can also improve
+<a href="llm-inference-metrics.html">tail latency</a>. With collocation,
+a single long prefill can stall every in-flight decode request behind it,
+raising P95 and P99 latency.</span></p></li>
+<li><p><span class="book-ko">독립적인 튜닝: 프리필과 디코딩에 대한 다양한 최적화 기술(텐서 또는 파이프라인 병렬화와 같이)을 구현하여 TTFT 및 ITL에 대한 목표를 더 잘 충족할 수 있습니다.</span><span class="book-en" lang="en"><strong>Independent tuning</strong>: You can implement different optimization techniques
+(like tensor or pipeline parallelism) for prefill and decode to better meet
+your goals for TTFT and ITL.</span></p></li>
+</ul>
+<p><span class="book-ko"><a href="https://docs.vllm.ai/en/latest/features/disagg_prefill.html" rel="noopener">vLLM</a>, <a href="https://docs.sglang.io/docs/advanced_features/pd_disaggregation" rel="noopener">SGLang</a>, <a href="https://max.modular.com/cli/serve/#--pipeline-role-pipeline_role" rel="noopener">MAX</a>, <a href="https://docs.nvidia.com/dynamo/dev/user-guides/disaggregated-serving" rel="noopener">Dynamo</a> 및 <a href="https://llm-d.ai/docs/architecture/disaggregation" rel="noopener">llm-d</a>를 포함한 여러 오픈소스 프레임워크 및 프로젝트에서 이미 PD 분할에 대한 지원을 추가했습니다.</span><span class="book-en" lang="en">Several open-source frameworks and projects have already added support for PD
+disaggregation, including
+<a href="https://docs.vllm.ai/en/latest/features/disagg_prefill.html" rel="noopener">vLLM</a>,
+<a href="https://docs.sglang.io/docs/advanced_features/pd_disaggregation" rel="noopener">SGLang</a>,
+<a href="https://max.modular.com/cli/serve/#--pipeline-role-pipeline_role" rel="noopener">MAX</a>,
+<a href="https://docs.nvidia.com/dynamo/dev/user-guides/disaggregated-serving" rel="noopener">Dynamo</a>,
+and <a href="https://llm-d.ai/docs/architecture/disaggregation" rel="noopener">llm-d</a>.</span></p>
+<h2 id="disaggregation-isnt-always-a-silver-bullet"><span class="book-ko">분리 방식의 한계</span><span class="book-en" lang="en">Disaggregation isn’t always a silver bullet</span><a aria-label="이 절 링크" class="anchor" href="#disaggregation-isnt-always-a-silver-bullet">#</a></h2>
+<p><span class="book-ko">PD 분해가 유망하게 들리지만, 일률적인 해결책은 아닙니다.</span><span class="book-en" lang="en">As promising as PD disaggregation sounds, it’s not a one-size-fits-all fix.</span></p>
+<ul>
+<li>
+<p><span class="book-ko">임계값이 중요하며, 작업량이 너무 작거나 GPU 설정이 이 접근법에 맞게 조정되지 않으면 성능이 떨어질 수 있습니다.</span><span class="book-en" lang="en"><strong>Thresholds matter</strong>: If your workload is too small, or your GPU setup isn’t
+tuned for this approach, performance can drop (by 20-30% in our tests).</span></p>
+</li>
+<li>
+<p><span class="book-ko">로컬 프리필은 더 빠를 수 있다: 더 짧은 프롬프트의 경우 또는 디코딩 엔진이 프리픽스 캐시 적중이 높은 경우, 디코딩 작업자 상에서 프리필을 로컬로 실행하는 것이 종종 더 빠르고 간단하다.</span><span class="book-en" lang="en"><strong>Local prefill can be faster</strong>: For shorter prompts or when the decode engine
+has a high prefix cache hit, running prefill locally on the decode worker is
+often faster and simpler.</span></p>
+</li>
+<li>
+<p><span class="book-ko">데이터 전송 비용: 분할은 프리필과 디코딩 작업자 간에 KV 캐시를 빠르고 안정적으로 이동해야 합니다. 이는 솔루션이 하드웨어 및 네트워크 비대칭인 고속 저연 시간 통신 프로토콜을 지원해야 함을 의미합니다. 분해로 인한 성능 이득이 데이터 전송 비용을 능가하지 않는 한, 전체 성능은 실제로 저하될 수 있습니다. 참고용 데이터 전송을 위한 기존 방법: <a href="https://github.com/ai-dynamo/nixl" rel="noopener">NVIDIA 추론 Xfer Library (NIXL)</a>, CXL, NVMe-oF.</span><span class="book-en" lang="en"><strong>Data transfer cost</strong>: Disaggregation requires moving KV caches rapidly and
+reliably between prefill and decode workers. This means your solution must
+support fast, low-latency communication protocols that are both hardware- and
+network-agnostic. Unless the performance gains from disaggregation outweigh
+the data transfer cost, overall performance can actually degrade. Existing
+methods for data transfer for your reference:
+<a href="https://github.com/ai-dynamo/nixl" rel="noopener">NVIDIA Inference Xfer Library (NIXL)</a>,
+CXL, NVMe-oF.</span></p>
+<p><span class="book-ko">운영 환경은 다음과 같은 설계 문제를 고려합니다.</span><span class="book-en" lang="en">For production, consider the following design questions:</span></p>
+<ul>
+<li><p><span class="book-ko">디코딩 작업자가 프리필 작업자로부터 직접 KV 블록을 가져와야 하는가, 아니면 양측이 공유 캐시 티어를 사용해야 하는가?</span><span class="book-en" lang="en">Should the decode worker fetch KV blocks directly from the prefill worker,
+or should both sides use a shared cache tier?</span></p></li>
+<li><p><span class="book-ko">KV 블록은 프리필 이후에 열렬하게 움직이거나 디코딩에 실제로 필요할 때 게으르게 움직여야 하는가?</span><span class="book-en" lang="en">Should KV blocks move eagerly after prefill, or lazily when decode actually
+needs them?</span></p></li>
+<li><p><span class="book-ko">기존 캐시를 재사용할지, 로컬 프리필을 실행할지, 별도의 프리필 풀로 요청을 보낼지 라우터는 어떻게 결정하는가?</span><span class="book-en" lang="en">How does the router decide whether to reuse an existing cache, run local
+prefill, or send the request to a separate prefill pool?</span></p></li>
+</ul>
+<p><span class="book-ko">이러한 질문은 PD 분해를 <a href="kv-cache-offloading.html">KV 캐시 오프로딩</a> 및 <a href="prefix-caching.html">프리픽스 캐싱</a>으로 연결합니다. 분리된 튜닝 노브가 아닌 동일한 서빙 아키텍처의 일부로 처리합니다.</span><span class="book-en" lang="en">These questions connect PD disaggregation to
+<a href="kv-cache-offloading.html">KV cache offloading</a> and
+<a href="prefix-caching.html">prefix caching</a>. Treat them as parts
+of the same serving architecture, not isolated tuning knobs.</span></p>
+</li>
+<li>
+<p><span class="book-ko">캐시 호환성 문제: 프리필 작업자와 디코딩 작업자는 KV 레이아웃, 페이지 크기, d타입, 어텐션 변형 및 임의의 추가 캐시 메타데이터에 대해 동의해야 합니다. 이종 KV 유형(예컨대, 양자화된 KV 캐시, VLM 인코더 상태 및 추측 디코딩 캐시)은 하나의 표준 풀-어텐션 KV 텐서를 이동하는 것보다 이 핸드오프를 더 복잡하게 만들 수 있습니다.</span><span class="book-en" lang="en"><strong>Cache compatibility matters</strong>: The prefill worker and decode worker must
+agree on KV layout, page size, dtype, attention variant, and any extra cache
+metadata. Heterogeneous KV types (e.g., quantized KV caches, VLM encoder
+states, and speculative decoding caches) can make this handoff more complex
+than moving one standard full-attention KV tensor.</span></p>
+</li>
+</ul>
+<h2 id="cross-cluster-prefill-decode-disaggregation"><span class="book-ko">클러스터 간 프리필과 디코딩 분리</span><span class="book-en" lang="en">Cross-cluster prefill-decode disaggregation</span><a aria-label="이 절 링크" class="anchor" href="#cross-cluster-prefill-decode-disaggregation">#</a></h2>
+<p><span class="book-ko">많은 분할 시스템에서 프리필과 디코딩 머신은 고속 저연 시간 상호 연결로 서로 배선된 동일한 클러스터의 이웃입니다.</span><span class="book-en" lang="en">In many disaggregated systems, prefill and decode machines are neighbors in the
+same cluster, wired together by a high-speed, low-latency interconnect.</span></p>
+<p><span class="book-ko">크로스 클러스터(또는 크로스 데이터센터) PD 디스aggregation은 프리필 및 디코딩 페이즈들이 완전히 분리된 클러스터들에서, 때로는 상이한 데이터센터들 또는 지역들에서 실행되도록 워크플로우를 분할하는 것을 의미합니다.</span><span class="book-en" lang="en">Cross-cluster (or cross-datacenter) PD disaggregation means you split the
+workflow so that the prefill and decode phases run in entirely separate
+clusters, sometimes in different datacenters or regions.</span></p>
+<h3 id="why-split-prefill-and-decode-across-clusters"><span class="book-ko">서로 다른 클러스터로 나누는 이유</span><span class="book-en" lang="en">Why split prefill and decode across clusters?</span><a aria-label="이 절 링크" class="anchor" href="#why-split-prefill-and-decode-across-clusters">#</a></h3>
+<p><span class="book-ko">이 분산형 모델을 향해 인프라를 추진하는 주요 동인은 다음과 같습니다.</span><span class="book-en" lang="en">Two main drivers are pushing infrastructure toward this distributed model:</span></p>
+<ul>
+<li>
+<p><span class="book-ko">올바른 일에 맞는 칩. 프리필은 계산이 까다로운 반면 디코딩은 메모리 대역폭이 까다롭다. 실리콘 디자인은 이러한 뚜렷한 요구 사항에 부합하도록 다양해지고 있습니다.</span><span class="book-en" lang="en"><strong>The right chip for the right job</strong>. Prefill is compute-heavy, while decode
+is memory-bandwidth-heavy. Silicon design is diverging to match these distinct
+needs:</span></p>
+<ul>
+<li>
+<p><span class="book-ko">NVIDIA 루빈 CPX는 프리필 처리량을 최대화하기 위해 구축되었습니다.</span><span class="book-en" lang="en">NVIDIA Rubin CPX is built to maximize prefill throughput.</span></p>
+</li>
+<li>
+<p><span class="book-ko">Groq LPU는 빠른 디코딩 대역폭을 위해 설계되었습니다.</span><span class="book-en" lang="en">Groq LPU is engineered for rapid decode bandwidth.</span></p>
+<p><span class="book-ko">문제는 이 칩이 항상 같은 장소에 사는 것은 아니라는 것입니다. 그들은 종종 하드웨어 유형별로 그룹화된 별도의 클러스터에 배치됩니다. 프리필과 디코딩이 함께 유지되도록 강제하면 각 단계별로 최상의 하드웨어를 충분히 사용할 수 없습니다. 이를 분할하면 컴퓨팅 최적화된 기계에서 긴 프리필을 실행하고 대역폭 최적화된 기계에서 디코딩을 유지할 수 있습니다.</span><span class="book-en" lang="en">The problem is these chips don’t always live in the same place. They are
+often deployed in separate clusters, grouped by hardware type. If you force
+prefill and decode to stay together, you can’t fully use the best hardware
+for each phase. Splitting them lets you run long prefills on
+compute-optimized machines and keep decode on bandwidth-optimized ones.</span></p>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="book-ko"><strong>유연성</strong>. 운영 환경에서는 프리필과 디코딩이 고르게 스케일링되지 않는다. 트래픽과 프롬프트 길이가 변경됩니다. 프리픽스 캐시 적중 요금이 변동됩니다. 프리필이 병목 현상이 되는 경우가 있고, 디코딩이 되는 경우가 있습니다.</span><span class="book-en" lang="en"><strong>Flexibility</strong>. In production, prefill and decode don’t scale evenly. Traffic
+and prompt lengths change. Prefix cache hit rates change. Sometimes prefill
+becomes the bottleneck; sometimes decode does.</span></p>
+<p><span class="book-ko">두 단계가 하나의 클러스터에 갇히면, 고정된 비율의 자원에 갇혀 있습니다. 이는 한쪽에서는 과잉 공급을, 다른 쪽에서는 병목 현상을 초래할 수 있습니다. 군집에 걸쳐 위상을 분할하면 각 면을 자체적으로 성장시킬 수 있습니다.</span><span class="book-en" lang="en">If both stages are locked into one cluster, you’re stuck with a fixed ratio of
+resources. This can lead to overprovisioning on one side and bottlenecks on
+the other. Splitting the phases across clusters lets you grow each side on its
+own.</span></p>
+</li>
+</ul>
+<h3 id="the-core-problem-kv-cache-movement"><span class="book-ko">핵심 과제인 KV 캐시 전송</span><span class="book-en" lang="en">The core problem: KV cache movement</span><a aria-label="이 절 링크" class="anchor" href="#the-core-problem-kv-cache-movement">#</a></h3>
+<p><span class="book-ko">프리필이 종료된 후, KV 캐시는 디코딩 클러스터로 보내져야 합니다. 한 군집 안에서, 이것은 저렴합니다. 클러스터를 가로질러, 그것은 비쌀 수 있습니다. 두 가지가 까다롭습니다.</span><span class="book-en" lang="en">After prefill finishes, the KV cache must be sent to the decode cluster. Inside
+one cluster, this is cheap. Across clusters, it can be expensive. Two things
+make this tricky:</span></p>
+<ul>
+<li><p><span class="book-ko">KV 캐시는 클 수 있습니다. 네트워크를 통해 전송하면 더 빠른 프리필로 인한 이득을 지울 수 있습니다.</span><span class="book-en" lang="en"><strong>KV cache can be large</strong>. Sending it over the network can erase any gain from
+faster prefill.</span></p></li>
+<li><p><span class="book-ko">모든 요청이 혜택을 받는 것은 아닙니다. 짧은 프롬프트나 캐시된 프롬프트는 원격 프리필로 큰 이익을 얻지 못하지만, 여전히 네트워크 비용을 지불합니다.</span><span class="book-en" lang="en"><strong>Not all requests benefit</strong>. Short prompts or cached prompts don’t gain much
+from remote prefill, but you still pay the network cost.</span></p></li>
+</ul>
+<p><span class="book-ko">그래서 순진하게 모든 것을 원격 프리필 클러스터로 보내면 실제로 성능이 더 나빠질 수 있습니다.</span><span class="book-en" lang="en">So if you naively send everything to a remote prefill cluster, performance can
+actually get worse.</span></p>
+<h3 id="prefill-as-a-service"><span class="book-ko">프리필을 서비스로 제공하기</span><span class="book-en" lang="en">Prefill-as-a-Service</span><a aria-label="이 절 링크" class="anchor" href="#prefill-as-a-service">#</a></h3>
+<p><span class="book-ko">본 논문은 이러한 설정을 실행할 수 있는 실용적인 방법으로 프리필-아-서비스(PrfaaS)를 소개합니다. 아이디어는 간단합니다: 모든 것을 클러스터에 보내지 마십시오. 선택적이세요.<a aria-label="This paper" class="ref" href="https://arxiv.org/abs/2604.15039" rel="noopener" title="This paper">[1]</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2604.15039" rel="noopener">This paper</a> introduces Prefill-as-a-Service
+(PrfaaS) as a practical way to make this setup work. The idea is simple: don’t
+send everything across clusters. Be selective.</span></p>
+<ul>
+<li><p><span class="book-ko">짧은 또는 캐시된 요청을 로컬로 유지합니다.</span><span class="book-en" lang="en">Keep short or cached requests local</span></p></li>
+<li><p><span class="book-ko">원격 컴퓨팅 클러스터에 캐싱되지 않은 긴 프리필만 전송</span><span class="book-en" lang="en">Send only long, uncached prefills to remote compute clusters</span></p></li>
+</ul>
+<p><span class="book-ko">이는 교차 클러스터 PD를 라우팅 문제로 전환시킵니다. 스케줄러는 프롬프트 길이(특히 캐싱되지 않은 토큰), 프리픽스 캐시 로컬리티, 프리필 큐 압력, 디코딩 용량 및 이용 가능한 네트워크 대역폭에 기초하여 각 요청이 어디로 가야 하는지를 결정합니다.</span><span class="book-en" lang="en">This turns cross-cluster PD into a routing problem. The scheduler decides where
+each request should go based on prompt length (especially uncached tokens),
+prefix cache locality, prefill queue pressure, decode capacity, and available
+network bandwidth.</span></p>
+<p><span class="book-ko">이 논문은 표준 PD 기준선에 비해 이러한 선택적 접근법으로 강한 이득을 보고합니다.</span><span class="book-en" lang="en">The paper reports strong gains with this selective approach over the standard PD
+baseline:</span></p>
+<ul>
+<li><p><span class="book-ko">54% 더 높은 처리량</span><span class="book-en" lang="en">54% higher throughput</span></p></li>
+<li><p><span class="book-ko">64% 더 낮은 P90 TTFT</span><span class="book-en" lang="en">64% lower P90 TTFT</span></p></li>
+</ul>
+<p><span class="book-ko">이러한 이득은 단순한 더 빠른 하드웨어가 아니라 더 나은 자원 활용에서 비롯됩니다.</span><span class="book-en" lang="en">These gains come from better resource utilization, not just faster hardware.</span></p>
+<h3 id="when-should-you-use-cross-cluster-pd-disaggregation"><span class="book-ko">클러스터 간 분리가 적합한 경우</span><span class="book-en" lang="en">When should you use cross-cluster PD disaggregation?</span><a aria-label="이 절 링크" class="anchor" href="#when-should-you-use-cross-cluster-pd-disaggregation">#</a></h3>
+<p><span class="book-ko">이 배포 옵션은 다음의 경우 가장 잘 작동합니다.</span><span class="book-en" lang="en">This deployment option works best when:</span></p>
+<ul>
+<li><p><span class="book-ko">워크로드에는 캐싱되지 않은 긴 프롬프트가 많이 있습니다.</span><span class="book-en" lang="en">Your workload has many long, uncached prompts</span></p></li>
+<li><p><span class="book-ko">캐시 로컬리티, 큐잉 및 대역폭을 이해하는 스케줄러가 있습니다.</span><span class="book-en" lang="en">You have a scheduler that understands cache locality, queueing, and bandwidth</span></p></li>
+</ul>
+<p><span class="book-ko">대부분의 요청이 짧거나 캐시 중량이 많으면 일반적으로 모든 것을 하나의 클러스터에 유지하는 것이 더 간단하고 빠릅니다.</span><span class="book-en" lang="en">If most of your requests are short or cache-heavy, it usually simpler and faster
+to just keep everything in one cluster.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2401.09670" rel="noopener">DistServe: 굿풋 최적화된 큰 언어 모델 서빙을 위한 프리필 및 디코딩 분해</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2401.09670" rel="noopener">DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/pdf/2308.16369" rel="noopener">SARATHI: 청크된 프리필을 사용한 피기백 디코드에 의한 효율적인 LLM 추론</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/pdf/2308.16369" rel="noopener">SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://www.modular.com/blog/the-five-eras-of-kvcache?utm_source=llm_handbook" rel="noopener">KVCache의 5대 시대</a></span><span class="book-en" lang="en"><a href="https://www.modular.com/blog/the-five-eras-of-kvcache?utm_source=llm_handbook" rel="noopener">The Five Eras of KVCache</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2604.15039" rel="noopener">프리필-아-서비스: 차세대 모델의 KVCache는 데이터 센터 간 이동할 수 있습니다</a>.</span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2604.15039" rel="noopener">Prefill-as-a-Service: KVCache of Next-Generation Models Could Go Cross-Datacenter</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="speculative-decoding.html"><small>← 이전</small>추측 디코딩</a><a href="prefix-caching.html"><small>다음 →</small>프리픽스 캐싱</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#the-problems-with-collocating-prefill-and-decode">프리필과 디코딩을 한곳에서 실행할 때의 문제</a><a href="#why-disaggregation-makes-sense">두 단계를 분리하는 이유</a><a href="#disaggregation-isnt-always-a-silver-bullet">분리 방식의 한계</a><a href="#cross-cluster-prefill-decode-disaggregation">클러스터 간 프리필과 디코딩 분리</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

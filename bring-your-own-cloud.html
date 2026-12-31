@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자체 클라우드 활용 방식(BYOC) · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 자체 클라우드 활용 방식(BYOC)">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details open><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a aria-current="page" href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>02  /  배포 계획</span><a href="https://handbook.modular.com/getting-started/bring-your-own-cloud/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">자체 클라우드 활용 방식(BYOC)</span><span class="book-en" lang="en">Bring Your Own Cloud (BYOC)</span></h1>
+<p><span class="book-ko">기업 AI 팀은 데이터, 인프라 또는 비용에 대한 통제력을 잃지 않고 LLM 워크로드를 빠르게 확장하는 방법이라는 도전에 직면해 있습니다.</span><span class="book-en" lang="en">Enterprise AI teams face a challenge: how to quickly scale LLM workloads without
+losing control of data, infrastructure, or costs.</span></p>
+<p><span class="book-ko">대부분의 조직은 설정이 빠르고 완전히 관리되기 때문에 SaaS 추론 플랫폼으로 시작합니다. 그러나 워크로드가 성장함에 따라 이러한 플랫폼은 비싸고 제한적일 수 있습니다.</span><span class="book-en" lang="en">Most organizations start with SaaS inference platforms because they’re quick to
+set up and fully managed. As workloads grow, however, these platforms can become
+expensive and restrictive.</span></p>
+<ul>
+<li><p><span class="book-ko">데이터는 가상 프라이빗 클라우드(VPC)를 떠납니다.</span><span class="book-en" lang="en">Your data leaves your virtual private cloud (VPC)</span></p></li>
+<li><p><span class="book-ko">GPU 시간에 대해 얼마를 지불하는지 진정으로 알 수 없습니다.</span><span class="book-en" lang="en">You never truly know what you’re paying for GPU time</span></p></li>
+<li><p><span class="book-ko">준수 점검은 통과하기가 더 어려워집니다.</span><span class="book-en" lang="en">Compliance checks get harder to pass</span></p></li>
+</ul>
+<p><span class="book-ko">바로 그 자사만의 클라우드(BYOC)가 등장하는 곳입니다.</span><span class="book-en" lang="en">That’s where Bring Your Own Cloud (BYOC) comes in.</span></p>
+<h2 id="what-is-bring-your-own-cloud-byoc"><span class="book-ko">BYOC란?</span><span class="book-en" lang="en">What is Bring Your Own Cloud (BYOC)?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-bring-your-own-cloud-byoc">#</a></h2>
+<p><span class="book-ko">BYOC(Bring Your Own Cloud)는 LLM 추론 플랫폼 등 벤더의 소프트웨어를 직접 자신의 클라우드 계정 내부에서 실행할 수 있는 구축 모델입니다. 컴퓨팅, 데이터 및 네트워킹을 완전히 제어할 수 있는 동안 관리된 오케스트레이션의 편리함을 얻을 수 있습니다.</span><span class="book-en" lang="en">Bring Your Own Cloud (BYOC) is a deployment model that lets you run a vendor’s
+software, such as an LLM inference platform, directly inside your own cloud
+account. You get the convenience of managed orchestration while keeping your
+compute, data, and networking fully under your control.</span></p>
+<p><span class="book-ko">이 모델은 현대 AI 인프라에 특히 중요해졌습니다. 한편으로 AI 모델과 툴링은 너무 빠르게 진화하여 추론 스택의 모든 부분을 사내에서 구축하고 유지 관리하면 혁신과 시장 진출 시간이 느려집니다. 반면에 워크로드가 어디에서 어떻게 실행되는지, 특히 민감한 데이터를 처리할 때 여전히 소유하기를 원합니다.</span><span class="book-en" lang="en">This model has become especially important for modern AI infrastructure. On one
+hand, AI models and tooling evolve so quickly that building and maintaining
+every part of your inference stack in-house slows innovation and time to market.
+On the other hand, you still want to own where and how your workloads run,
+especially when they handle sensitive data.</span></p>
+<p><span class="book-ko">BYOC가 이 간극을 해소합니다. 이를 통해 조직은 데이터, 보안 및 운영에 대한 통제를 유지하면서도 공급업체 관리 오케스트레이션의 혜택을 누릴 수 있습니다. 즉, 순응이나 주권을 포기하지 않고도 빠르게 움직일 수 있습니다.</span><span class="book-en" lang="en">BYOC bridges this gap. It lets organizations maintain control over data,
+security, and operations while still benefiting from vendor-managed
+orchestration. In other words, you can move fast without giving up compliance or
+sovereignty.</span></p>
+<p><span class="book-ko">간단한 방법으로 표현하면 다음과 같습니다.</span><span class="book-en" lang="en">A simple way to picture it:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>SaaS</strong>: 벤더가 모든 것을 운영합니다.</span><span class="book-en" lang="en"><strong>SaaS</strong>: Vendor runs everything.</span></p></li>
+<li><p><span class="book-ko"><strong>온프레미스</strong>: 네가 다 운영해.</span><span class="book-en" lang="en"><strong>On-prem</strong>: You run everything.</span></p></li>
+<li><p><span class="book-ko"><strong>BYOC</strong>: 공급업체는 귀하의 규칙에 따라 클라우드에서 소프트웨어를 실행합니다.</span><span class="book-en" lang="en"><strong>BYOC</strong>: The vendor runs the software in your cloud, under your rules.</span></p></li>
+</ul>
+<p><span class="book-ko">BYOC는 데이터에 민감한 기업을 위한 틈새 옵션으로 시작되었습니다. 이제는 대규모 LLM과 AI 워크로드의 주류적인 전개 패턴이 됩니다.</span><span class="book-en" lang="en">BYOC began as a niche option for data-sensitive enterprises. Now, it becomes a
+mainstream deployment pattern for large-scale LLM and AI workloads.</span></p>
+<h2 id="how-does-byoc-work"><span class="book-ko">BYOC의 동작 방식</span><span class="book-en" lang="en">How does BYOC work?</span><a aria-label="이 절 링크" class="anchor" href="#how-does-byoc-work">#</a></h2>
+<p><span class="book-ko">BYOC 배포는 귀하와 공급업체가 책임을 공유합니다. 공급업체는 데이터 평면 구성 요소가 클라우드 환경에 완전히 머무르는 동안 제어 평면을 관리합니다. 고객으로서 보안과 신뢰성을 보장하기 위해 자신의 클라우드 자원(일부 작업은 공급업체에 오프로딩될 수 있지만), IAM 권한 및 네트워킹 구성을 관리할 책임이 있습니다. 이상적으로는 공급업체가 원시 데이터 또는 개인 네트워크에 직접 액세스할 수 없습니다.</span><span class="book-en" lang="en">In a BYOC deployment, you and the vendor share responsibility. The vendor
+manages the control plane while the data plane components stay entirely in your
+cloud environment. As the customer, you’re responsible for managing your own
+cloud resources (though some tasks may be offloaded to the vendor), IAM
+permissions, and networking configurations to ensure security and reliability.
+Ideally, the vendor never has direct access to your raw data or private network.</span></p>
+<p><span class="book-ko">일반적으로 작동하는 방법은 다음과 같습니다.</span><span class="book-en" lang="en">Here’s how it typically works:</span></p>
+<ol>
+<li><p><span class="book-ko">제어 평면(벤더 관리): 배포 조정, 스케일링 정책, 스케줄링, 업데이트 등을 처리합니다. 안전한 API를 통해 환경과 통신합니다.</span><span class="book-en" lang="en"><strong>Control plane (vendor-managed)</strong>: Handles deployment coordination, scaling
+policies, scheduling, updates, and more. It communicates with your
+environment through secure APIs.</span></p></li>
+<li><p><span class="book-ko">데이터 평면(고객 관리): 추론이 일어나는 곳입니다. 모델, GPU, 컴퓨팅 인스턴스 및 데이터는 모두 자체 VPC 내부에 라이브되어 컴플라이언스, 개인 정보 보호 및 완전한 격리를 보장합니다.</span><span class="book-en" lang="en"><strong>Data plane (customer-managed)</strong>: This is where inference happens. Your
+models, GPUs, compute instances, and data all live inside your own VPC,
+ensuring compliance, privacy, and full isolation.</span></p></li>
+<li><p><span class="book-ko">네트워킹 및 IAM 경계: BYOC는 엄격한 권한 범위에 의존합니다. 벤더는 배포들을 프로그램적으로(예를 들어, IAM 역할들 또는 교차 계정 액세스를 통해) 관리할 수 있지만, 데이터를 열람하거나 여과할 수 없습니다. 로그(제공업체는 디버깅 목적으로 액세스할 수 있음), 지표 및 모델 출력은 환경 내에 유지됩니다.</span><span class="book-en" lang="en"><strong>Networking and IAM boundaries</strong>: BYOC relies on strict permission scoping.
+The vendor can manage deployments programmatically (for example, through IAM
+roles or cross-account access), but is unable to view or exfiltrate data.
+Logs (the vendor may have access to them for debugging purposes), metrics,
+and model outputs stay within your environment.</span></p></li>
+</ol>
+<figure>
+<img alt="Figure 1. Vendor-managed control plane and customer-managed data plane." loading="lazy" src="images/bring-your-own-cloud-byoc-diagram.svg"/>
+<figcaption><span class="book-ko">그림 1. 공급자 관리 제어 평면 및 고객 관리 데이터 평면.</span><span class="book-en" lang="en"><b>Figure 1.</b> Vendor-managed control plane and customer-managed
+  data plane.</span></figcaption>
+</figure>
+<p><span class="book-ko">이 하이브리드 디자인은 두 세계의 최고를 제공합니다.</span><span class="book-en" lang="en">This hybrid design offers the best of both worlds:</span></p>
+<ul>
+<li><p><span class="book-ko">오케스트레이션 및 업데이트를 처리하는 관리 플랫폼의 용이성.</span><span class="book-en" lang="en">The ease of a managed platform that handles orchestration and updates.</span></p></li>
+<li><p><span class="book-ko">LLM 워크로드, 데이터 및 GPU가 귀하의 통제권에 남아 있다는 보장이 가능합니다.</span><span class="book-en" lang="en">The assurance that your LLM workloads, data, and GPUs remain in your control.</span></p></li>
+</ul>
+<aside class="note">
+<p><span class="book-ko">조직의 요구 사항에 따라 BYOC가 구현되는 방식에 뉘앙스가 있을 수 있습니다. 예를 들어, 방위 또는 의료와 같은 산업에서 팀은 제어 평면과 데이터 평면 모두에 대한 완전한 제어를 요구할 수 있습니다. 이것은 종종 완전히 격리되거나 공기 틈새가 있는 환경 내에서 최대 보안 및 준수 보증을 보장합니다.</span><span class="book-en" lang="en">There may be nuances in how BYOC is implemented, depending on an organization’s
+requirements. For example, in industries like defense or healthcare, teams may
+require complete control over both the control plane and data plane. This
+ensures maximum security and compliance assurance, often within fully isolated
+or air-gapped environments.</span></p>
+</aside>
+<p><span class="book-ko">vLLM, SGLang 또는 MAX에 구축된 것과 같은 현대 추론 시스템은 이 모델에 자연스럽게 맞는다. 중앙 집중식 제어 평면에 원활하게 연결하면서 기존 클라우드 인프라에서 실행됩니다.</span><span class="book-en" lang="en">Modern inference systems, like those built on vLLM, SGLang, or MAX, fit
+naturally into this model. They run on your existing cloud infrastructure while
+connecting seamlessly to a centralized control plane.</span></p>
+<h2 id="benefits-of-byoc-for-llm-workloads"><span class="book-ko">LLM 워크로드에 BYOC를 쓰는 이유</span><span class="book-en" lang="en">Benefits of BYOC for LLM workloads</span><a aria-label="이 절 링크" class="anchor" href="#benefits-of-byoc-for-llm-workloads">#</a></h2>
+<p><span class="book-ko">BYOC의 매력은 컴플라이언스를 훨씬 넘어선다. 다음은 주요 이점입니다.</span><span class="book-en" lang="en">The appeal of BYOC goes well beyond compliance. Here are the key benefits:</span></p>
+<h3 id="data-sovereignty-and-compliance"><span class="book-ko">데이터 주권과 규제 준수</span><span class="book-en" lang="en">Data sovereignty and compliance</span><a aria-label="이 절 링크" class="anchor" href="#data-sovereignty-and-compliance">#</a></h3>
+<p><span class="book-ko">LLM은 RAG나 AI 에이전트와 같은 기업 시스템에서 널리 채택되고 있습니다. 이러한 애플리케이션들은 종종 사설 네트워크를 떠날 수 없는 민감한 정보(예를 들어, 고객 기록)에 액세스해야 합니다.</span><span class="book-en" lang="en">LLMs are widely adopted in enterprise systems like RAG or AI agents. These
+applications often need to access sensitive information (e.g., customer records)
+that can’t leave a private network.</span></p>
+<p><span class="book-ko">BYOC를 사용하면 모든 모델 입력, 출력 및 로그가 자신의 VPC 및 클라우드 영역 내에 유지됩니다. 공유를 선택하지 않는 한 환경을 떠나는 것은 없습니다. 이는 GDPR과 같은 규제 요건을 충족하고 내부 보안 검토를 만족시키는 것을 훨씬 용이하게 합니다.</span><span class="book-en" lang="en">With BYOC, all model inputs, outputs, and logs stay inside your own VPC and
+cloud region. Nothing leaves your environment unless you choose to share it.
+This makes it far easier to meet regulatory requirements such as GDPR and to
+satisfy internal security reviews.</span></p>
+<p><span class="book-ko">금융, 의료 또는 공공 부문의 조직의 경우 이러한 수준의 통제가 필수적입니다.</span><span class="book-en" lang="en">For organizations in finance, healthcare, or the public sector, this level of
+control is a must.</span></p>
+<h3 id="gpu-flexibility-and-availability"><span class="book-ko">GPU 선택의 유연성과 가용성</span><span class="book-en" lang="en">GPU flexibility and availability</span><a aria-label="이 절 링크" class="anchor" href="#gpu-flexibility-and-availability">#</a></h3>
+<p><span class="book-ko">LLM 추론은 GPU에 크게 의존하며 공급은 지역과 공급자 간에 변동하는 경우가 많습니다. 많은 공급업체가 BYOC를 위한 멀티 클라우드 아키텍처를 지원합니다. AWS, GCP, Azure 또는 세 가지 모두를 혼합하여 워크로드를 실행할 위치를 선택할 수 있습니다.</span><span class="book-en" lang="en">LLM inference depends heavily on GPUs and supply often fluctuates across regions
+and providers. Many vendors support multi-cloud architectures for BYOC. They let
+you choose where to run your workloads, whether that’s on AWS, GCP, Azure, or a
+mix of all three.</span></p>
+<p><span class="book-ko">이것은 할 수 있다는 것을 의미합니다.</span><span class="book-en" lang="en">This means you can:</span></p>
+<ul>
+<li><p><span class="book-ko">작업로드에 가장 적합한 GPU 가용성과 가격을 제공하는 클라우드 제공자를 선택하세요.</span><span class="book-en" lang="en">Pick the cloud provider with the best GPU availability and pricing for your
+workloads.</span></p></li>
+<li><p><span class="book-ko">지역별 가격이나 프로모션을 활용하세요.</span><span class="book-en" lang="en">Take advantage of region-specific pricing or promotions.</span></p></li>
+<li><p><span class="book-ko">비용 및 성능 요구사항을 맞추기 위해 서로 다른 GPU 유형(예: NVIDIA A100, H100 또는 AMD MI300X)을 결합합니다.</span><span class="book-en" lang="en">Combine different GPU types (e.g., NVIDIA A100, H100, or AMD MI300X) to match
+cost and performance needs.</span></p></li>
+</ul>
+<p><span class="book-ko">이 유연성으로 용량을 기다리거나 계산 비용을 과도하게 지불하는 데 갇히지 않습니다.</span><span class="book-en" lang="en">This flexibility ensures you’re never stuck waiting for capacity or overpaying
+for compute.</span></p>
+<h3 id="cost-optimization-and-efficiency"><span class="book-ko">비용 최적화와 효율성</span><span class="book-en" lang="en">Cost optimization and efficiency</span><a aria-label="이 절 링크" class="anchor" href="#cost-optimization-and-efficiency">#</a></h3>
+<p><span class="book-ko">BYOC를 사용하면 데이터와 동일한 환경에서 추론을 실행하여 클라우드 간 데이터 전송으로 인한 고가의 출구 수수료를 줄입니다. 대규모 데이터 세트를 처리하는 팀의 경우 이것만으로도 큰 비용 절감으로 이어질 수 있습니다.</span><span class="book-en" lang="en">With BYOC, you run inference in the same environment as your data, reducing
+expensive egress fees from cross-cloud data transfer. For teams processing large
+datasets, this alone can translate into major cost savings.</span></p>
+<p><span class="book-ko">또한 기존 클라우드 투자를 최대한 활용할 수 있도록 도와줍니다.</span><span class="book-en" lang="en">It also helps you make the most of existing cloud investments:</span></p>
+<ul>
+<li><p><span class="book-ko">계정 내에서 직접 클라우드 크레딧이나 스타트업 프로그램을 사용하세요.</span><span class="book-en" lang="en">Use cloud credits or startup programs directly within your account.</span></p></li>
+<li><p><span class="book-ko">추론 워크로드에 전용 사용 할인, 저축 계획 또는 현물 가격을 적용합니다.</span><span class="book-en" lang="en">Apply committed use discounts, savings plans, or spot pricing to inference
+workloads.</span></p></li>
+<li><p><span class="book-ko">워크로드에 걸쳐 지출을 집계하여 공급자로부터 기업 수준의 할인을 해제합니다.</span><span class="book-en" lang="en">Aggregate spend across workloads to unlock enterprise-level discounts from
+your provider.</span></p></li>
+</ul>
+<p><span class="book-ko">예를 들어, 모듈러 클라우드 BYOC 조항은 계정에서 직접 계산하므로 이미 가지고 있는 동일한 크레딧, 할인 및 청구 관계를 사용하여 모델을 배포할 수 있습니다.</span><span class="book-en" lang="en">For example, Modular Cloud BYOC provisions compute directly in your account, so
+you can deploy models using the same credits, discounts, and billing
+relationships you already have.</span></p>
+<h3 id="no-vendor-lock-in"><span class="book-ko">공급업체 종속 방지</span><span class="book-en" lang="en">No vendor lock-in</span><a aria-label="이 절 링크" class="anchor" href="#no-vendor-lock-in">#</a></h3>
+<p><span class="book-ko">BYOC는 인프라를 클라우드 중립 상태로 유지합니다. 단일 클라우드 제공자의 스택이나 하드웨어에 묶이지 않습니다. 즉, LLM 배포 전략은 미래 지향성을 유지합니다. 요구 사항이 변경됨에 따라 클라우드, GPU 또는 오케스트레이션 도구를 통해 워크로드를 자유롭게 이동할 수 있습니다.</span><span class="book-en" lang="en">BYOC keeps your infrastructure cloud-neutral. You’re not tied to the stack or
+hardware of a single cloud provider. That means your LLM deployment strategy
+remains future-proof. As your needs change, you can freely move workloads across
+clouds, GPUs, or orchestration tools.</span></p>
+<h2 id="saas-vs-byoc-vs-on-prem"><span class="book-ko">SaaS·BYOC·온프레미스 비교</span><span class="book-en" lang="en">SaaS vs. BYOC vs. On-prem</span><a aria-label="이 절 링크" class="anchor" href="#saas-vs-byoc-vs-on-prem">#</a></h2>
+<p><span class="book-ko">LLM을 배치하는 방법을 선택하는 것은 기본적으로 모델이 어디에 살고 인프라를 누가 운영하는지에 관한 것입니다. SaaS, BYOC 또는 온프레미스라는 각 배포 모델은 제어, 비용 및 복잡성 간의 상이한 절충 관계를 제공합니다.</span><span class="book-en" lang="en">Choosing how to deploy your LLMs is essentially about where your models live and
+who runs the infrastructure. Each deployment model — SaaS, BYOC, or On-prem —
+offers different trade-offs between control, cost, and complexity.</span></p>
+<p><span class="book-ko">간단한 비교를 해볼게요.</span><span class="book-en" lang="en">Here’s a quick comparison:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">모델</span><span class="book-en" lang="en">Model</span></th>
+<th><span class="book-ko">어디가 달리는데</span><span class="book-en" lang="en">Where it runs</span></th>
+<th><span class="book-ko">인프라를 관리하는 사람</span><span class="book-en" lang="en">Who manages infrastructure</span></th>
+<th><span class="book-ko">데이터 제어</span><span class="book-en" lang="en">Data control</span></th>
+<th><span class="book-ko">최상급</span><span class="book-en" lang="en">Best for</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SaaS</td>
+<td><span class="book-ko">공급업체의 클라우드</span><span class="book-en" lang="en">Vendor’s cloud</span></td>
+<td><span class="book-ko">공급자</span><span class="book-en" lang="en">Vendor</span></td>
+<td><span class="book-ko">낮은: 데이터가 공급업체의 다중 테넌트 환경에 상주합니다</span><span class="book-en" lang="en">Low: data resides in vendor’s multi-tenant environment</span></td>
+<td><span class="book-ko">빠른 설정, 최소 옵스 오버헤드, 빠른 프로토타이핑, 비민감성 데이터</span><span class="book-en" lang="en">Fast setup, minimal ops overhead, quick prototyping, non-sensitive data</span></td>
+</tr>
+<tr>
+<td>BYOC</td>
+<td><span class="book-ko">고객의 클라우드 계정(예: AWS, GCP, Azure)</span><span class="book-en" lang="en">Customer’s cloud account (e.g., AWS, GCP, Azure)</span></td>
+<td><span class="book-ko">공급자와 고객 간에 공유</span><span class="book-en" lang="en">Shared between vendor and customer</span></td>
+<td><span class="book-ko">높은: 데이터 유지 고객 VPC</span><span class="book-en" lang="en">High: data stays in customer’s VPC</span></td>
+<td><span class="book-ko">보안/준수 요구사항, GPU 비용 최적화, 유연한 스케일링을 갖는 기업</span><span class="book-en" lang="en">Enterprises with security/compliance needs, GPU cost optimization, flexible scaling</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><a href="on-prem-llms.html">온프레미스</a></span><span class="book-en" lang="en"><a href="on-prem-llms.html">On-prem</a></span></td>
+<td><span class="book-ko">고객의 개인 데이터 센터</span><span class="book-en" lang="en">Customer’s private data center</span></td>
+<td><span class="book-ko">고객님</span><span class="book-en" lang="en">Customer</span></td>
+<td><span class="book-ko">전체: 데이터와 컴퓨트는 전적으로 고객 인프라에 남아 있습니다</span><span class="book-en" lang="en">Full: data and compute remain entirely on customer infrastructure</span></td>
+<td><span class="book-ko">망 분리 환경 또는 규제가 엄격한 산업(국방·의료 등)</span><span class="book-en" lang="en">Air-gapped or highly regulated industries (e.g., defense, healthcare)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">대부분의 기업 LLM 워크로드에서 BYOC는 최고의 중간 지대를 제공합니다. 배포가 빠르고 설계로 확보되며 규모에서도 비용 효율적입니다.</span><span class="book-en" lang="en">For most enterprise LLM workloads, BYOC provides the best middle ground. It’s
+fast to deploy, secure by design, and cost-efficient at scale.</span></p>
+<p><span class="book-ko">최대 제어, 보안 및 사용자 정의를 위해 자체 클라우드 계정에 배치할 수 있는 완전한 기능의 AI 추론 플랫폼을 제공합니다.</span><span class="book-en" lang="en">We offer a fully-featured AI inference platform which can be deployed into your
+own cloud account for maximum control, security, and customization.</span></p>
+<h2 id="frequently-asked-questions"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">Frequently asked questions</span><a aria-label="이 절 링크" class="anchor" href="#frequently-asked-questions">#</a></h2>
+<h3 id="can-byoc-work-with-multi-cloud-deployments"><span class="book-ko">멀티클라우드에서도 BYOC를 쓸 수 있을까?</span><span class="book-en" lang="en">Can BYOC work with multi-cloud deployments?</span><a aria-label="이 절 링크" class="anchor" href="#can-byoc-work-with-multi-cloud-deployments">#</a></h3>
+<p><span class="book-ko">네. BYOC는 멀티 클라우드 아키텍처에 자연스럽게 맞습니다. 보안 및 준수 정책에 따라 민감한 워크로드가 한 클라우드에 머물 수 있는 반면 글로벌 추론 트래픽은 다른 클라우드로 확장됩니다.</span><span class="book-en" lang="en">Yes. BYOC fits naturally into multi-cloud architectures. Depending on your
+security and compliance policy, sensitive workloads can stay in one cloud, while
+global inference traffic scales into others.</span></p>
+<h3 id="how-does-byoc-differ-from-saas"><span class="book-ko">BYOC와 SaaS는 어떻게 다를까?</span><span class="book-en" lang="en">How does BYOC differ from SaaS?</span><a aria-label="이 절 링크" class="anchor" href="#how-does-byoc-differ-from-saas">#</a></h3>
+<p><span class="book-ko">SaaS에서는 공급자가 모든 것을 자체 환경에서 호스팅하고 관리합니다. BYOC에서 공급자는 데이터 평면이 클라우드에서 실행되는 동안 제어 평면을 관리합니다. 컴퓨팅, 스토리지 및 네트워크 자원의 소유권을 유지합니다.</span><span class="book-en" lang="en">In SaaS, the vendor hosts and manages everything in their own environment. In
+BYOC, the vendor manages the control plane while the data plane runs in your
+cloud. You keep ownership of compute, storage, and network resources.</span></p>
+<h3 id="what-are-the-trade-offs-of-byoc"><span class="book-ko">BYOC를 선택할 때 무엇을 고려해야 할까?</span><span class="book-en" lang="en">What are the trade-offs of BYOC?</span><a aria-label="이 절 링크" class="anchor" href="#what-are-the-trade-offs-of-byoc">#</a></h3>
+<p><span class="book-ko">더 많은 주권과 유연성을 얻지만 운영 부담, 즉 자체 클라우드 환경 관리, IAM 역할 및 모니터링의 일부를 떠맡습니다. 많은 팀들이 관리된 BYOC 솔루션을 사용하여 이를 상쇄합니다.</span><span class="book-en" lang="en">You gain more sovereignty and flexibility but take on part of the operational
+burden, namely managing your own cloud environment, IAM roles, and monitoring.
+Many teams offset this by using managed BYOC solutions.</span></p>
+</article>
+<div class="pager"><a href="choosing-the-right-inference-framework.html"><small>← 이전</small>추론 프레임워크 선택하기</a><a href="on-prem-llms.html"><small>다음 →</small>온프레미스 LLM 배포</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#what-is-bring-your-own-cloud-byoc">BYOC란?</a><a href="#how-does-byoc-work">BYOC의 동작 방식</a><a href="#benefits-of-byoc-for-llm-workloads">LLM 워크로드에 BYOC를 쓰는 이유</a><a href="#saas-vs-byoc-vs-on-prem">SaaS·BYOC·온프레미스 비교</a><a href="#frequently-asked-questions">자주 묻는 질문</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

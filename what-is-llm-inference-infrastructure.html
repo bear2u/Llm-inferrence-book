@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 추론 인프라란? · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · LLM 추론 인프라란?">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details open><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a aria-current="page" href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>07  /  인프라와 운영</span><a href="https://handbook.modular.com/infrastructure-and-operations/what-is-llm-inference-infrastructure/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">LLM 추론 인프라란?</span><span class="book-en" lang="en">What is LLM inference infrastructure?</span></h1>
+<p><span class="book-ko">LLM 인프라는 LLM을 훈련, 미세 조정, 평가 및 서빙하는 데 사용되는 하드웨어, 소프트웨어 및 운영 관행의 집합입니다.</span><span class="book-en" lang="en">LLM infrastructure is the set of hardware, software, and operational practices
+used to train, fine-tune, evaluate, and serve LLMs.</span></p>
+<p><span class="book-ko">이 페이지는 운영 환경에서 학습된 모델을 실행하는 부분인 LLM 추론 인프라에 중점을 둔다. 모델 실행 GPU, 토큰 생성 런타임, 배포, 스케일링, 라우팅 및 모니터링을 위한 시스템을 포함합니다. 함께 트래픽의 변화에 따라 모델을 사용할 수 있도록 유지하고 지연 시간, 처리량 및 비용 목표를 달성하는 데 도움이 됩니다.</span><span class="book-en" lang="en">This page focuses on <strong>LLM inference infrastructure</strong>: the part that runs
+trained models in production. It includes the GPUs that execute the model, the
+runtime that generates tokens, and the systems for deployment, scaling,
+routing, and monitoring. Together, they keep models available as traffic
+changes and help you meet your latency, throughput, and cost targets.</span></p>
+<h2 id="why-general-purpose-cloud-stacks-fall-short"><span class="book-ko">범용 클라우드 환경의 한계</span><span class="book-en" lang="en">Why general-purpose cloud stacks fall short</span><a aria-label="이 절 링크" class="anchor" href="#why-general-purpose-cloud-stacks-fall-short">#</a></h2>
+<p><span class="book-ko">표준 클라우드 네이티브 인프라는 무국적 CPU 서비스를 위해 설계되었습니다. 서빙 LLM은 다음과 같은 여러 가지 방법으로 그 모델을 깨뜨린다.</span><span class="book-en" lang="en">Standard cloud-native infrastructure was designed for stateless CPU services.
+Serving LLMs breaks that model in several ways:</span></p>
+<ul>
+<li><p><span class="book-ko"><strong>GPU는 CPU와 같이 공유할 수 없습니다</strong>. 컨테이너는 폭발에 대해 "GPU 절반"을 취할 수 없습니다. 멀티기가 가중치가 있는 모델은 장치에 맞거나 맞지 않습니다. 유휴 GPU는 고가이므로 콜드 스타트를 피하기 위해 과잉 프로비저닝하면 비용이 발생합니다.</span><span class="book-en" lang="en"><strong>GPUs can’t be shared the way CPUs can.</strong> A container can’t take "half a
+GPU" for a burst. A model with multi-gigabyte weights either fits on the
+device or it doesn’t. Idle GPUs are expensive, so over-provisioning to avoid
+cold starts raises costs.</span></p></li>
+<li><p><span class="book-ko"><strong>복제본은 상태가</strong>. 각 복제본은 활성 요청에 대한 메모리-중량 KV 캐시를 보유합니다. 프리픽스 캐싱으로 복제본은 요청에 걸쳐 재사용을 위한 캐시를 유지할 수 있으므로 어떤 복제본이 요청을 처리하는지는 지연 시간에 영향을 미친다. 라운드 로빈 부하 분산은 다른 복제본에 대한 재사용 가능한 프리픽스를 놓칠 수 있습니다.<a aria-label="KV cache" class="ref" href="how-does-llm-inference-work.html#what-is-kv-cache" title="KV cache">[1]</a></span><span class="book-en" lang="en"><strong>Replicas are stateful.</strong> Each replica holds a memory-heavy
+<a href="how-does-llm-inference-work.html#what-is-kv-cache">KV cache</a>
+for active requests. With prefix caching, replicas can retain cache for
+reuse across requests, so which replica handles a request affects latency.
+Round-robin load balancing can miss reusable prefixes on other replicas.</span></p></li>
+<li><p><span class="book-ko"><strong>요청이 균일하지 않습니다</strong>. 작업은 프롬프트와 출력 길이에 따라 달라지며, 하나의 요청은 20개의 토큰을 생성하고 다른 요청은 4,000개의 토큰을 생성할 수 있습니다. 초당 요청을 세는 것은 실제 GPU 부하에 대해 거의 알려주지 않습니다.</span><span class="book-en" lang="en"><strong>Requests aren’t uniform.</strong> Work depends on prompt and output length, and
+one request may generate 20 tokens while another generates 4,000. Counting
+requests per second tells you little about actual GPU load.</span></p></li>
+<li><p><span class="book-ko"><strong>창업이 느려</strong>. LLM 용기는 크기가 큽니다. 이미지 풀과 웨이트 로딩은 트래픽 급증으로 이미 타임아웃이 발생한 후 반응형 오토스케일링이 도착하게 하고, 실시간으로 응답을 기다리고 있기 때문에 사용자는 알아차린다.</span><span class="book-en" lang="en"><strong>Startup is slow.</strong> LLM containers are large. Image pulls and weight loading
+make reactive autoscaling arrive after the traffic spike has already caused
+timeouts, and users notice because they’re waiting on a response in real
+time.</span></p></li>
+</ul>
+<p><span class="book-ko">이러한 간격은 LLM 추론이 목적적으로 구축된 스택을 필요로 하는 이유입니다.</span><span class="book-en" lang="en">These gaps are why LLM inference needs a purpose-built stack.</span></p>
+<h2 id="the-llm-inference-stack"><span class="book-ko">LLM 추론 시스템의 구성</span><span class="book-en" lang="en">The LLM inference stack</span><a aria-label="이 절 링크" class="anchor" href="#the-llm-inference-stack">#</a></h2>
+<p><span class="book-ko">위의 요건들은 추론 스택의 층들이 어떻게 함께 작동하는지를 결정합니다. 아래의 섹션들은 관련 핸드북 페이지들에 대한 링크들과 함께, 높은 레벨에서 스택의 각 부분을 커버합니다.</span><span class="book-en" lang="en">The requirements above determine how the layers of the inference stack work
+together. The sections below cover each part of the stack at a high level, with
+links to related handbook pages.</span></p>
+<h3 id="compute-hardware"><span class="book-ko">연산 하드웨어</span><span class="book-en" lang="en">Compute hardware</span><a aria-label="이 절 링크" class="anchor" href="#compute-hardware">#</a></h3>
+<p><span class="book-ko">하드웨어 계층은 주로 GPU 및 기타 가속기, 메모리, 인터커넥트, 스토리지를 포함합니다. LLM 추론, 특히 디코딩 단계는 로우 플롭보다 메모리 용량과 대역폭에 의해 더 많이 제한됩니다. 핵심 하드웨어 질문은 각 기기가 얼마나 많은 고대역폭 메모리(HBM)를 가지고 있고, 기기들이 서로 얼마나 빨리 대화할 수 있는지입니다.</span><span class="book-en" lang="en">The hardware layer mainly includes GPUs and other accelerators, memory,
+interconnects, and storage. LLM inference, especially the decode phase, is
+bound by memory capacity and bandwidth more than raw FLOPS. The key hardware
+questions are how much
+high-bandwidth memory (HBM) each device has and how fast devices can talk to
+each other.</span></p>
+<p><span class="book-ko">기억이 왜 제한 요인인지 보여주는 두 가지 예가 있습니다.</span><span class="book-en" lang="en">Here are two examples to show why memory is the limiting factor:</span></p>
+<ul>
+<li><p><span class="book-ko">BF16의 라마 3.1 70B는 가중치만 해도 약 140GB가 필요합니다. 단일 NVIDIA H100에는 <strong>80GB</strong>의 HBM이 있으므로 요청이 전달되기 전에 모델을 최소 두 개의 H100 GPU에 분할해야 합니다.</span><span class="book-en" lang="en">Llama 3.1 70B in BF16 needs about <strong>140 GB</strong> just for weights. A
+single NVIDIA H100 has <strong>80 GB</strong> of HBM, so the model must be split across at
+least two H100 GPUs before any request is served.</span></p></li>
+<li><p><span class="book-ko">동일한 70B 모델에 대한 KV 캐시는 토큰당 대략 320KB를 사용합니다. 128K-토큰 컨텍스트에서, 한 요청은 가중치 상단에 약 40GB의 캐시를 보유할 수 있습니다.</span><span class="book-en" lang="en">The KV cache for the same 70B model uses roughly <strong>320 KB per token</strong>. At a
+128K-token context, one request can hold about <strong>40 GB</strong> of cache on top of
+the weights.</span></p></li>
+</ul>
+<p><span class="book-ko">GPU에 걸쳐 모델이 분할되기 때문에 상호 연결 대역폭도 서빙 병목 현상이 됩니다.</span><span class="book-en" lang="en">Because models are split across GPUs, interconnect bandwidth also becomes a
+serving bottleneck.</span></p>
+<p><span class="book-ko">모델 사이즈와 지연 시간 대상에 대한 GPU를 선택할 때 다음을 고려하십시오.<a aria-label="choosing GPUs" class="ref" href="choosing-the-right-gpu.html" title="choosing GPUs">[1]</a></span><span class="book-en" lang="en">When <a href="choosing-the-right-gpu.html">choosing GPUs</a> for your model
+size and latency target, consider:</span></p>
+<ul>
+<li><p><span class="book-ko"><a href="on-prem-llms.html">온프레미스</a>를 실행할지, <a href="bring-your-own-cloud.html">BYOC</a>와 함께 자체 클라우드 계정에서 실행할지, 관리되는 플랫폼에서 실행할지 여부.</span><span class="book-en" lang="en">Whether to run <a href="on-prem-llms.html">on-prem</a>, in your own cloud
+account with <a href="bring-your-own-cloud.html">BYOC</a>, or on a
+managed platform.</span></p></li>
+<li><p><span class="book-ko">단일 지역이 수요를 충족시킬 수 없을 때, 특히 트래픽 피크 동안 지역에 걸쳐 GPU를 소싱하는 방법.<a aria-label="regions and providers" class="ref" href="multi-cloud-and-cross-region-inference.html" title="regions and providers">[1]</a></span><span class="book-en" lang="en">How to source GPUs across
+<a href="multi-cloud-and-cross-region-inference.html">regions and providers</a>
+when a single region can’t meet demand, especially during traffic peaks.</span></p></li>
+</ul>
+<h3 id="serving-runtime"><span class="book-ko">서빙 런타임</span><span class="book-en" lang="en">Serving runtime</span><a aria-label="이 절 링크" class="anchor" href="#serving-runtime">#</a></h3>
+<p><span class="book-ko">추론 엔진 또는 추론 프레임워크라고도 불리는 서빙 런타임은 모델 가중치를 GPU에 로딩하고 요청을 받아 토큰을 생성하는 소프트웨어입니다. 예로는 vLLM, SGLang 및 MAX가 있습니다.</span><span class="book-en" lang="en">The serving runtime, also called the inference engine or inference framework, is
+the software that loads model weights onto GPUs, accepts requests, and generates
+tokens. Examples include vLLM, SGLang, and MAX.</span></p>
+<p><span class="book-ko">런타임은 각 GPU가 요청을 얼마나 효율적으로 서비스하는지 결정합니다. 런타임은 <a href="static-dynamic-continuous-batching.html">연속 배칭</a>, 페이지드 어텐션, <a href="prefix-caching.html">프리픽스 캐싱</a>, <a href="llm-quantization.html">양자화</a>, <a href="speculative-decoding.html">추측 디코딩</a>, 병렬화 등 어떤 최적화 기법을 지원하고 얼마나 잘 구현하는지에 차이가 있습니다.<a aria-label="optimization techniques" class="ref" href="inference-optimization.html" title="optimization techniques">[1]</a><a aria-label="PagedAttention" class="ref" href="pagedattention.html" title="PagedAttention">[2]</a><a aria-label="parallelism" class="ref" href="data-tensor-pipeline-expert-hybrid-parallelism.html" title="parallelism">[3]</a></span><span class="book-en" lang="en">The runtime determines how efficiently each GPU serves requests. Runtimes
+differ in which
+<a href="inference-optimization.html">optimization techniques</a> they support and how well
+they implement them, such as
+<a href="static-dynamic-continuous-batching.html">continuous batching</a>,
+<a href="pagedattention.html">PagedAttention</a>,
+<a href="prefix-caching.html">prefix caching</a>,
+<a href="llm-quantization.html">quantization</a>,
+<a href="speculative-decoding.html">speculative decoding</a>, and
+<a href="data-tensor-pipeline-expert-hybrid-parallelism.html">parallelism</a>.</span></p>
+<p><span class="book-ko">자세한 내용은 추론 틀을 선택하는 것을 참조합니다.<a aria-label="choosing the right inference framework" class="ref" href="choosing-the-right-inference-framework.html" title="choosing the right inference framework">[1]</a></span><span class="book-en" lang="en">For more information, see
+<a href="choosing-the-right-inference-framework.html">choosing the right inference framework</a>.</span></p>
+<h3 id="model-packaging-and-deployment"><span class="book-ko">모델 패키징과 배포</span><span class="book-en" lang="en">Model packaging and deployment</span><a aria-label="이 절 링크" class="anchor" href="#model-packaging-and-deployment">#</a></h3>
+<p><span class="book-ko">이 층은 모델 가중치를 전개 가능한 아티팩트로 만듭니다. 컨테이너 이미지, 모델 파일, 미세 조정된 어댑터, 런타임 구성 및 모델을 API에 랩핑하는 서빙 코드를 포함합니다.<a aria-label="fine-tuned" class="ref" href="llm-fine-tuning.html" title="fine-tuned">[1]</a></span><span class="book-en" lang="en">This layer turns model weights into a deployable artifact. It includes the
+container image, the model files, any
+<a href="llm-fine-tuning.html">fine-tuned</a> adapters, the runtime
+configuration, and the serving code that wraps the model in an API.</span></p>
+<p><span class="book-ko">포장 선택은 콜드 스타트 시간에 영향을 미칩니다. LLM 컨테이너 이미지는 크기가 크고, 모델 가중치는 수십 기가바이트에서 조 개의 매개변수 모델에 대해 1테라바이트 이상까지 실행할 수 있습니다. 이는 이미지를 당겨서 가중치를 새로운 노드에 로딩하는 것이 첫 번째 요청이 전달되기까지 오랜 시간이 걸릴 수 있음을 의미합니다. 여기서 이루어진 결정들(예를 들어, 가중치가 이미지 내부에 선적되는지 또는 객체 저장소로부터의 스트림인지)은 오케스트레이션 계층이 얼마나 빨리 용량을 추가할 수 있는지를 결정합니다.</span><span class="book-en" lang="en">Packaging choices affect cold-start time. LLM container images are large, and
+model weights can run from tens of gigabytes to over a terabyte for
+trillion-parameter models. This means pulling an image and loading weights onto
+a fresh node can take a long time before the first request is served. Decisions
+made here (e.g., whether weights ship inside the image or stream from object
+storage) determine how quickly the orchestration layer can add capacity.</span></p>
+<h3 id="orchestration-and-scaling"><span class="book-ko">오케스트레이션과 확장</span><span class="book-en" lang="en">Orchestration and scaling</span><a aria-label="이 절 링크" class="anchor" href="#orchestration-and-scaling">#</a></h3>
+<p><span class="book-ko">오케스트레이션 계층은 복제본을 몇 개나, 어디서 실행하는지, 언제 추가하거나 제거할지를 결정합니다. 대부분의 운영 환경 배포에서 이것은 Kubernetes와 GPU 인식 자동 스케일러입니다.</span><span class="book-en" lang="en">The orchestration layer decides how many replicas run, where they run, and when
+to add or remove them. In most production deployments this is Kubernetes plus
+a GPU-aware autoscaler.</span></p>
+<p><span class="book-ko">LLM 워크로드는 표준 오토스케일링의 가정에 맞지 않는다. 콜드 스타트는 좋은 예인데 GPU 노드를 프로비저닝하고, 이미지를 당기고, 가중치 로딩하는 데 시간이 오래 걸릴 수 있습니다. 교통 급증에 대한 반응으로 추가된 용량은 종종 급증이 이미 타임아웃을 야기한 후에 도착합니다. 일반적인 스케일링 신호도 도움이 되지 않습니다: CPU 활용은 GPU 결합 작업로드에 대해 거의 말하지 않으며 GPU 활용은 더 큰 배치에 대한 공간이 있는 경우에도 장치를 바쁜 것으로 보고합니다. 어느 쪽이든 자동 스케일러에 용량을 추가할 때를 확실하게 알려주지 않는다.</span><span class="book-en" lang="en">LLM workloads don’t fit the assumptions behind standard autoscaling. Cold
+starts are a good example: provisioning a GPU node, pulling the image, and
+loading weights can take a long time. Capacity added in reaction to a
+traffic spike often arrives after the spike has already caused timeouts. The
+usual scaling signals don’t help either: CPU utilization says little about a
+GPU-bound workload, and GPU utilization reports a device as busy even when it
+has room for a larger batch. Neither reliably tells the autoscaler when to
+add capacity.</span></p>
+<p><span class="book-ko">배치는 또 다른 예입니다. 단일 복제본은 여러 GPU 또는 노드에 걸쳐 있을 수 있으며 프리필과 디코딩을 사용하여 독립적으로 스케일링되는 별도의 GPU 풀에서 실행되는 요청의 프리필 및 디코딩 단계를 분리합니다. 오케스트레이터는 이들 풀들 사이에 올바른 상호연결을 두고, KV 캐시 전송을 빠르게 유지하고, 각각의 풀을 올바른 신호에 스케일링해야 합니다.<a aria-label="prefill-decode disaggregation" class="ref" href="prefill-decode-disaggregation.html" title="prefill-decode disaggregation">[1]</a></span><span class="book-en" lang="en">Placement is another example. A single replica may span several GPUs or nodes,
+and with
+<a href="prefill-decode-disaggregation.html">prefill-decode disaggregation</a>
+the prefill and decode phases of a request run on separate GPU pools that scale
+independently. The orchestrator has to place these pools with the right
+interconnect between them, keep KV cache transfer fast, and scale each pool on
+the right signal.</span></p>
+<p><span class="book-ko">자세한 내용은 다음 섹션을 참조하세요.</span><span class="book-en" lang="en">For more information, see the following sections:</span></p>
+<ul>
+<li><p><span class="book-ko">빠른 스케일링은 콜드 스타트 문제와 어떤 척도를 확장해야 하는지 설명합니다.<a aria-label="Fast scaling" class="ref" href="fast-scaling.html" title="Fast scaling">[1]</a></span><span class="book-en" lang="en"><a href="fast-scaling.html">Fast scaling</a> explains the
+cold-start problem and which metrics to scale on.</span></p></li>
+<li><p><span class="book-ko"><a href="distributed-inference.html">분산 추론</a>은 여러 GPU, 노드 및 지역에 걸쳐 하나의 모델을 실행하는 것을 포함합니다.</span><span class="book-en" lang="en"><a href="distributed-inference.html">Distributed inference</a>
+covers running one model across multiple GPUs, nodes, and regions.</span></p></li>
+<li><p><span class="book-ko"><a href="multi-cloud-and-cross-region-inference.html">멀티 클라우드 및 크로스-영역 추론</a>은 가용성, 컴플라이언스 및 비용에 대해 공급자 간에 용량을 배치하는 것을 포함합니다.</span><span class="book-en" lang="en"><a href="multi-cloud-and-cross-region-inference.html">Multi-cloud and cross-region inference</a>
+covers placing capacity across providers for availability, compliance, and
+cost.</span></p></li>
+</ul>
+<h3 id="gateway-and-routing"><span class="book-ko">게이트웨이와 라우팅</span><span class="book-en" lang="en">Gateway and routing</span><a aria-label="이 절 링크" class="anchor" href="#gateway-and-routing">#</a></h3>
+<p><span class="book-ko">게이트웨이는 애플리케이션 트래픽의 진입 지점입니다. API(보통 OpenAI 호환 또는 Anthropic 호환 엔드포인트)를 노출하고 인증 및 요금 제한을 시행하며 각 요청을 처리해야 하는 복제본을 결정합니다.<a aria-label="OpenAI-compatible" class="ref" href="openai-compatible-api.html" title="OpenAI-compatible">[1]</a><a aria-label="Anthropic-compatible" class="ref" href="anthropic-compatible-api.html" title="Anthropic-compatible">[2]</a></span><span class="book-en" lang="en">The gateway is the entry point for application traffic. It exposes an API
+(usually an <a href="openai-compatible-api.html">OpenAI-compatible</a> or
+<a href="anthropic-compatible-api.html">Anthropic-compatible</a> endpoint),
+enforces authentication and rate limits, and decides which replica should
+handle each request.</span></p>
+<p><span class="book-ko">라우팅 결정은 모델이 수행해야 하는 작업의 양에 영향을 미칠 수 있습니다. 각각의 복제본은 KV 캐시 상태를 유지하기 때문에, 캐시에 매칭 프롬프트 프리픽스를 갖는 복제본으로 요청을 전송하는 것은 수천 개의 프롬프트 토큰의 재계산을 피할 수 있습니다. <a href="inference-routing.html">추론 라우팅</a>은 프리픽스 인식, 캐시 인식 및 프리필/디코드 인식 라우팅 전략을 포함합니다. 애플리케이션이 여러 모델을 함께 체인하는 경우, 게이트웨이는 또한 <a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a>들을 조정할 수 있습니다.</span><span class="book-en" lang="en">Routing decisions can affect how much work the model needs to do. Because each
+replica holds KV cache state, sending a request to a replica with a matching
+prompt prefix in cache can avoid recomputing thousands of prompt tokens.
+<a href="inference-routing.html">Inference routing</a> covers
+prefix-aware, cache-aware, and prefill/decode-aware routing strategies. When an
+application chains several models together, the gateway may also coordinate
+<a href="multi-model-inference-pipelines.html">multi-model inference pipelines</a>.</span></p>
+<h3 id="observability"><span class="book-ko">관측 가능성</span><span class="book-en" lang="en">Observability</span><a aria-label="이 절 링크" class="anchor" href="#observability">#</a></h3>
+<p><span class="book-ko">관측 가능성 스택 전체에 걸쳐 지표, 로그, 트레이스 및 이벤트를 수집하여 시스템이 무엇을 하고 있는지 및 이유를 알 수 있습니다. 요청률 및 오류율과 같은 일반적인 적용 지표은 여전히 중요하지만 LLM 추론에서는 표준 대시보드가 추적하지 않는 지표이 필요합니다.</span><span class="book-en" lang="en">Observability collects metrics, logs, traces, and events across the stack so you
+can see what the system is doing and why. General application metrics such as
+request rate and error rate still matter, but LLM inference requires metrics
+that standard dashboards don’t track:</span></p>
+<ul>
+<li><p><span class="book-ko">제1 토큰에 대한 시간(TTFT) 및 토큰간 지연 시간(ITL)</span><span class="book-en" lang="en">Time to first token (TTFT) and inter-token latency (ITL)</span></p></li>
+<li><p><span class="book-ko">초당, 복제본당 및 요청당 토큰</span><span class="book-en" lang="en">Tokens per second, per replica and per request</span></p></li>
+<li><p><span class="book-ko">대기 대기 시간 및 기내 요청 카운트</span><span class="book-en" lang="en">Queue wait time and in-flight request count</span></p></li>
+<li><p><span class="book-ko">KV 캐시 이용률 및 프리픽스-캐시 적중률</span><span class="book-en" lang="en">KV cache utilization and prefix-cache hit rate</span></p></li>
+<li><p><span class="book-ko">GPU 메모리 사용 및 메모리 외 이벤트</span><span class="book-en" lang="en">GPU memory usage and out-of-memory events</span></p></li>
+</ul>
+<p><span class="book-ko">이러한 측정이 없으면 낮은 GPU 활용도 또는 상승하는 TTFT를 진단하는 것은 추측 작업이 됩니다. 주요 지연 시간 및 처리량 지표에 대한 자세한 내용은 LLM 추론 지표을 참조하세요.<a aria-label="LLM inference metrics" class="ref" href="llm-inference-metrics.html" title="LLM inference metrics">[1]</a></span><span class="book-en" lang="en">Without these measurements, diagnosing low GPU utilization or rising TTFT
+becomes guesswork. See
+<a href="llm-inference-metrics.html">LLM inference metrics</a> for more
+information about the key latency and throughput metrics.</span></p>
+<p><span class="book-ko">관측 가능성 계층은 GPU 요금이 도착할 때까지 팀들이 종종 간과하는 비용 대 서빙 관리도 지원해야 합니다. 워크로드별 비용을 추적하고, 비용 목표를 달성하기 위해 모델 선택, 하드웨어, 배칭, 라우팅, 스케일링 정책을 조정하는 것을 의미합니다. 이는 추론 비용이 진행 중이고 토큰 사용 또는 프로비저닝된 GPU 용량과 함께 증가하기 때문에 중요합니다. 출시 시 가격이 저렴한 모델은 트래픽이 증가하면 가장 큰 라인 품목이 될 수 있습니다. 일실 비용 자료가 없으면 어떤 모델, 임차인, 스케일링 정책이 책임지는지 알 수 없습니다.</span><span class="book-en" lang="en">The observability layer should also support <strong>cost-to-serve management</strong>, which
+teams often overlook until the GPU bill arrives. It means tracking the cost of
+each workload and tuning model choice, hardware, batching, routing, and scaling
+policies to meet cost targets. This is important because inference cost is
+ongoing and grows with token usage or provisioned GPU capacity. A model that’s
+affordable at launch can become the largest line item once traffic grows.
+Without per-workload cost data, you can’t tell which model, tenant, or scaling
+policy is responsible.</span></p>
+<p><span class="book-ko">자세한 내용은 <a href="comprehensive-observability.html">LLM 관측 가능성</a> 참조.</span><span class="book-en" lang="en">For more information, see
+<a href="comprehensive-observability.html">LLM observability</a>.</span></p>
+<h3 id="inference-operations"><span class="book-ko">추론 운영</span><span class="book-en" lang="en">Inference operations</span><a aria-label="이 절 링크" class="anchor" href="#inference-operations">#</a></h3>
+<p><span class="book-ko">추론 연산은 모델, 트래픽 및 팀이 변경됨에 따라 스택을 계속 실행합니다. 이러한 관행에는 모델 출시, 카나리아 및 청록색 롤아웃, 자동 롤백, 액세스 제어, 비용 귀속 및 유휴 GPU 정리가 포함됩니다.</span><span class="book-en" lang="en">Inference operations keep the stack running as models, traffic, and teams
+change. These practices include CI/CD for model releases, canary and blue-green
+rollouts, automatic rollback, access control, cost attribution, and cleanup of
+idle GPUs.</span></p>
+<p><span class="book-ko">이러한 워크플로우는 반복적인 모델 업데이트를 통해 배포가 신뢰할 수 있도록 돕습니다. 인퍼런스옵스와 경영진은 워크플로를 설명하고 추론 코스트는 직원에게 필요한 것을 포함하고 이를 유지합니다.<a aria-label="InferenceOps and management" class="ref" href="inferenceops-and-management.html" title="InferenceOps and management">[1]</a><a aria-label="inference cost" class="ref" href="build-and-maintenance-cost.html" title="inference cost">[2]</a></span><span class="book-en" lang="en">These workflows help a deployment remain reliable through repeated model
+updates.
+<a href="inferenceops-and-management.html">InferenceOps and management</a>
+describes the workflows, and
+<a href="build-and-maintenance-cost.html">inference cost</a>
+covers what it takes to staff and sustain them.</span></p>
+<h3 id="security-and-compliance"><span class="book-ko">보안과 규제 준수</span><span class="book-en" lang="en">Security and compliance</span><a aria-label="이 절 링크" class="anchor" href="#security-and-compliance">#</a></h3>
+<p><span class="book-ko">보안 및 컴플라이언스는 스택 전체에 적용됩니다. 표준 애플리케이션 제어와 함께, 각 계층은 LLM-특정 책임들을 갖는다.</span><span class="book-en" lang="en">Security and compliance apply across the stack. Alongside standard application
+controls, each layer has LLM-specific responsibilities:</span></p>
+<ul>
+<li><p><span class="book-ko">게이트웨이: 인증, 입주자당 요금 제한, 프롬프트 주입, jailbreak 및 유출된 비밀에 대한 입력 및 출력 필터링.</span><span class="book-en" lang="en"><strong>Gateway</strong>: authentication, per-tenant rate limits, and input and output
+filtering for prompt injection, jailbreaks, and leaked secrets.</span></p></li>
+<li><p><span class="book-ko">오케스트레이션: GDPR 등 데이터 레지던시 및 국경 간 이전 규정을 만족하는 지역에 복제본을 배치하고, 클러스터 또는 노드 수준에서 테넌트를 격리합니다.</span><span class="book-en" lang="en"><strong>Orchestration</strong>: placing replicas in regions that satisfy data residency and
+cross-border transfer rules such as GDPR, and isolating tenants at the cluster
+or node level.</span></p></li>
+<li><p><span class="book-ko">패키징 및 런타임: 모델 가중치, 어댑터, 미세 조정 데이터에 액세스할 수 있는 사람을 제어하고 배포 전에 아티팩트 프로브렌스를 확인합니다.</span><span class="book-en" lang="en"><strong>Packaging and runtime</strong>: controlling who can access model weights, adapters,
+and fine-tuning data, and verifying artifact provenance before deployment.</span></p></li>
+<li><p><span class="book-ko"><strong>관측 가능성</strong>: 민감한 데이터를 정책이 허용하는 것보다 더 오래 저장하지 않고 디버깅을 위한 프롬프트 및 출력을 로깅합니다.</span><span class="book-en" lang="en"><strong>Observability</strong>: logging prompts and outputs for debugging without storing
+sensitive data longer than policy allows.</span></p></li>
+<li><p><span class="book-ko">운영 환경 모델에 대한 역할 기반 접근 제어, 배포별 감사 로그 및 모델 변경에 대한 승인 워크플로우 운영.</span><span class="book-en" lang="en"><strong>Operations</strong>: role-based access control for production models, audit logs
+for every deployment, and approval workflows for model changes.</span></p></li>
+</ul>
+<p><span class="book-ko">팀은 프롬프트와 데이터를 자신의 환경 안에 유지하기 위해 셀프 호스팅을 선택하는 경우가 많습니다. 모든 계층은 그 경계를 유지하는 컨트롤이 필요합니다.</span><span class="book-en" lang="en">Teams often choose self-hosting to keep prompts and data inside their own
+environment. Every layer needs controls that maintain that boundary.</span></p>
+<h2 id="inference-infrastructure-solutions-build-buy-or-both"><span class="book-ko">추론 인프라의 자체 구축·외부 도입·혼합 방식</span><span class="book-en" lang="en">Inference infrastructure solutions: build, buy, or both</span><a aria-label="이 절 링크" class="anchor" href="#inference-infrastructure-solutions-build-buy-or-both">#</a></h2>
+<p><span class="book-ko">추론 인프라를 제공하는 방법은 세 가지로 공통적으로 볼 수 있습니다.</span><span class="book-en" lang="en">There are three common ways to provision inference infrastructure.</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">접근법</span><span class="book-en" lang="en">Approach</span></th>
+<th><span class="book-ko">네가 관리하는 거</span><span class="book-en" lang="en">What you manage</span></th>
+<th><span class="book-ko">최상급</span><span class="book-en" lang="en">Best for</span></th>
+<th><span class="book-ko">트레이드오프</span><span class="book-en" lang="en">Trade-off</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko"><strong>서버리스 LLM API</strong></span><span class="book-en" lang="en"><strong>Serverless LLM APIs</strong></span></td>
+<td><span class="book-ko">API 호출 이하가 없습니다</span><span class="book-en" lang="en">Nothing below the API call</span></td>
+<td><span class="book-ko">프로토타입, 저부피 또는 스피키, 독점 프론티어 모델</span><span class="book-en" lang="en">Prototypes, low or spiky volume, proprietary frontier models</span></td>
+<td><span class="book-ko">규모별 토큰당 비용, 제한된 제어, 데이터가 VPC를 떠납니다</span><span class="book-en" lang="en">Per-token cost at scale, limited control, data leaves your VPC</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>관리 추론 플랫폼</strong></span><span class="book-en" lang="en"><strong>Managed inference platform</strong></span></td>
+<td><span class="book-ko">모델 및 응용 프로그램 코드; 플랫폼은 스택을 실행합니다</span><span class="book-en" lang="en">Models and application code; platform runs the stack</span></td>
+<td><span class="book-ko">자체 호스팅이 가능한 팀은 모델을 개방하지만 모든 계층을 직원으로 배치하고 싶지 않습니다</span><span class="book-en" lang="en">Teams that self-host open models but don’t want to staff every layer</span></td>
+<td><span class="book-ko">플랫폼 적합 및 가격 책정; 일부 계층은 의견이 있습니다</span><span class="book-en" lang="en">Platform fit and pricing; some layers are opinionated</span></td>
+</tr>
+<tr>
+<td><span class="book-ko"><strong>쿠버네티스에 직접 구축하기</strong></span><span class="book-en" lang="en"><strong>Self-built on Kubernetes</strong></span></td>
+<td><span class="book-ko">모든 레이어</span><span class="book-en" lang="en">Every layer</span></td>
+<td><span class="book-ko">강력한 인프라 엔지니어링과 엄격한 맞춤화 요구 사항을 가진 팀</span><span class="book-en" lang="en">Teams with strong infrastructure engineering and strict customization needs</span></td>
+<td><span class="book-ko">가장 높은 엔지니어링 및 유지 관리 비용, 가장 느린 운영 시간 환경</span><span class="book-en" lang="en">Highest engineering and maintenance cost, slowest time to production</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="book-ko">차이를 보는 또 다른 방법은 추론 스택에 각 접근법을 매핑하는 것입니다. 자신을 관리하는 층이 많을수록 더 많은 통제력을 얻고 더 많은 공학을 맡게 됩니다.</span><span class="book-en" lang="en">Another way to see the difference is to map each approach onto the inference
+stack. The more layers you manage yourself, the more control you get and the
+more engineering you take on.</span></p>
+<figure>
+<img alt="Figure 1. Which layers of the inference stack you manage under each approach." loading="lazy" src="images/inference-solutions-stack.png"/>
+<figcaption><span class="book-ko">그림 1. 추론 스택의 어떤 층을 각 접근법에서 관리하는지 확인합니다.</span><span class="book-en" lang="en">
+<b>Figure 1.</b> Which layers of the inference stack you manage under each
+    approach.
+  </span></figcaption>
+</figure>
+<p><span class="book-ko">결정은 일반적으로 양, 제어 및 인력 확보로 귀결됩니다. 아래의 섹션에서는 각 접근법이 실제로 어떻게 보이는지 설명합니다.</span><span class="book-en" lang="en">The decision usually comes down to volume, control, and staffing. The sections
+below describe what each approach looks like in practice.</span></p>
+<h3 id="serverless-llm-apis"><span class="book-ko">서버리스 LLM API</span><span class="book-en" lang="en">Serverless LLM APIs</span><a aria-label="이 절 링크" class="anchor" href="#serverless-llm-apis">#</a></h3>
+<p><span class="book-ko">호스트 엔드포인트로 요청을 보내고 토큰당 결제합니다. 제공자가 하드웨어를 선택하고 서빙 런타임을 실행하며 용량을 스케일링하므로 스택을 볼 수 없습니다. 이 카테고리는 오픈AI, 앤트로픽과 같은 독점 모델 API와 함께 투게더 AI, 불꽃 AI와 같은 제공자의 오픈 모델에 대한 서버리스 엔드포인트를 포함합니다. 종종 가장 빠른 시작 방법이지만, 고량, 안정적인 볼륨에서 잘 활용된 전용 배포보다 더 많은 비용이 들 수 있습니다.</span><span class="book-en" lang="en">You send requests to a hosted endpoint and pay per token. The provider picks
+the hardware, runs the serving runtime, and scales capacity, so you never see
+the stack. This category includes proprietary model APIs such as OpenAI and
+Anthropic, as well as serverless endpoints for open models from providers such
+as Together AI and Fireworks AI. It’s often the fastest way to start, but can
+cost more than a well-utilized dedicated deployment at high, steady volume.</span></p>
+<p><span class="book-ko">전체 비교를 위해 서버리스 대 자체 호스팅 LLM 추론을 참조하세요.<a aria-label="serverless vs. self-hosted LLM inference" class="ref" href="serverless-vs-self-hosted-llm-inference.html" title="serverless vs. self-hosted LLM inference">[1]</a></span><span class="book-en" lang="en">For a full comparison, see
+<a href="serverless-vs-self-hosted-llm-inference.html">serverless vs. self-hosted LLM inference</a>.</span></p>
+<h3 id="managed-inference-platforms"><span class="book-ko">관리형 추론 플랫폼</span><span class="book-en" lang="en">Managed inference platforms</span><a aria-label="이 절 링크" class="anchor" href="#managed-inference-platforms">#</a></h3>
+<p><span class="book-ko">자신만의 모델 가중치와 응용 코드를 가져오면 플랫폼에서 서빙 런타임, 라우팅, 스케일링, 관측 가능성 등을 실행합니다. 플랫폼은 vLLM이나 MAX와 같은 서빙 런타임과 동일하지 않다. 플랫폼은 주변 계층과 함께 귀하를 대신하여 런타임을 실행합니다.</span><span class="book-en" lang="en">You bring your own model weights and application code, and the platform runs the
+serving runtime, routing, scaling, and observability for you. Note that a
+platform isn’t the same as a serving runtime such as vLLM or MAX. The platform
+runs a runtime on your behalf, along with the layers around it.</span></p>
+<p><span class="book-ko">관리 추론 플랫폼은 일반적으로 두 가지 형태로 제공됩니다.</span><span class="book-en" lang="en">Managed inference platforms usually come in two forms.</span></p>
+<ul>
+<li><p><span class="book-ko">호스팅된 플랫폼을 사용하면 공급자가 GPU를 공급하고 불꽃 AI 또는 투게더 AI의 전용 배포와 마찬가지로 요청 및 데이터가 해당 GPU로 전달됩니다.</span><span class="book-en" lang="en">With a hosted platform, the provider supplies
+the GPUs and your requests and data go to them, as with dedicated deployments
+from Fireworks AI or Together AI.</span></p></li>
+<li><p><span class="book-ko"><a href="bring-your-own-cloud.html">BYOC</a> 플랫폼을 사용하면 제공자가 자신의 클라우드 계정 내에서 GPU를 관리하므로 플랫폼이 스택을 처리하는 동안 클라우드 인프라가 귀하에게 유지됩니다.</span><span class="book-en" lang="en">With a <a href="bring-your-own-cloud.html">BYOC</a> platform, the provider
+manages
+GPUs inside your own cloud account, so cloud infrastructure stays with you while
+the platform still handles the stack.</span></p></li>
+</ul>
+<p><span class="book-ko">이러한 옵션을 직접 배포하기 위해 고려하고 있다면 기꺼이 논의해 드리겠습니다. 위에서 설명한 런타임, 라우팅, 스케일링, 관측 가능성 계층을 모두 커버하는 추론 플랫폼을 구축하여 레이어마다 직접 인력을 배치하지 않고도 자체 GPU에서 오픈 모델을 실행할 수 있습니다.</span><span class="book-en" lang="en">If you’re weighing these options for your own deployment, we’re happy to talk
+it through. We've built an inference platform that covers the runtime,
+routing, scaling, and observability layers described above, so you can run
+open models on your own GPUs without staffing every layer yourself.</span></p>
+<h3 id="self-built-on-kubernetes"><span class="book-ko">쿠버네티스에 직접 구축하기</span><span class="book-en" lang="en">Self-built on Kubernetes</span><a aria-label="이 절 링크" class="anchor" href="#self-built-on-kubernetes">#</a></h3>
+<p><span class="book-ko">GPU 노드, vLLM, SGLang 또는 MAX와 같은 오픈 서빙 런타임, 오토스케일러, 라우터, 관측 가능성 및 릴리스 툴링 등 모든 레이어를 직접 조립합니다. 이것은 최대 제어력을 제공하며 어떤 플랫폼도 충족하지 못하는 맞춤화 요구가 있는 팀의 일반적인 선택입니다. 또한 가장 많은 엔지니어링 및 진행 중인 유지 보수 작업을 수행합니다. <a href="build-and-maintenance-cost.html">추론 비용</a>은 그 작업이 포함되는 것을 다룹니다.</span><span class="book-en" lang="en">You assemble every layer yourself: GPU nodes, an open serving runtime such as
+vLLM, SGLang, or MAX, an autoscaler, a router, observability, and release
+tooling. This gives you maximum control and is the usual choice for
+teams with customization needs that no platform meets. It also carries the
+most engineering and ongoing maintenance work.
+<a href="build-and-maintenance-cost.html">Inference cost</a>
+covers what that work involves.</span></p>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="do-i-need-my-own-llm-infrastructure-or-can-i-just-use-an-api"><span class="book-ko">자체 인프라가 필요할까, API만으로 충분할까?</span><span class="book-en" lang="en">Do I need my own LLM infrastructure, or can I just use an API?</span><a aria-label="이 절 링크" class="anchor" href="#do-i-need-my-own-llm-infrastructure-or-can-i-just-use-an-api">#</a></h3>
+<p><span class="book-ko">볼륨이 적고 데이터가 환경을 떠날 수 있는 경우 API로 시작하십시오. 규모의 토큰 비용이 오픈 모델 실행 비용을 초과하거나, 컴플라이언스 규칙이 적용되거나, 지연 시간 및 맞춤화에 대한 제어가 필요한 경우 자체 인프라로 이동합니다. 많은 팀들이 일부 워크로드의 경우 API를, 다른 경우에는 자체 호스팅 모델을 모두 운영합니다.</span><span class="book-en" lang="en">Start with an API if your volume is low and your data can leave your
+environment. Move to your own infrastructure when token costs at scale exceed
+the cost of running open models, when compliance rules apply, or when you need
+control over latency and customization. Many teams run both: APIs for some
+workloads and self-hosted models for others.</span></p>
+<h3 id="can-i-run-llm-inference-on-my-existing-kubernetes-cluster"><span class="book-ko">기존 쿠버네티스 클러스터에서도 추론할 수 있을까?</span><span class="book-en" lang="en">Can I run LLM inference on my existing Kubernetes cluster?</span><a aria-label="이 절 링크" class="anchor" href="#can-i-run-llm-inference-on-my-existing-kubernetes-cluster">#</a></h3>
+<p><span class="book-ko">네, 그리고 대부분의 자체 호스팅 배포가 그렇습니다. 쿠버네티스는 포드를 GPU 노드에 스케줄링하고, 새로운 버전을 롤아웃하며, 실패한 복제본을 재시작하는 등 일반적인 부분을 잘 처리합니다. 제공하지 않는 것은 LLM이 알고 있는 것입니다. 여전히 CPU가 아닌 요청 동시성으로 스케일링하는 오토스케일러, 단순히 라운드 로빈의 밸런싱이 아닌 KV 캐시 로컬리티를 파악하는 라우터, 모델 가중치를 새로운 노드에 로딩하기 위한 빠른 경로를 추가해야 합니다. 그 조각들은 대부분의 엔지니어링 노력이 들어가는 곳입니다.</span><span class="book-en" lang="en">Yes, and most self-hosted deployments do. Kubernetes handles the generic parts
+well: scheduling Pods onto GPU nodes, rolling out new versions, and restarting
+failed replicas. What it doesn’t provide is anything LLM-aware. You still need
+to add an autoscaler that scales on request concurrency rather than CPU, a
+router that understands KV cache locality instead of simply balancing
+round-robin, and a fast path for loading model weights onto new nodes. Those
+pieces are where most of the engineering effort goes.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko"><a href="https://developer.nvidia.com/blog/deploying-disaggregated-llm-inference-workloads-on-kubernetes/" rel="noopener">쿠버네테스 상에 디스aggregated LLM 추론 워크로드의 배치</a></span><span class="book-en" lang="en"><a href="https://developer.nvidia.com/blog/deploying-disaggregated-llm-inference-workloads-on-kubernetes/" rel="noopener">Deploying Disaggregated LLM Inference Workloads on Kubernetes</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://www.modular.com/blog/why-llm-inference-needs-a-new-kind-of-router-part-1" rel="noopener">LLM 추론이 새로운 종류의 라우터를 필요로 하는 이유 - 파트 1</a></span><span class="book-en" lang="en"><a href="https://www.modular.com/blog/why-llm-inference-needs-a-new-kind-of-router-part-1" rel="noopener">Why LLM Inference Needs a New Kind of Router - Part 1</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="infrastructure-and-operations.html"><small>← 이전</small>인프라와 운영</a><a href="build-and-maintenance-cost.html"><small>다음 →</small>추론 비용</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#why-general-purpose-cloud-stacks-fall-short">범용 클라우드 환경의 한계</a><a href="#the-llm-inference-stack">LLM 추론 시스템의 구성</a><a href="#inference-infrastructure-solutions-build-buy-or-both">추론 인프라의 자체 구축·외부 도입·혼합 방식</a><a href="#faqs">자주 묻는 질문</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

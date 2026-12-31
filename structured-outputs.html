@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구조화된 출력 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 구조화된 출력">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details ><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details open><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a aria-current="page" href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>04  /  모델과의 상호작용</span><a href="https://handbook.modular.com/model-interaction/structured-outputs/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">구조화된 출력</span><span class="book-en" lang="en">Structured outputs</span></h1>
+<p><span class="book-ko">구조화된 출력들은 JSON, XML 또는 regex-정의된 패턴과 같은 특정의 기계 판독가능한 포맷을 따르는 LLM으로부터의 응답들입니다. 모델은 자유형태의 산문을 생성하는 대신 다운스트림 시스템에 의해 직접 파싱되어 사용될 수 있는 데이터를 생성합니다.</span><span class="book-en" lang="en">Structured outputs are responses from an LLM that follow a specific,
+machine-readable format, such as JSON, XML, or a regex-defined pattern. Instead
+of generating free-form prose, the model produces data that can be parsed and
+used directly by downstream systems.</span></p>
+<p><span class="book-ko">다음은 예시입니다.</span><span class="book-en" lang="en">Here is an example:</span></p>
+<div class="codewrap"><pre><code class="language-json">{
+  "name": "LLM Inference Handbook",
+  "author": "Modular",
+  "website": "handbook.modular.com",
+  "summary": "A practical handbook for engineers building, optimizing, scaling, and operating LLM inference systems in production."
+}
+</code></pre></div>
+<h2 id="why-do-structured-outputs-matter"><span class="book-ko">구조화된 출력이 중요한 이유</span><span class="book-en" lang="en">Why do structured outputs matter?</span><a aria-label="이 절 링크" class="anchor" href="#why-do-structured-outputs-matter">#</a></h2>
+<p><span class="book-ko">LLM으로 작업할 때 출력은 종종 자유형태 텍스트입니다. 인간으로서 우리는 이러한 반응을 쉽게 읽고 해석할 수 있습니다.</span><span class="book-en" lang="en">When you work with an LLM, the output is often free-form text. As humans, we can
+easily read and interpret these responses.</span></p>
+<p><span class="book-ko">그러나 LLM(예를 들어, 모델의 응답을 다른 서비스, API 또는 데이터베이스에 연결하는 것)으로 더 큰 애플리케이션을 구축하는 경우 예측 가능한 구조가 필요합니다. 그렇지 않으면, 프로그램은 무엇을 추출해야 하는지 또는 어느 분야가 어디로 가는지를 어떻게 알 수 있는가?</span><span class="book-en" lang="en">However, if you’re building a larger application with an LLM (e.g., one that
+connects the model’s response to another service, API, or database), you need
+predictable structure. Otherwise, how does your program know what to extract or
+which field goes where?</span></p>
+<p><span class="book-ko">구조화된 출력이 들어오는 곳입니다. 그들은 모델에 따라야 할 명확하고 기계 판독 가능한 형식을 제공하여 자동화 및 통합을 더 신뢰할 수 있게 합니다.</span><span class="book-en" lang="en">That’s where structured outputs come in. They give the model a clear,
+machine-readable format to follow, making automation and integration more
+reliable.</span></p>
+<p><span class="book-ko">예를 들어, 지원 티켓을 읽고 제품 팀에 대한 통찰력을 요약하는 분석 비서를 구축하고 있습니다. LLM을 반환하기를 원하십니다.</span><span class="book-en" lang="en">For example, you’re building an analytics assistant that reads support tickets
+and summarizes insights for the product team. You want the LLM to return:</span></p>
+<ul>
+<li><p><span class="book-ko">사용자가 언급한 주요 이슈,</span><span class="book-en" lang="en">the top issues mentioned by users,</span></p></li>
+<li><p><span class="book-ko">주파수,</span><span class="book-en" lang="en">their frequency,</span></p></li>
+<li><p><span class="book-ko">그리고 전체적인 감성 점수.</span><span class="book-en" lang="en">and an overall sentiment score.</span></p></li>
+</ul>
+<p><span class="book-ko">모델이 다음과 같은 평문으로 답하면.</span><span class="book-en" lang="en">If the model replies in plain text, like:</span></p>
+<blockquote>
+<p><span class="book-ko">"대부분의 고객들은 느린 적재 시간과 결제 오류를 호소한다. 전체적인 톤은 약간 부정적이다"</span><span class="book-en" lang="en">“Most customers complain about slow loading times and payment errors. The
+overall tone is slightly negative.”</span></p>
+</blockquote>
+<p><span class="book-ko">인간 독자는 괜찮지만 자동 대시보드는 거의 쓸모가 없습니다. 이러한 통찰력을 수동으로 추출하거나 복잡한 파싱 코드를 작성해야 합니다.</span><span class="book-en" lang="en">That’s fine for a human reader, but nearly useless for an automated dashboard.
+You have to manually extract those insights or write complex parsing code.</span></p>
+<p><span class="book-ko">이제 이것을 이 구조화된 출력과 비교해보세요.</span><span class="book-en" lang="en">Now compare that to this structured output:</span></p>
+<div class="codewrap"><pre><code class="language-json">{
+  "issues": [
+    {"topic": "Slow loading", "count": 42},
+    {"topic": "Payment errors", "count": 31}
+  ],
+  "sentiment": "negative",
+  "confidence": 0.87
+}
+</code></pre></div>
+<p><span class="book-ko">시스템은 출력을 직접 분석하고 데이터베이스에 저장하고 대시보드에 데이터를 시각화할 수 있습니다. 추측이나 후처리가 필요하지 않습니다.</span><span class="book-en" lang="en">Your system can parse the output directly, store it in a database and visualize
+the data on a dashboard. There is no guesswork or post-processing required.</span></p>
+<p><span class="book-ko">구조화된 출력은 이제 많은 실제 LLM 시스템에서 일반적이며, 여기에는 다음과 같은 것들이 포함됩니다.</span><span class="book-en" lang="en">Structured outputs are now common in many real-world LLM systems, including:</span></p>
+<ul>
+<li><p><span class="book-ko">정보 추출: 문서에서 엔티티, 숫자 또는 관계를 JSON 또는 테이블로 추출합니다.</span><span class="book-en" lang="en"><strong>Information extraction</strong>: Extract entities, numbers, or relationships from
+documents into JSON or tables.</span></p></li>
+<li><p><span class="book-ko">데이터 강화: CRM 또는 분석 파이프라인에 대한 기록을 분류, 태그 또는 요약합니다.</span><span class="book-en" lang="en"><strong>Data enrichment</strong>: Classify, tag, or summarize records for CRM or analytics
+pipelines.</span></p></li>
+<li><p><span class="book-ko">함수 호출 및 API 체이닝 LLM이 어떤 도구 또는 종점으로 매개변수를 호출하고 구조화된 방식으로 통과시킬지를 선택하게 합니다.</span><span class="book-en" lang="en"><strong>Function calling and API chaining</strong>: Let the LLM choose which tool or
+endpoint to call and pass parameters in a structured way.</span></p></li>
+<li><p><span class="book-ko">에이전트 오케스트레이션: 각 단계가 이전 출력을 소비하는 다단계 작업 흐름을 조정합니다.</span><span class="book-en" lang="en"><strong>Agent orchestration</strong>: Coordinate multi-step workflows where each step
+consumes the previous output.</span></p></li>
+<li><p><span class="book-ko">평가 및 테스트: 벤치마킹 모델 품질과 정확도를 위한 일관된 응답을 수집합니다.</span><span class="book-en" lang="en"><strong>Evaluation and testing</strong>: Collect consistent responses for benchmarking
+model quality and accuracy.</span></p></li>
+<li><p><span class="book-ko">콘텐츠 검토나 규정 준수 검사에서 <code>{ "action": "flag", "reason": "PII detected" }</code>처럼 구조화된 판단 결과를 반환합니다.</span><span class="book-en" lang="en"><strong>Content moderation or compliance checks</strong>: Return structured decisions like
+<code>{ "action": "flag", "reason": "PII detected" }</code>.</span></p></li>
+</ul>
+<h2 id="how-to-obtain-structured-outputs"><span class="book-ko">구조화된 출력을 얻는 방법</span><span class="book-en" lang="en">How to obtain structured outputs</span><a aria-label="이 절 링크" class="anchor" href="#how-to-obtain-structured-outputs">#</a></h2>
+<p><span class="book-ko">구조화된 출력물질이 왜 존재하는지 이해하게 되었으니, 다음 질문은 실제로 어떻게 얻는가 하는 것입니다.</span><span class="book-en" lang="en">Now that you understand why structured outputs matter, the next question is: how
+do you actually get them?</span></p>
+<p><span class="book-ko">물론, 모델의 응답에서 필요한 데이터를 정리하고 추출하기 위해 맞춤형 파싱 로직을 쓸 수 있습니다. 하지만 그 접근법은 금방 지저분해집니다. 시간이 많이 걸리고 오류가 발생하기 쉬우며 규모가 부서지기 쉽습니다. 모든 새로운 형식이나 규칙은 코드에 더 많은 복잡성을 추가합니다.</span><span class="book-en" lang="en">You could, of course, write custom parsing logic to clean up and extract the
+data you need from the model’s response. But that approach quickly becomes
+messy. It’s time-consuming, error-prone, and brittle at scale. Every new format
+or rule adds more complexity to your code.</span></p>
+<p><span class="book-ko">더 나은 방법은 LLM 자체로 구조화된 데이터를 생성하도록 하는 것이지만 모든 LLM이 구조화된 출력을 상자 밖으로 지원하는 것은 아닙니다. 이러한 모델의 경우 특정 프레임워크를 사용하여 신중한 프롬프팅 또는 스키마 정의를 통해 안내해야 하는 경우가 많습니다. 포맷이 명확하게 기입될 때(예를 들어, 명시적인 예들 또는 정규 표현들을 사용하여), 모델은 예상되는 구조를 따르는 출력들을 신뢰성 있게 생성할 수 있습니다.</span><span class="book-en" lang="en">A better way is to let the LLM itself produce structured data, but not all LLMs
+support structured outputs out of the box. For those models, you often need to
+guide them through careful prompting or schema definitions with certain
+frameworks. When the format is written clearly (e.g., using explicit examples or
+regular expressions), the model can reliably generate outputs that follow the
+expected structure.</span></p>
+<p><span class="book-ko">오늘날 구조화된 출력을 얻는 방법은 크게 세 가지로 구분됩니다.</span><span class="book-en" lang="en">Today, there are three main ways to obtain structured outputs.</span></p>
+<h3 id="serverless-model-api-providers"><span class="book-ko">서버리스 모델 API 제공업체</span><span class="book-en" lang="en">Serverless model API providers</span><a aria-label="이 절 링크" class="anchor" href="#serverless-model-api-providers">#</a></h3>
+<p><span class="book-ko">구조화된 출력으로 시작하는 가장 쉬운 방법은 이를 지원하는 모델 API를 네이티브로 호출하는 것입니다.</span><span class="book-en" lang="en">The easiest way to start with structured outputs is by calling model APIs that
+support them natively.</span></p>
+<p><span class="book-ko">OpenAI, Anthropic 및 Google과 같은 제공자는 API 호출에서 직접 스키마 또는 JSON 구조를 지정할 수 있습니다. 그런 다음 모델은 이 스키마를 따르는 응답을 자동으로 생성합니다.</span><span class="book-en" lang="en">Providers like OpenAI, Anthropic, and Google let you specify schemas or JSON
+structures directly in your API call. The model then generates responses that
+follow this schema automatically.</span></p>
+<p><span class="book-ko">이 기능은 JSON 포맷으로 응답하도록 단순히 모델에게 요청하는 초기 JSON 모드에서 진화했습니다. JSON 모드가 작동했지만 일관성이 없었습니다. 모델은 종종 잘못된 또는 불완전한 JSON을 생성합니다. 이를 해결하기 위해 OpenAI는 <a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">구조화된 출력</a>, 즉 응답이 항상 정의된 구조와 일치하도록 계획을 시행하는 더 엄격한 시스템을 도입했습니다.<a aria-label="JSON mode" class="ref" href="https://platform.openai.com/docs/guides/structured-outputs#json-mode" rel="noopener" title="JSON mode">[1]</a></span><span class="book-en" lang="en">This feature evolved from early
+<a href="https://platform.openai.com/docs/guides/structured-outputs#json-mode" rel="noopener">JSON mode</a>,
+which simply asked the model to respond in JSON format. JSON mode worked, but
+inconsistently. Models would often produce malformed or incomplete JSON. To fix
+this, OpenAI introduced
+<a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">Structured Outputs</a>,
+a stricter system that enforces schemas so responses always match the defined
+structure.</span></p>
+<p><span class="book-ko">OpenAI의 구조화된 출력 API를 사용한 예는 다음과 같습니다.</span><span class="book-en" lang="en">Here’s an example using OpenAI’s structured output API:</span></p>
+<div class="codewrap"><pre><code class="language-python">from pydantic import BaseModel
+from openai import OpenAI
+
+client = OpenAI()
+
+# Define the expected fields with Pydantic
+class SupportSummary(BaseModel):
+    issues: list[str]
+    sentiment: str
+    confidence: float
+
+completion = client.chat.completions.parse(
+    model="gpt-5",
+    messages=[
+        {"role": "system", "content": "Summarize support ticket feedback."},
+        {"role": "user", "content": "The app is terrible! It crashes every time it opens."},
+    ],
+    response_format=SupportSummary,
+)
+
+event = completion.choices[0].message.parsed
+</code></pre></div>
+<p><span class="book-ko">타사 모델 API를 사용한 구조화된 출력은 간단합니다. 유지해야 할 맞춤형 파싱 로직이 없으며 모델이 스키마 검증을 처리합니다.</span><span class="book-en" lang="en">Structured outputs with third-party model APIs are straightforward. There’s no
+custom parsing logic to maintain, and the model handles schema validation for
+you.</span></p>
+<p><span class="book-ko">그러나 몇 가지 절충 사항이 있습니다.</span><span class="book-en" lang="en">However, it comes with a few trade-offs:</span></p>
+<ul>
+<li><p><span class="book-ko">공급자 락인. 특정 공급자의 API에 연결되어 있습니다.</span><span class="book-en" lang="en"><strong>Vendor lock-in</strong>. You’re tied to a specific provider’s API.</span></p></li>
+<li><p><span class="book-ko">출력 한계. 큰 페이로드는 잘려서 불완전한 JSON으로 이어질 수 있습니다.</span><span class="book-en" lang="en"><strong>Output limits</strong>. Large payloads can be truncated, leading to incomplete
+JSON.</span></p></li>
+<li><p><span class="book-ko">일관성 없는 집행. 모든 제공자가 스키마 검증을 동등하게 잘 처리하는 것은 아닙니다.</span><span class="book-en" lang="en"><strong>Inconsistent enforcement</strong>. Not all providers handle schema validation
+equally well.</span></p></li>
+</ul>
+<h3 id="re-prompting"><span class="book-ko">프롬프트를 다시 보내기</span><span class="book-en" lang="en">Re-prompting</span><a aria-label="이 절 링크" class="anchor" href="#re-prompting">#</a></h3>
+<p><span class="book-ko">재프롬프팅은 <a href="https://github.com/567-labs/instructor" rel="noopener">Instructor</a>와 같은 라이브러리를 사용하여 구조화된 출력을 얻는 간단하고 효과적인 방법입니다.</span><span class="book-en" lang="en">Re-prompting is a simple and effective way to get structured outputs using
+libraries like <a href="https://github.com/567-labs/instructor" rel="noopener">Instructor</a>.</span></p>
+<p><span class="book-ko">이게 어떻게 작동하는지.</span><span class="book-en" lang="en">Here’s how it works:</span></p>
+<ol>
+<li><p><span class="book-ko">모델에게 원하는 포맷(예를 들어, JSON 스키마)을 기술하는 <a href="prompt-engineering.html">프롬프트</a>를 보낸다.</span><span class="book-en" lang="en">You send the model a <a href="prompt-engineering.html">prompt</a>
+describing the desired format (for example, a JSON schema).</span></p></li>
+<li><p><span class="book-ko">라이브러리는 응답이 유효한지 확인합니다.</span><span class="book-en" lang="en">The library checks whether the response is valid.</span></p></li>
+<li><p><span class="book-ko">그렇지 않은 경우, 무엇이 잘못되었는지에 대한 세부 사항으로 모델을 자동으로 재프롬프트합니다.</span><span class="book-en" lang="en">If not, it automatically re-prompts the model with details about what went
+wrong.</span></p></li>
+<li><p><span class="book-ko">출력이 검증을 통과하거나 재시도 한계에 도달할 때까지 프로세스가 반복됩니다.</span><span class="book-en" lang="en">The process repeats until the output passes validation or a retry limit is
+reached.</span></p></li>
+</ol>
+<p><span class="book-ko">이 루프는 결국 자신의 재시도 로직을 작성할 필요 없이, 유효한 구조화된 출력을 얻을 수 있도록 합니다.</span><span class="book-en" lang="en">This loop ensures that you eventually get a valid structured output, without
+having to write your own retry logic.</span></p>
+<p><span class="book-ko">또한 유연성이 뛰어납니다. 맞춤형 레펙스 규칙을 정의하고 날짜 또는 숫자 형식을 시행할 수 있습니다. 거의 모든 모델이나 API 제공업체와 함께 작동합니다.</span><span class="book-en" lang="en">It’s also highly flexible. You can define custom regex rules and enforce date or
+number formats. It works with virtually any model or API provider.</span></p>
+<p><span class="book-ko">트레이드 오프는 지연 시간 및 비용입니다. 각 재시도는 시간과 토큰을 추가하는 또 다른 모델 호출을 의미합니다. 스키마가 복잡하거나 모델이 지침을 따르기 위해 고군분투하는 경우 여러 번 재시도해야 하거나 모든 시도를 다 마친 후에도 실패할 수 있습니다.</span><span class="book-en" lang="en">The trade-off is latency and cost. Each retry means another model call, which
+adds time and tokens. If your schema is complex or your model struggles to
+follow instructions, it may take several retries, or even fail after exhausting
+all attempts.</span></p>
+<h3 id="constrained-decoding"><span class="book-ko">제약 디코딩</span><span class="book-en" lang="en">Constrained decoding</span><a aria-label="이 절 링크" class="anchor" href="#constrained-decoding">#</a></h3>
+<p><span class="book-ko">오픈소스 LLM을 자체적으로 호스팅하는 경우, 구조화된 출력을 생성하기 위한 가장 신뢰할 수 있는 방법 중 하나는 구조화된 생성이라고도 하는 제한된 디코딩입니다.</span><span class="book-en" lang="en">If you’re self-hosting open-source LLMs, constrained decoding, also known as
+structured generation, is one of the most reliable ways to produce structured
+outputs.</span></p>
+<p><span class="book-ko">이 방법은 생성된 후 출력을 검증하는 대신 토큰 생성 동안 구조를 시행합니다. 모델이 정의한 형식이나 스키마에 맞는 토큰만 샘플링할 수 있도록 합니다.</span><span class="book-en" lang="en">Instead of validating the output after it’s generated, this method enforces
+structure during token generation. It ensures the model can only sample tokens
+that fit the format or schema you’ve defined.</span></p>
+<p><span class="book-ko">후드 아래에서 일어나는 일은 다음과 같습니다.</span><span class="book-en" lang="en">Here’s what happens under the hood:</span></p>
+<p><span class="book-ko">LLM은 텍스트를 생성할 때, 가능한 다음 토큰 각각의 확률을 예측한다(이런 확률을 로짓이라고 한다). 제한된 디코딩으로, 로짓들은 정의된 구조를 위반할 토큰을 제거하기 위해 실시간으로 수정됩니다. 그러면 모델은 유효한 연속만을 생성할 수 있으며, 최종 출력이 항상 스키마를 따른다.</span><span class="book-en" lang="en">When an LLM generates text, it predicts the probability of each possible next
+token (these probabilities are called <em>logits</em>). With constrained decoding,
+those logits are modified in real time to remove any tokens that would violate
+your defined structure. The model can then only generate valid continuations,
+guaranteeing that the final output always follows your schema.</span></p>
+<p><span class="book-ko">이 접근법은 재시도나 후처리에 의존하지 않기 때문에 빠릅니다. 오픈소스 모델과 잘 작동하며 아웃라인, 마이크로소프트 가이던스, X그램마 등의 라이브러리를 지원합니다. 추론 프레임워크인 <a href="https://docs.vllm.ai/en/latest/features/structured_outputs.html" rel="noopener">vLLM</a>, <a href="https://docs.sglang.ai/advanced_features/structured_outputs.html" rel="noopener">SGLang</a>, <a href="https://max.modular.com/serve/structured-output/" rel="noopener">MAX</a> 등은 이미 이러한 도구를 직접 통합하였다.<a aria-label="Outlines" class="ref" href="https://github.com/outlines-dev/outlines" rel="noopener" title="Outlines">[1]</a><a aria-label="Microsoft Guidance" class="ref" href="https://github.com/guidance-ai/llguidance" rel="noopener" title="Microsoft Guidance">[2]</a><a aria-label="XGrammar" class="ref" href="https://github.com/mlc-ai/xgrammar" rel="noopener" title="XGrammar">[3]</a></span><span class="book-en" lang="en">This approach is fast because it doesn’t rely on retries or post-processing. It
+works well with open-source models and is supported by libraries such as
+<a href="https://github.com/outlines-dev/outlines" rel="noopener">Outlines</a>,
+<a href="https://github.com/guidance-ai/llguidance" rel="noopener">Microsoft Guidance</a>, and
+<a href="https://github.com/mlc-ai/xgrammar" rel="noopener">XGrammar</a>. Inference frameworks like
+<a href="https://docs.vllm.ai/en/latest/features/structured_outputs.html" rel="noopener">vLLM</a> and
+<a href="https://docs.sglang.ai/advanced_features/structured_outputs.html" rel="noopener">SGLang</a>, and
+<a href="https://max.modular.com/serve/structured-output/" rel="noopener">MAX</a> have already
+integrated these tools directly.</span></p>
+<p><span class="book-ko">주요 장점은 속도, 정밀도, 신뢰성입니다. Outlines 팀은 구조화된 출력이 LLM 성능을 향상시킬 수 있음을 보여주기도 했습니다.<a aria-label="structured output can improve LLM performance" class="ref" href="https://blog.dottxt.ai/performance-gsm8k.html" rel="noopener" title="structured output can improve LLM performance">[1]</a></span><span class="book-en" lang="en">The main advantages are speed, precision, and reliability. The Outlines team
+even showed that
+<a href="https://blog.dottxt.ai/performance-gsm8k.html" rel="noopener">structured output can improve LLM performance</a>.</span></p>
+<h2 id="additional-resources"><span class="book-ko">더 읽을 자료</span><span class="book-en" lang="en">Additional resources</span><a aria-label="이 절 링크" class="anchor" href="#additional-resources">#</a></h2>
+<ul>
+<li><p><span class="book-ko">대형 언어 모델을 위한 효율적인 안내 생성<a aria-label="Efficient Guided Generation for Large Language Models" class="ref" href="https://arxiv.org/pdf/2307.09702" rel="noopener" title="Efficient Guided Generation for Large Language Models">[1]</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/pdf/2307.09702" rel="noopener">Efficient Guided Generation for Large Language Models</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://lmsys.org/blog/2024-02-05-compressed-fsm/" rel="noopener">압축된 유한 상태 머신을 이용한 로컬 LLM을 위한 고속 JSON 디코딩</a></span><span class="book-en" lang="en"><a href="https://lmsys.org/blog/2024-02-05-compressed-fsm/" rel="noopener">Fast JSON Decoding for Local LLMs with Compressed Finite State Machine</a></span></p></li>
+<li><p><span class="book-ko"><a href="https://arxiv.org/abs/2411.15100" rel="noopener">XGrammar: 대형 언어 모델을 위한 유연하고 효율적인 구조화된 생성 엔진</a></span><span class="book-en" lang="en"><a href="https://arxiv.org/abs/2411.15100" rel="noopener">XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models</a></span></p></li>
+</ul>
+</article>
+<div class="pager"><a href="function-calling.html"><small>← 이전</small>함수 호출</a><a href="model-context-protocol.html"><small>다음 →</small>모델 컨텍스트 프로토콜(MCP)</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#why-do-structured-outputs-matter">구조화된 출력이 중요한 이유</a><a href="#how-to-obtain-structured-outputs">구조화된 출력을 얻는 방법</a><a href="#additional-resources">더 읽을 자료</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>

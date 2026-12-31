@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학습과 추론의 차이 · LLM Inference Handbook 한국어판</title>
+<meta name="description" content="Modular LLM 추론 핸드북 한국어판 · 학습과 추론의 차이">
+<script>try{document.documentElement.dataset.theme=localStorage.handbookTheme||"light";document.documentElement.dataset.mode=localStorage.handbookMode||"ko"}catch{}</script>
+<link rel="stylesheet" href="widgets.css"><script defer src="widgets.js"></script>
+<link rel="stylesheet" href="book.css"><script defer src="contents.js"></script><script defer src="book.js"></script>
+</head>
+<body class="chapter">
+<a href="#read" class="skip">본문 바로가기</a>
+<header><button id="menu" aria-label="목차 열기">☰</button><a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="29" height="29" fill="none"><rect width="32" height="32" rx="7" fill="#135f50"/><path d="M7 9l9-4 9 4-9 4z" fill="#affad6"/><path d="M7 14l9 4 9-4M7 20l9 4 9-4" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/></svg>LLM 추론 핸드북<small>KO</small></a>
+<button class="find" id="find" aria-label="문서 검색"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>제목과 용어 검색</span><kbd>/</kbd></button>
+<div class="actions"><select id="mode" aria-label="표시 언어"><option value="ko">한국어</option><option value="both">원문 대조</option><option value="en">English</option></select><button id="theme" aria-label="테마 변경">☾</button><a class="github" href="https://github.com/bear2u/Llm-inferrence-book">GitHub ↗</a></div>
+<div id="progress"></div></header>
+<div id="veil"></div><div class="layout">
+<nav aria-label="전체 목차" id="sidebar"><a href="index.html" class="navtop">핸드북 소개</a><div class="muted">CONTENTS</div><details open><summary><i>01</i>추론의 기초</summary><a href="llm-inference-basics.html">장 소개</a><a href="what-is-llm-inference.html">LLM 추론이란?</a><a aria-current="page" href="training-inference-differences.html">학습과 추론의 차이</a><a href="how-does-llm-inference-work.html">LLM은 어떻게 작동할까?</a><a href="cpu-vs-gpu-vs-tpu.html">LLM 추론은 어디서 실행할까?</a><a href="llm-inference-metrics.html">LLM 추론의 핵심 지표</a></details><details ><summary><i>02</i>배포 계획</summary><a href="getting-started.html">장 소개</a><a href="serverless-vs-self-hosted-llm-inference.html">서버리스와 자체 호스팅 비교</a><a href="choosing-the-right-model.html">모델 선택하기</a><a href="choosing-the-right-gpu.html">GPU 선택하기</a><a href="calculating-gpu-memory-for-llms.html">LLM 서빙에 필요한 GPU 메모리 계산</a><a href="choosing-the-right-inference-framework.html">추론 프레임워크 선택하기</a><a href="bring-your-own-cloud.html">자체 클라우드 활용 방식(BYOC)</a><a href="on-prem-llms.html">온프레미스 LLM 배포</a></details><details ><summary><i>03</i>모델 준비</summary><a href="model-preparation.html">장 소개</a><a href="llm-fine-tuning.html">LLM 미세 조정</a><a href="llm-quantization.html">LLM 양자화</a><a href="llm-distillation.html">LLM 지식 증류</a></details><details ><summary><i>04</i>모델과의 상호작용</summary><a href="model-interaction.html">장 소개</a><a href="openai-compatible-api.html">OpenAI 호환 API</a><a href="anthropic-compatible-api.html">Anthropic 호환 API</a><a href="function-calling.html">함수 호출</a><a href="structured-outputs.html">구조화된 출력</a><a href="model-context-protocol.html">모델 컨텍스트 프로토콜(MCP)</a><a href="prompt-engineering.html">프롬프트 엔지니어링</a><a href="agent-harnesses.html">에이전트 하네스</a><a href="inference-parameters.html">LLM 추론 파라미터</a><a href="deterministic-inference.html">결정론적 추론</a></details><details ><summary><i>05</i>추론 최적화</summary><a href="inference-optimization.html">장 소개</a><a href="llm-performance-benchmarks.html">LLM 성능 벤치마크</a><a href="static-dynamic-continuous-batching.html">정적·동적·연속 배칭</a><a href="pagedattention.html">PagedAttention의 작동 원리</a><a href="speculative-decoding.html">추측 디코딩</a><a href="prefill-decode-disaggregation.html">프리필과 디코딩 분리</a><a href="prefix-caching.html">프리픽스 캐싱</a><a href="inference-routing.html">추론 요청 라우팅</a><a href="kv-cache-offloading.html">KV 캐시 오프로딩</a><a href="kv-cache-compression.html">KV 캐시 압축</a><a href="data-tensor-pipeline-expert-hybrid-parallelism.html">데이터·텐서·파이프라인·전문가 병렬화와 혼합 방식</a><a href="offline-batch-inference.html">오프라인 배치 추론</a></details><details ><summary><i>06</i>커널 최적화</summary><a href="kernel-optimization.html">장 소개</a><a href="kernel-optimization-for-llm-inference.html">LLM 추론을 위한 커널 최적화</a><a href="gpu-architecture-fundamentals.html">GPU 아키텍처</a><a href="threads-warps-blocks.html">　GPU 스레드·워프·블록·그리드</a><a href="streaming-multiprocessors.html">　스트리밍 멀티프로세서(SM)</a><a href="gpu-memory.html">　GPU 메모리 계층</a><a href="tensor-cores.html">　텐서 코어</a><a href="kernel-optimization-tools.html">커널 최적화 도구 선택하기</a><a href="flashattention.html">FlashAttention의 작동 원리</a></details><details ><summary><i>07</i>인프라와 운영</summary><a href="infrastructure-and-operations.html">장 소개</a><a href="what-is-llm-inference-infrastructure.html">LLM 추론 인프라란?</a><a href="build-and-maintenance-cost.html">추론 비용</a><a href="distributed-inference.html">분산 추론</a><a href="comprehensive-observability.html">LLM 관측 가능성</a><a href="fast-scaling.html">LLM 오토스케일링과 콜드 스타트</a><a href="multi-model-inference-pipelines.html">다중 모델 추론 파이프라인</a><a href="multi-cloud-and-cross-region-inference.html">멀티클라우드와 리전 간 추론</a><a href="inferenceops-and-management.html">추론 운영과 관리(InferenceOps)</a></details></nav>
+<main id="read"><div class="meta"><span>01  /  추론의 기초</span><a href="https://handbook.modular.com/llm-inference-basics/training-inference-differences/">영어 원문 ↗</a></div>
+<article><h1><span class="book-ko">학습과 추론의 차이</span><span class="book-en" lang="en">Training vs. inference</span></h1>
+<p><span class="book-ko">LLM 학습과 추론은 모델의 생애주기에서 서로 다른 두 단계입니다.</span><span class="book-en" lang="en">LLM training and inference are two different phases in the lifecycle of a model.</span></p>
+<div data-widget="LLMLifecycleMap" id="tool-LLMLifecycleMap"></div>
+<h2 id="training-building-the-models-understanding"><span class="book-ko">모델의 이해력을 키우는 학습</span><span class="book-en" lang="en">Training: Building the model’s understanding</span><a aria-label="이 절 링크" class="anchor" href="#training-building-the-models-understanding">#</a></h2>
+<p><span class="book-ko">학습은 LLM을 구축할 때 처음에 발생합니다. 모형이 패턴을 인식하고 정확한 예측을 하는 방법을 가르치는 것입니다. 이는 방대한 양의 데이터에 모델을 노출시키고 그것이 마주치는 데이터를 기반으로 매개변수를 조정함으로써 수행됩니다.</span><span class="book-en" lang="en">Training occurs initially when building an LLM. It is about teaching the model
+how to recognize patterns and make accurate predictions. This is done by
+exposing the model to vast amounts of data and adjusting its parameters based on
+the data it encounters.</span></p>
+<p><span class="book-ko">LLM 학습에서 사용되는 일반적인 기술에는 다음과 같은 것들이 있습니다.</span><span class="book-en" lang="en">Common techniques used in LLM training include:</span></p>
+<ul>
+<li><p><span class="book-ko">지도 학습: 올바른 출력과 짝을 이루는 입력의 모델 예를 보여줍니다.</span><span class="book-en" lang="en"><strong>Supervised learning</strong>: Show the model examples of inputs paired with the
+correct outputs.</span></p></li>
+<li><p><span class="book-ko">강화 학습: 모델이 피드백 또는 보상을 기반으로 최적화하여 시행착오로 학습할 수 있도록 합니다.</span><span class="book-en" lang="en"><strong>Reinforcement learning</strong>: Allow the model to learn by trial and error,
+optimizing based on feedback or rewards.</span></p></li>
+<li><p><span class="book-ko">자기 지도 학습: 명시적인 레이블 없이 데이터의 누락되거나 손상된 부분을 예측하여 학습합니다.</span><span class="book-en" lang="en"><strong>Self-supervised learning</strong>: Learn by predicting missing or corrupted parts
+of the data, without explicit labels.</span></p></li>
+</ul>
+<p><span class="book-ko">학습은 계산 집약적이며 종종 값비싼 GPU 또는 TPU 클러스터를 필요로 합니다. 이 초기 비용은 매우 높을 수 있지만, 다소 일회성 비용입니다. 모델이 원하는 정확도를 달성하면, 재교육은 일반적으로 주기적으로 모델을 업데이트하거나 개선하기 위해만 필요합니다.</span><span class="book-en" lang="en">Training is computationally intensive, often requiring expensive GPU or TPU
+clusters. While this initial cost can be very high, it is more or less a
+one-time expense. Once the model achieves desired accuracy, retraining is
+usually only necessary to update or improve the model periodically.</span></p>
+<h2 id="inference-using-the-model-in-real-time"><span class="book-ko">모델을 실시간으로 활용하는 추론</span><span class="book-en" lang="en">Inference: Using the model in real time</span><a aria-label="이 절 링크" class="anchor" href="#inference-using-the-model-in-real-time">#</a></h2>
+<p><span class="book-ko">LLM 추론은 학습된 모형을 새로운 데이터에 적용하여 예측을 하는 것을 의미합니다. 추론은 학습과 달리 사용자 입력이나 들어오는 데이터에 즉각적으로 반응하면서 지속적으로 실시간으로 진행됩니다. 모델이 적극적으로 '사용 중'인 단계다. 더 잘 학습되고 더 미세하게 조정된 모델은 일반적으로 더 정확하고 유용한 추론을 제공합니다.<a aria-label="happens continuously and in real-time" class="ref" href="what-is-llm-inference.html" title="happens continuously and in real-time">[1]</a></span><span class="book-en" lang="en">LLM inference means applying the trained model to new data to make predictions.
+Unlike training, inference
+<a href="what-is-llm-inference.html">happens continuously and in real-time</a>,
+responding immediately to user input or incoming data. It is the phase where the
+model is actively "in use." Better-trained and more finely-tuned models
+typically provide more accurate and useful inference.</span></p>
+<p><span class="book-ko">추론 컴퓨팅 요구는 진행 중이며 특히 사용자 상호 작용과 트래픽이 증가함에 따라 매우 높게 될 수 있습니다. 각각의 추론 요청은 GPU와 같은 계산 자원을 소모합니다. 추론 단계별로 격리 학습보다 작을 수 있지만, 시간에 따른 누적 수요는 상당한 운영 비용을 초래할 수 있습니다.</span><span class="book-en" lang="en">Inference compute needs are ongoing and can become very high, especially as user
+interactions and traffic grow. Each inference request consumes computational
+resources such as GPUs. While each inference step may be smaller than training
+in isolation, the cumulative demand over time can lead to significant
+operational expenses.</span></p>
+<hr/>
+<p><span class="book-ko">학습과 추론을 나란히 비교하면 다음과 같습니다.</span><span class="book-en" lang="en">Here is a side-by-side comparison between training and inference:</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><span class="book-ko">아이템</span><span class="book-en" lang="en">Item</span></th>
+<th><span class="book-ko">학습</span><span class="book-en" lang="en">Training</span></th>
+<th><span class="book-ko">추론</span><span class="book-en" lang="en">Inference</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="book-ko">용도</span><span class="book-en" lang="en">Purpose</span></td>
+<td><span class="book-ko">모델을 가르칩니다</span><span class="book-en" lang="en">Teach the model</span></td>
+<td><span class="book-ko">모델을 사용하세요</span><span class="book-en" lang="en">Use the model</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">데이터</span><span class="book-en" lang="en">Data</span></td>
+<td><span class="book-ko">거대한 데이터 세트</span><span class="book-en" lang="en">Huge datasets</span></td>
+<td><span class="book-ko">사용자에 의해 제공되는 새로운 입력들</span><span class="book-en" lang="en">New, user-provided inputs</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">계산</span><span class="book-en" lang="en">Compute</span></td>
+<td><span class="book-ko">길고 비싼 GPU/TPU 작업</span><span class="book-en" lang="en">Long, expensive GPU/TPU jobs</span></td>
+<td><span class="book-ko">실시간 반복 작업로드</span><span class="book-en" lang="en">Real-time, repeated workloads</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">비용 모델</span><span class="book-en" lang="en">Cost model</span></td>
+<td><span class="book-ko">대부분 1회성</span><span class="book-en" lang="en">Mostly one-time</span></td>
+<td><span class="book-ko">트래픽이 진행 중이고 스케일링</span><span class="book-en" lang="en">Ongoing and scales with traffic</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">하드웨어</span><span class="book-en" lang="en">Hardware</span></td>
+<td><span class="book-ko">다중-노드 클러스터들</span><span class="book-en" lang="en">Multi-node clusters</span></td>
+<td><span class="book-ko">더 작은 클러스터, 최적화된 런타임 및 캐시 사용</span><span class="book-en" lang="en">Smaller clusters, optimized runtimes and cache usage</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">시간</span><span class="book-en" lang="en">Time</span></td>
+<td><span class="book-ko">몇 시간에서 몇 주까지</span><span class="book-en" lang="en">Hours to weeks</span></td>
+<td><span class="book-ko">밀리초 내지 초</span><span class="book-en" lang="en">Milliseconds to seconds</span></td>
+</tr>
+<tr>
+<td><span class="book-ko">공구</span><span class="book-en" lang="en">Tools</span></td>
+<td><span class="book-ko">파이토치, JAX, 딥스피드, 메가트론</span><span class="book-en" lang="en">PyTorch, JAX, DeepSpeed, Megatron</span></td>
+<td>vLLM, SGLang, TensorRT LLM, MAX, LMDeploy</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="faqs"><span class="book-ko">자주 묻는 질문</span><span class="book-en" lang="en">FAQs</span><a aria-label="이 절 링크" class="anchor" href="#faqs">#</a></h2>
+<h3 id="what-is-model-serving"><span class="book-ko">모델 서빙이란?</span><span class="book-en" lang="en">What is model serving?</span><a aria-label="이 절 링크" class="anchor" href="#what-is-model-serving">#</a></h3>
+<p><span class="book-ko">모델 서빙은 학습된 모델을 새로운 입력에 대한 추론을 실행할 수 있도록 애플리케이션, 사용자 또는 시스템에 사용할 수 있도록 하는 운영 환경 프로세스입니다. 일반적으로 모델을 패키징하고, 적절한 하드웨어에 로딩하고, API 또는 서비스를 통해 노출하고, 그 거동을 모니터링하고, 지연 시간, 신뢰성, 보안 및 비용을 제어하는 것을 포함합니다.</span><span class="book-en" lang="en">Model serving is the production process of making a trained model available to
+applications, users, or systems so it can run inference on new inputs. It
+usually includes packaging the model, loading it onto suitable hardware,
+exposing it through an API or service, monitoring its behavior, and keeping
+latency, reliability, security, and cost under control.</span></p>
+<p><span class="book-ko">서빙과 추론의 차이점에 대해 자세히 알아본다.<a aria-label="serving and inference" class="ref" href="what-is-llm-inference.html#whats-the-difference-between-serving-and-inference" title="serving and inference">[1]</a></span><span class="book-en" lang="en">Learn more about the difference between
+<a href="what-is-llm-inference.html#whats-the-difference-between-serving-and-inference">serving and inference</a>.</span></p>
+<h3 id="where-do-training-and-inference-fit-in-the-llm-lifecycle"><span class="book-ko">LLM 수명 주기에서 학습과 추론은 언제 일어날까?</span><span class="book-en" lang="en">Where do training and inference fit in the LLM lifecycle?</span><a aria-label="이 절 링크" class="anchor" href="#where-do-training-and-inference-fit-in-the-llm-lifecycle">#</a></h3>
+<p><span class="book-ko">학습은 생애주기 초기에 발생합니다. 모델은 패턴, 언어 구조 및 일반 지식을 학습합니다. 이후 모델은 정렬, 선택 미세 조정, 평가 및 배포를 거친다. 추론은 배포 후에 옵니다. 모델이 운영 환경 내에서 실제 사용자들에게 서비스를 제공하는 단계로, 통상 API나 서비스 또는 애플리케이션 워크플로우를 통해 이루어집니다. 학습은 "모형을 구축하는 것"으로, 추론은 "모형을 작동시키는 것"으로 생각할 수 있습니다.</span><span class="book-en" lang="en">Training happens early in the lifecycle. The model learns patterns, language
+structure, and general knowledge. After that, the model goes through alignment,
+optional fine-tuning, evaluation, and deployment. Inference comes after
+deployment. It is the stage where the model serves real users in production,
+usually through an API, service, or application workflow. You can think of
+training as "building the model" and inference as "putting the model to work."</span></p>
+<h3 id="why-does-llm-inference-often-cost-more-than-training"><span class="book-ko">추론에 드는 비용이 학습보다 큰 경우가 많은 이유는?</span><span class="book-en" lang="en">Why does LLM inference often cost more than training?</span><a aria-label="이 절 링크" class="anchor" href="#why-does-llm-inference-often-cost-more-than-training">#</a></h3>
+<p><span class="book-ko">LLM을 배우는 것은 비용이 많이 들지만 일반적으로 한 번만 발생합니다. 추론은 반면에 사용자가 요청을 보낼 때마다 실행됩니다. 트래픽이 증가함에 따라 추론 통화도 함께 증가합니다. 각 요청은 GPU 계산, 메모리 및 네트워크 대역폭을 사용합니다. 시간이 지남에 따라 이러한 지속적인 수요는 추론을 더 큰 장기 비용을 만들 수 있으며, 특히 사용량이 많거나 긴 <a href="prompt-engineering.html">프롬프트</a>의 경우 더욱 그러하다.</span><span class="book-en" lang="en">Even though training an LLM is expensive, it usually happens once. Inference, on
+the other hand, runs every time a user sends a request. As traffic grows, the
+number of inference calls grows with it. Each request uses GPU compute, memory,
+and network bandwidth. Over time, this ongoing demand can make inference the
+larger long-term expense, especially for applications with heavy usage or long
+<a href="prompt-engineering.html">prompts</a>.</span></p>
+<h3 id="should-i-train-my-own-llm"><span class="book-ko">LLM을 직접 학습해야 할까?</span><span class="book-en" lang="en">Should I train my own LLM?</span><a aria-label="이 절 링크" class="anchor" href="#should-i-train-my-own-llm">#</a></h3>
+<p><span class="book-ko">대부분 안 돼요. 처음부터 새로운 LLM을 학습하려면 대규모 데이터 세트, 전문 하드웨어 및 전담 연구 팀이 필요합니다. 대부분의 기업들은 기존의 오픈소스 LLM으로 시작하여 미세 조정하거나 자신의 도메인에 맞게 커스터마이징함으로써 더 나은 결과를 얻는다. 풀 학습은 기존 모델이 감당할 수 없는 문제를 해결하고 있거나 미세 조정에서 충족할 수 없는 엄격한 통제 요건을 갖추고 있을 때만 의미가 있습니다.<a aria-label="open-source LLM" class="ref" href="choosing-the-right-model.html" title="open-source LLM">[1]</a></span><span class="book-en" lang="en">In most cases, no. Training a new LLM from scratch requires massive datasets,
+specialized hardware, and a dedicated research team. Most companies get better
+results by starting with an existing
+<a href="choosing-the-right-model.html">open-source LLM</a> and then
+fine-tuning or customizing it for their domain. Full training only makes sense
+if you’re solving a problem that existing models can’t handle or you have strict
+control requirements that fine-tuning can’t meet.</span></p>
+<h3 id="is-fine-tuning-considered-training-or-inference"><span class="book-ko">미세 조정은 학습일까, 추론일까?</span><span class="book-en" lang="en">Is fine-tuning considered training or inference?</span><a aria-label="이 절 링크" class="anchor" href="#is-fine-tuning-considered-training-or-inference">#</a></h3>
+<p><span class="book-ko">미세 조정은 학습의 한 형태입니다. 새로운 데이터를 이용하여 모델의 가중치 일부를 업데이트하여 특정 작업이나 영역에 맞게 조정합니다. 추론은 가중치도 바꾸지 않는다. 예측을 생성하기 위해 모델을 사용합니다. 미세 조정 섹션을 참조하여 자세히 알아보십시오.<a aria-label="fine-tuning section" class="ref" href="llm-fine-tuning.html" title="fine-tuning section">[1]</a></span><span class="book-en" lang="en">Fine-tuning is a form of training. You update some of the model’s weights using
+new data to adapt it to a specific task or domain. Inference doesn’t change any
+weights. It only uses the model to generate predictions. See the
+<a href="llm-fine-tuning.html">fine-tuning section</a> to learn more.</span></p>
+</article>
+<div class="pager"><a href="what-is-llm-inference.html"><small>← 이전</small>LLM 추론이란?</a><a href="how-does-llm-inference-work.html"><small>다음 →</small>LLM은 어떻게 작동할까?</a></div>
+<footer>원저자 <a href="https://handbook.modular.com/">Modular 및 기여자</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>비공식 한국어 번역판입니다. 기계 번역과 편집을 거쳤으며 일부 표현에 오류가 있을 수 있습니다. 예제 코드와 그림, 실습 도구에는 원문 표기를 유지했습니다. <a href="NOTICE.txt">변경 사항 및 저작권</a></footer>
+</main>
+<aside class="right"><div class="onpage"><strong>이 페이지에서</strong><a href="#training-building-the-models-understanding">모델의 이해력을 키우는 학습</a><a href="#inference-using-the-model-in-real-time">모델을 실시간으로 활용하는 추론</a><a href="#faqs">자주 묻는 질문</a></div><a href="#read" class="top">맨 위로 ↑</a></aside>
+</div>
+<dialog id="search"><form method="dialog"><input type="search" autocomplete="off" placeholder="예) KV 캐시, 배칭, TTFT" aria-label="검색어"><button aria-label="닫기">닫기</button></form><div id="results"></div></dialog>
+</body></html>
