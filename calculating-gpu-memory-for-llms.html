@@ -51,7 +51,7 @@ and low concurrency.</span></p>
 <div class="codewrap"><pre><code class="language-bash">Memory (GB) = P * (Q / 8) * (1 + Overhead)
 </code></pre></div>
 <ul>
-<li><p><span class="book-ko"><strong>P</strong>: 파라미터의 수(억 단위)</span><span class="book-en" lang="en"><strong>P</strong>: Number of parameters (in billions)</span></p></li>
+<li><p><span class="book-ko"><strong>P</strong>: 파라미터 수(10억 개 단위, B)</span><span class="book-en" lang="en"><strong>P</strong>: Number of parameters (in billions)</span></p></li>
 <li><p><span class="book-ko"><strong>Q</strong>: 비트 정밀도(예를 들어, 16, 32) 8로 나눈 경우 비트를 바이트로 변환합니다.</span><span class="book-en" lang="en"><strong>Q</strong>: Bit precision (e.g., 16, 32), division by 8 converts bits to bytes</span></p></li>
 <li><p><span class="book-ko">오버헤드(%) 가중치 이외의 추가 서빙 메모리, 예컨대 KV 캐시, 활성화 버퍼, 작업 공간 메모리 및 프레임워크/런타임 예약</span><span class="book-en" lang="en"><strong>Overhead (%)</strong>: Additional serving memory beyond weights, such as KV cache,
 activation buffers, workspace memory, and framework/runtime reservations</span></p></li>
